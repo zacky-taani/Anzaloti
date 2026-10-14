@@ -20,12 +20,6 @@ The delivery service operated by Anzaloti is named **Anzaloti-Delivery** and may
 This is the workflow being used for the project. Requirements analysis has been completed and agreed before moving on to documentation and implementation phases.
 
 ```text
-Planning
-   |
-   v
-plan.md
-   |
-   v
 Requirements Analysis  <--- COMPLETED & AGREED
    |
    v
@@ -42,6 +36,12 @@ Technology Stack
    |
    v
 tech-stack.md
+   |
+   v
+Planning
+   |
+   v
+plan.md
    |
    v
 System Design
@@ -61,10 +61,10 @@ Maintenance and Improvement
 
 | Phase / deliverable | Status in this project workflow |
 |---|---|
-| `plan.md` | Completed previously |
 | `Analysis.md` | Completed; all open decisions resolved and agreed |
 | `brand.md` | Next phase |
 | `tech-stack.md` | Following `brand.md` |
+| `plan.md` | Remaining |
 | System design | Remaining |
 | Coding and integration | Remaining; do not begin before design and user authorization |
 | Testing and security verification | Remaining |
@@ -441,14 +441,14 @@ All previously open decisions have been finalized and approved:
 
 | Step | Work | Deliverable | Status |
 |---|---|---|---|
-| 1 | Planning | `plan.md` | Completed |
-| 2 | Requirements analysis | `Analysis.md` | **Completed & Approved** |
-| 3 | Branding | `brand.md` | **Next phase** |
-| 4 | Technology decisions | `tech-stack.md` | Remaining |
+| 1 | Requirements analysis | `Analysis.md` | **Completed & Approved** |
+| 2 | Branding | `brand.md` | **Next phase** |
+| 3 | Technology decisions | `tech-stack.md` | Remaining |
+| 4 | Planning | `plan.md` | Remaining |
 | 5 | System design | System architecture, data models, workflows | Remaining |
 | 6 | Coding and integration | Implementation after design authorization | Remaining |
 | 7 | Testing and security verification | Comprehensive test suite and security controls | Remaining |
 | 8 | Deployment | Production deployment | Remaining |
 | 9 | Maintenance and improvement | Operations and ongoing enhancements | Later phase |
 
-**Next project activity:** Proceed to **Step 3: Branding (`brand.md`)** in accordance with the project workflow.
+**Next project activity:** Proceed to **Step 2: Branding (`brand.md`)** in accordance with the project workflow.
