@@ -62,8 +62,8 @@ Maintenance and Improvement
 | Phase / deliverable | Status in this project workflow |
 |---|---|
 | `Analysis.md` | Completed; all open decisions resolved and agreed |
-| `brand.md` | Next phase |
-| `tech-stack.md` | Following `brand.md` |
+| `brand.md` | Completed & Approved |
+| `tech-stack.md` | Next phase |
 | `plan.md` | Remaining |
 | System design | Remaining |
 | Coding and integration | Remaining; do not begin before design and user authorization |
@@ -77,17 +77,51 @@ The requirements work covers seller/shop approval, branches, inventory, products
 
 ---
 
-## 3. User types and responsibility boundaries
+## 3. User types, custom roles, and responsibility boundaries
 
-The platform has five user types:
+The platform has five primary user types organized into a two-tier Role-Based Access Control (RBAC) hierarchy:
 
-1. **System Admin** — administers the platform and oversees approval, financial records, permissions, disputes, and system operations.
-2. **System Staff** — staff whose roles and permissions are defined by the System Admin.
-3. **Vendor / Shop Owner** — owns one shop and may manage its branches, products, inventory, shop staff, orders, and shop financial information.
-4. **Shop Staff** — helps operate a shop and can access only the permissions and branch or branches assigned to that staff member.
-5. **Customer** — browses and buys products, chooses delivery or pickup, tracks orders, and may request returns, refunds, or dispute review under the platform process.
+```text
+Platform Tier:      System Admin  ---> Creates Custom Roles & Assigns Permissions ---> System Staff
+Shop Tier:          Shop Owner    ---> Creates Custom Roles & Scopes to Branches  ---> Shop Staff
+Customer Tier:      Customer      ---> Independent consumer account
+```
 
-A person may have **one shop**, and that shop may have **multiple branches**. A person does not create multiple shops under the same owner arrangement.
+1. **System Admin (Super-Admin)** — Ultimate platform administrator; oversees shop/product approvals, financial records, platform permissions, dispute arbitration, and infrastructure operations.
+2. **System Staff** — Platform employees whose roles and permissions are defined and assigned by the System Admin. Supports custom roles and pre-built templates.
+3. **Vendor / Shop Owner** — Sole proprietor/merchant of a single shop; manages branches, products, stock, shop staff, and financial settlement accounts. A person may have **one shop**, and that shop may have **multiple branches**.
+4. **Shop Staff** — Store or warehouse personnel employed by a vendor. Can access only the permissions and branch(es) explicitly assigned by the Shop Owner.
+5. **Customer** — Browses products, orders from multiple shops, chooses delivery or pickup, tracks shipments, and initiates returns/disputes under the platform policy.
+
+### 3.1 Platform Tier: System Staff Custom Roles & Templates
+
+The System Admin can build fully custom roles from scratch or deploy pre-built industry-standard templates:
+
+1. **Trust & Safety / KYC Officer:** Reviews vendor applications, business licenses, and tax documents; enforces extra-document deadlines; audits suspicious activities; initiates shop suspensions.
+2. **Catalog & Quality Lead:** Manages marketplace category hierarchies, custom attribute schemas, and image standards; approves/rejects new product listings and critical product edits.
+3. **Logistics & Fleet Dispatcher:** Monitors Anzaloti-Delivery couriers (cars, trucks, motorcycles), tracks real-time fulfillment routes, manages multi-shop route combinations, and reassigns delayed pickups.
+4. **Dispute & Claims Arbitrator:** Mediates escalated disputes between buyers and shops, examines courier proof-of-delivery (OTP/photos), and authorizes binding dispute rulings and refunds.
+5. **Financial Controller / Auditor:** Audits daily payment gateway reconciliation (WaafiPay), reviews vendor payout batches, investigates suspected duplicate transactions, and tracks commission ledgers.
+6. **Vendor Account Manager:** Serves as dedicated account contact for high-volume shops; tracks fulfillment KPIs, shop health metrics, and onboarding workflows.
+7. **Customer Support Lead (Tier-2):** Manages escalated buyer support inquiries, assists with order tracking issues, and flags unverified payments for finance review.
+
+### 3.2 Shop Tier: Shop Staff Custom Roles & Templates
+
+Shop Owners can define custom roles with granular permission switches, scoped strictly to assigned branches:
+
+1. **Branch Manager:** Full operational oversight of an assigned branch, including order flow, staff coordination, inter-branch transfer requests, shift open/close, and minor stock discrepancy approval (< $50).
+2. **Inventory & Warehouse Clerk:** Manages stock levels, enters physical stock counts, receives incoming restocks and transfer shipments, and monitors low-stock alert thresholds.
+3. **Order Picker & Packer:** Receives new branch orders, prints picklists and packing slips, packs items, updates status (`Processing` -> `Ready for Pickup / Delivery`), and hands off packages to Anzaloti-Delivery couriers.
+4. **POS Cashier / Counter Sales:** Manages customer self-pickups at the branch counter, validates 4-digit pickup verification codes, and marks orders completed.
+5. **Catalog & Merchandising Specialist:** Creates product listings, configures variants (sizes, colors, SKUs), uploads media, and submits important edits for Admin approval (shop-wide scope).
+6. **Returns & QC Inspector:** Inspects goods returned by customers, records damage/condition notes, and determines restocking or disposal.
+7. **Promotions & Marketing Associate:** Configures shop discount coupons, bundle offers, and submits products to marketplace-wide seasonal sales campaigns.
+8. **Shop Bookkeeper / Finance Viewer (Optional):** Read-only access to export sales reports, unit counts, and commission statements. Strictly restricted from altering payout bank/mobile accounts or requesting payout withdrawals.
+
+### 3.3 Branch Scoping & Security Isolation
+
+- **Branch Scoping:** Shop Staff permissions are strictly scoped to their assigned branch(es). Server-side enforcement guarantees that staff assigned to Branch A cannot view orders, stock, or customer data belonging to Branch B.
+- **Immediate Effect:** All role adjustments, permission revocations, or account deactivations take effect immediately on active sessions.
 
 ---
 
@@ -361,14 +395,50 @@ Unpaid orders expire after 15 minutes unless reported as processing. Late paymen
 
 ---
 
-## 11. Security and permissions — agreed requirements
+## 11. Security, custom roles, and permissions — agreed requirements
 
-The platform adheres to the 45 established security controls covering:
-- Accounts, sessions, 2FA (mandatory for Admin/Staff, optional for Vendor/Customer).
-- Role-based access control and strict multi-vendor data isolation.
-- Audit logging, incident response, and encrypted data storage.
-- Server-side validation, rate limiting, and secrets management.
-- Dual-authorization / second-admin approval for high-value financial actions.
+The platform adheres to the 45 established security controls covering account security, authentication, session isolation, audit trails, and multi-vendor data segregation.
+
+### 11.1 Core security controls
+- Mandatory 2FA for System Admin and System Staff; optional for Vendors and Customers.
+- Account lockout after 3 failed attempts (30-minute lockout).
+- Session expiration after 30 minutes of inactivity across all roles.
+- Strict multi-vendor server-side data isolation: vendors can only access data belonging to their own `shop_id`.
+- Immutable audit logging for all critical operations (staff management, approvals, payouts, stock adjustments).
+- Server-side data encryption in transit (HTTPS/TLS) and at rest (AES-256 for sensitive financial keys, argon2/bcrypt for passwords).
+
+### 11.2 Custom Role-Based Access Control (RBAC) Architecture
+
+Both the **System Admin** and **Shop Owners** can create custom roles from scratch or customize pre-built templates by toggling granular permissions:
+
+#### A. Platform Staff Permission Switches (Admin Tier)
+- **Shop Governance:** `View Applications`, `Approve/Reject Shops`, `Request Documents`, `Suspend/Unsuspend Shops`.
+- **Catalogue & QA:** `Manage Categories & Custom Attributes`, `Approve Products & Edits`, `Review Flagged Listings`.
+- **Logistics & Fleet:** `View Live Delivery Map`, `Manage Couriers (Anzaloti-Delivery)`, `Reassign Deliveries`, `Review Delivery Proofs`.
+- **Dispute Resolution:** `Mediate Disputes`, `Rule on Claims`, `Authorize Refunds`, `Hold Disputed Funds`.
+- **Financial Controls:** `View Transaction Ledgers`, `Review Payout Batches`, `Execute Gateway Reconciliation`.
+- **User Support:** `View Order Statuses`, `Resend OTP/Notifications`, `Manage Support Tickets`.
+
+#### B. Shop Staff Permission Switches (Shop Tier — Branch Scoped)
+- **Order Fulfilment:** `View Branch Orders`, `Update Preparation Status`, `Print Packing Slips`, `Process Counter Pickups`.
+- **Inventory & Restocking:** `View Branch Stock`, `Enter Physical Stock Counts`, `Receive Restocks/Transfers`, `Adjust Minor Stock (< $50)`.
+- **Products & Catalogue:** `View Catalogue`, `Draft New Products`, `Submit Edits for Approval` (Shop-wide).
+- **Branch Operations:** `Open/Close Daily Cashier Shifts`, `View Branch Operational Reports`.
+- **Financial Privacy:** `View Branch Unit Sales`. *(Note: Viewing shop net revenue, commissions, and payout withdrawal history is disabled by default and requires explicit owner authorization).*
+
+### 11.3 Security Boundary & Guardrail Matrix (Enforced at Code Level)
+
+| Capability / Action | System Admin | System Staff | Shop Owner | Shop Staff |
+|---|:---:|:---:|:---:|:---:|
+| Create / Delete Branches | ❌ | ❌ | ✅ | ❌ |
+| Transfer Shop Ownership / Delete Shop | ❌ | ❌ | ✅ | ❌ |
+| Change Payout Mobile-Money / Bank Details | ❌ | ❌ | ✅ | ❌ |
+| Cross-Branch Data Access | Platform-wide | Platform-wide | All own branches | **Assigned branch only** |
+| Delete or Modify Audit Logs | ❌ | ❌ | ❌ | ❌ |
+| High-Value Financial Payouts ($> \$1,000$) | Dual-Admin required | ❌ | N/A | ❌ |
+| View Shop Net Profits & Payout Accounts | ✅ (Admins) | Restricted | ✅ | **Hidden by default** |
+| Create / Assign Custom Roles | ✅ (System Staff) | ❌ | ✅ (Shop Staff) | ❌ |
+| Immediate Session Revocation on Role Change | ✅ | ✅ | ✅ | ✅ |
 
 ---
 
@@ -434,6 +504,7 @@ All previously open decisions have been finalized and approved:
 | 25 | Data/Recovery | Data retention periods | Financial: 7 yrs; Orders: 5 yrs; Audit: 2 yrs; Temp customer verification: 90 days | **Resolved** |
 | 26 | Data/Recovery | Initial RPO and RTO | RPO ≤ 15 minutes; RTO ≤ 2 hours | **Resolved** |
 | 27 | Verification | Manual payment verification | Reference code matched against telecom portal by staff; screenshots rejected | **Resolved** |
+| 28 | Permissions & Staff | Custom 2-tier RBAC & Templates | Both Admin and Shop Owner can create custom roles with granular switches or use pre-built templates; strict branch scoping | **Resolved** |
 
 ---
 
@@ -443,7 +514,7 @@ All previously open decisions have been finalized and approved:
 |---|---|---|---|
 | 1 | Requirements analysis | `Analysis.md` | **Completed & Approved** |
 | 2 | Branding | `brand.md` | **Next phase** |
-| 3 | Technology decisions | `tech-stack.md` | Remaining |
+| 3 | Technology decisions | `tech-stack.md` | **Remaining** |
 | 4 | Planning | `plan.md` | Remaining |
 | 5 | System design | System architecture, data models, workflows | Remaining |
 | 6 | Coding and integration | Implementation after design authorization | Remaining |
