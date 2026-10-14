@@ -131,14 +131,14 @@ Royal Cobalt Blue    Warm Coral / Amber     Fresh Mint Emerald    Deep Slate / N
 
 ## 4. Typography System
 
-Anzaloti utilizes a curated three-tier typographic pairing designed for modern digital commerce, pairing geometric brand personality with razor-sharp dashboard legibility and monospace financial precision.
+Anzaloti uses two typefaces for a consistent, readable digital-commerce experience: Inter for the interface and Plus Jakarta Sans for display headings.
 
 **Visual reference:** [ClickUp](https://clickup.com/) informs the clean, modern, approachable typography direction. This is a style reference only; Anzaloti retains its own font choices and distinct brand identity.
 
 ### 4.1 Typeface Selection & Roles
 
 #### 1. Primary UI Typeface: **`Inter`** ([Google Fonts](https://fonts.google.com/specimen/Inter))
-- **Role:** Main interface, vendor/admin dashboards, order tables, navigation menus, forms, and general body copy.
+- **Role:** Main interface, vendor/admin dashboards, order tables, navigation menus, forms, general body copy, and technical details such as OTPs, SKUs, and transaction IDs.
 - **Why it fits:** The global gold standard for dashboard data density, neutral aesthetic, and pixel-crisp rendering on all screens.
 - **Weights Used:**
   - **Regular (400):** General body descriptions, addresses, customer notes.
@@ -154,16 +154,6 @@ Anzaloti utilizes a curated three-tier typographic pairing designed for modern d
   - **Bold (700):** Category titles, storefront banners.
   - **Extra-Bold (800):** Main hero headlines, promotional banners (*"Duni aad wax walba ka heli karto"*).
 
-#### 3. Monospace Precision Typeface: **`Sometype Mono`** ([Google Fonts](https://fonts.google.com/specimen/Sometype+Mono))
-- **Role:** Technical, financial, and security data:
-  - 4-digit customer delivery OTP codes (e.g. `4 8 2 1`)
-  - Order reference numbers (e.g. `#ANZ-881249`)
-  - Product SKUs & Branch codes (e.g. `SHP01-BR02-AIR-01`)
-  - Mobile-money transaction IDs (EVC Plus / ZAAD / SAHAL)
-- **Why it fits:** Clean, contemporary monospace proportion designed specifically for digital code and tabular financial figures.
-- **Weights Used:**
-  - **Medium (500) / Bold (700):** High-legibility OTP verification and transaction references.
-
 ---
 
 ### 4.2 Type Hierarchy Scale
@@ -176,7 +166,7 @@ Anzaloti utilizes a curated three-tier typographic pairing designed for modern d
 | **Subheader (H3)** | `Inter` | `1.0rem` / 16px | Semi-Bold (600) | 1.4 | Group headings, customer names, modal headers |
 | **Body (Regular)** | `Inter` | `0.875rem` / 14px | Regular (400) | 1.5 | Product descriptions, terms, general notes |
 | **Table Labels / Headers** | `Inter` | `0.75rem` / 12px | Medium (500) | 1.4 | Column headers (`ORDER ID`, `CUSTOMER`, `STATUS`) |
-| **Technical / OTP / SKU** | `Sometype Mono` | `0.875rem` / 14px | Medium (500) / Bold (700) | 1.2 | Delivery OTPs, order reference IDs, transaction receipts |
+| **Technical / OTP / SKU** | `Inter` | `0.875rem` / 14px | Medium (500) / Bold (700) | 1.2 | Delivery OTPs, order reference IDs, transaction receipts |
 | **Status Badge / Caption** | `Inter` | `0.6875rem` / 11px | Semi-Bold (600) | 1.2 | Status pills (*"Pending"*, *"Processing"*, *"Delivered"*) |
 
 ---
