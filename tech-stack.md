@@ -16,10 +16,10 @@ This document records all confirmed technology decisions for the Anzaloti multi-
 The guiding principles for technology selection:
 
 1. **Unified codebase** — minimize context-switching between languages and runtimes.
-2. **ACID correctness** — every financial transaction (payments, payouts, commissions, refunds) must be transactionally safe.
+2. **ACID correctness** — every financial transaction (payments, payouts, commissions, refunds) must be transactionally safe via replica set multi-document transactions.
 3. **Type safety end-to-end** — TypeScript throughout, from API contracts to database queries.
 4. **Somalia-first deployment** — low-bandwidth resilience, mobile-money (WaafiPay) native support, bilingual (EN / Af-Soomaali) UI.
-5. **Full self-hosted** — entire stack (app, database, cache) on Hostinger VPS for maximum cost control and zero vendor lock-in.
+5. **Full self-hosted on Hostinger** — entire stack (Next.js app, MongoDB database, Hostinger file storage, Next.js cache) hosted on Hostinger VPS for maximum cost control, data ownership, and zero third-party vendor lock-in.
 6. **Mobile deferred** — native mobile applications are a future phase; the web platform comes first.
 
 ---
@@ -28,21 +28,22 @@ The guiding principles for technology selection:
 
 ### 2.1 Confirmed Decision
 
-| Layer | Technology | Version target |
-|---|---|---|
-| **Framework** | Next.js (React) | Latest stable (v14+, App Router) |
-| **Language** | TypeScript | 5.x |
-| **Styling** | TailwindCSS v4 | Utility-first; design token system via CSS variables |
-| **Font delivery** | `next/font` (Google Fonts: Inter, Plus Jakarta Sans, Sometype Mono) | — |
-| **State management** | React Context + `useReducer` (feature-scoped); Zustand for global client state if needed | — |
-| **Data fetching** | React Server Components (RSC) for server data; `SWR` or `React Query` for client-side real-time polling | — |
-| **Form handling** | React Hook Form + Zod (client-side schema validation mirroring server schemas) | — |
-| **Routing** | Next.js App Router file-based routing | — |
+| Layer | Technology | Version target | Notes |
+|---|---|---|---|
+| **Framework** | Next.js (React) | Latest stable (v14+, App Router) | Server-side rendering & Server Components for speed |
+| **Language** | TypeScript | 5.x | Strict mode enabled |
+| **Styling** | TailwindCSS v4 | Utility-first | Design token system via CSS variables |
+| **Font delivery** | `next/font` | Google Fonts | Inter, Plus Jakarta Sans, Sometype Mono |
+| **State management** | Zustand | Sole client-side state manager | Only Zustand for all client state; no Context or extra state libraries |
+| **Data fetching** | React Server Components (RSC) + native `fetch` | — | Direct server data fetching combined with Next.js Data Cache |
+| **Form handling** | React Hook Form + Zod | Latest stable | Client-side schema validation mirroring server schemas |
+| **Routing** | Next.js App Router | — | File-based routing with route groups |
 
 ### 2.2 Rationale
 
 - **Next.js (React + TypeScript)** is selected for **both** the customer-facing marketplace and all internal dashboards (Admin panel, Shop Owner panel, Delivery Operations panel). A single codebase covering multiple audiences (customers, vendors, admins, couriers) reduces duplication and keeps shared logic — auth, i18n, API clients — in one place.
 - **App Router + React Server Components** allow heavy data tables (order lists, inventory, payout ledgers) to be server-rendered for performance without a separate BFF layer.
+- **Zustand** is selected as the **exclusive client state management solution** across the application. It provides a lightweight, hook-based store with minimal boilerplate, eliminating unnecessary re-renders, avoiding React Context provider nesting, and keeping client state cleanly organized without any additional libraries.
 - **TailwindCSS v4** implements the brand design token system defined in `brand.md` via Tailwind's CSS variable layer (`--color-primary`, `--color-accent-orange`, etc.). Utility-first classes keep component styling co-located, fast to iterate, and consistent across all four surfaces.
 - **`next/font`** self-hosts Inter, Plus Jakarta Sans, and Sometype Mono at build time — zero cumulative layout shift (CLS) and no third-party font tracking.
 
@@ -69,19 +70,20 @@ Route groups and middleware-based RBAC enforce that authenticated users only rea
 
 | Layer | Technology | Notes |
 |---|---|---|
-| **API runtime** | Next.js Route Handlers (`/app/api/...`) | TypeScript; runs on Node.js Edge or Node.js runtime depending on handler |
-| **Language** | TypeScript | Shared types with frontend via `/types` or `packages/` |
+| **API runtime** | Next.js Route Handlers (`/app/api/...`) | TypeScript; runs on Node.js runtime |
+| **Language** | TypeScript | Shared types with frontend via `/types` |
 | **Auth** | NextAuth.js v5 (Auth.js) | JWT sessions; custom credential provider for phone-number + OTP login |
 | **Validation** | Zod | Runtime request body, query param, and header validation |
-| **Background jobs** | BullMQ (Redis-backed queue) | Scheduled payouts, SMS notifications, low-stock alerts, reconciliation tasks |
+| **Background jobs** | Hostinger host-level queues / worker | Scheduled payouts, SMS notifications, low-stock alerts, cron tasks on Hostinger |
 | **SMS / Notifications** | Africa's Talking SMS API (primary) | Somali-region SMS coverage; future push via FCM when mobile phase begins |
-| **File storage** | Cloudinary | Product images, license documents, delivery proof photos |
+| **File storage** | Hostinger VPS storage | Self-hosted file storage for product images, license documents, delivery proof photos |
 
 ### 3.2 Rationale
 
 - **Next.js Route Handlers** keep the API co-located with the frontend in a single deployable unit, sharing TypeScript types automatically. No need for a separate Express/NestJS server during Phase 1.
 - **NextAuth.js v5** supports custom credential-based auth. Since Somali users authenticate primarily via phone number + OTP (not email/password), a custom provider is configured to issue short-lived OTPs via SMS and verify them server-side.
-- **BullMQ** handles all async operations: weekly payout batches, inventory low-stock notifications, delivery OTP expiry, and WaafiPay reconciliation retries. Redis persistence guarantees that queued jobs survive server restarts.
+- **Hostinger Host-Level Queues & Workers** manage all asynchronous operations (weekly payout batches, delivery OTP expiration, low-stock alerts, and SMS dispatch) directly on the Hostinger VPS environment, managed via Node.js processes under PM2 or system cron, eliminating external queue service dependencies.
+- **Hostinger VPS File Storage** keeps all media assets (product photos, vendor trade licenses, national IDs, and courier delivery proofs) directly on the Hostinger infrastructure, served efficiently via Nginx with aggressive caching headers, ensuring zero third-party storage fees and full data sovereignty.
 - **Africa's Talking** provides reliable SMS delivery to EVC Plus, ZAAD, and SAHAL numbers within Somalia.
 
 ---
@@ -92,30 +94,34 @@ Route groups and middleware-based RBAC enforce that authenticated users only rea
 
 | Layer | Technology | Notes |
 |---|---|---|
-| **Primary database** | PostgreSQL (self-hosted on Hostinger VPS) | ACID-compliant relational database |
-| **ORM** | Prisma ORM | Type-safe schema, migrations, and query builder |
-| **Schema format** | Prisma Schema Language (`.prisma`) | Single source of truth for all data models |
-| **Connection pooling** | PgBouncer (self-hosted on VPS) | Manages concurrent connections from Next.js standalone server |
-| **Caching layer** | Redis (self-hosted on Hostinger VPS) | Session store, BullMQ job queues, short-lived inventory reservation locks |
+| **Primary database** | MongoDB and Prisma (self-hosted on Hostinger VPS) | Document database with Prisma ORM (`provider = "mongodb"`), replica set enabled for multi-document ACID transactions |
+| **ORM** | Prisma ORM | Type-safe schema, validation, and query builder via Prisma |
+| **Schema format** | Prisma Schema Language (`.prisma`) | Single source of truth with `@map("_id")`, `@db.ObjectId` mappings |
+| **Caching layer** | Next.js built-in caching | Next.js Data Cache (`fetch`), `unstable_cache`, and Route Segment caching |
 
-### 4.2 Why PostgreSQL + Prisma
+### 4.2 Why MongoDB + Prisma ORM
 
-**PostgreSQL** is chosen as the primary database because:
+**MongoDB** is chosen as the primary database because:
 
-- **ACID transactions** are mandatory for financial operations: commission deductions, payout settlement, refund reversals, and multi-step inventory transfers must never leave the database in a partial state.
-- **Multi-branch inventory** — the 3-stage In-Transit stock model (`Available -> In-Transit -> Destination Available`) requires reliable row-level locking and atomic updates.
-- **`StockMovement` immutable ledger** — append-only financial event sourcing tables benefit from PostgreSQL's mature row-level security, partial indexes, and `WITH` (CTE) query capabilities.
-- **7-year financial data retention** — PostgreSQL table partitioning by year handles large historical datasets without degrading query performance.
+- **E-Commerce Catalog Flexibility:** Multi-vendor marketplaces feature highly dynamic product attributes across diverse categories (e.g., electronics specs, clothing sizes/colors, grocery expiration dates). MongoDB’s document model naturally accommodates polymorphic product variants, dynamic category attributes, and nested structures without complex join overhead.
+- **Multi-Document ACID Transactions:** Enabled via MongoDB replica sets, ensuring that financial operations (commission deductions, vendor wallet balance adjustments, payment webhook confirmations, and multi-branch stock movements) execute atomically and safely.
+- **Scalability & Performance:** High read and write throughput for browsing catalogs, real-time cart operations, and audit logs.
+- **Self-Hosted Simplicity:** Runs natively on the Hostinger VPS instance alongside Next.js, with automated snapshotting and dump routines.
 
-**Prisma ORM** is chosen because:
+**Prisma ORM (MongoDB Provider)** is chosen because:
 
-- Generated TypeScript types from the Prisma schema eliminate an entire class of runtime type mismatches between database queries and API responses.
-- Prisma Migrate provides versioned, reviewable database migrations — critical for a financial platform where schema changes must be auditable.
-- Prisma's transaction API (`prisma.$transaction([...])`) provides safe multi-step financial operations (e.g., deduct commission + add vendor payout + write audit log — all atomically).
+- **End-to-End Type Safety:** Prisma generates exact TypeScript types directly from `schema.prisma`, ensuring runtime type consistency across all Next.js Route Handlers, Server Actions, and UI components.
+- **Structured Schema & Guardrails:** Enforces clean modeling discipline over MongoDB collections, preventing schema drift while retaining document flexibility.
+- **Transactional Support:** Full integration with MongoDB transactions via `prisma.$transaction([...])` for multi-step financial and inventory operations.
 
-### 4.3 Key Prisma Schema Domains
+**Next.js Built-In Caching** is chosen for the caching layer because:
 
-The following top-level model domains are established for this project:
+- **Native Data Cache:** Next.js App Router provides built-in request deduplication, persistent Data Cache for `fetch()` requests, and granular cache revalidation (`revalidatePath`, `revalidateTag`).
+- **Zero Additional Infrastructure:** Eliminates the maintenance, memory footprint, and connection management overhead of a separate caching service, while delivering sub-millisecond responses for catalog and dashboard reads.
+
+### 4.3 Key Prisma Schema Domains (MongoDB)
+
+The following top-level model domains are established for MongoDB with Prisma:
 
 | Domain | Core Models |
 |---|---|
@@ -141,7 +147,7 @@ The following top-level model domains are established for this project:
 | **Payment gateway** | WaafiPay Aggregator API | Covers EVC Plus (Hormuud), ZAAD (Telesom), SAHAL (Sombank) |
 | **Integration pattern** | Server-to-server (Route Handler -> WaafiPay REST API) | Webhook listener for async payment confirmation |
 | **Manual fallback** | Reference-code + merchant portal verification | As agreed in Analysis.md §12.2 item 4 |
-| **Financial records** | PostgreSQL (ACID) + Prisma transactions | Immutable `StockMovement` and `Payment` ledgers |
+| **Financial records** | MongoDB + Prisma transactions | Transactionally safe ledgers and audit records via replica set transactions |
 
 ---
 
@@ -153,21 +159,22 @@ The following top-level model domains are established for this project:
 |---|---|---|
 | **Hosting** | Hostinger VPS (KVM) | Full Linux server; self-managed Node.js + Nginx reverse proxy |
 | **Next.js runtime** | Node.js standalone (`output: 'standalone'`) | Persistent process managed by PM2 |
-| **Database** | PostgreSQL (self-hosted on VPS) | Same VPS; managed by project owner |
-| **Cache / Queue** | Redis (self-hosted on VPS) | Same VPS; BullMQ + session caching |
+| **Database & ORM** | MongoDB and Prisma (self-hosted on Hostinger VPS) | Standalone MongoDB replica set on VPS with Prisma ORM for ACID multi-document transactions |
+| **Caching layer** | Next.js built-in caching | Native Data Cache, `unstable_cache`, and Route Segment caching |
+| **Background queues** | Hostinger host queue / worker | Host-level Node.js queue and cron processes managed via PM2 |
 | **Web server / proxy** | Nginx | Reverse proxy to Next.js; SSL termination via Let's Encrypt (Certbot) |
 | **Process manager** | PM2 | Auto-restart, cluster mode, log management for Node.js |
-| **File / media** | Cloudinary | CDN-served product images, optimized delivery |
+| **File / media** | Hostinger VPS storage | Self-hosted storage on Hostinger VPS, served via Nginx with static caching |
 | **CI/CD** | GitHub Actions + SSH deploy | Push to main -> lint -> test -> SSH into VPS -> pull + restart PM2 |
 | **Environment secrets** | `.env` file on VPS (restricted permissions) | Per-environment (dev / staging / production) |
 | **Monitoring** | PM2 logs + Sentry (error tracking) | Error alerts + uptime monitoring |
-| **Backup** | Automated `pg_dump` cron job + offsite storage | RPO <= 15 min (WAL archiving), RTO <= 2 hours (as agreed in Analysis.md §10.7) |
+| **Backup** | Automated `mongodump` cron job + offsite storage | Daily automated database backup with offsite retention |
 | **SSL** | Let's Encrypt via Certbot (auto-renew) | Free; auto-renewed every 90 days |
 
 ### 6.2 Environment Strategy
 
 ```text
-development   -> local Next.js dev server + local Postgres (Docker) + local Redis (Docker)
+development   -> local Next.js dev server + local MongoDB (replica set) + Next.js Data Cache
 staging       -> Hostinger VPS staging environment (subdomain: staging.anzaloti.com)
 production    -> Hostinger VPS production (anzaloti.com) + Nginx + PM2 + Certbot SSL
 ```
@@ -182,13 +189,16 @@ All environment variables (API keys, database URLs, WaafiPay secrets) are stored
     v
 [Nginx — port 80/443, SSL via Let's Encrypt]
     |
+    +---> Static Media Files [/var/www/anzaloti/uploads] (Hostinger VPS File Storage)
+    |
     v
-[Next.js Standalone — Node.js, port 3000, managed by PM2]
-    |          |
-    v          v
-[PostgreSQL]  [Redis]
-(port 5432)  (port 6379)
-    Both on same VPS, bound to localhost only
+[Next.js Standalone (port 3000, managed by PM2)]
+  ├── Built-in Data Cache & Route Caching
+  └── Hostinger Queue Worker (PM2 background process)
+    |
+    v
+[MongoDB (port 27017, Replica Set on VPS)]
+    Bound to localhost only
 ```
 
 ---
@@ -222,13 +232,14 @@ Mobile native applications (iOS and Android) are **intentionally deferred** to a
 | Decision | Agreed Choice | Reason |
 |---|---|---|
 | Frontend framework | **Next.js 14+ (App Router) + TypeScript** | Unified full-stack; RSC for performance; shared types |
+| State management | **Zustand** | Sole client-side state manager; no Context or extra libraries |
 | Backend API | **Next.js Route Handlers** | Co-located; no separate server; TypeScript shared |
-| Database | **PostgreSQL (self-hosted, Hostinger VPS)** | ACID compliance for financial + inventory data |
-| ORM | **Prisma ORM** | Type-safe queries; migrations; transaction API |
+| Primary database | **MongoDB and Prisma (self-hosted, Hostinger VPS)** | Flexible document schema for multi-vendor catalog + Prisma type safety and replica set ACID transactions |
 | Auth | **NextAuth.js v5** | Custom phone-OTP credential flow |
-| Cache / Queues | **Redis (self-hosted, Hostinger VPS)** + **BullMQ** | Job scheduling, session store, reservation locks |
+| Caching layer | **Next.js built-in caching** | Native Data Cache, `unstable_cache`, and Route Segment caching |
+| Background queues | **Hostinger host-level queues / workers** | Host-level Node.js queue workers and cron on Hostinger VPS |
 | Payment gateway | **WaafiPay** | EVC Plus, ZAAD, SAHAL aggregation |
-| File storage | **Cloudinary** | CDN-optimized product images |
+| File & media storage | **Hostinger VPS storage** | Self-hosted storage on Hostinger; zero external storage costs |
 | SMS / Alerts | **Africa's Talking** | Somalia-region SMS reliability |
 | Hosting | **Hostinger VPS** (Nginx + PM2 + Certbot) | Full control, cost-effective, self-hosted all-in-one |
 | Styling | **TailwindCSS v4** | Utility-first; brand tokens via CSS variable layer |
@@ -248,6 +259,9 @@ The following technologies were **explicitly excluded** from Phase 1 to keep sco
 | Microservices / separate API server | Monorepo Next.js handles Phase 1 scale |
 | Separate Admin frontend | Single Next.js app with route-group isolation covers all surfaces |
 | Vercel / managed cloud | Hostinger VPS chosen for cost control and full ownership |
+| External file storage (Cloudinary / S3) | Hostinger VPS storage used directly for complete data sovereignty |
+| Separate cache servers (Redis) | Next.js native Data Cache handles caching requirements |
+| Extra state libraries (Redux / Context) | Zustand selected as the sole state management solution |
 | Vanilla CSS | TailwindCSS v4 adopted for utility-first consistency across all surfaces |
 
 ---
