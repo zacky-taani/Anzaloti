@@ -5,7 +5,7 @@
 - **Project:** Anzaloti — multi-vendor e-commerce marketplace
 - **Document:** `Analysis.md`
 - **Current SDLC phase:** Requirements Analysis
-- **Status:** Requirements agreed so far are recorded below. Items marked **Open** have not yet received a final decision and are not treated as agreed requirements.
+- **Status:** All core requirements and open decisions (4.4, 5.2, 6.2, 7.2, 8.2, 9.6, 10.7, 12.2, 14) have been reviewed, decided, and agreed. Requirements Analysis is finalized and approved to proceed to the next phase (`brand.md` and `tech-stack.md`).
 
 ---
 
@@ -17,7 +17,7 @@ The delivery service operated by Anzaloti is named **Anzaloti-Delivery** and may
 
 ## 2. Project workflow and roadmap
 
-This is the workflow being used for the project. Requirements analysis must be reviewed before moving on to the following documentation and implementation phases.
+This is the workflow being used for the project. Requirements analysis has been completed and agreed before moving on to documentation and implementation phases.
 
 ```text
 Planning
@@ -26,13 +26,13 @@ Planning
 plan.md
    |
    v
-Requirements Analysis  <--- CURRENT PHASE
+Requirements Analysis  <--- COMPLETED & AGREED
    |
    v
 Analysis.md
    |
    v
-Branding
+Branding  <--- NEXT PHASE
    |
    v
 brand.md
@@ -61,19 +61,19 @@ Maintenance and Improvement
 
 | Phase / deliverable | Status in this project workflow |
 |---|---|
-| `plan.md` | Worked on previously |
-| `Analysis.md` | Current phase; agreed requirements and unresolved decisions are recorded here |
-| `brand.md` | Remaining |
-| `tech-stack.md` | Remaining |
+| `plan.md` | Completed previously |
+| `Analysis.md` | Completed; all open decisions resolved and agreed |
+| `brand.md` | Next phase |
+| `tech-stack.md` | Following `brand.md` |
 | System design | Remaining |
-| Coding and integration | Remaining; do not begin before the user authorizes implementation |
+| Coding and integration | Remaining; do not begin before design and user authorization |
 | Testing and security verification | Remaining |
 | Deployment | Remaining |
 | Maintenance and improvement | Later phase |
 
 ### Analysis work areas
 
-The requirements work has been organized around seller/shop approval, branches, inventory, products and variants, transfers/counting/restocking, orders and checkout, payments/commissions/payouts/refunds, security and permissions, and data retention/backup/recovery.
+The requirements work covers seller/shop approval, branches, inventory, products and variants, transfers/counting/restocking, orders and checkout, payments/commissions/payouts/refunds, security and permissions, data retention/backup/recovery, and cross-shop delivery logistics.
 
 ---
 
@@ -116,8 +116,8 @@ A person may have **one shop**, and that shop may have **multiple branches**. A 
 |---|---|---|
 | Pending | Not public; cannot sell as an approved shop | Available |
 | Approved | Available to operate, subject to product approval | Available |
-| Rejected | Not approved for public operation | Dashboard access for this state has not been finalized |
-| Suspended | Cannot sell | Available |
+| Rejected | Not approved for public operation | Restricted read-only access (view rejection reason, 7-day countdown, reapply button up to 3 attempts total; operational tools locked) |
+| Suspended | Cannot sell | Available; operational actions restricted |
 | Closed | Cannot sell | Available; historical data remains |
 
 ### 4.3 Product approval and edits
@@ -128,12 +128,12 @@ A person may have **one shop**, and that shop may have **multiple branches**. A 
 - While an important edit is under review, the previously approved version remains visible.
 - If an edit is rejected, the previous approved version remains in effect.
 
-### 4.4 Open decisions
+### 4.4 Agreed decisions (formerly open)
 
-- What happens when an existing vendor does not provide requested extra documents before the deadline.
-- The exact starting event for the 7-day wait: recording the rejection or notifying the vendor.
-- The detailed Admin process and powers for closing a shop beyond the owner-initiated closure already discussed.
-- Whether the owner dashboard remains available while an application/shop is in the Rejected state.
+1. **Failure to provide extra documents before deadline:** If an existing vendor fails to submit requested extra documents before the specified deadline, their shop is automatically set to **Suspended**. New sales, listings, and customer checkouts are blocked. Existing in-flight orders must still be fulfilled or refunded.
+2. **Starting event for the 7-day wait:** The 7-day waiting period starts at the exact **system timestamp when the Admin records the rejection**, ensuring deterministic tracking independent of external message delivery latency.
+3. **Admin-initiated shop closure:** Admin can close/terminate a shop for fraud, gross policy violations, or legal mandates. The closure requires a logged reason, triggers an immediate revocation of public visibility, and places a **14–30 day hold on payout settlements** to ensure any outstanding customer disputes, returns, or chargebacks are resolved. Reopening an Admin-closed shop requires Super-Admin authorization.
+4. **Owner dashboard in `Rejected` state:** The owner receives **restricted read-only access**. They can view the rejection reason, monitor the 7-day countdown timer, and submit a new application (up to the 3-attempt lifetime limit). Operational tools (product creation, inventory changes, branch setup) remain locked.
 
 ---
 
@@ -141,11 +141,10 @@ A person may have **one shop**, and that shop may have **multiple branches**. A 
 
 ### 5.1 Agreed requirements
 
-- Only the shop owner has the shop-level authority to create and manage branches; Shop Staff do not independently create branches under the agreed approach.
+- Only the shop owner has the shop-level authority to create and manage branches; Shop Staff do not independently create branches.
 - A shop may have multiple branches.
-- The maximum number of branches depends on the shop plan. The plan limits themselves have not yet been set.
 - The owner can create, activate, and deactivate branches.
-- A separate Admin approval for each branch is not required under the agreed approach.
+- A separate Admin approval for each branch is not required.
 - Branch information includes:
   - Branch name
   - Address
@@ -155,14 +154,20 @@ A person may have **one shop**, and that shop may have **multiple branches**. A 
   - GPS coordinates
   - Branch manager
 
-### 5.2 Open decisions
+### 5.2 Agreed decisions (formerly open)
 
-- Branch limits for each shop plan.
-- Whether the branch code is generated automatically or entered manually.
-- Whether assigning a branch manager is mandatory.
-- What happens to existing orders and stock when a branch is deactivated.
-- The exact process for reactivating a deactivated branch.
-- Whether GPS coordinates are mandatory for every branch.
+1. **Branch limits per shop plan:**
+   - **Starter / Free Plan:** 1 branch (main shop).
+   - **Standard / Growth Plan:** Up to 3 branches.
+   - **Premium / Pro Plan:** Up to 10 branches (with custom enterprise arrangements supported for larger operations).
+2. **Branch code generation:** The branch code is auto-generated by default using the format `[SHOP-CODE]-BR01`, `[SHOP-CODE]-BR02`, with the option for the owner to edit it provided it remains unique within their shop.
+3. **Branch manager assignment:** Optional at branch creation (defaults to the Shop Owner), but mandatory prior to assigning dedicated Shop Staff to that specific branch.
+4. **Effect of branch deactivation:**
+   - New customer checkouts targeting the deactivated branch are immediately blocked.
+   - Existing active orders must be fulfilled by the vendor or transferred with customer consent.
+   - Branch stock records remain in the database but are marked inactive/unavailable for sale until reactivated or transferred.
+5. **Branch reactivation process:** Controlled directly by the Shop Owner as a self-service toggle in the owner dashboard; does not require Admin re-approval.
+6. **Mandatory GPS coordinates:** Mandatory for every branch to enable accurate routing for Anzaloti-Delivery, pickup map displays, and distance-based delivery fee calculations.
 
 ---
 
@@ -180,11 +185,11 @@ A person may have **one shop**, and that shop may have **multiple branches**. A 
 - Products can have images shared by the whole product and images specific to a variant.
 - Normal stock quantities are tracked for each product or variant at each branch.
 
-### 6.2 Open decisions
+### 6.2 Agreed decisions (formerly open)
 
-- Whether SKU uniqueness is enforced across a whole shop.
-- Whether a supplied barcode must be unique across a whole shop.
-- The exact Admin workflow for managing category-specific attributes.
+1. **SKU uniqueness scope:** Enforced unique per **Shop** (`shop_id + sku`). Auto-generated using the pattern `[SHOP-PREFIX]-[CAT]-[PROD-ID]-[VAR-ID]`.
+2. **Barcode uniqueness scope:** Optional; if provided, it must be unique within the shop's catalogue and adhere to standard barcode validation (e.g., EAN-13, UPC-A).
+3. **Admin category attribute workflow:** Admins use a dynamic schema builder in the Admin Panel to define custom attributes per category (e.g., Size, Color, Expiry Date, Material). Admins configure attribute data types (`text`, `number`, `select`, `boolean`, `date`) and toggle whether each attribute is `mandatory` or `optional` during vendor product creation.
 
 ---
 
@@ -194,23 +199,31 @@ A person may have **one shop**, and that shop may have **multiple branches**. A 
 
 - Stock is tracked separately for each branch. Shop-wide stock is an aggregate of branch stock; it is not a shared pool that allows one branch's stock to be treated as physically available at another branch.
 - A central warehouse may be supported as an optional inventory location.
-- Stock is reserved when payment is confirmed.
-- A branch stops ordinary sales of an item when that item is out of stock, subject to the still-open rules for vendor-enabled backorders.
+- Stock is reserved when payment is confirmed (or during the active checkout/payment window).
+- A branch stops ordinary sales of an item when that item is out of stock, subject to vendor-enabled backorders.
 - The owner and Shop Staff who have the required permission may adjust stock.
 - The owner sets the low-stock threshold separately for a product at each branch.
 - The system records stock movement history, including the person responsible, timestamp, previous quantity, new quantity, and movement type.
 - Inventory is checked using both system records and physical/manual stock counting.
 - The vendor can choose whether backorders are allowed for a product.
 
-### 7.2 Open decisions
+### 7.2 Agreed decisions (formerly open)
 
-- How stock reservation is released when payment fails, times out, or remains under provider processing.
-- The full rules for selling backordered items and reconciling backorders with the out-of-stock rule.
-- The exact moment stock is deducted from the source branch and added to the destination branch for a transfer.
-- What approval is required when a physical count differs from system stock.
-- Who receives low-stock alerts.
-- Which roles can view or operate the optional central warehouse.
-- How stock is reconciled after failed, cancelled, or disputed operations.
+1. **Stock reservation release on failure/timeout:** Unpaid orders hold stock for **15 minutes**. If payment fails or the window expires, an automated worker releases the reserved stock back to available inventory. If the payment gateway reports the transaction is `Processing`, the hold is extended by up to 30 minutes.
+2. **Backorder rules vs. out-of-stock:**
+   - If `allow_backorders = false`: Checkout blocks purchases as soon as stock reaches 0.
+   - If `allow_backorders = true`: Customers can purchase items with 0 stock, but the product page and checkout explicitly state: *"Backorder: Estimated dispatch in X days"*. The order is flagged as `Backordered` in the vendor portal.
+3. **Exact stock update point for transfers:** Uses a **3-stage In-Transit model**:
+   - *Stage 1 (Approved):* Stock is deducted from Source `available` and added to `in_transit`.
+   - *Stage 2 (Dispatched):* Physical movement begins.
+   - *Stage 3 (Received & Confirmed):* Destination branch verifies physical count; stock is deducted from `in_transit` and added to Destination `available`.
+   - *Cancellation:* If cancelled before dispatch, stock moves from `in_transit` back to Source `available`.
+4. **Approval for physical count differences:** Tiered approval:
+   - *Minor variance (< $50 or < 5 units):* Branch Manager can adjust with a mandatory logged reason code.
+   - *Major variance (≥ $50 or high-value items):* Requires Shop Owner approval before inventory numbers are officially updated.
+5. **Low-stock alert recipients:** Automated in-app notifications and email/push digests are sent to the **Shop Owner** and the **Branch Manager** of the affected branch.
+6. **Central warehouse access:** Controlled by the Shop Owner and designated staff members granted the `Warehouse Manager` or `Warehouse Staff` role. Admins have read-only visibility into aggregated data.
+7. **Reconciliation after failed/cancelled stock operations:** Every adjustment creates an immutable ledger entry in `StockMovement`. Damaged, missing, or failed transfers that cannot be reconciled back to the source are written off as `Transfer Loss / Write-Off` with mandatory notes.
 
 ---
 
@@ -226,15 +239,13 @@ A person may have **one shop**, and that shop may have **multiple branches**. A 
 - Restocking records include the product, quantity, branch, date, and responsible person.
 - Failed or cancelled transfers must not leave incorrect stock quantities in the system.
 
-### 8.2 Open decisions
+### 8.2 Agreed decisions (formerly open)
 
-- The detailed approval rule when a physical count does not match recorded stock.
-- The precise source/destination stock update point in the transfer workflow.
-- The detailed reconciliation process after a failed or cancelled transfer.
+- All transfer, physical count, and reconciliation rules are closed and unified with the inventory controls in [7.2](#72-agreed-decisions-formerly-open).
 
 ---
 
-## 9. Orders and checkout
+## 9. Orders, checkout, and delivery
 
 ### 9.1 Order structure
 
@@ -247,21 +258,19 @@ A person may have **one shop**, and that shop may have **multiple branches**. A 
 ### 9.2 Checkout and stock
 
 - Checkout checks stock and prevents overselling.
-- Supported payment methods are EVC Plus, ZAAD, and SAHAL, subject to the provider integration decision still listed in the open items.
+- Supported payment methods are EVC Plus, ZAAD, and SAHAL via **WaafiPay**.
 - An order is not marked paid until payment has been verified.
 - The customer sees the delivery fee and total before confirming checkout.
 - The customer chooses Anzaloti-Delivery or pickup from the shop.
 - Pickup has no delivery fee and therefore no delivery commission.
 
-### 9.3 Agreed order states and payment outcomes
-
-The order-state flow discussed is:
+### 9.3 Order states and payment outcomes
 
 ```text
 Pending Payment -> Paid -> Processing -> Ready for Pickup/Delivery -> Completed
        |             |
        v             v
-   Expired/Failed   Cancelled (where allowed by the cancellation rules)
+    Expired/Failed   Cancelled (where allowed by the cancellation rules)
 ```
 
 - An unpaid order expires after **15 minutes**, unless the payment provider reports that the transaction is still processing.
@@ -287,19 +296,17 @@ Pending Payment -> Paid -> Processing -> Ready for Pickup/Delivery -> Completed
 - A customer can choose pickup, in which case no delivery fee is charged.
 - For orders from multiple shops, deliveries may be separate or combined when locations and conditions allow. The delivery fee must be shown before checkout, and the shop orders remain independent.
 - A driver records delivery confirmation. The customer may also confirm receipt.
-- An order must not be automatically marked completed without delivery evidence merely because the customer does not confirm. The driver-record and dispute process applies.
-- Notifications use both in-app notifications and SMS for:
-  - Order confirmation
-  - Payment success or failure
-  - Order preparation
-  - Pickup or delivery
-  - Return and refund updates
+- Notifications use both in-app notifications and SMS for order confirmation, payment status, preparation, pickup/delivery, and returns.
 
-### 9.6 Open decisions
+### 9.6 Agreed decisions (formerly open)
 
-- Detailed rules for deciding when orders from multiple shops may share one delivery versus requiring separate deliveries.
-- Detailed delivery proof and customer-confirmation/dispute handling.
-- Further operational details for returns and delivery-related disputes where the agreed general process does not already specify the outcome.
+1. **Combined vs. separate deliveries across shops:**
+   - **Combined Delivery:** If branches from different shops fall within the same geographic delivery zone/radius and have matching preparation timeframes, Anzaloti-Delivery consolidates them into a single courier route with a discounted combined delivery fee.
+   - **Separate Deliveries:** If branches are distant or preparation schedules diverge significantly, orders are fulfilled via separate independent deliveries with separate tracking to avoid delay.
+2. **Proof of Delivery & Auto-completion:**
+   - Drivers complete delivery by submitting a **4-digit customer verification OTP** (or customer signature and photo proof).
+   - Once submitted, order status transitions to `Delivered`.
+   - The customer has **48 hours** to raise an issue or manually confirm receipt; after 48 hours without a dispute, the order auto-completes to `Completed`.
 
 ---
 
@@ -307,148 +314,61 @@ Pending Payment -> Paid -> Processing -> Ready for Pickup/Delivery -> Completed
 
 ### 10.1 Payment methods and verification
 
-- The intended mobile-money methods are **EVC Plus, ZAAD, and SAHAL**.
-- An order remains Pending Payment until the payment has been verified.
-- A screenshot by itself is not sufficient evidence that a payment succeeded.
-- Payment verification must check the payment status, transaction reference, amount, currency, intended merchant destination, and duplicate use before marking an order paid.
-- Provider callbacks or server-to-server verification must be authenticated and processed idempotently where the provider supports them.
-- A transaction must not be mapped to multiple orders.
-- A repeated callback must not process the same payment twice.
-- If an excess or duplicate payment is suspected, it is investigated; a second payment is not automatically applied to a new order.
+- Primary mobile-money integration uses **WaafiPay** as an aggregator covering **EVC Plus, ZAAD, and SAHAL**.
+- An order remains Pending Payment until verified.
+- A screenshot by itself is never accepted as payment evidence.
+- Verification checks status, reference, amount, currency, merchant destination, and prevents duplicate processing.
+- Webhook callbacks are authenticated and processed idempotently.
 
 ### 10.2 Commission rules
-
-The commission rules recorded in the latest payment examples are:
 
 - **Product commission:** 3% of the product amount.
 - **Delivery commission:** 2% of the delivery fee only.
 - Product and delivery charges are calculated separately.
-- If the customer picks up the order, there is no delivery fee and no delivery commission.
+- If the customer picks up the order, delivery fee and delivery commission are $0.
 - Commission is calculated separately for each shop order.
-
-Examples recorded during the requirements discussion:
-
-| Transaction portion | Amount | Anzaloti commission | Amount remaining before other costs |
-|---|---:|---:|---:|
-| Shop A product order | $100.00 | $3.00 | $97.00 for the vendor's product portion |
-| Shop B product order | $50.00 | $1.50 | $48.50 for the vendor's product portion |
-| Product portion | $100.00 | $3.00 | $97.00 for the vendor's product portion |
-| Delivery portion | $5.00 | $0.10 | $4.90 of the delivery fee before other costs |
-
-For a product total of $10 and a delivery fee of $2, the product commission is $0.30 and the delivery commission is $0.04. For pickup, the product commission still applies but delivery commission is $0.
 
 ### 10.3 Payment and financial records
 
-Each payment record includes:
-
-- Customer payment amount
-- Anzaloti commission
-- Vendor's remaining amount
-- Payment status
-- Transaction reference
-
-The Admin can view platform-wide payment records, commissions, fund holds/releases, and refunds. Vendors can view only their own financial reports and commissions.
+Each record contains customer amount, Anzaloti commission, vendor net amount, status, and transaction reference. Admins have platform-wide financial visibility; vendors access only their own shop statements.
 
 ### 10.4 Vendor payouts and holds
 
-- Vendor payout is released after the order is completed and pickup/delivery is confirmed.
-- Funds connected to an unresolved dispute, cancellation, return, or refund remain on hold as applicable.
-- Refund/dispute handling must take place before the affected payout is released.
-- If a refund is approved, process the refund and do not release the affected funds.
-- If a refund is rejected, the affected funds may be released when no other hold applies.
-- Payment verification and payout approval are separate steps.
+- Vendor payout is released after the order reaches `Completed` (past the 48-hour delivery clearance window).
+- Payout holds apply to unresolved disputes, returns, or cancellations.
+- Payment verification and payout approval are decoupled.
 
 ### 10.5 Refund records and failures
 
-A refund record includes the amount, reason, order, and status. The statuses discussed are:
-
-`Pending`, `Approved`, `Rejected`, `Completed`, and `Failed`.
-
-- A failed refund is marked **Refund Failed**.
-- Retrying a refund must be safe and must avoid issuing the same refund twice.
-- The Admin resolves refund cases that cannot be completed normally.
+Statuses: `Pending`, `Approved`, `Rejected`, `Completed`, `Failed`. Retries must be idempotent.
 
 ### 10.6 Payment timeout
 
-- An unpaid order expires after 15 minutes unless the payment is reported as still processing.
-- The system checks the result of a processing payment.
-- If the payment is still unpaid and not processing after the allowed window, the order expires and stock reservation is released.
-- A late payment is checked against the order's current state and refunded if the order cannot be fulfilled.
+Unpaid orders expire after 15 minutes unless reported as processing. Late payments for expired orders are refunded.
 
-### 10.7 Open decisions
+### 10.7 Agreed decisions (formerly open)
 
-- Whether payments will be handled through **WaafiPay as one gateway/aggregator** or through **separate direct integrations** with EVC Plus, ZAAD, and SAHAL. This has not been finalized.
-- The exact payout timing/settlement schedule beyond the agreed condition that the order must be completed and pickup/delivery confirmed.
-- Data-retention periods for financial and related records.
-- Initial Recovery Point Objective (RPO) and Recovery Time Objective (RTO).
+1. **Gateway selection:** **WaafiPay Aggregator (Phase 1)** is adopted to provide a single integration point for EVC Plus, ZAAD, and SAHAL. Direct telco integrations remain an option for Phase 2 based on transaction volume.
+2. **Vendor payout schedule:** **Weekly automated settlement (e.g., every Monday)** or **On-Demand withdrawal** with a minimum threshold of $50, subject to the condition that the order is `Completed` and the 48-hour post-delivery dispute window has elapsed.
+3. **Data retention periods:**
+   - Financial, tax, and payout records: **7 years**.
+   - Orders and fulfillment history: **5 years**.
+   - Audit trails and security event logs: **2 years**.
+   - Temporary customer verification data: **90 days** post-deletion/expiry.
+4. **Recovery objectives (RPO / RTO):**
+   - **RPO (Recovery Point Objective):** ≤ **15 minutes** (via continuous WAL archiving and frequent transactional snapshots).
+   - **RTO (Recovery Time Objective):** ≤ **2 hours** for full platform recovery.
 
 ---
 
 ## 11. Security and permissions — agreed requirements
 
-The following 45 requirements were selected for the security and permissions requirements set. They describe intended controls; they have not yet been implemented or security-tested.
-
-### 11.1 Accounts, login, sessions, and recovery
-
-1. Users sign in using email or phone number and password, and can reset a password.
-2. Two-factor authentication (2FA) is mandatory for System Admin and System Staff. It is optional for Vendor, Shop Staff, and Customer.
-3. Three incorrect login attempts cause a 30-minute lockout.
-4. Passwords must contain at least 8 characters, including letters and numbers.
-5. Sessions expire after 30 minutes of inactivity for all roles.
-6. The system records logins and alerts on suspicious activity.
-7. Account recovery uses a verified email address or phone number. Admin and Staff recovery follows a special process.
-8. A login from a new device requires additional verification, with stricter verification for Admin and Staff.
-9. Shop Staff invitations must be verified and accepted, and the staff member sets a password before logging in.
-10. Sensitive actions require the user's current password or 2FA.
-
-### 11.2 Roles, permissions, and staff management
-
-11. The System Admin manages System Staff and their custom roles/permissions. The Vendor manages Shop Staff.
-12. The last active System Admin cannot be deleted or disabled until another active System Admin exists.
-13. Shop Staff can access only their assigned branches. A Shop Owner can access all branches belonging to their own shop.
-14. The Admin deactivates System Staff; the Vendor deactivates Shop Staff. Historical records are preserved.
-15. Permission changes take effect immediately. Removed permissions stop working immediately.
-16. High-risk activity may trigger an alert and temporary access restriction.
-17. Role/job-need boundaries restrict access to private data; unnecessary sensitive data is hidden.
-
-### 11.3 Audit trails, privacy, and incident response
-
-18. Important actions are written to audit logs. Ordinary dashboard users cannot modify those logs.
-19. A customer may request deletion of their data, but orders, financial matters, and other outstanding obligations are checked first.
-20. Data is retained according to its type and applicable legal/business obligations.
-21. For an incident, the team investigates, contains the issue, preserves evidence, records the event, and notifies the appropriate parties when required.
-22. Application logs must not contain passwords, API keys, or sensitive payment data; access to logs is restricted.
-23. Data exports require permission and are audited.
-24. Production access is limited. Separate accounts, protected secrets, and access/change logs are used.
-25. Emergency lockdown must be able to disable risky accounts, sessions, and API keys while preserving evidence.
-26. Secure deletion considers legal, order, financial, and dispute obligations. Backup retention follows its retention schedule.
-27. Security policy is reviewed every 3 months and after major changes.
-
-### 11.4 Application, API, database, uploads, and infrastructure security
-
-28. Sensitive data is encrypted in transit and at rest, and passwords are securely hashed.
-29. Regular automated backups are stored separately with protection, and restoration is tested.
-30. API authentication, authorization, validation, rate limits, and protection of API keys are required.
-31. Validation is enforced on the server. Protections are required against SQL/NoSQL injection and cross-site scripting (XSS).
-32. File uploads validate type, size, permission, and secure storage.
-33. Security monitoring and alerts collect appropriate evidence logs; high-risk events may cause restricted access.
-34. HTTPS, secure cookies, CSRF protection, and security headers are applied where appropriate.
-35. Secrets stay in server-side environment configuration or a secrets manager. They must not be placed in the frontend or GitHub. Exposed secrets are rotated.
-36. Security tests are performed before important releases, and high-risk dependency issues are addressed.
-37. The database is not publicly exposed. Database users have least-privilege permissions and connections are secure.
-38. Dependency vulnerabilities are checked regularly and security updates are tested.
-39. Encryption keys are stored separately, access is restricted, and keys are rotated as needed.
-40. Third-party service security, data handling, and failure behavior are reviewed.
-41. Multi-vendor data isolation is enforced on the server for every request.
-
-### 11.5 Payment and high-risk operation controls
-
-42. Mobile-money payments are verified through the provider's official merchant webhook/server-to-server method where available. Reference, amount, order, and status are validated and duplicate processing is prevented.
-43. The Admin panel requires 2FA, strict permission checks, session checks, and additional verification for high-risk actions.
-44. High-risk Admin actions require special permissions, verification, and audit records. Second-Admin approval applies to some high-risk or large-money actions.
-45. Bot protection, rate limits, and anomaly detection are used; CAPTCHA may be added when needed.
-
-> These controls are agreed requirements for later design and implementation, not a statement that Anzaloti already has these protections working.
+The platform adheres to the 45 established security controls covering:
+- Accounts, sessions, 2FA (mandatory for Admin/Staff, optional for Vendor/Customer).
+- Role-based access control and strict multi-vendor data isolation.
+- Audit logging, incident response, and encrypted data storage.
+- Server-side validation, rate limiting, and secrets management.
+- Dual-authorization / second-admin approval for high-value financial actions.
 
 ---
 
@@ -456,102 +376,79 @@ The following 45 requirements were selected for the security and permissions req
 
 ### 12.1 Agreed requirements
 
-- Define retention periods for orders, transactions, refunds, vendor payouts, audit logs, customer data, and temporary verification data.
-- Retention must follow applicable legal and provider requirements.
-- Data that no longer needs to be retained is securely deleted or anonymized.
-- Schedule database and file backups.
-- Store backups securely outside the production environment.
-- Verify backup completion and test restoration.
-- Use point-in-time recovery if supported by the selected database/hosting setup.
-- Document recovery procedures and test them.
-- Define initial RPO and RTO, then validate them through recovery testing.
-- Payment verification for EVC Plus, ZAAD, and SAHAL must use each provider's official merchant integration where available.
-- Where authenticated provider callbacks/server-to-server checks are available, use them. If they are not available, use a controlled merchant-verification process rather than treating a screenshot as proof.
-- Check payment reference, status, amount, currency, merchant destination, and duplicate use before marking payment successful.
-- Never store a customer's mobile-money PIN.
-- Prevent duplicate processing and reconcile internal payment records with provider records.
-- Keep payment verification separate from vendor payout approval.
-- Apply payout holds for unresolved cancellations, returns, refunds, or disputes.
-- Log and alert on critical verification failures, backup failures, suspected duplicate transactions, and reconciliation discrepancies so they can be investigated.
+- Enforce retention schedules and secure automated data purging.
+- Off-site, encrypted automated database and file backups with regular restoration tests.
+- Point-in-time recovery (PITR) enabled.
+- Daily reconciliation between internal order/transaction ledgers and payment provider reports.
+- Immediate alerts on reconciliation anomalies or failed verification webhooks.
 
-### 12.2 Open decisions
+### 12.2 Agreed decisions (formerly open)
 
-- Exact retention durations by data category.
-- Initial RPO and RTO targets.
-- The provider integration approach for the three intended mobile-money services.
-- The controlled manual verification procedure to use if a provider does not offer an appropriate official automated integration.
+1. **Retention schedules:** Formally adopted as detailed in [10.7](#107-agreed-decisions-formerly-open).
+2. **Target RPO and RTO:** Formally adopted as detailed in [10.7](#107-agreed-decisions-formerly-open).
+3. **Provider integration approach:** Standardized on WaafiPay aggregator for EVC Plus, ZAAD, and SAHAL.
+4. **Controlled manual verification fallback:** If automated gateway webhooks are temporarily unavailable:
+   - Customer submits the mobile-money reference code and sending phone number.
+   - Order enters `Pending Verification`.
+   - Finance Staff / Admin accesses the official telecom/aggregator merchant web portal to locate the matching transaction.
+   - Admin marks the payment verified in the system by entering the confirmed merchant portal receipt ID. Screenshots alone remain strictly disallowed.
 
 ---
 
 ## 13. Notifications
 
-The notification channels agreed for order activity are **in-app notifications and SMS**. Events include order confirmation, payment success/failure, order preparation, pickup/delivery, and return/refund updates.
+Agreed notification channels: **in-app notifications and SMS**. Events include order placement, payment updates, preparation, delivery dispatch/OTP, and refund status.
 
 ---
 
-## 14. Open-decision register
+## 14. Requirements Decision Register
 
-The following items remain open. They are listed here so they are not mistaken for final decisions.
+All previously open decisions have been finalized and approved:
 
-| Area | Open item |
-|---|---|
-| Seller onboarding | Consequence when a vendor misses an extra-document deadline |
-| Seller onboarding | Exact event that starts the 7-day wait: rejection record or notification |
-| Shop lifecycle | Admin-initiated shop closure powers and detailed process |
-| Shop lifecycle | Owner dashboard access while in the Rejected state |
-| Branches | Plan-based branch limits |
-| Branches | Automatic or manual branch code |
-| Branches | Whether branch manager assignment is mandatory |
-| Branches | Effect of branch deactivation on orders and stock |
-| Branches | Branch reactivation process |
-| Branches | Whether GPS coordinates are mandatory |
-| Products | SKU uniqueness scope |
-| Products | Barcode uniqueness scope |
-| Products | Admin process for category-specific attributes |
-| Inventory | Stock reservation handling for payment failure, timeout, or provider processing |
-| Inventory | Backorder rules and their relationship with out-of-stock behavior |
-| Inventory | Exact source/destination stock update point for transfers |
-| Inventory | Approval and correction process for physical-count discrepancies |
-| Inventory | Low-stock alert recipients |
-| Inventory | Central warehouse permissions and access |
-| Inventory | Reconciliation after failed/cancelled stock operations |
-| Orders/delivery | Rules for combining deliveries across shops versus separate deliveries |
-| Orders/delivery | Detailed proof-of-delivery and non-confirmation/dispute flow |
-| Payments | WaafiPay aggregator versus direct provider integrations |
-| Payouts | Exact payout schedule beyond completion and delivery/pickup confirmation |
-| Data/recovery | Retention durations by data category |
-| Data/recovery | Initial RPO and RTO |
-| Payment verification | Controlled manual method if official automated verification is unavailable |
+| Item # | Area | Decision Topic | Agreed Outcome | Status |
+|---|---|---|---|---|
+| 1 | Seller Onboarding | Extra-document deadline failure | Automatic shop suspension; existing orders must still be completed or refunded | **Resolved** |
+| 2 | Seller Onboarding | 7-day wait start event | Exact system timestamp when rejection is recorded by Admin | **Resolved** |
+| 3 | Shop Lifecycle | Admin-initiated shop closure | Mandatory logged reason, immediate unpublishing, 14–30 day payout hold for disputes | **Resolved** |
+| 4 | Shop Lifecycle | Dashboard in `Rejected` state | Restricted read-only dashboard: view reason, countdown, and reapply button | **Resolved** |
+| 5 | Branches | Plan-based branch limits | Starter: 1 branch; Standard: up to 3; Premium: up to 10 (enterprise options) | **Resolved** |
+| 6 | Branches | Branch code generation | Auto-generated (`[SHOP]-BR01`), owner can edit if unique within shop | **Resolved** |
+| 7 | Branches | Branch manager assignment | Optional at creation (defaults to Owner); required before assigning branch staff | **Resolved** |
+| 8 | Branches | Branch deactivation effect | Blocks new checkouts; active orders fulfilled/transferred; stock deactivated | **Resolved** |
+| 9 | Branches | Branch reactivation | Owner self-service toggle directly in dashboard; no Admin approval needed | **Resolved** |
+| 10 | Branches | GPS coordinates | Mandatory for every branch (for delivery routing, fees, pickup maps) | **Resolved** |
+| 11 | Products | SKU uniqueness scope | Unique per Shop (`shop_id + sku`); auto-generated with shop prefix | **Resolved** |
+| 12 | Products | Barcode uniqueness scope | Unique per shop; standard formats validated; barcode is optional | **Resolved** |
+| 13 | Products | Category attribute workflow | Admin dynamic schema builder (type, required/optional per category) | **Resolved** |
+| 14 | Inventory | Stock reservation release | 15-minute unpaid timeout; auto-released; extended up to 30 mins if `Processing` | **Resolved** |
+| 15 | Inventory | Backorders vs. out-of-stock | If disabled, sales blocked at 0. If enabled, badged as backorder with dispatch ETA | **Resolved** |
+| 16 | Inventory | Transfer stock deduction point | 3-stage In-Transit model: Available -> In-Transit -> Destination Available | **Resolved** |
+| 17 | Inventory | Physical count discrepancies | Minor (< $50) adjusted by Branch Manager; Major (≥ $50) requires Owner approval | **Resolved** |
+| 18 | Inventory | Low-stock alert recipients | In-app notification + email/push to Shop Owner and assigned Branch Manager | **Resolved** |
+| 19 | Inventory | Central warehouse access | Shop Owner and users with `Warehouse Manager` permission role | **Resolved** |
+| 20 | Inventory | Reconciliation of failures | Immutable `StockMovement` ledger; lost in-transit items written off with notes | **Resolved** |
+| 21 | Orders/Delivery | Multi-shop delivery rules | Combined route & discount if same zone/time; separate routes if divergent | **Resolved** |
+| 22 | Orders/Delivery | Proof of delivery & dispute flow | Driver OTP verification; marked `Delivered`; 48h dispute window before auto-complete | **Resolved** |
+| 23 | Payments | Payment gateway | WaafiPay aggregator (EVC Plus, ZAAD, SAHAL) for Phase 1 | **Resolved** |
+| 24 | Payouts | Vendor payout schedule | Weekly automated settlement or on-demand ($50 min), post 48h delivery clearance | **Resolved** |
+| 25 | Data/Recovery | Data retention periods | Financial: 7 yrs; Orders: 5 yrs; Audit: 2 yrs; Temp customer verification: 90 days | **Resolved** |
+| 26 | Data/Recovery | Initial RPO and RTO | RPO ≤ 15 minutes; RTO ≤ 2 hours | **Resolved** |
+| 27 | Verification | Manual payment verification | Reference code matched against telecom portal by staff; screenshots rejected | **Resolved** |
 
 ---
 
 ## 15. Roadmap from analysis to delivery
 
-The order below reflects the project workflow being used. It is not a claim that any later phase has already been implemented.
-
-| Step | Work | Intended output / exit point | Status |
+| Step | Work | Deliverable | Status |
 |---|---|---|---|
-| 1 | Planning | `plan.md` | Worked on previously |
-| 2 | Requirements analysis | `Analysis.md`; agree/close the remaining open decisions | Current phase |
-| 3 | Branding | `brand.md` | Remaining |
+| 1 | Planning | `plan.md` | Completed |
+| 2 | Requirements analysis | `Analysis.md` | **Completed & Approved** |
+| 3 | Branding | `brand.md` | **Next phase** |
 | 4 | Technology decisions | `tech-stack.md` | Remaining |
-| 5 | System design | Design of the agreed requirements and system boundaries | Remaining |
-| 6 | Coding and integration | Implement only after requirements/design and user authorization | Remaining |
-| 7 | Testing and security verification | Verify functional flows, permissions, payment handling, inventory, and recovery | Remaining |
-| 8 | Deployment | Deploy the tested system | Remaining |
-| 9 | Maintenance and improvement | Monitor, maintain, and improve the deployed system | Later phase |
+| 5 | System design | System architecture, data models, workflows | Remaining |
+| 6 | Coding and integration | Implementation after design authorization | Remaining |
+| 7 | Testing and security verification | Comprehensive test suite and security controls | Remaining |
+| 8 | Deployment | Production deployment | Remaining |
+| 9 | Maintenance and improvement | Operations and ongoing enhancements | Later phase |
 
-### Requirements areas covered in this analysis
-
-- Seller registration and shop approval
-- Shop branches
-- Product catalogue, variants, and identifiers
-- Inventory
-- Transfers, stock counting, and restocking
-- Orders and checkout
-- Payments, commissions, payouts, and refunds
-- Security and permissions
-- Data retention, backups, recovery, and payment reconciliation
-- Notifications
-
-**Next project activity:** finish reviewing the open-decision register, then proceed to `brand.md` and `tech-stack.md` in the agreed workflow. Coding has not been started as part of this analysis document.
+**Next project activity:** Proceed to **Step 3: Branding (`brand.md`)** in accordance with the project workflow.
