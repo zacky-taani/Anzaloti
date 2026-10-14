@@ -79,12 +79,13 @@ The requirements work covers seller/shop approval, branches, inventory, products
 
 ## 3. User types, custom roles, and responsibility boundaries
 
-The platform has five primary user types organized into a two-tier Role-Based Access Control (RBAC) hierarchy:
+The platform has six primary user types organized into a multi-tier Role-Based Access Control (RBAC) hierarchy:
 
 ```text
-Platform Tier:      System Admin  ---> Creates Custom Roles & Assigns Permissions ---> System Staff
-Shop Tier:          Shop Owner    ---> Creates Custom Roles & Scopes to Branches  ---> Shop Staff
-Customer Tier:      Customer      ---> Independent consumer account
+Platform Tier:       System Admin  ---> Creates Custom Roles & Assigns Permissions ---> System Staff
+Shop Tier:           Shop Owner    ---> Creates Custom Roles & Scopes to Branches  ---> Shop Staff
+Delivery Tier:       Anzaloti-Delivery Fleet Pool (Distributed Network of Available Couriers)
+Customer Tier:       Customer      ---> Independent consumer account
 ```
 
 1. **System Admin (Super-Admin)** — Ultimate platform administrator; oversees shop/product approvals, financial records, platform permissions, dispute arbitration, and infrastructure operations.
@@ -92,6 +93,7 @@ Customer Tier:      Customer      ---> Independent consumer account
 3. **Vendor / Shop Owner** — Sole proprietor/merchant of a single shop; manages branches, products, stock, shop staff, and financial settlement accounts. A person may have **one shop**, and that shop may have **multiple branches**.
 4. **Shop Staff** — Store or warehouse personnel employed by a vendor. Can access only the permissions and branch(es) explicitly assigned by the Shop Owner.
 5. **Customer** — Browses products, orders from multiple shops, chooses delivery or pickup, tracks shipments, and initiates returns/disputes under the platform policy.
+6. **Delivery Couriers & Fleet Network (`Anzaloti-Delivery`)** — A distributed, scalable pool of professional couriers and drivers operating across motorcycles, bajaj, cars, vans, and trucks. Built as a flexible, high-earning, dignified profession operating concurrently across city zones so neither merchants nor customers ever wait on a single delivery bottleneck.
 
 ### 3.1 Platform Tier: System Staff Custom Roles & Templates
 
@@ -122,6 +124,122 @@ Shop Owners can define custom roles with granular permission switches, scoped st
 
 - **Branch Scoping:** Shop Staff permissions are strictly scoped to their assigned branch(es). Server-side enforcement guarantees that staff assigned to Branch A cannot view orders, stock, or customer data belonging to Branch B.
 - **Immediate Effect:** All role adjustments, permission revocations, or account deactivations take effect immediately on active sessions.
+
+### 3.4 Delivery Logistics Tier: Anzaloti-Delivery Fleet Network & Professional Operations
+
+**Anzaloti-Delivery** is engineered as a modern, distributed logistics network powered by an on-demand pool of verified professional couriers. It moves away from the fragile bottleneck of single-courier delivery, replacing it with an organized, technology-driven fleet pool that guarantees zero waiting time, flexible working hours, and high standards of service.
+
+#### 3.4.1 Fleet Network Architecture: Distributed Pool & Zero-Wait Guarantee
+- **Concurrent Driver Pool (No Single-Driver Bottleneck):**
+  - Anzaloti does not depend on a single delivery person. A large, distributed network of couriers is active simultaneously across all city zones (Hodan, Wadajir, Hamar Weyne, Bakaara, Kaaraan, Yaqshid, etc.).
+  - **Zero-Wait Parallel Dispatch:** When multiple orders are packed across different shops, the dispatch engine pairs them simultaneously with available nearby couriers. Orders are fulfilled in parallel without queuing behind a single driver.
+- **Flexible & Self-Scheduled Work Model:**
+  - Built as an empowering, flexible profession. Couriers choose their own availability — working full-time shifts, part-time hours, or peak-hour surges (`Online` ↔ `Offline` self-service toggle).
+  - Open to motivated local drivers, motorcycle owners, and fleet operators seeking reliable, high-dignity earnings without rigid desk schedules.
+- **Professional Standards & Worker Dignity:**
+  - Anzaloti elevates delivery work into a respected, well-structured, professional career.
+  - **Professional Gear & Identity:** Couriers are equipped with branded, insulated waterproof backpacks/cargo boxes, high-visibility reflective vests (`brand.md` §6), and verifiable digital ID badges.
+  - **Courier Tier Progression:**
+    1. *Active Courier:* Newly onboarded and vetted driver; standard delivery dispatch pool.
+    2. *Verified Pro Courier:* Over 100 on-time deliveries with customer rating $\ge 4.8 / 5.0$; unlocks priority dispatch for high-value orders, multi-shop pickup bonuses, and instant wallet cashouts.
+    3. *Elite Fleet Captain:* Over 500 completed deliveries with $< 0.5\%$ incident rate; access to bulk wholesale van/truck routes, peak multiplier bonuses, and courier mentorship incentives.
+  - **High, Transparent Earnings:** Fair, predictable earnings (base pickup fee + per-km mileage + multi-stop bonuses + surge incentives) paid promptly to verified mobile-money accounts (EVC Plus, ZAAD, SAHAL).
+
+#### 3.4.2 Fleet Vehicle Classes & Courier Onboarding KYC
+- **Vehicle Classification:**
+  1. **Motorcycle / Bajaj (Mooto / Dhug-dhug):** Primary fleet for high-density commercial centers (Bakaara, Hamar Weyne, Suuq Bacaad, Hodan). Designed for rapid transit of lightweight to medium parcels (electronics, fashion, packaged groceries, documents).
+  2. **Sedan / Station Wagon:** Weather-protected transport for high-value electronics, fragile luxury goods, cosmetics, and multi-order residential batch deliveries.
+  3. **Van / Pickup (Fas):** Medium freight, inter-branch stock rebalancing transfers, and bulk shop orders.
+  4. **Heavy Truck (Xamuul):** Heavy appliances, furniture, bulk sacks (flour, rice, sugar), and wholesale commercial distribution.
+- **Courier KYC & Verification Requirements:**
+  - Valid National ID Card / Somali Passport.
+  - Active, verified mobile-money account (EVC Plus, ZAAD, or SAHAL) matching courier legal name for automated wallet payouts.
+  - Valid driver’s license corresponding to vehicle category.
+  - Vehicle registration logbook, plate number, and annual roadworthiness inspection check.
+  - Background safety check and activation approval by Platform Logistics & Fleet Dispatcher before accessing dispatch routes.
+
+#### 3.4.3 Shift Lifecycle & Real-Time Availability (Online / Offline)
+- **Status Controls:** Courier manually toggles between `Offline` and `Online / Available`.
+- **Active Geolocation Telemetry:**
+  - When `Online`, the courier app streams periodic background GPS coordinates (every 10–30 seconds while in motion) to the central dispatch engine.
+  - Powers the Admin live fleet map, automated nearest-driver assignment, and customer real-time delivery tracking maps.
+- **Battery & Low-Bandwidth Optimization:**
+  - Adaptive telemetry reduces polling frequency when stationary.
+  - In-app offline caching buffers critical route details and OTP states during brief cellular network dead zones.
+
+#### 3.4.4 Real-World Dispatch Acceptance & Rejection Protocol
+- **Intelligent Dispatch Pairing:** Central system pairs ready orders with the optimal courier based on real-time distance to branch, vehicle capacity category, current payload, and traffic density.
+- **Dispatch Offer Screen:** Courier receives an urgent push notification and in-app card displaying:
+  - Origin Shop Name, branch address, and GPS pin.
+  - Destination district, verified neighborhood landmarks, and estimated distance (km).
+  - Package size/weight tier and special handling instructions (e.g., *"Fragile — Glassware"*).
+  - Guaranteed courier earnings for the delivery.
+- **Response Window:** 60-second countdown timer.
+  - **Accept:** Route locks to the courier; turn-by-turn branch navigation initiates immediately.
+  - **Decline / Timeout:** Courier must select a structured reason (e.g., *Fuel Shortage*, *Mechanical Puncture*, *Shift Ending*, *Cargo Over Capacity*); route immediately cascades to the next closest available driver without delaying the customer.
+
+#### 3.4.5 Shop Branch Arrival & Physical Package Custody Transfer
+- **Branch Check-In:** Courier arrives at the vendor branch GPS pin and checks in at the dispatch counter.
+- **Handoff Verification with Shop Staff (`Order Picker & Packer`):**
+  1. Courier inspects package condition and checks that tamper-evident security tape (`brand.md` §8) is intact.
+  2. Courier scans package QR code / barcode or enters the Order ID into the courier mobile app.
+  3. Shop staff confirms handoff in their dashboard.
+  4. System executes an atomic state change: Order status transitions from `Ready for Pickup / Delivery` to `Picked Up / In Transit`.
+  5. The customer receives an immediate automated SMS and in-app alert: *"Your order has been picked up by courier [Driver Name] ([Vehicle Plate]) and is on the way!"*
+
+#### 3.4.6 Multi-Shop Route Consolidation & Landmark-Based Urban Transit
+- **Multi-Branch Consolidated Pickups (Decision #21):**
+  - If a customer places an order containing items from multiple shops in the same commercial zone, the courier app generates a multi-stop pickup sequence (Branch A -> Branch B) before routing toward the customer, saving fuel and courier travel time.
+- **Landmark-Based Navigation:**
+  - In urban Somali regions without universal street addressing, navigation combines Google Maps / OpenStreetMap GPS coordinates with registered local landmarks (e.g., prominent mosques, hospitals, roundabouts, hotels, schools).
+  - Masked in-app voice call: Couriers can call customers directly without revealing private personal phone numbers.
+- **Customer Live Tracking:** Customers view the driver’s live vehicle icon on a dynamic map with estimated arrival minutes.
+
+#### 3.4.7 Doorstep Handover & 4-Digit OTP Protocol
+- **Pre-Arrival Contact:** Courier places a mandatory courtesy call 5–10 minutes prior to arrival to verify customer readiness at the delivery point.
+- **4-Digit Cryptographic Handover OTP:**
+  1. Upon dispatch, the customer receives an exclusive, system-generated 4-digit PIN (e.g., `5 9 1 4`) via SMS and in-app receipt.
+  2. At the doorstep, the courier requests the PIN from the recipient before handing over the parcel.
+  3. The courier enters the 4-digit code into the courier app.
+  4. Upon validation, the system executes atomic multi-state updates:
+     - Order status transitions irreversibly to `Delivered`.
+     - Courier delivery fee is credited directly into the driver's wallet.
+     - 48-hour post-delivery dispute countdown begins for vendor payout clearance.
+     - Delivery timestamp and GPS coordinates are permanently logged in the audit ledger.
+- **Photographic Proof of Delivery (POD):**
+  - For contactless drops, corporate receptions, or residential gates, the courier captures a geotagged photo of the parcel showing the door, building landmark, or receiving party.
+
+#### 3.4.8 Cash on Delivery (COD) & On-the-Spot Mobile Money Collections
+- Where an order includes on-delivery payment:
+  - The courier presents the official Anzaloti dynamic merchant QR code or merchant USSD payment code (EVC Plus / ZAAD / SAHAL).
+  - Customer completes payment; courier app verifies receipt confirmation before parcel release.
+  - Daily COD float reconciliation: The system tracks collected cash/mobile-money against driver wallet float limits; exceeding float thresholds pauses new dispatches until settled.
+
+#### 3.4.9 Real-World Delivery Exceptions, Re-Attempts & Return-to-Branch
+- **Customer Unreachable / Failed Delivery Protocol:**
+  - Courier must log a minimum of **3 recorded phone attempts** spaced across a **15-minute grace period** at the destination pin.
+  - If the customer cannot be reached, the courier selects a failure code:
+    - *Customer Phone Switched Off / Unreachable*
+    - *Wrong Address / Inaccessible Road*
+    - *Customer Refused Package*
+- **Return to Branch / Hub Workflow:**
+  - Undelivered parcels must be returned to the origin shop branch or the nearest Anzaloti central sorting hub within the current shift.
+  - Shop staff scans the returned package, verifying tape integrity, and marks it `Returned to Shop`.
+  - Courier receives fair base-trip and mileage compensation for legitimate failed attempts to prevent courier penalty for customer no-shows.
+
+#### 3.4.10 Courier Wallet, Allowances & Automated Payouts
+- **Transparent Trip Compensation:**
+  - **Base Dispatch Fee:** Fixed pickup allowance per package.
+  - **Distance Fee:** Dynamic rate per kilometer traveled ($/km).
+  - **Multi-Branch Bonus:** Extra fee for each additional shop branch visited on consolidated routes.
+  - **Peak / Heavy Traffic Surge:** Adverse weather (heavy rain) or holiday peak incentives.
+- **Wallet Settlement:**
+  - Driver dashboard displays real-time wallet balance, completed trip history, customer ratings, and distance logs.
+  - Automated weekly disbursement (every Monday) or on-demand cashout (minimum $10) settled directly to EVC Plus, ZAAD, or SAHAL mobile money accounts.
+
+#### 3.4.11 Incident Reporting, Breakdowns & Dispatcher SOS
+- **Emergency Button:** One-touch SOS feature in courier app for traffic accidents, mechanical breakdowns, tire punctures, or road checkpoint delays.
+- **Dispatcher Transfer:** Logistics Dispatcher receives real-time distress alert with exact GPS coordinates and can dispatch a nearby relief courier to take over custody of parcels without canceling the delivery.
 
 ---
 
@@ -426,19 +544,28 @@ Both the **System Admin** and **Shop Owners** can create custom roles from scrat
 - **Branch Operations:** `Open/Close Daily Cashier Shifts`, `View Branch Operational Reports`.
 - **Financial Privacy:** `View Branch Unit Sales`. *(Note: Viewing shop net revenue, commissions, and payout withdrawal history is disabled by default and requires explicit owner authorization).*
 
+#### C. Delivery Courier Permission Switches (Delivery Logistics Tier)
+- **Shift & Telemetry:** `Toggle Online/Offline Availability`, `Stream GPS Geolocation Telemetry`.
+- **Route Execution:** `Accept/Decline Route Offer (60s timer)`, `View Route Navigation & Destination Landmarks`.
+- **Custody & Handover:** `Scan & Verify Branch Package QR/Barcode`, `Submit 4-Digit Customer Delivery OTP`, `Capture Proof-of-Delivery Photo`.
+- **Incident & Exception:** `Log Failed Delivery Attempts (3-call threshold)`, `Trigger Emergency SOS / Vehicle Breakdown Alert`.
+- **Wallet & Payouts:** `View Personal Delivery Earnings Ledger`, `Request On-Demand Mobile-Money Withdrawal`.
+
 ### 11.3 Security Boundary & Guardrail Matrix (Enforced at Code Level)
 
-| Capability / Action | System Admin | System Staff | Shop Owner | Shop Staff |
-|---|:---:|:---:|:---:|:---:|
-| Create / Delete Branches | ❌ | ❌ | ✅ | ❌ |
-| Transfer Shop Ownership / Delete Shop | ❌ | ❌ | ✅ | ❌ |
-| Change Payout Mobile-Money / Bank Details | ❌ | ❌ | ✅ | ❌ |
-| Cross-Branch Data Access | Platform-wide | Platform-wide | All own branches | **Assigned branch only** |
-| Delete or Modify Audit Logs | ❌ | ❌ | ❌ | ❌ |
-| High-Value Financial Payouts ($> \$1,000$) | Dual-Admin required | ❌ | N/A | ❌ |
-| View Shop Net Profits & Payout Accounts | ✅ (Admins) | Restricted | ✅ | **Hidden by default** |
-| Create / Assign Custom Roles | ✅ (System Staff) | ❌ | ✅ (Shop Staff) | ❌ |
-| Immediate Session Revocation on Role Change | ✅ | ✅ | ✅ | ✅ |
+| Capability / Action | System Admin | System Staff | Shop Owner | Shop Staff | Delivery Courier |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Create / Delete Branches | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Transfer Shop Ownership / Delete Shop | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Change Payout Mobile-Money / Bank Details | ❌ | ❌ | ✅ | ❌ | ❌ (Own driver wallet only) |
+| Cross-Branch Data Access | Platform-wide | Platform-wide | All own branches | **Assigned branch only** | **Assigned route only** |
+| Delete or Modify Audit Logs | ❌ | ❌ | ❌ | ❌ | ❌ |
+| High-Value Financial Payouts ($> \$1,000$) | Dual-Admin required | ❌ | N/A | ❌ | ❌ |
+| View Shop Net Profits & Payout Accounts | ✅ (Admins) | Restricted | ✅ | **Hidden by default** | ❌ |
+| Create / Assign Custom Roles | ✅ (System Staff) | ❌ | ✅ (Shop Staff) | ❌ | ❌ |
+| Submit Customer Delivery OTP & Complete Handover | Override only | ❌ | ❌ | ❌ | **✅ Primary actor** |
+| Customer Contact Privacy | Masked | Masked | Masked | Masked | **Masked call / Delivery window only** |
+| Immediate Session Revocation on Role Change | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ---
 
@@ -497,14 +624,14 @@ All previously open decisions have been finalized and approved:
 | 18 | Inventory | Low-stock alert recipients | In-app notification + email/push to Shop Owner and assigned Branch Manager | **Resolved** |
 | 19 | Inventory | Central warehouse access | Shop Owner and users with `Warehouse Manager` permission role | **Resolved** |
 | 20 | Inventory | Reconciliation of failures | Immutable `StockMovement` ledger; lost in-transit items written off with notes | **Resolved** |
-| 21 | Orders/Delivery | Multi-shop delivery rules | Combined route & discount if same zone/time; separate routes if divergent | **Resolved** |
-| 22 | Orders/Delivery | Proof of delivery & dispute flow | Driver OTP verification; marked `Delivered`; 48h dispute window before auto-complete | **Resolved** |
+| 21 | Orders/Delivery | Multi-shop delivery rules | Combined route & discount if same zone/time; separate routes if divergent; executed by Anzaloti-Delivery couriers (§3.4.5) | **Resolved** |
+| 22 | Orders/Delivery | Proof of delivery & dispute flow | Driver OTP verification & geotagged POD photo (§3.4.6); marked `Delivered`; 48h dispute window before auto-complete | **Resolved** |
 | 23 | Payments | Payment gateway | WaafiPay aggregator (EVC Plus, ZAAD, SAHAL) for Phase 1 | **Resolved** |
 | 24 | Payouts | Vendor payout schedule | Weekly automated settlement or on-demand ($50 min), post 48h delivery clearance | **Resolved** |
 | 25 | Data/Recovery | Data retention periods | Financial: 7 yrs; Orders: 5 yrs; Audit: 2 yrs; Temp customer verification: 90 days | **Resolved** |
 | 26 | Data/Recovery | Initial RPO and RTO | RPO ≤ 15 minutes; RTO ≤ 2 hours | **Resolved** |
 | 27 | Verification | Manual payment verification | Reference code matched against telecom portal by staff; screenshots rejected | **Resolved** |
-| 28 | Permissions & Staff | Custom 2-tier RBAC & Templates | Both Admin and Shop Owner can create custom roles with granular switches or use pre-built templates; strict branch scoping | **Resolved** |
+| 28 | Permissions & Staff | Multi-Tier RBAC & Couriers | 4-Tier RBAC covering Admin, Shop Owner, Delivery Couriers (Type 6), and Customers; strict branch and route scoping (§3.4 & §11) | **Resolved** |
 
 ---
 
@@ -513,13 +640,13 @@ All previously open decisions have been finalized and approved:
 | Step | Work | Deliverable | Status |
 |---|---|---|---|
 | 1 | Requirements analysis | `Analysis.md` | **Completed & Approved** |
-| 2 | Branding | `brand.md` | **Next phase** |
-| 3 | Technology decisions | `tech-stack.md` | **Remaining** |
-| 4 | Planning | `plan.md` | Remaining |
+| 2 | Branding | `brand.md` | **Completed & Approved** |
+| 3 | Technology decisions | `tech-stack.md` | **Completed & Approved** |
+| 4 | Planning | `plan.md` | **Next phase** |
 | 5 | System design | System architecture, data models, workflows | Remaining |
 | 6 | Coding and integration | Implementation after design authorization | Remaining |
 | 7 | Testing and security verification | Comprehensive test suite and security controls | Remaining |
 | 8 | Deployment | Production deployment | Remaining |
 | 9 | Maintenance and improvement | Operations and ongoing enhancements | Later phase |
 
-**Next project activity:** Proceed to **Step 2: Branding (`brand.md`)** in accordance with the project workflow.
+**Next project activity:** Proceed to **Step 4: Planning (`plan.md`)** in accordance with the project workflow.
