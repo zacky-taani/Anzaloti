@@ -18,8 +18,8 @@ The guiding principles for technology selection:
 1. **Unified codebase** — minimize context-switching between languages and runtimes.
 2. **ACID correctness** — every financial transaction (payments, payouts, commissions, refunds) must be transactionally safe via replica set multi-document transactions.
 3. **Type safety end-to-end** — TypeScript throughout, from API contracts to database queries.
-4. **Somalia-first deployment** — low-bandwidth resilience, mobile-money (WaafiPay) native support, bilingual (EN / Af-Soomaali) UI.
-5. **Full self-hosted on Hostinger** — entire stack (Next.js app, MongoDB database, Hostinger file storage, Next.js cache) hosted on Hostinger VPS for maximum cost control, data ownership, and zero third-party vendor lock-in.
+4. **Somalia-first deployment** — low-bandwidth resilience, mobile-money (WaafiPay) manual pay support, bilingual (EN / Af-Soomaali) UI.
+5. **Managed cloud-first** — Next.js app on Hostinger VPS; MongoDB database on MongoDB Atlas (managed cloud); Hostinger file storage; Next.js cache — for reliability, automatic backups, and zero DB ops overhead.
 6. **Mobile deferred** — native mobile applications are a future phase; the web platform comes first.
 
 ---
@@ -74,39 +74,37 @@ Route groups and middleware-based RBAC enforce that authenticated users only rea
 | **Language** | TypeScript | Shared types with frontend via `/types` |
 | **Auth** | NextAuth.js v5 (Auth.js) | JWT sessions; custom credential provider for phone-number + OTP login |
 | **Validation** | Zod | Runtime request body, query param, and header validation |
-| **Background jobs** | Hostinger host-level queues / worker | Scheduled payouts, SMS notifications, low-stock alerts, cron tasks on Hostinger |
-| **SMS / Notifications** | Africa's Talking SMS API (primary) | Somali-region SMS coverage; future push via FCM when mobile phase begins |
+| **Background jobs** | Hostinger host-level queues / worker | Scheduled payouts, email notifications, low-stock alerts, cron tasks on Hostinger |
+| **Email / Notifications** | Nodemailer + Gmail SMTP (primary) | Transactional emails: OTPs, order confirmations, payout alerts, dispute updates; future push via FCM when mobile phase begins |
 | **File storage** | Hostinger VPS storage | Self-hosted file storage for product images, license documents, delivery proof photos |
 
 ### 3.2 Rationale
 
 - **Next.js Route Handlers** keep the API co-located with the frontend in a single deployable unit, sharing TypeScript types automatically. No need for a separate Express/NestJS server during Phase 1.
-- **NextAuth.js v5** supports custom credential-based auth. Since Somali users authenticate primarily via phone number + OTP (not email/password), a custom provider is configured to issue short-lived OTPs via SMS and verify them server-side.
-- **Hostinger Host-Level Queues & Workers** manage all asynchronous operations (weekly payout batches, delivery OTP expiration, low-stock alerts, and SMS dispatch) directly on the Hostinger VPS environment, managed via Node.js processes under PM2 or system cron, eliminating external queue service dependencies.
+- **NextAuth.js v5** supports custom credential-based auth. Users authenticate via email + OTP; a custom provider issues short-lived OTPs via Gmail (Nodemailer) and verifies them server-side.
+- **Hostinger Host-Level Queues & Workers** manage all asynchronous operations (weekly payout batches, delivery OTP expiration, low-stock alerts, and email dispatch) directly on the Hostinger VPS environment, managed via Node.js processes under PM2 or system cron, eliminating external queue service dependencies.
 - **Hostinger VPS File Storage** keeps all media assets (product photos, vendor trade licenses, national IDs, and courier delivery proofs) directly on the Hostinger infrastructure, served efficiently via Nginx with aggressive caching headers, ensuring zero third-party storage fees and full data sovereignty.
-- **Africa's Talking** provides reliable SMS delivery to EVC Plus, ZAAD, and SAHAL numbers within Somalia.
+- **Nodemailer + Gmail SMTP** provides reliable transactional email delivery globally. A dedicated Gmail account with an App Password (or OAuth2) is used as the SMTP relay, keeping email infrastructure zero-cost and self-contained.
 
 ---
 
 ## 4. Database & ORM
 
-### 4.1 Confirmed Decision
-
 | Layer | Technology | Notes |
 |---|---|---|
-| **Primary database** | MongoDB and Prisma (self-hosted on Hostinger VPS) | Document database with Prisma ORM (`provider = "mongodb"`), replica set enabled for multi-document ACID transactions |
+| **Primary database** | MongoDB Atlas + Prisma | Managed cloud MongoDB (Atlas M0 free tier → M10+ for production); Prisma ORM (`provider = "mongodb"`); replica set built-in for multi-document ACID transactions |
 | **ORM** | Prisma ORM | Type-safe schema, validation, and query builder via Prisma |
 | **Schema format** | Prisma Schema Language (`.prisma`) | Single source of truth with `@map("_id")`, `@db.ObjectId` mappings |
 | **Caching layer** | Next.js built-in caching | Next.js Data Cache (`fetch`), `unstable_cache`, and Route Segment caching |
 
-### 4.2 Why MongoDB + Prisma ORM
+### 4.2 Why MongoDB Atlas + Prisma ORM
 
-**MongoDB** is chosen as the primary database because:
+**MongoDB Atlas** is chosen as the primary database because:
 
-- **E-Commerce Catalog Flexibility:** Multi-vendor marketplaces feature highly dynamic product attributes across diverse categories (e.g., electronics specs, clothing sizes/colors, grocery expiration dates). MongoDB’s document model naturally accommodates polymorphic product variants, dynamic category attributes, and nested structures without complex join overhead.
-- **Multi-Document ACID Transactions:** Enabled via MongoDB replica sets, ensuring that financial operations (commission deductions, vendor wallet balance adjustments, payment webhook confirmations, and multi-branch stock movements) execute atomically and safely.
+- **E-Commerce Catalog Flexibility:** Multi-vendor marketplaces feature highly dynamic product attributes across diverse categories (e.g., electronics specs, clothing sizes/colors, grocery expiration dates). MongoDB's document model naturally accommodates polymorphic product variants, dynamic category attributes, and nested structures without complex join overhead.
+- **Multi-Document ACID Transactions:** Atlas clusters run as replica sets out of the box, ensuring that financial operations (commission deductions, vendor wallet balance adjustments, manual payment confirmations, and multi-branch stock movements) execute atomically and safely.
 - **Scalability & Performance:** High read and write throughput for browsing catalogs, real-time cart operations, and audit logs.
-- **Self-Hosted Simplicity:** Runs natively on the Hostinger VPS instance alongside Next.js, with automated snapshotting and dump routines.
+- **Managed Operations:** Atlas handles automated backups, point-in-time recovery, monitoring, and zero-downtime upgrades — eliminating all self-hosted DB ops overhead from the Hostinger VPS.
 
 **Prisma ORM (MongoDB Provider)** is chosen because:
 
@@ -131,9 +129,9 @@ The following top-level model domains are established for MongoDB with Prisma:
 | **Inventory** | `StockLevel`, `StockMovement`, `InventoryTransfer`, `InventoryCount` |
 | **Orders & Checkout** | `Order`, `OrderItem`, `OrderStatusHistory`, `Cart`, `CartItem` |
 | **Delivery** | `DeliveryRoute`, `CourierAssignment`, `ProofOfDelivery`, `VehicleFleet` |
-| **Payments & Finance** | `Payment`, `Commission`, `VendorPayout`, `PayoutBatch`, `WaafiPayWebhook` |
+| **Payments & Finance** | `Payment`, `Commission`, `VendorPayout`, `PayoutBatch`, `ManualPaymentRequest` |
 | **Disputes** | `Dispute`, `DisputeEvidence`, `DisputeRuling` |
-| **Notifications** | `NotificationLog`, `SmsLog` |
+| **Notifications** | `NotificationLog`, `EmailLog` |
 | **Audit** | `AuditEvent` |
 
 ---
@@ -144,10 +142,39 @@ The following top-level model domains are established for MongoDB with Prisma:
 
 | Layer | Technology | Notes |
 |---|---|---|
-| **Payment gateway** | WaafiPay Aggregator API | Covers EVC Plus (Hormuud), ZAAD (Telesom), SAHAL (Sombank) |
-| **Integration pattern** | Server-to-server (Route Handler -> WaafiPay REST API) | Webhook listener for async payment confirmation |
-| **Manual fallback** | Reference-code + merchant portal verification | As agreed in Analysis.md §12.2 item 4 |
-| **Financial records** | MongoDB + Prisma transactions | Transactionally safe ledgers and audit records via replica set transactions |
+| **Displayed payment options** | WaafiPay (EVC Plus, ZAAD, SAHAL) | Shown to the user on the payment screen as selectable methods |
+| **Integration pattern** | Manual Pay (no direct API call to WaafiPay) | Customer selects a WaafiPay method, receives payment instructions (merchant number + reference code), completes transfer independently, and submits a payment confirmation request |
+| **Admin confirmation flow** | Admin/Staff verifies transfer in merchant portal, then manually confirms the payment in the Anzaloti dashboard | Triggers order fulfilment and email notification to customer |
+| **Financial records** | MongoDB Atlas + Prisma transactions | Transactionally safe ledgers and audit records via Atlas replica set transactions |
+
+### 5.2 Manual Pay Flow
+
+```text
+[Customer selects WaafiPay method (EVC Plus / ZAAD / SAHAL)]
+        |
+        v
+[System displays: Merchant Number + unique Reference Code + amount]
+        |
+        v
+[Customer transfers money via their mobile wallet independently]
+        |
+        v
+[Customer clicks "I've Paid" and optionally uploads a screenshot]
+        |
+        v
+[ManualPaymentRequest record created — status: PENDING]
+        |
+        v
+[Admin / Staff verifies transfer in WaafiPay merchant portal]
+        |
+        v
+[Admin confirms payment in Anzaloti dashboard]
+        |
+        v
+[Order status → CONFIRMED; Email notification sent to customer]
+```
+
+> **Why Manual Pay?** This avoids the complexity of WaafiPay API credentials, sandbox environments, and webhook infrastructure during Phase 1, while still surfacing all Somali mobile-money options (EVC Plus, ZAAD, SAHAL) to customers in a familiar payment UI.
 
 ---
 
@@ -159,27 +186,27 @@ The following top-level model domains are established for MongoDB with Prisma:
 |---|---|---|
 | **Hosting** | Hostinger VPS (KVM) | Full Linux server; self-managed Node.js + Nginx reverse proxy |
 | **Next.js runtime** | Node.js standalone (`output: 'standalone'`) | Persistent process managed by PM2 |
-| **Database & ORM** | MongoDB and Prisma (self-hosted on Hostinger VPS) | Standalone MongoDB replica set on VPS with Prisma ORM for ACID multi-document transactions |
+| **Database & ORM** | MongoDB Atlas + Prisma | Managed Atlas cluster (replica set built-in) connected via Atlas connection string; Prisma ORM for ACID multi-document transactions |
 | **Caching layer** | Next.js built-in caching | Native Data Cache, `unstable_cache`, and Route Segment caching |
 | **Background queues** | Hostinger host queue / worker | Host-level Node.js queue and cron processes managed via PM2 |
 | **Web server / proxy** | Nginx | Reverse proxy to Next.js; SSL termination via Let's Encrypt (Certbot) |
 | **Process manager** | PM2 | Auto-restart, cluster mode, log management for Node.js |
 | **File / media** | Hostinger VPS storage | Self-hosted storage on Hostinger VPS, served via Nginx with static caching |
 | **CI/CD** | GitHub Actions + SSH deploy | Push to main -> lint -> test -> SSH into VPS -> pull + restart PM2 |
-| **Environment secrets** | `.env` file on VPS (restricted permissions) | Per-environment (dev / staging / production) |
+| **Environment secrets** | `.env` file on VPS (restricted permissions) | Per-environment (dev / staging / production); includes `MONGODB_URI` (Atlas), `GMAIL_USER`, `GMAIL_APP_PASSWORD` |
 | **Monitoring** | PM2 logs + Sentry (error tracking) | Error alerts + uptime monitoring |
-| **Backup** | Automated `mongodump` cron job + offsite storage | Daily automated database backup with offsite retention |
+| **Backup** | MongoDB Atlas automated backups | Atlas continuous backups with point-in-time recovery; no manual `mongodump` needed |
 | **SSL** | Let's Encrypt via Certbot (auto-renew) | Free; auto-renewed every 90 days |
 
 ### 6.2 Environment Strategy
 
 ```text
-development   -> local Next.js dev server + local MongoDB (replica set) + Next.js Data Cache
-staging       -> Hostinger VPS staging environment (subdomain: staging.anzaloti.com)
-production    -> Hostinger VPS production (anzaloti.com) + Nginx + PM2 + Certbot SSL
+development   -> local Next.js dev server + MongoDB Atlas (dev cluster / free tier) + Next.js Data Cache
+staging       -> Hostinger VPS staging environment (subdomain: staging.anzaloti.com) + Atlas staging cluster
+production    -> Hostinger VPS production (anzaloti.com) + Nginx + PM2 + Certbot SSL + Atlas production cluster
 ```
 
-All environment variables (API keys, database URLs, WaafiPay secrets) are stored in a `.env` file on the VPS with restricted permissions (`chmod 600`) and are **never** committed to the repository.
+All environment variables (`MONGODB_URI` for Atlas, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, and other API keys) are stored in a `.env` file on the VPS with restricted permissions (`chmod 600`) and are **never** committed to the repository.
 
 ### 6.3 VPS Server Stack Diagram
 
@@ -195,10 +222,12 @@ All environment variables (API keys, database URLs, WaafiPay secrets) are stored
 [Next.js Standalone (port 3000, managed by PM2)]
   ├── Built-in Data Cache & Route Caching
   └── Hostinger Queue Worker (PM2 background process)
+         ├── Email dispatch (Nodemailer → Gmail SMTP)
+         └── Manual payment confirmation checks & notifications
     |
     v
-[MongoDB (port 27017, Replica Set on VPS)]
-    Bound to localhost only
+[MongoDB Atlas — managed cloud cluster, replica set built-in]
+    Connected via TLS Atlas URI (no open VPS port needed)
 ```
 
 ---
@@ -234,14 +263,14 @@ Mobile native applications (iOS and Android) are **intentionally deferred** to a
 | Frontend framework | **Next.js 14+ (App Router) + TypeScript** | Unified full-stack; RSC for performance; shared types |
 | State management | **Zustand** | Sole client-side state manager; no Context or extra libraries |
 | Backend API | **Next.js Route Handlers** | Co-located; no separate server; TypeScript shared |
-| Primary database | **MongoDB and Prisma (self-hosted, Hostinger VPS)** | Flexible document schema for multi-vendor catalog + Prisma type safety and replica set ACID transactions |
-| Auth | **NextAuth.js v5** | Custom phone-OTP credential flow |
+| Primary database | **MongoDB Atlas + Prisma** | Managed cloud MongoDB with built-in replica set for ACID transactions + Prisma type safety |
+| Auth | **NextAuth.js v5** | Custom email-OTP credential flow |
 | Caching layer | **Next.js built-in caching** | Native Data Cache, `unstable_cache`, and Route Segment caching |
 | Background queues | **Hostinger host-level queues / workers** | Host-level Node.js queue workers and cron on Hostinger VPS |
-| Payment gateway | **WaafiPay** | EVC Plus, ZAAD, SAHAL aggregation |
+| Payment | **Manual Pay** (WaafiPay methods displayed) | Customer pays via EVC Plus / ZAAD / SAHAL manually; admin confirms in dashboard |
 | File & media storage | **Hostinger VPS storage** | Self-hosted storage on Hostinger; zero external storage costs |
-| SMS / Alerts | **Africa's Talking** | Somalia-region SMS reliability |
-| Hosting | **Hostinger VPS** (Nginx + PM2 + Certbot) | Full control, cost-effective, self-hosted all-in-one |
+| Email / Alerts | **Nodemailer + Gmail SMTP** | Transactional emails: OTPs, order updates, payout alerts |
+| Hosting | **Hostinger VPS** (Nginx + PM2 + Certbot) + **MongoDB Atlas** | VPS for app runtime; Atlas for managed database |
 | Styling | **TailwindCSS v4** | Utility-first; brand tokens via CSS variable layer |
 | Testing | **Vitest** (unit) + **Playwright** (E2E) | Fast unit tests; real-browser E2E for critical flows |
 | Mobile | **Deferred to future phase** | Web-first; PWA bridge for Phase 1 |
@@ -258,9 +287,11 @@ The following technologies were **explicitly excluded** from Phase 1 to keep sco
 | GraphQL | Unnecessary complexity for Phase 1; REST Route Handlers suffice |
 | Microservices / separate API server | Monorepo Next.js handles Phase 1 scale |
 | Separate Admin frontend | Single Next.js app with route-group isolation covers all surfaces |
-| Vercel / managed cloud | Hostinger VPS chosen for cost control and full ownership |
+| Vercel / managed cloud (for Next.js) | Hostinger VPS chosen for app runtime cost control and full ownership |
 | External file storage (Cloudinary / S3) | Hostinger VPS storage used directly for complete data sovereignty |
 | Separate cache servers (Redis) | Next.js native Data Cache handles caching requirements |
+| Direct WaafiPay API integration | Manual Pay flow adopted for Phase 1; avoids API credential and webhook complexity |
+| SMS notifications (Africa's Talking) | Email via Gmail (Nodemailer) used instead; simpler, zero per-message cost |
 | Extra state libraries (Redux / Context) | Zustand selected as the sole state management solution |
 | Vanilla CSS | TailwindCSS v4 adopted for utility-first consistency across all surfaces |
 
