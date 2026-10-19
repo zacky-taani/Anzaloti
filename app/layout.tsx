@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans, Sometype_Mono } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const sometypeMono = Sometype_Mono({
+  subsets: ["latin"],
+  variable: "--font-sometype-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Anzaloti — Somali Multi-Vendor E-Commerce Marketplace",
+  description:
+    "Dunida oo dhan, gacantaada ku jirta. Anzaloti connects consumers with verified Somali retailers and same-day delivery.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="so" className={`${inter.variable} ${plusJakartaSans.variable} ${sometypeMono.variable}`}>
+      <body className="antialiased min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
+        {children}
+      </body>
+    </html>
+  );
+}

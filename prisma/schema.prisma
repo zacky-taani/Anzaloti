@@ -1,0 +1,149 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URI")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  SystemAdmin
+  SystemStaff
+  ShopOwner
+  ShopStaff
+  Courier
+  Customer
+}
+
+enum ShopStatus {
+  Pending
+  Approved
+  Rejected
+  Suspended
+  Closed
+}
+
+enum OrderStatus {
+  PendingPayment
+  Paid
+  Processing
+  ReadyForPickup
+  Delivered
+  Completed
+  Cancelled
+  Expired
+}
+
+enum PaymentStatus {
+  Pending
+  PendingVerification
+  Confirmed
+  Failed
+  Refunded
+}
+
+enum StockMovementType {
+  Sale
+  Restock
+  TransferOut
+  TransferIn
+  Adjustment
+  WriteOff
+}
+
+model User {
+  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  email        String         @unique
+  name         String?
+  phone        String?        @unique
+  role         Role           @default(Customer)
+  isActive     Boolean        @default(true)
+  shopId       String?        @db.ObjectId
+  courierId    String?        @db.ObjectId
+  customRoles  UserCustomRole[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  otps         OtpToken[]
+  sessions     Session[]
+}
+
+model Session {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  sessionToken String   @unique
+  userId       String   @db.ObjectId
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expires      DateTime
+}
+
+model OtpToken {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model CustomRole {
+  id          String           @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  tier        String           // "Platform" | "Shop"
+  shopId      String?          @db.ObjectId
+  permissions String[]
+  userRoles   UserCustomRole[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model UserCustomRole {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String     @db.ObjectId
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  customRoleId String     @db.ObjectId
+  customRole   CustomRole @relation(fields: [customRoleId], references: [id], onDelete: Cascade)
+  branchIds    String[]   @db.ObjectId
+}
+
+model Shop {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  slug         String     @unique
+  description  String?
+  logoUrl      String?
+  status       ShopStatus @default(Pending)
+  ownerId      String     @db.ObjectId
+  phone        String
+  email        String
+  tradeLicense String?
+  branches     Branch[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Branch {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  shopId    String   @db.ObjectId
+  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  name      String
+  city      String
+  district  String?
+  address   String
+  latitude  Float?
+  longitude Float?
+  isMain    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EmailLog {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  to        String
+  subject   String
+  template  String
+  status    String   // "Sent" | "Failed"
+  error     String?
+  createdAt DateTime @default(now())
+}
