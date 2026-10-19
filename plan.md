@@ -46,8 +46,8 @@ This document is the single authoritative implementation plan for the Anzaloti p
 | Phase | Name | Deliverable | Depends On | Status |
 |---|---|---|---|---|
 | **0** | Project Setup & Foundations | Repo, dev environment, design tokens | — | **Completed** |
-| **1** | Authentication & RBAC Core | Login, OTP, session, role engine | Phase 0 | In Progress |
-| **2** | Seller Onboarding & Shop Lifecycle | Registration, KYC, shop approval flows | Phase 1 |
+| **1** | Authentication & RBAC Core | Login, OTP, session, role engine | Phase 0 | **Completed** |
+| **2** | Seller Onboarding & Shop Lifecycle | Registration, KYC, shop approval flows | Phase 1 | In Progress |
 | **3** | Branch Management | Branch CRUD, GPS, plan limits | Phase 2 |
 | **4** | Product Catalogue & Categories | Products, variants, SKUs, admin approval | Phase 3 |
 | **5** | Inventory Management | Stock tracking, transfers, counting, restocking | Phase 4 |
@@ -144,52 +144,52 @@ Define in `/types` directory (referenced by all layers):
 
 ### 1.1 Prisma Schema — Identity & Auth Domain
 
-- [ ] `User` — id, email, name, role (enum), isActive, shopId?, courierId?, createdAt
-- [ ] `Session` — NextAuth.js adapter session model
-- [ ] `OtpToken` — userId, token (hashed), expiresAt, used (boolean)
-- [ ] `CustomRole` — id, name, tier (Platform | Shop), permissions (JSON), shopId?
-- [ ] `RolePermission` — roleId, permissionKey (enum string)
-- [ ] `UserCustomRole` — userId, customRoleId, branchIds[] (for Shop Staff scoping)
+- [x] `User` — id, email, name, role (enum), isActive, shopId?, courierId?, createdAt
+- [x] `Session` — NextAuth.js adapter session model
+- [x] `OtpToken` — userId, token (hashed), expiresAt, used (boolean)
+- [x] `CustomRole` — id, name, tier (Platform | Shop), permissions (JSON), shopId?
+- [x] `RolePermission` — roleId, permissionKey (enum string)
+- [x] `UserCustomRole` — userId, customRoleId, branchIds[] (for Shop Staff scoping)
 
-### 1.2 NextAuth.js v5 Configuration
+### 1.2 NextAuth.js Configuration
 
-- [ ] Install `next-auth@5` and configure `auth.ts` at project root
-- [ ] Create **custom credentials provider** for email + OTP flow:
+- [x] Install `next-auth` and configure `lib/auth.ts` + `/app/api/auth/[...nextauth]/route.ts`
+- [x] Create **custom credentials provider** for email + OTP flow:
   - User submits email address
   - System generates a 6-digit OTP, stores hashed in `OtpToken` with 10-minute TTL
   - Nodemailer sends OTP email via Gmail SMTP
   - User submits OTP; system verifies hash and issues JWT session
-- [ ] Configure JWT session strategy with 30-minute inactivity expiry
-- [ ] Configure session callbacks to embed `role`, `shopId`, `customRoleId` into JWT
+- [x] Configure JWT session strategy with 30-minute inactivity expiry
+- [x] Configure session callbacks to embed `role`, `shopId`, `customRoleId` into JWT
 
 ### 1.3 RBAC Middleware & Permission Engine
 
-- [ ] Build `lib/rbac.ts` — permission checking utility:
+- [x] Build `lib/rbac.ts` — permission checking utility:
   - `hasPermission(session, permissionKey): boolean`
   - `hasBranchAccess(session, branchId): boolean`
   - `requireRole(session, ...roles): void` (throws 403 if not authorized)
-- [ ] Configure `middleware.ts` to protect route groups:
+- [x] Configure `middleware.ts` to protect route groups:
   - `/(admin)` → requires `SystemAdmin` or `SystemStaff`
   - `/(vendor)` → requires `ShopOwner` or `ShopStaff`
   - `/(delivery)` → requires `Courier`
   - `/(marketplace)` → public (with optional `Customer` auth for cart/orders)
-- [ ] Enforce **immediate session revocation** on role change (invalidate existing JWT)
+- [x] Enforce **immediate session revocation** on role change (invalidate existing JWT)
 
 ### 1.4 Email OTP System (Nodemailer)
 
-- [ ] Create `lib/email.ts` — Nodemailer transport configured with Gmail SMTP (`GMAIL_USER`, `GMAIL_APP_PASSWORD`)
-- [ ] Build email templates (bilingual EN / Af-Soomaali) for OTP verification and welcome
-- [ ] Create `/api/auth/send-otp` Route Handler
-- [ ] Create `/api/auth/verify-otp` Route Handler
-- [ ] Log all sent emails to `EmailLog` collection
+- [x] Create `lib/email.ts` — Nodemailer transport configured with Gmail SMTP (`GMAIL_USER`, `GMAIL_APP_PASSWORD`)
+- [x] Build email templates (bilingual EN / Af-Soomaali) for OTP verification and welcome
+- [x] Create `/api/auth/send-otp` Route Handler
+- [x] Create `/api/auth/verify-otp` Route Handler
+- [x] Log all sent emails to `EmailLog` collection
 
 ### 1.5 Auth UI Pages
 
 Apply brand design system (dark + light mode, Inter font, brand colors):
 
-- [ ] `/login` — Email input + OTP entry form (bilingual)
-- [ ] `/register` — New user registration (Customer and Vendor flows)
-- [ ] Redirect logic: post-login route each role to their correct surface
+- [x] `/login` — Email input + OTP entry form (bilingual)
+- [x] `/register` — New user registration (Customer and Vendor flows)
+- [x] Redirect logic: post-login route each role to their correct surface
 
 ---
 

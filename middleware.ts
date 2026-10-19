@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { getToken } from "next-auth/jwt";
+import { UserRole } from "./types";
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Static assets and internal next routes bypass
@@ -13,21 +15,42 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Retrieve user session cookie or token placeholder for Phase 0
-  const sessionToken = request.cookies.get("next-auth.session-token")?.value;
+  // Get NextAuth token from request
+  const token = await getToken({
+    req: request,
+    secret: process.env.NEXTAUTH_SECRET || "anzaloti_default_development_secret_key_32_chars",
+  });
 
-  // Route protection structure
-  // In Phase 1, NextAuth token inspection will check exact roles
-  if (pathname.startsWith("/admin") && !sessionToken && process.env.NODE_ENV === "production") {
-    return NextResponse.redirect(new URL("/login?callbackUrl=" + pathname, request.url));
+  const role = token?.role as UserRole | undefined;
+
+  // Protect Admin Portal
+  if (pathname.startsWith("/admin")) {
+    if (!token) {
+      return NextResponse.redirect(new URL("/login?callbackUrl=" + encodeURIComponent(pathname), request.url));
+    }
+    if (role !== UserRole.SystemAdmin && role !== UserRole.SystemStaff) {
+      return NextResponse.redirect(new URL("/?unauthorized=admin", request.url));
+    }
   }
 
-  if (pathname.startsWith("/vendor") && !sessionToken && process.env.NODE_ENV === "production") {
-    return NextResponse.redirect(new URL("/login?callbackUrl=" + pathname, request.url));
+  // Protect Vendor Portal
+  if (pathname.startsWith("/vendor")) {
+    if (!token) {
+      return NextResponse.redirect(new URL("/login?callbackUrl=" + encodeURIComponent(pathname), request.url));
+    }
+    if (role !== UserRole.ShopOwner && role !== UserRole.ShopStaff && role !== UserRole.SystemAdmin) {
+      return NextResponse.redirect(new URL("/?unauthorized=vendor", request.url));
+    }
   }
 
-  if (pathname.startsWith("/delivery") && !sessionToken && process.env.NODE_ENV === "production") {
-    return NextResponse.redirect(new URL("/login?callbackUrl=" + pathname, request.url));
+  // Protect Delivery Courier Portal
+  if (pathname.startsWith("/delivery")) {
+    if (!token) {
+      return NextResponse.redirect(new URL("/login?callbackUrl=" + encodeURIComponent(pathname), request.url));
+    }
+    if (role !== UserRole.Courier && role !== UserRole.SystemAdmin) {
+      return NextResponse.redirect(new URL("/?unauthorized=courier", request.url));
+    }
   }
 
   return NextResponse.next();
