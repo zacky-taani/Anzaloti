@@ -55,6 +55,26 @@ export enum StockMovementType {
   WriteOff = "WriteOff",
 }
 
+export enum ShopPlan {
+  Starter = "Starter",
+  Standard = "Standard",
+  Premium = "Premium",
+}
+
+export enum ShopDocumentType {
+  TradeLicense = "TradeLicense",
+  NationalId = "NationalId",
+  Passport = "Passport",
+  ProofOfAddress = "ProofOfAddress",
+  Other = "Other",
+}
+
+export enum ExtraDocumentStatus {
+  Pending = "Pending",
+  Fulfilled = "Fulfilled",
+  Overdue = "Overdue",
+}
+
 export interface UserSession {
   id: string;
   email: string;
@@ -72,3 +92,4 @@ export interface ApiResponse<T = unknown> {
   error?: string;
   message?: string;
 }
+
