@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { User, Mail, Phone, Store, ArrowRight, RefreshCw, AlertCircle, CheckCircle2 } from "lucide-react";
+import { RefreshCw, AlertCircle, CheckCircle2, User, Store } from "lucide-react";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import { UserRole } from "@/types";
@@ -11,17 +11,30 @@ import { UserRole } from "@/types";
 export default function RegisterPage() {
   const router = useRouter();
 
-  const [role, setRole] = useState<UserRole>(UserRole.Customer);
-  const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState<UserRole>(UserRole.Customer);
   const [shopName, setShopName] = useState("");
+  const [agreeTerms, setAgreeTerms] = useState(true);
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!username || !email) {
+      setError("Please fill in your username and email address.");
+      return;
+    }
+
+    if (!agreeTerms) {
+      setError("You must agree to the Terms & Policy to register.");
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
 
@@ -31,192 +44,180 @@ export default function RegisterPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          email,
-          phone,
+          name: username,
+          email: email.trim(),
           role,
-          shopName: role === UserRole.ShopOwner ? shopName : undefined,
+          shopName: role === UserRole.ShopOwner ? (shopName || `${username}'s Shop`) : undefined,
         }),
       });
 
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        setError(data.error || "Diiwaangalintu ma guulaysan / Registration failed");
+        setError(data.error || "Registration failed. Please check your information.");
         setIsLoading(false);
         return;
       }
 
       setSuccess(true);
 
-      // 2. Automatically trigger OTP sending and redirect to login
+      // 2. Automatically dispatch OTP to the registered email
       await fetch("/api/auth/send-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: email.trim() }),
       });
 
+      // 3. Smooth transition to login
       setTimeout(() => {
-        router.push(`/login?registered=true&email=${encodeURIComponent(email)}`);
+        router.push(`/login?registered=true&email=${encodeURIComponent(email.trim())}`);
       }, 1500);
     } catch {
-      setError("Cilad ayaa dhacday xilliga diiwaangalinta / Network error. Please try again.");
+      setError("Network error. Please try again.");
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
+    <div className="min-h-screen flex flex-col bg-white font-sans text-[#253D4E]">
       <AuthHeader />
 
-      <main className="flex-1 max-w-2xl mx-auto px-4 sm:px-6 py-12 w-full flex items-center justify-center">
-        <div className="w-full bg-white rounded-3xl border border-[#E6E8EC] p-8 sm:p-12 shadow-sm">
-          <div className="text-center">
-            <h1 className="text-3xl font-black text-[#02061D] tracking-tight">
-              Sameyso Akoon Cusub / Create an Account
+      {/* MAIN REGISTER BODY (Exact Replica of register.jpg) */}
+      <main className="flex-1 max-w-[1280px] mx-auto px-4 sm:px-8 py-12 md:py-16 w-full flex items-center justify-center">
+        <div className="w-full max-w-[500px]">
+          {/* Header titles matching register.jpg */}
+          <div className="text-center mb-8">
+            <h1 className="text-4xl sm:text-[42px] font-black text-[#253D4E] tracking-tight leading-tight mb-2">
+              Create an Account
             </h1>
-            <p className="mt-2 text-sm text-[#6F767E]">
-              Horay ma u leedahay akoon? / Already have an account?{" "}
-              <Link href="/login" className="font-semibold text-[#3B59E4] hover:underline">
-                Gal / Log in
+            <p className="text-[14px] text-[#7E7E7E] font-medium">
+              Already have an account?{" "}
+              <Link href="/login" className="text-[#3BB77E] font-semibold hover:underline">
+                Log in
               </Link>
             </p>
           </div>
 
-          {/* Role Selection Tabs */}
-          <div className="mt-8 grid grid-cols-2 p-1.5 bg-[#F4F5F7] rounded-2xl border border-[#E6E8EC]">
-            <button
-              type="button"
-              onClick={() => setRole(UserRole.Customer)}
-              className={`py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 ${
-                role === UserRole.Customer
-                  ? "bg-white text-[#3B59E4] shadow-sm"
-                  : "text-[#6F767E] hover:text-[#02061D]"
-              }`}
-            >
-              <User className="w-4 h-4" />
-              <span>Macmiil / Shopper</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setRole(UserRole.ShopOwner)}
-              className={`py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 ${
-                role === UserRole.ShopOwner
-                  ? "bg-white text-[#3B59E4] shadow-sm"
-                  : "text-[#6F767E] hover:text-[#02061D]"
-              }`}
-            >
-              <Store className="w-4 h-4" />
-              <span>Ganacsade / Vendor</span>
-            </button>
-          </div>
-
+          {/* Error & Success Messages */}
           {error && (
-            <div className="mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-[#FF4747] text-sm flex items-start gap-3">
+            <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-[#FF4747] text-sm flex items-start gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-[#34BF87] text-sm flex items-start gap-3">
+            <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-[#34BF87] text-sm flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
               <span>
-                Akoonka waa la abuuray! Waxaa laguu wareejinayaa koodhka OTP-ga... / Account created! Redirecting to OTP verification...
+                Account created successfully! Dispatching your login security code...
               </span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#02061D] mb-2">
-                Magaca Buuxa / Full Name *
-              </label>
-              <div className="relative">
-                <User className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-[#6F767E]" />
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Axmed Cali"
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#E6E8EC] bg-white text-[#02061D] placeholder-[#6F767E] focus:outline-none focus:ring-2 focus:ring-[#3B59E4] focus:border-transparent text-sm transition"
-                />
-              </div>
+          {/* Form container */}
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Account Type Selector (Customer vs Vendor) */}
+            <div className="grid grid-cols-2 p-1 bg-[#F4F6FA] rounded-[12px] border border-[#ECECEC] mb-5">
+              <button
+                type="button"
+                onClick={() => setRole(UserRole.Customer)}
+                className={`py-2.5 px-4 rounded-[10px] text-xs font-bold transition flex items-center justify-center gap-2 ${
+                  role === UserRole.Customer
+                    ? "bg-white text-[#253D4E] shadow-sm"
+                    : "text-[#7E7E7E] hover:text-[#253D4E]"
+                }`}
+              >
+                <User className="w-3.5 h-3.5 text-[#3BB77E]" />
+                <span>Customer</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRole(UserRole.ShopOwner)}
+                className={`py-2.5 px-4 rounded-[10px] text-xs font-bold transition flex items-center justify-center gap-2 ${
+                  role === UserRole.ShopOwner
+                    ? "bg-white text-[#253D4E] shadow-sm"
+                    : "text-[#7E7E7E] hover:text-[#253D4E]"
+                }`}
+              >
+                <Store className="w-3.5 h-3.5 text-[#3BB77E]" />
+                <span>Vendor / Shop</span>
+              </button>
             </div>
 
+            {/* Username Input */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#02061D] mb-2">
-                Email Address *
-              </label>
-              <div className="relative">
-                <Mail className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-[#6F767E]" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="axmed@email.com"
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#E6E8EC] bg-white text-[#02061D] placeholder-[#6F767E] focus:outline-none focus:ring-2 focus:ring-[#3B59E4] focus:border-transparent text-sm transition"
-                />
-              </div>
+              <input
+                type="text"
+                required
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Username"
+                className="w-full h-[58px] border border-[#ECECEC] rounded-[10px] px-5 text-[15px] text-[#253D4E] placeholder-[#838383] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+              />
             </div>
 
+            {/* Email Input */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#02061D] mb-2">
-                Taleefanka / Phone Number (Optional)
-              </label>
-              <div className="relative">
-                <Phone className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-[#6F767E]" />
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+252 61 XXX XXXX"
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#E6E8EC] bg-white text-[#02061D] placeholder-[#6F767E] focus:outline-none focus:ring-2 focus:ring-[#3B59E4] focus:border-transparent text-sm transition"
-                />
-              </div>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email"
+                className="w-full h-[58px] border border-[#ECECEC] rounded-[10px] px-5 text-[15px] text-[#253D4E] placeholder-[#838383] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+              />
             </div>
 
+            {/* Password Input */}
+            <div>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+                className="w-full h-[58px] border border-[#ECECEC] rounded-[10px] px-5 text-[15px] text-[#253D4E] placeholder-[#838383] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+              />
+            </div>
+
+            {/* Vendor Shop Name Input (Only if Vendor selected) */}
             {role === UserRole.ShopOwner && (
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#02061D] mb-2">
-                  Magaca Ganacsiga / Shop Name *
-                </label>
-                <div className="relative">
-                  <Store className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-[#6F767E]" />
-                  <input
-                    type="text"
-                    required
-                    value={shopName}
-                    onChange={(e) => setShopName(e.target.value)}
-                    placeholder="Mogadishu Electronics Hub"
-                    className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#E6E8EC] bg-white text-[#02061D] placeholder-[#6F767E] focus:outline-none focus:ring-2 focus:ring-[#3B59E4] focus:border-transparent text-sm transition"
-                  />
-                </div>
+                <input
+                  type="text"
+                  value={shopName}
+                  onChange={(e) => setShopName(e.target.value)}
+                  placeholder="Shop / Business Name"
+                  className="w-full h-[58px] border border-[#ECECEC] rounded-[10px] px-5 text-[15px] text-[#253D4E] placeholder-[#838383] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+                />
               </div>
             )}
 
+            {/* Terms and Policy Checkbox */}
+            <div className="flex items-center gap-2 pt-1 pb-2">
+              <input
+                id="terms-checkbox"
+                type="checkbox"
+                checked={agreeTerms}
+                onChange={(e) => setAgreeTerms(e.target.checked)}
+                className="w-4 h-4 rounded text-[#3BB77E] accent-[#3BB77E] border-gray-300"
+              />
+              <label htmlFor="terms-checkbox" className="text-[13px] text-[#7E7E7E] cursor-pointer select-none">
+                I agree to <Link href="/terms" className="text-[#3BB77E] hover:underline">terms & Policy</Link>.
+              </label>
+            </div>
+
+            {/* Green Submit Button matching register.jpg */}
             <button
               type="submit"
-              disabled={isLoading || success}
-              className="w-full mt-4 py-4 px-6 rounded-xl bg-[#3B59E4] hover:bg-[#2F47B8] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 disabled:opacity-60"
+              disabled={isLoading}
+              className="bg-[#3BB77E] hover:bg-[#34a870] transition text-white w-full py-4 rounded-[10px] font-bold text-[16px] shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isLoading ? (
-                <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Diiwaangelinayaa... / Creating account...</span>
-                </>
+                <RefreshCw className="w-5 h-5 animate-spin" />
               ) : (
-                <>
-                  <span>
-                    {role === UserRole.ShopOwner
-                      ? "Diiwaangeli Ganacsiga / Register Vendor Account"
-                      : "Diiwaangeli Akoonka / Register Account"}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
+                <span>Submit & Register</span>
               )}
             </button>
           </form>
