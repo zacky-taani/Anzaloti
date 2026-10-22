@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { Mail, KeyRound, ArrowRight, RefreshCw, AlertCircle, CheckCircle2, Shield } from "lucide-react";
+import { RefreshCw, AlertCircle, CheckCircle2, ShieldCheck, Mail, ArrowRight } from "lucide-react";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 
@@ -13,10 +13,12 @@ export default function LoginPage() {
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/";
 
-  // Step state: 1 = Enter Email, 2 = Enter OTP
-  const [step, setStep] = useState<1 | 2>(1);
-  const [email, setEmail] = useState("");
+  // Login mode: 'standard' (Username/Email + Password/OTP) or 'otp-step' (6-digit input)
+  const [authMode, setAuthMode] = useState<"standard" | "otp-verify">("standard");
+  const [usernameOrEmail, setUsernameOrEmail] = useState(searchParams.get("email") || "");
+  const [passwordOrOtp, setPasswordOrOtp] = useState("");
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -25,13 +27,13 @@ export default function LoginPage() {
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
-    if (step === 2 && timer > 0) {
+    if (authMode === "otp-verify" && timer > 0) {
       interval = setInterval(() => {
         setTimer((prev) => prev - 1);
       }, 1000);
     }
     return () => clearInterval(interval);
-  }, [step, timer]);
+  }, [authMode, timer]);
 
   const formatTimer = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -39,100 +41,79 @@ export default function LoginPage() {
     return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
   };
 
-  // Step 1: Send OTP to Email
-  const handleSendOtp = async (e: React.FormEvent) => {
+  // Standard submission from login.jpg form
+  const handleStandardSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!usernameOrEmail) {
+      setError("Please enter your Username or Email address.");
+      return;
+    }
 
     setIsLoading(true);
     setError(null);
     setSuccessMsg(null);
 
+    // If passwordOrOtp is a 6-digit code, verify it directly
+    if (/^\d{6}$/.test(passwordOrOtp.trim())) {
+      await verifyOtpCode(passwordOrOtp.trim());
+      return;
+    }
+
+    // Otherwise, dispatch instant OTP to email
     try {
       const res = await fetch("/api/auth/send-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: usernameOrEmail }),
       });
 
       const data = await res.json();
 
       if (!res.ok || !data.success) {
         if (data.notFound) {
-          setError("Akoon laguma helin email-kan. Fadlan marka hore is diiwaangeli / Account not found. Please register first.");
+          setError("Account not found for this email. Please create an account first.");
         } else {
-          setError(data.error || "Failed to send OTP code.");
+          setError(data.error || "Failed to authenticate. Please check your credentials.");
         }
         setIsLoading(false);
         return;
       }
 
-      setSuccessMsg(data.message);
+      setSuccessMsg("Security OTP sent to your email. Enter code to continue.");
       if (data.devOtp) {
         setDevOtp(data.devOtp);
       }
-      setStep(2);
+      setAuthMode("otp-verify");
       setTimer(600);
     } catch {
-      setError("Cilad ayaa dhacday. Fadlan isku day mar kale / Network error. Please try again.");
+      setError("Network error. Please try again.");
     } finally {
       setIsLoading(false);
     }
   };
 
-  // Step 2: Handle OTP input changes
-  const handleOtpChange = (index: number, value: string) => {
-    if (!/^\d*$/.test(value)) return;
-
-    const newOtp = [...otp];
-    newOtp[index] = value.slice(-1);
-    setOtp(newOtp);
-
-    // Auto-focus next input
-    if (value && index < 5) {
-      const nextInput = document.getElementById(`otp-${index + 1}`);
-      nextInput?.focus();
-    }
-  };
-
-  const handleKeyDown = (index: number, e: React.KeyboardEvent) => {
-    if (e.key === "Backspace" && !otp[index] && index > 0) {
-      const prevInput = document.getElementById(`otp-${index - 1}`);
-      prevInput?.focus();
-    }
-  };
-
-  // Step 2: Verify OTP and sign in
-  const handleVerifyOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const otpCode = otp.join("");
-    if (otpCode.length !== 6) {
-      setError("Fadlan geli dhammaan 6-da god ee koodhka / Please enter all 6 digits.");
-      return;
-    }
-
+  // OTP Verification
+  const verifyOtpCode = async (code: string) => {
     setIsLoading(true);
     setError(null);
 
     try {
-      // 1. Verify OTP with our API
       const verifyRes = await fetch("/api/auth/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, otp: otpCode }),
+        body: JSON.stringify({ email: usernameOrEmail, otp: code }),
       });
 
       const verifyData = await verifyRes.json();
       if (!verifyRes.ok || !verifyData.success) {
-        setError(verifyData.error || "Koodhka OTP-gu waa khalad / Invalid OTP code.");
+        setError(verifyData.error || "Invalid OTP code.");
         setIsLoading(false);
         return;
       }
 
-      // 2. Sign in with NextAuth Credentials
       const signInRes = await signIn("email-otp", {
-        email,
-        otp: otpCode,
+        email: usernameOrEmail,
+        otp: code,
         redirect: false,
       });
 
@@ -142,223 +123,223 @@ export default function LoginPage() {
         return;
       }
 
-      // 3. Route to role destination
       const targetDestination = callbackUrl !== "/" ? callbackUrl : verifyData.redirectUrl;
       router.push(targetDestination);
       router.refresh();
     } catch {
-      setError("Cilad ayaa dhacday xilliga gelitaanka / Login error. Please try again.");
+      setError("Login error. Please try again.");
       setIsLoading(false);
     }
   };
 
+  // 6-digit OTP input handlers
+  const handleOtpChange = (index: number, value: string) => {
+    if (!/^\d*$/.test(value)) return;
+
+    const newOtp = [...otp];
+    newOtp[index] = value.slice(-1);
+    setOtp(newOtp);
+
+    if (value && index < 5) {
+      const nextInput = document.getElementById(`otp-${index + 1}`);
+      nextInput?.focus();
+    }
+  };
+
+  const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Backspace" && !otp[index] && index > 0) {
+      const prevInput = document.getElementById(`otp-${index - 1}`);
+      prevInput?.focus();
+    }
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
+    <div className="min-h-screen flex flex-col bg-white font-sans text-[#253D4E]">
       <AuthHeader />
 
-      <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-12 w-full flex items-center justify-center">
-        <div className="w-full bg-white rounded-3xl border border-[#E6E8EC] shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2">
+      {/* MAIN LOGIN BODY (Exact Replica of login.jpg) */}
+      <main className="flex-1 max-w-[1280px] mx-auto px-4 sm:px-8 py-12 md:py-16 w-full flex items-center justify-center">
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
           
-          {/* Left Column: Visual Brand Card */}
-          <div className="bg-gradient-to-br from-[#3B59E4] to-[#2036A1] p-10 flex flex-col justify-between text-white relative overflow-hidden hidden md:flex">
-            <div className="z-10">
-              <span className="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-semibold uppercase tracking-wider backdrop-blur-sm border border-white/20">
-                Somalia's Premier Marketplace
-              </span>
-              <h2 className="text-3xl font-black mt-6 leading-tight">
-                Duni aad wax walba ka heli karto, <span className="text-[#FE974A]">oo gacantaada ku jirta.</span>
-              </h2>
-              <p className="mt-4 text-white/80 text-sm leading-relaxed">
-                Log in securely using email OTP verification. Access your vendor store, courier dispatch routes, or customer orders seamlessly.
-              </p>
+          {/* Left Hero Image (Cropped 1:1 from login.jpg) */}
+          <div className="w-full flex justify-center md:justify-end">
+            <div className="relative w-full max-w-[480px] aspect-[470/556] rounded-[28px] overflow-hidden shadow-sm border border-[#ECECEC]">
+              <img
+                src="/login-hero.png"
+                alt="Person logging into Anzaloti store on laptop"
+                className="w-full h-full object-cover object-center"
+              />
             </div>
-
-            <div className="space-y-4 z-10 my-8">
-              <div className="flex items-center gap-3 bg-white/10 p-3.5 rounded-2xl backdrop-blur-sm border border-white/10">
-                <div className="p-2 bg-[#FE974A] rounded-xl text-white">
-                  <Shield className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold">Password-less Security</h4>
-                  <p className="text-xs text-white/70">Single-use encrypted OTP codes sent to your inbox</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 bg-white/10 p-3.5 rounded-2xl backdrop-blur-sm border border-white/10">
-                <div className="p-2 bg-[#34BF87] rounded-xl text-white">
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold">Automatic Surface Routing</h4>
-                  <p className="text-xs text-white/70">Instantly connects admins, vendors, couriers, and buyers</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="z-10 text-xs text-white/60 pt-4 border-t border-white/10">
-              Anzaloti &bull; E-Commerce & Logistic Network
-            </div>
-
-            {/* Decorative background circle */}
-            <div className="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-white/5 blur-2xl pointer-events-none" />
           </div>
 
-          {/* Right Column: Form Area */}
-          <div className="p-8 sm:p-12 flex flex-col justify-center">
-            {step === 1 ? (
-              <div>
-                <h1 className="text-3xl font-black text-[#02061D] tracking-tight">
-                  Gal Akoonkaaga / Login
-                </h1>
-                <p className="mt-2 text-sm text-[#6F767E]">
-                  Akoon ma lihid? / Don't have an account?{" "}
-                  <Link href="/register" className="font-semibold text-[#3B59E4] hover:underline">
-                    Isdiiwaangeli / Create here
-                  </Link>
-                </p>
+          {/* Right Form Container (login.jpg layout) */}
+          <div className="w-full max-w-[480px] mx-auto md:mx-0 flex flex-col justify-center">
+            <h1 className="text-4xl sm:text-[42px] font-black text-[#253D4E] tracking-tight leading-tight mb-2">
+              Login
+            </h1>
+            <p className="text-[14px] text-[#7E7E7E] mb-7 font-medium">
+              Don&apos;t have an account?{" "}
+              <Link href="/register" className="text-[#3BB77E] font-semibold hover:underline">
+                Create here
+              </Link>
+            </p>
 
-                {error && (
-                  <div className="mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-[#FF4747] text-sm flex items-start gap-3">
-                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-                    <span>{error}</span>
-                  </div>
-                )}
-
-                <form onSubmit={handleSendOtp} className="mt-8 space-y-5">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#02061D] mb-2">
-                      Email Address *
-                    </label>
-                    <div className="relative">
-                      <Mail className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-[#6F767E]" />
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="tusaale@email.com"
-                        className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#E6E8EC] bg-white text-[#02061D] placeholder-[#6F767E] focus:outline-none focus:ring-2 focus:ring-[#3B59E4] focus:border-transparent text-sm transition"
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="w-full py-4 px-6 rounded-xl bg-[#3B59E4] hover:bg-[#2F47B8] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 disabled:opacity-60"
-                  >
-                    {isLoading ? (
-                      <>
-                        <RefreshCw className="w-4 h-4 animate-spin" />
-                        <span>Dirayaa Koodhka... / Sending OTP...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Dir Koodhka Xaqiijinta / Send OTP Code</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
-                </form>
+            {/* Error & Dev Alerts */}
+            {error && (
+              <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-[#FF4747] text-sm flex items-start gap-3">
+                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                <span>{error}</span>
               </div>
-            ) : (
-              <div>
-                <h1 className="text-3xl font-black text-[#02061D] tracking-tight">
-                  Xaqiiji Koodhka / Enter OTP
-                </h1>
-                <p className="mt-2 text-sm text-[#6F767E]">
-                  Koodh 6-god ah ayaa loo diray / A 6-digit code was sent to:{" "}
-                  <strong className="text-[#02061D]">{email}</strong>
-                </p>
+            )}
 
-                {devOtp && (
-                  <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-[#3B59E4] font-mono">
-                    <strong>[Dev Local Mode OTP]:</strong> {devOtp}
-                  </div>
-                )}
+            {successMsg && (
+              <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-[#34BF87] text-sm flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+                <span>{successMsg}</span>
+              </div>
+            )}
 
-                {error && (
-                  <div className="mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-[#FF4747] text-sm flex items-start gap-3">
-                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-                    <span>{error}</span>
-                  </div>
-                )}
+            {devOtp && (
+              <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between">
+                <div>
+                  <span className="font-bold">Dev Mode Auto-OTP: </span>
+                  <span className="font-mono text-base font-black tracking-widest text-[#253D4E]">
+                    {devOtp}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const digits = devOtp.split("");
+                    setOtp(digits);
+                    verifyOtpCode(devOtp);
+                  }}
+                  className="px-3 py-1 bg-amber-200 hover:bg-amber-300 rounded font-semibold text-xs"
+                >
+                  Auto Fill & Sign In
+                </button>
+              </div>
+            )}
 
-                {successMsg && !error && (
-                  <div className="mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-[#34BF87] text-sm flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
-                    <span>{successMsg}</span>
-                  </div>
-                )}
+            {authMode === "standard" ? (
+              /* Standard login.jpg Form */
+              <form onSubmit={handleStandardSubmit} className="space-y-5">
+                <div>
+                  <input
+                    type="text"
+                    required
+                    value={usernameOrEmail}
+                    onChange={(e) => setUsernameOrEmail(e.target.value)}
+                    placeholder="Username or Email *"
+                    className="w-full h-[58px] border border-[#ECECEC] rounded-[10px] px-5 text-[15px] text-[#253D4E] placeholder-[#838383] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+                  />
+                </div>
 
-                <form onSubmit={handleVerifyOtp} className="mt-8 space-y-6">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#02061D] mb-3 text-center">
-                      6-Digit Verification Code
-                    </label>
-                    <div className="flex justify-center gap-2 sm:gap-3">
-                      {otp.map((digit, idx) => (
-                        <input
-                          key={idx}
-                          id={`otp-${idx}`}
-                          type="text"
-                          inputMode="numeric"
-                          maxLength={1}
-                          value={digit}
-                          onChange={(e) => handleOtpChange(idx, e.target.value)}
-                          onKeyDown={(e) => handleKeyDown(idx, e)}
-                          className="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold font-mono rounded-xl border-2 border-[#E6E8EC] focus:border-[#3B59E4] focus:ring-2 focus:ring-[#3B59E4]/20 outline-none transition bg-white"
-                        />
-                      ))}
-                    </div>
-                  </div>
+                <div>
+                  <input
+                    type="password"
+                    value={passwordOrOtp}
+                    onChange={(e) => setPasswordOrOtp(e.target.value)}
+                    placeholder="Your password *"
+                    className="w-full h-[58px] border border-[#ECECEC] rounded-[10px] px-5 text-[15px] text-[#253D4E] placeholder-[#838383] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+                  />
+                </div>
 
-                  <div className="flex items-center justify-between text-xs text-[#6F767E]">
-                    <span>
-                      Waqtiga haray / Expires in:{" "}
-                      <strong className="text-[#02061D] font-mono">{formatTimer(timer)}</strong>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleSendOtp}
-                      disabled={isLoading}
-                      className="text-[#3B59E4] font-semibold hover:underline"
-                    >
-                      Dib u dir / Resend Code
-                    </button>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isLoading || otp.join("").length !== 6}
-                    className="w-full py-4 px-6 rounded-xl bg-[#3B59E4] hover:bg-[#2F47B8] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 disabled:opacity-60"
-                  >
-                    {isLoading ? (
-                      <>
-                        <RefreshCw className="w-4 h-4 animate-spin" />
-                        <span>Hubinayaa... / Verifying...</span>
-                      </>
-                    ) : (
-                      <>
-                        <KeyRound className="w-4 h-4" />
-                        <span>Xaqiiji & Gal / Verify & Continue</span>
-                      </>
-                    )}
-                  </button>
-
+                <div className="flex items-center justify-between text-[13px] text-[#7E7E7E] pt-1 pb-2">
+                  <label className="flex items-center gap-2 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      defaultChecked
+                      className="w-4 h-4 rounded text-[#3BB77E] accent-[#3BB77E] border-gray-300"
+                    />
+                    <span>Remember me</span>
+                  </label>
                   <button
                     type="button"
                     onClick={() => {
-                      setStep(1);
-                      setOtp(["", "", "", "", "", ""]);
-                      setError(null);
+                      if (!usernameOrEmail) {
+                        setError("Enter your email first to receive a login OTP.");
+                        return;
+                      }
+                      handleStandardSubmit(new Event("submit") as unknown as React.FormEvent);
                     }}
-                    className="w-full text-center text-xs text-[#6F767E] hover:text-[#02061D] transition"
+                    className="hover:text-[#3BB77E] transition"
                   >
-                    &larr; Beddel email-ka / Change email address
+                    Forgot your password?
                   </button>
-                </form>
-              </div>
+                </div>
+
+                {/* Dark Navy Button matching login.jpg */}
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="bg-[#253D4E] hover:bg-[#1E2E3B] transition text-white px-10 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
+                >
+                  {isLoading ? (
+                    <RefreshCw className="w-5 h-5 animate-spin" />
+                  ) : (
+                    <span>Log in</span>
+                  )}
+                </button>
+              </form>
+            ) : (
+              /* OTP 6-Digit Code Entry Step */
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  verifyOtpCode(otp.join(""));
+                }}
+                className="space-y-6"
+              >
+                <div>
+                  <label className="block text-xs font-bold text-[#7E7E7E] uppercase tracking-wider mb-3">
+                    Enter 6-Digit Verification Code
+                  </label>
+                  <div className="grid grid-cols-6 gap-2 sm:gap-3">
+                    {otp.map((digit, idx) => (
+                      <input
+                        key={idx}
+                        id={`otp-${idx}`}
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={1}
+                        value={digit}
+                        onChange={(e) => handleOtpChange(idx, e.target.value)}
+                        onKeyDown={(e) => handleKeyDown(idx, e)}
+                        className="w-full h-14 text-center text-2xl font-black text-[#253D4E] bg-white border border-[#ECECEC] rounded-[10px] focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] outline-none shadow-sm transition"
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between text-xs text-[#7E7E7E]">
+                  <span>Expires in: <strong className="text-[#253D4E]">{formatTimer(timer)}</strong></span>
+                  <button
+                    type="button"
+                    onClick={() => handleStandardSubmit(new Event("submit") as unknown as React.FormEvent)}
+                    className="text-[#3BB77E] font-semibold hover:underline"
+                  >
+                    Resend Code
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <button
+                    type="submit"
+                    disabled={isLoading || otp.join("").length !== 6}
+                    className="bg-[#3BB77E] hover:bg-[#34a870] transition text-white px-8 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex-1 flex items-center justify-center gap-2 disabled:opacity-50"
+                  >
+                    {isLoading ? <RefreshCw className="w-5 h-5 animate-spin" /> : <span>Verify & Log In</span>}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAuthMode("standard")}
+                    className="px-4 py-3.5 border border-[#ECECEC] rounded-[10px] text-xs font-semibold text-[#7E7E7E] hover:text-[#253D4E]"
+                  >
+                    Back
+                  </button>
+                </div>
+              </form>
             )}
           </div>
         </div>
