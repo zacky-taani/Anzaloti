@@ -199,35 +199,35 @@ Apply brand design system (dark + light mode, Inter font, brand colors):
 
 ### 2.1 Prisma Schema — Seller & Shop Domain
 
-- [ ] `Shop` — id, ownerId, name, slug, state (enum), plan (Starter|Standard|Premium), createdAt
-- [ ] `ShopApplication` — id, shopId, submittedAt, status, rejectionReason?, attemptNumber (max 3), rejectedAt?
-- [ ] `ShopDocument` — applicationId, documentType, fileUrl, uploadedAt
-- [ ] `ExtraDocumentRequest` — shopId, requestedBy (adminId), reason, deadline, submittedAt?, status
+- [x] `Shop` — id, ownerId, name, slug, state (enum), plan (Starter|Standard|Premium), createdAt
+- [x] `ShopApplication` — id, shopId, submittedAt, status, rejectionReason?, attemptNumber (max 3), rejectedAt?
+- [x] `ShopDocument` — applicationId, documentType, fileUrl, uploadedAt
+- [x] `ExtraDocumentRequest` — shopId, requestedBy (adminId), reason, deadline, submittedAt?, status
 
 ### 2.2 Vendor Registration Flow
 
-- [ ] `/register/vendor` — Multi-step form: personal details → shop details → document upload
-- [ ] Document upload handler: save files to Hostinger VPS `/uploads/kyc/`
-- [ ] On submit: create `Shop` (state: `Pending`) + `ShopApplication` (attempt #1)
-- [ ] Send confirmation email to vendor; send notification email to admin
+- [x] `/register/vendor` — Multi-step form: personal details → shop details → document upload
+- [x] Document upload handler: save files to `/uploads/kyc/` (`/api/uploads/kyc`)
+- [x] On submit: create `Shop` (state: `Pending`) + `ShopApplication` (attempt #1)
+- [x] Send confirmation email to vendor; send notification email to admin
 
 ### 2.3 Admin Shop Approval Workflow
 
 Following `Analysis.md §4.1 & §4.4`:
 
-- [ ] Admin dashboard: list all pending applications with document viewer
-- [ ] `/api/admin/shops/[id]/approve` — Set shop state to `Approved`; email vendor
-- [ ] `/api/admin/shops/[id]/reject` — Set state to `Rejected`; log exact `rejectedAt` timestamp; enforce 7-day wait; email vendor with reason
-- [ ] Reapplication gate: block 4th submission; enforce 7-day cooldown
-- [ ] `/api/admin/shops/[id]/suspend` — Set to `Suspended`; restrict selling; keep dashboard accessible
-- [ ] `/api/admin/shops/[id]/close` — Mandatory reason required; immediate unpublish; 14–30 day payout hold; requires Super-Admin for reopening
+- [x] Admin dashboard: list all pending applications with document viewer (`/admin/shops`)
+- [x] `/api/admin/shops/[id]/approve` — Set shop state to `Approved`; email vendor
+- [x] `/api/admin/shops/[id]/reject` — Set state to `Rejected`; log exact `rejectedAt` timestamp; enforce 7-day wait; email vendor with reason
+- [x] Reapplication gate: block 4th submission; enforce 7-day cooldown
+- [x] `/api/admin/shops/[id]/suspend` — Set to `Suspended`; restrict selling; keep dashboard accessible
+- [x] `/api/admin/shops/[id]/close` — Mandatory reason required; immediate unpublish; 14–30 day payout hold; requires Super-Admin for reopening
 
 ### 2.4 Extra Document Request Flow
 
 Following `Analysis.md §4.4 item 1`:
 
-- [ ] Admin sends document request with reason + deadline (`ExtraDocumentRequest`)
-- [ ] Vendor sees request on dashboard with deadline countdown
+- [x] Admin sends document request with reason + deadline (`ExtraDocumentRequest` & `/api/admin/shops/[id]/request-docs`)
+- [x] Vendor sees request on dashboard with deadline countdown
 - [ ] If deadline missed: auto-suspend shop via cron job
 - [ ] If documents submitted in time: request marked fulfilled, review continues
 
