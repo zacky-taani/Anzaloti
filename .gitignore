@@ -33,3 +33,6 @@ next-env.d.ts
 # temp assets
 temp-img/
 /temp-img
+# public assets
+/public-assets/
+category-assets/
