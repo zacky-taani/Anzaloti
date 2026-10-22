@@ -7,61 +7,61 @@ generator client {
   provider = "prisma-client-js"
 }
 
-enum Role {
-  SystemAdmin
-  SystemStaff
-  ShopOwner
-  ShopStaff
-  Courier
-  Customer
-}
+// enum Role {
+//   SystemAdmin
+//   SystemStaff
+//   ShopOwner
+//   ShopStaff
+//   Courier
+//   Customer
+// }
 
-enum ShopStatus {
-  Pending
-  Approved
-  Rejected
-  Suspended
-  Closed
-}
+// enum ShopStatus {
+//   Pending
+//   Approved
+//   Rejected
+//   Suspended
+//   Closed
+// }
 
-enum OrderStatus {
-  PendingPayment
-  Paid
-  Processing
-  ReadyForPickup
-  Delivered
-  Completed
-  Cancelled
-  Expired
-}
+// enum OrderStatus {
+//   PendingPayment
+//   Paid
+//   Processing
+//   ReadyForPickup
+//   Delivered
+//   Completed
+//   Cancelled
+//   Expired
+// }
 
-enum PaymentStatus {
-  Pending
-  PendingVerification
-  Confirmed
-  Failed
-  Refunded
-}
+// enum PaymentStatus {
+//   Pending
+//   PendingVerification
+//   Confirmed
+//   Failed
+//   Refunded
+// }
 
-enum StockMovementType {
-  Sale
-  Restock
-  TransferOut
-  TransferIn
-  Adjustment
-  WriteOff
-}
+// enum StockMovementType {
+//   Sale
+//   Restock
+//   TransferOut
+//   TransferIn
+//   Adjustment
+//   WriteOff
+// }
 
 model User {
   id           String         @id @default(auto()) @map("_id") @db.ObjectId
   email        String         @unique
   name         String?
   phone        String?        @unique
-  role         Role           @default(Customer)
+  role         String         @default("Customer")
   isActive     Boolean        @default(true)
-  shopId       String?        @db.ObjectId
-  courierId    String?        @db.ObjectId
-  customRoles  UserCustomRole[]
+  shopId       String?
+  courierId    String?
+  // customRoles  UserCustomRole[] // removed for SQLite simplification
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
 
@@ -72,14 +72,14 @@ model User {
 model Session {
   id           String   @id @default(auto()) @map("_id") @db.ObjectId
   sessionToken String   @unique
-  userId       String   @db.ObjectId
+  userId       String
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   expires      DateTime
 }
 
 model OtpToken {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  userId    String   @db.ObjectId
+  userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   tokenHash String
   expiresAt DateTime
@@ -87,63 +87,114 @@ model OtpToken {
   createdAt DateTime @default(now())
 }
 
-model CustomRole {
-  id          String           @id @default(auto()) @map("_id") @db.ObjectId
-  name        String
-  tier        String           // "Platform" | "Shop"
-  shopId      String?          @db.ObjectId
-  permissions String[]
-  userRoles   UserCustomRole[]
-  createdAt   DateTime         @default(now())
-  updatedAt   DateTime         @updatedAt
-}
+// model CustomRole { (commented out for SQLite compatibility)
+//   ... (model omitted)
+// }
+// model UserCustomRole { ... } // omitted
+// model Shop { ... } // omitted
+// model Branch { ... } // omitted
+// model EmailLog { ... } // omitted
+// model CustomRole {
+//   id          String @id @default(uuid())
+//   name        String
+//   tier        String // "Platform" | "Shop"
+//   shopId      String? // optional reference to Shop
+//   permissions String[]
+//   userRoles   UserCustomRole[]
+//   createdAt   DateTime @default(now())
+//   updatedAt   DateTime @updatedAt
+// }
 
-model UserCustomRole {
-  id           String     @id @default(auto()) @map("_id") @db.ObjectId
-  userId       String     @db.ObjectId
-  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  customRoleId String     @db.ObjectId
-  customRole   CustomRole @relation(fields: [customRoleId], references: [id], onDelete: Cascade)
-  branchIds    String[]   @db.ObjectId
-}
+// model UserCustomRole {
+//   id           String @id @default(uuid())
+//   userId       String // reference to User
+//   user         User @relation(fields: [userId], references: [id], onDelete: Cascade)
+//   customRoleId String // reference to CustomRole
+//   customRole   CustomRole @relation(fields: [customRoleId], references: [id], onDelete: Cascade)
+//   branchIds    String[] // optional references to Branches
+// }
 
 model Shop {
-  id           String     @id @default(auto()) @map("_id") @db.ObjectId
-  name         String
-  slug         String     @unique
-  description  String?
-  logoUrl      String?
-  status       ShopStatus @default(Pending)
-  ownerId      String     @db.ObjectId
-  phone        String
-  email        String
-  tradeLicense String?
-  branches     Branch[]
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  name            String
+  slug            String   @unique
+  description     String?
+  logoUrl         String?
+  status          String   @default("Pending") // "Pending", "Approved", "Rejected", "Suspended", "Closed"
+  plan            String   @default("Starter") // "Starter", "Standard", "Premium"
+  ownerId         String   // reference to User
+  phone           String
+  email           String
+  tradeLicense    String?
+  rejectionReason String?
+  rejectedAt      DateTime?
+  attemptCount    Int      @default(1)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  applications    ShopApplication[]
+  extraDocRequests ExtraDocumentRequest[]
 }
 
-model Branch {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  shopId    String   @db.ObjectId
-  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  name      String
-  city      String
-  district  String?
-  address   String
-  latitude  Float?
-  longitude Float?
-  isMain    Boolean  @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model ShopApplication {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  shopId          String   @db.ObjectId
+  shop            Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  attemptNumber   Int      @default(1)
+  status          String   @default("Pending") // "Pending", "Approved", "Rejected"
+  rejectionReason String?
+  rejectedAt      DateTime?
+  submittedAt     DateTime @default(now())
+
+  documents       ShopDocument[]
 }
+
+model ShopDocument {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  applicationId String   @db.ObjectId
+  application   ShopApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  documentType  String   // "TradeLicense", "NationalId", "Passport", "ProofOfAddress", "Other"
+  fileUrl       String
+  fileName      String
+  fileSize      Int
+  mimeType      String
+  uploadedAt    DateTime @default(now())
+}
+
+model ExtraDocumentRequest {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  shopId      String   @db.ObjectId
+  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  requestedBy String   // Admin User ID
+  reason      String
+  deadline    DateTime
+  submittedAt DateTime?
+  status      String   @default("Pending") // "Pending", "Fulfilled", "Overdue"
+  createdAt   DateTime @default(now())
+}
+
+// model Branch {
+//   id        String @id @default(uuid())
+//   shopId    String // reference to Shop
+//   shop      Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+//   name      String
+//   city      String
+//   district  String?
+//   address   String
+//   latitude  Float?
+//   longitude Float?
+//   isMain    Boolean @default(false)
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+// }
 
 model EmailLog {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   to        String
   subject   String
   template  String
-  status    String   // "Sent" | "Failed"
+  status    String // "Sent" | "Failed"
   error     String?
   createdAt DateTime @default(now())
 }
+
