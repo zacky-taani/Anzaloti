@@ -4,7 +4,7 @@ import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { getRoleRedirectUrl } from "@/lib/rbac";
 import { UserRole } from "@/types";
-import { devOtpStore } from "@/app/api/auth/send-otp/route";
+import { devOtpStore } from "@/lib/dev-store";
 
 const VerifyOtpSchema = z.object({
   email: z.string().email(),
@@ -40,6 +40,11 @@ export async function POST(request: Request) {
           },
           orderBy: { createdAt: "desc" },
         });
+        if (otpRecord) {
+          console.info('[OTP] Found record', { id: otpRecord.id, expiresAt: otpRecord.expiresAt.toISOString() });
+        } else {
+          console.info('[OTP] No valid record found for user', { userId: user.id });
+        }
 
         if (otpRecord) {
           const isValid = await bcrypt.compare(otp.trim(), otpRecord.tokenHash);
