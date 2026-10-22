@@ -1,34 +1,56 @@
+import AdminSidebar from "@/components/admin/AdminSidebar";
+import { Bell, Calendar, Search } from "lucide-react";
+
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="dark min-h-screen bg-[#111315] text-[#FFFFFF]">
-      <div className="flex">
-        {/* Placeholder Admin Sidebar */}
-        <aside className="w-64 border-r border-[#272B30] bg-[#16181A] min-h-screen p-5 hidden md:block">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="h-9 w-9 rounded-xl bg-[#3B59E4] flex items-center justify-center font-bold text-white text-lg">
-              A
-            </div>
-            <span className="font-extrabold text-lg text-white">Anzaloti Admin</span>
+    <div className="min-h-screen bg-[#F4F5F7] text-[#02061D] flex font-sans">
+      {/* Sidebar */}
+      <AdminSidebar />
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Top Header matching anzaloti-light-full-sidebar.jpg */}
+        <header className="h-16 border-b border-[#E6E8EC] bg-white px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30">
+          <div className="flex items-center gap-3">
+            <h2 className="text-sm font-bold text-[#6F767E]">
+              Platform Operations & Admin
+            </h2>
           </div>
-          <nav className="space-y-1 text-sm font-medium">
-            <div className="px-3 py-2 rounded-xl bg-[#272B30] text-white">
-              Platform Overview
+
+          <div className="flex items-center gap-4">
+            <button
+              aria-label="Calendar"
+              className="p-2 rounded-xl text-[#6F767E] hover:bg-[#F4F5F7] transition"
+            >
+              <Calendar className="w-5 h-5" />
+            </button>
+            <div className="relative">
+              <button
+                aria-label="Notifications"
+                className="p-2 rounded-xl text-[#6F767E] hover:bg-[#F4F5F7] transition relative"
+              >
+                <Bell className="w-5 h-5" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#FF4747]" />
+              </button>
             </div>
-          </nav>
-        </aside>
-        <div className="flex-1 flex flex-col">
-          <header className="h-16 border-b border-[#272B30] bg-[#16181A] px-6 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#9A9FA5]">System Administration</h2>
-            <div className="flex items-center gap-3">
-              <span className="badge-status badge-success">Live System</span>
+            <div className="flex items-center gap-3 pl-2 border-l border-[#E6E8EC]">
+              <div className="w-9 h-9 rounded-full bg-[#3B59E4] text-white font-bold flex items-center justify-center text-sm shadow-sm">
+                SA
+              </div>
+              <div className="hidden sm:flex flex-col">
+                <span className="text-xs font-bold text-[#02061D]">System Admin</span>
+                <span className="text-[10px] text-[#6F767E]">admin@anzaloti.com</span>
+              </div>
             </div>
-          </header>
-          <main className="p-6 flex-1 bg-[#111315]">{children}</main>
-        </div>
+          </div>
+        </header>
+
+        {/* Page Content */}
+        <main className="p-6 sm:p-8 flex-1">{children}</main>
       </div>
     </div>
   );
