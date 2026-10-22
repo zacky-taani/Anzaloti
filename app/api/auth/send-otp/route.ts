@@ -6,9 +6,7 @@ import prisma from "@/lib/prisma";
 import { sendOtpEmail } from "@/lib/email";
 import { UserRole } from "@/types";
 
-// In-memory OTP store for local development fallback if MongoDB is not reachable
-const devOtpStore = new Map<string, { code: string; hash: string; expiresAt: Date }>();
-export { devOtpStore };
+import { devOtpStore } from "@/lib/dev-store";
 
 const SendOtpSchema = z.object({
   email: z.string().email("Fadlan geli email sax ah / Please provide a valid email address"),
