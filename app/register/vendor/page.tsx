@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { getSession } from "next-auth/react";
 import {
   Store,
   User,
@@ -50,6 +51,20 @@ export default function VendorRegisterPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [accountEmail, setAccountEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    getSession()
+      .then((session) => {
+        const signedInEmail = session?.user?.email?.trim().toLowerCase();
+        setAccountEmail(signedInEmail || null);
+        if (signedInEmail) setEmail(signedInEmail);
+        if (session?.user?.name) setName(session.user.name);
+      })
+      .catch((error) => {
+        console.error("[Vendor Application Session Error]", error);
+      });
+  }, []);
 
   // Document Upload Handler
   const handleFileUpload = async (
@@ -102,6 +117,18 @@ export default function VendorRegisterPage() {
     setSubmitError(null);
 
     try {
+      const session = await getSession();
+      if (!session?.user?.id || !session.user.email) {
+        setSubmitError("Please sign in or create a customer account before submitting a vendor application.");
+        setIsSubmitting(false);
+        return;
+      }
+      if (session.user.email.trim().toLowerCase() !== email.trim().toLowerCase()) {
+        setSubmitError("The application email must match the signed-in account.");
+        setIsSubmitting(false);
+        return;
+      }
+
       const res = await fetch("/api/vendor/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -136,6 +163,19 @@ export default function VendorRegisterPage() {
       <AuthHeader />
 
       <main className="flex-1 max-w-[960px] mx-auto px-4 sm:px-8 py-12 w-full">
+        {!accountEmail && (
+          <div className="mb-6 rounded-xl border border-[#CCCBD0] bg-[#EFF4FF] p-4 text-sm text-[#171717]">
+            <p className="font-bold">Sign-in required</p>
+            <p className="mt-1 text-[#6B7280]">
+              First create a customer account and verify your email, then return here to submit the shop application.
+            </p>
+            <div className="mt-3 flex gap-4 text-xs font-bold">
+              <Link href="/register" className="text-[#2F4EFF] hover:underline">Create account</Link>
+              <Link href="/login?callbackUrl=%2Fregister%2Fvendor" className="text-[#2F4EFF] hover:underline">Sign in</Link>
+            </div>
+          </div>
+        )}
+
         {/* Wizard Stepper Progress */}
         <div className="mb-10">
           <div className="text-center mb-6">
