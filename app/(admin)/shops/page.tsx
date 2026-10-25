@@ -60,6 +60,11 @@ export default function AdminShopsPage() {
   const [selectedShop, setSelectedShop] = useState<ShopItem | null>(null);
   const [actionType, setActionType] = useState<"approve" | "reject" | "suspend" | "request-docs" | "view-docs" | null>(null);
   const [actionReason, setActionReason] = useState("");
+  const [actionDeadline, setActionDeadline] = useState(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 7);
+    return d.toISOString().split("T")[0]; // YYYY-MM-DD default 7 days
+  });
   const [actionLoading, setActionLoading] = useState(false);
   const [actionMessage, setActionMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
@@ -110,7 +115,8 @@ export default function AdminShopsPage() {
       endpoint = `/api/admin/shops/${selectedShop.id}/suspend`;
     } else if (actionType === "request-docs") {
       endpoint = `/api/admin/shops/${selectedShop.id}/request-docs`;
-      bodyData = { reason: actionReason || "Updated trade license required", deadlineDays: 7 };
+      const deadlineIso = new Date(actionDeadline).toISOString();
+      bodyData = { reason: actionReason || "Updated trade license required", deadline: deadlineIso };
     }
 
     try {
@@ -132,6 +138,8 @@ export default function AdminShopsPage() {
         setActionType(null);
         setSelectedShop(null);
         setActionReason("");
+        const d = new Date(); d.setDate(d.getDate() + 7);
+        setActionDeadline(d.toISOString().split("T")[0]);
         fetchShops();
       }, 1200);
     } catch {
@@ -151,17 +159,17 @@ export default function AdminShopsPage() {
       {/* Title & Top Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#02061D] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
             Shop Lifecycle & KYC Applications
           </h1>
-          <p className="text-xs sm:text-sm text-[#6F767E] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
             Review merchant documents, grant selling privileges, and enforce compliance policies
           </p>
         </div>
 
         <button
           onClick={fetchShops}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E6E8EC] text-xs font-bold text-[#02061D] hover:bg-gray-50 transition shadow-sm self-start"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#CCCBD0] text-xs font-bold text-[#171717] hover:bg-gray-50 transition shadow-sm self-start"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
           <span>Refresh Queue</span>
@@ -170,33 +178,33 @@ export default function AdminShopsPage() {
 
       {/* Metric Cards (from anzaloti-light-full-sidebar.jpg design) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 bg-white border border-[#E6E8EC] rounded-[18px] shadow-sm">
+        <div className="p-5 bg-white border border-[#CCCBD0] rounded-[18px] shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#6F767E] uppercase">Total Shops</span>
-            <span className="px-2 py-0.5 rounded-full bg-blue-50 text-[#3B59E4] text-[10px] font-bold">All</span>
+            <span className="text-xs font-bold text-[#6B7280] uppercase">Total Shops</span>
+            <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] text-[#2F4EFF] text-[10px] font-bold">All</span>
           </div>
-          <div className="text-3xl font-black text-[#02061D] mt-3">{shops.length}</div>
+          <div className="text-3xl font-black text-[#171717] mt-3">{shops.length}</div>
         </div>
 
-        <div className="p-5 bg-white border border-[#E6E8EC] rounded-[18px] shadow-sm">
+        <div className="p-5 bg-white border border-[#CCCBD0] rounded-[18px] shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#6F767E] uppercase">Pending KYC</span>
+            <span className="text-xs font-bold text-[#6B7280] uppercase">Pending KYC</span>
             <span className="px-2 py-0.5 rounded-full bg-amber-50 text-[#FE974A] text-[10px] font-bold">Action Needed</span>
           </div>
           <div className="text-3xl font-black text-[#FE974A] mt-3">{pendingCount}</div>
         </div>
 
-        <div className="p-5 bg-white border border-[#E6E8EC] rounded-[18px] shadow-sm">
+        <div className="p-5 bg-white border border-[#CCCBD0] rounded-[18px] shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#6F767E] uppercase">Approved Active</span>
+            <span className="text-xs font-bold text-[#6B7280] uppercase">Approved Active</span>
             <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#34BF87] text-[10px] font-bold">Verified</span>
           </div>
           <div className="text-3xl font-black text-[#34BF87] mt-3">{approvedCount}</div>
         </div>
 
-        <div className="p-5 bg-white border border-[#E6E8EC] rounded-[18px] shadow-sm">
+        <div className="p-5 bg-white border border-[#CCCBD0] rounded-[18px] shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#6F767E] uppercase">Rejected / Cooldown</span>
+            <span className="text-xs font-bold text-[#6B7280] uppercase">Rejected / Cooldown</span>
             <span className="px-2 py-0.5 rounded-full bg-red-50 text-[#FF4747] text-[10px] font-bold">7-Day</span>
           </div>
           <div className="text-3xl font-black text-[#FF4747] mt-3">{rejectedCount}</div>
@@ -207,26 +215,26 @@ export default function AdminShopsPage() {
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-[#6F767E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by shop name, email, or phone..."
-            className="w-full h-11 pl-10 pr-4 text-xs bg-white border border-[#E6E8EC] rounded-xl outline-none focus:border-[#3B59E4]"
+            className="w-full h-11 pl-10 pr-4 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
           />
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-1.5 p-1 bg-white border border-[#E6E8EC] rounded-xl overflow-x-auto text-xs font-bold">
+        <div className="flex items-center gap-1.5 p-1 bg-white border border-[#CCCBD0] rounded-xl overflow-x-auto text-xs font-bold">
           {["ALL", "Pending", "Approved", "Rejected", "Suspended"].map((status) => (
             <button
               key={status}
               onClick={() => setStatusFilter(status)}
               className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
                 statusFilter === status
-                  ? "bg-[#3B59E4] text-white shadow-sm"
-                  : "text-[#6F767E] hover:text-[#02061D]"
+                  ? "bg-[#2F4EFF] text-white shadow-sm"
+                  : "text-[#6B7280] hover:text-[#171717]"
               }`}
             >
               {status}
@@ -236,10 +244,10 @@ export default function AdminShopsPage() {
       </div>
 
       {/* Main Shops Table */}
-      <div className="bg-white rounded-[18px] border border-[#E6E8EC] overflow-hidden shadow-sm">
+      <div className="bg-white rounded-[18px] border border-[#CCCBD0] overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#F4F5F7] text-[#6F767E] font-bold uppercase tracking-wider border-b border-[#E6E8EC]">
+            <thead className="bg-[#F4F5F7] text-[#6B7280] font-bold uppercase tracking-wider border-b border-[#CCCBD0]">
               <tr>
                 <th className="py-3.5 px-4">Shop & Slug</th>
                 <th className="py-3.5 px-4">Plan</th>
@@ -250,10 +258,10 @@ export default function AdminShopsPage() {
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E6E8EC]">
+            <tbody className="divide-y divide-[#CCCBD0]">
               {filteredShops.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-[#6F767E]">
+                  <td colSpan={7} className="py-12 text-center text-[#6B7280]">
                     No shops found in this category.
                   </td>
                 </tr>
@@ -266,21 +274,21 @@ export default function AdminShopsPage() {
                     <tr key={shop.id} className="hover:bg-[#F9FAFB] transition">
                       {/* Shop Name */}
                       <td className="py-4 px-4">
-                        <div className="font-bold text-sm text-[#02061D]">{shop.name}</div>
-                        <div className="text-[11px] text-[#6F767E] font-mono mt-0.5">/{shop.slug}</div>
+                        <div className="font-bold text-sm text-[#171717]">{shop.name}</div>
+                        <div className="text-[11px] text-[#6B7280] font-mono mt-0.5">/{shop.slug}</div>
                       </td>
 
                       {/* Plan */}
                       <td className="py-4 px-4">
-                        <span className="px-2.5 py-1 rounded-md bg-[#F4F6FA] text-[#02061D] font-bold border border-[#ECECEC]">
+                        <span className="px-2.5 py-1 rounded-md bg-[#EFF4FF] text-[#171717] font-bold border border-[#CCCBD0]">
                           {shop.plan}
                         </span>
                       </td>
 
                       {/* Contact */}
                       <td className="py-4 px-4">
-                        <div className="text-[#02061D] font-medium">{shop.email}</div>
-                        <div className="text-[#6F767E]">{shop.phone}</div>
+                        <div className="text-[#171717] font-medium">{shop.email}</div>
+                        <div className="text-[#6B7280]">{shop.phone}</div>
                       </td>
 
                       {/* Status Pill */}
@@ -306,7 +314,7 @@ export default function AdminShopsPage() {
                       </td>
 
                       {/* Attempt */}
-                      <td className="py-4 px-4 font-bold text-[#02061D]">
+                      <td className="py-4 px-4 font-bold text-[#171717]">
                         #{shop.attemptCount} / 3
                       </td>
 
@@ -318,13 +326,13 @@ export default function AdminShopsPage() {
                               setSelectedShop(shop);
                               setActionType("view-docs");
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-50 text-[#3B59E4] font-bold hover:bg-blue-100 transition"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#EFF4FF] text-[#2F4EFF] font-bold hover:bg-blue-100 transition"
                           >
                             <FileText className="w-3.5 h-3.5" />
                             <span>{docsCount} Files</span>
                           </button>
                         ) : (
-                          <span className="text-[#6F767E]">No files</span>
+                          <span className="text-[#6B7280]">No files</span>
                         )}
                       </td>
 
@@ -360,7 +368,7 @@ export default function AdminShopsPage() {
                                 setSelectedShop(shop);
                                 setActionType("suspend");
                               }}
-                              className="px-3 py-1.5 rounded-lg bg-gray-100 text-[#02061D] font-bold hover:bg-gray-200 transition"
+                              className="px-3 py-1.5 rounded-lg bg-gray-100 text-[#171717] font-bold hover:bg-gray-200 transition"
                             >
                               Suspend
                             </button>
@@ -371,7 +379,7 @@ export default function AdminShopsPage() {
                               setSelectedShop(shop);
                               setActionType("request-docs");
                             }}
-                            className="px-2.5 py-1.5 rounded-lg border border-[#E6E8EC] text-[#6F767E] font-bold hover:text-[#02061D] transition"
+                            className="px-2.5 py-1.5 rounded-lg border border-[#CCCBD0] text-[#6B7280] font-bold hover:text-[#171717] transition"
                             title="Request extra documents"
                           >
                             Doc Request
@@ -390,31 +398,31 @@ export default function AdminShopsPage() {
       {/* Confirmation & Action Modal */}
       {actionType && selectedShop && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#E6E8EC]">
+          <div className="bg-white rounded-[24px] max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0]">
             {/* View Docs Modal */}
             {actionType === "view-docs" ? (
               <div>
-                <h3 className="text-lg font-black text-[#02061D] mb-2">
+                <h3 className="text-lg font-black text-[#171717] mb-2">
                   KYC Documents: {selectedShop.name}
                 </h3>
                 <div className="space-y-3 my-4 max-h-[300px] overflow-y-auto">
                   {selectedShop.applications[0]?.documents?.map((doc) => (
                     <div
                       key={doc.id}
-                      className="p-3 rounded-xl border border-[#E6E8EC] flex items-center justify-between"
+                      className="p-3 rounded-xl border border-[#CCCBD0] flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
-                        <FileText className="w-5 h-5 text-[#3B59E4]" />
+                        <FileText className="w-5 h-5 text-[#2F4EFF]" />
                         <div>
-                          <strong className="text-xs text-[#02061D] block">{doc.documentType}</strong>
-                          <span className="text-[10px] text-[#6F767E]">{doc.fileName}</span>
+                          <strong className="text-xs text-[#171717] block">{doc.documentType}</strong>
+                          <span className="text-[10px] text-[#6B7280]">{doc.fileName}</span>
                         </div>
                       </div>
                       <a
                         href={doc.fileUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-xs font-bold text-[#3B59E4] hover:underline"
+                        className="text-xs font-bold text-[#2F4EFF] hover:underline"
                       >
                         Preview / Download
                       </a>
@@ -427,7 +435,7 @@ export default function AdminShopsPage() {
                       setActionType(null);
                       setSelectedShop(null);
                     }}
-                    className="px-5 py-2.5 rounded-xl border border-[#E6E8EC] text-xs font-bold text-[#02061D]"
+                    className="px-5 py-2.5 rounded-xl border border-[#CCCBD0] text-xs font-bold text-[#171717]"
                   >
                     Close
                   </button>
@@ -436,7 +444,7 @@ export default function AdminShopsPage() {
             ) : (
               /* Action Execution Prompt (Approve / Reject / Suspend / Request Docs) */
               <div>
-                <h3 className="text-lg font-black text-[#02061D]">
+                <h3 className="text-lg font-black text-[#171717]">
                   {actionType === "approve"
                     ? `Approve Shop: ${selectedShop.name}`
                     : actionType === "reject"
@@ -446,7 +454,7 @@ export default function AdminShopsPage() {
                     : `Request Extra Documents from: ${selectedShop.name}`}
                 </h3>
 
-                <p className="text-xs text-[#6F767E] mt-1 leading-relaxed">
+                <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">
                   {actionType === "approve"
                     ? "This will activate the shop immediately, notify the merchant, and unlock product creation."
                     : actionType === "reject"
@@ -457,17 +465,33 @@ export default function AdminShopsPage() {
                 </p>
 
                 {(actionType === "reject" || actionType === "request-docs") && (
-                  <div className="my-4">
-                    <label className="block text-xs font-bold text-[#02061D] uppercase mb-1">
-                      Reason / Instructions *
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={actionReason}
-                      onChange={(e) => setActionReason(e.target.value)}
-                      placeholder="Specify the reason or missing documents..."
-                      className="w-full p-3 text-xs border border-[#E6E8EC] rounded-xl outline-none focus:border-[#3B59E4]"
-                    />
+                  <div className="my-4 space-y-3">
+                    <div>
+                      <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                        Reason / Instructions *
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={actionReason}
+                        onChange={(e) => setActionReason(e.target.value)}
+                        placeholder="Specify the reason or missing documents..."
+                        className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                      />
+                    </div>
+                    {actionType === "request-docs" && (
+                      <div>
+                        <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                          Deadline Date *
+                        </label>
+                        <input
+                          type="date"
+                          value={actionDeadline}
+                          onChange={(e) => setActionDeadline(e.target.value)}
+                          min={new Date().toISOString().split("T")[0]}
+                          className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                        />
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -489,8 +513,10 @@ export default function AdminShopsPage() {
                       setActionType(null);
                       setSelectedShop(null);
                       setActionReason("");
+                      const d = new Date(); d.setDate(d.getDate() + 7);
+                      setActionDeadline(d.toISOString().split("T")[0]);
                     }}
-                    className="px-5 py-2.5 rounded-xl border border-[#E6E8EC] text-xs font-bold text-[#6F767E] hover:text-[#02061D]"
+                    className="px-5 py-2.5 rounded-xl border border-[#CCCBD0] text-xs font-bold text-[#6B7280] hover:text-[#171717]"
                   >
                     Cancel
                   </button>
@@ -502,7 +528,7 @@ export default function AdminShopsPage() {
                         ? "bg-[#34BF87] hover:bg-[#2CA874]"
                         : actionType === "reject"
                         ? "bg-[#FF4747] hover:bg-[#E03E3E]"
-                        : "bg-[#3B59E4] hover:bg-[#2F47B8]"
+                        : "bg-[#2F4EFF] hover:bg-[#263FD4]"
                     }`}
                   >
                     {actionLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>Confirm</span>}
