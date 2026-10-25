@@ -1,9 +1,15 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { devShopsStore } from "@/lib/dev-store";
+import { getPlatformStaffSession } from "@/lib/platform-rbac";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   try {
+    const auth = await getPlatformStaffSession("shops:view");
+    if ("response" in auth) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");
 
