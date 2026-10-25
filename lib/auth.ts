@@ -4,6 +4,10 @@ import bcrypt from "bcryptjs";
 import prisma from "./prisma";
 import { UserRole } from "../types";
 
+if (process.env.NODE_ENV === "production" && !process.env.NEXTAUTH_SECRET) {
+  throw new Error("NEXTAUTH_SECRET must be configured in production.");
+}
+
 export const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt",
@@ -29,94 +33,63 @@ export const authOptions: NextAuthOptions = {
         const email = credentials.email.toLowerCase().trim();
         const inputOtp = credentials.otp.trim();
 
-        try {
-          // Find user by email
-          const user = await prisma.user.findUnique({
-            where: { email },
-          });
+        const user = await prisma.user.findUnique({
+          where: { email },
+        });
 
-          if (!user) {
-            if (email === "admin@anzaloti.com") {
-              return {
-                id: "admin_super",
-                email: "admin@anzaloti.com",
-                name: "System Admin",
-                role: UserRole.SystemAdmin,
-                branchIds: [],
-              } as any;
-            }
-            throw new Error("Akoon laguma helin email-kan / No account found with this email. Please register.");
-          }
-
-          if (!user.isActive) {
-            throw new Error("Akoonkaagu waa xiran yahay / Your account has been suspended.");
-          }
-
-          // Find latest valid, unused OTP token for user
-          const otpRecord = await prisma.otpToken.findFirst({
-            where: {
-              userId: user.id,
-              used: false,
-              expiresAt: {
-                gt: new Date(),
-              },
-            },
-            orderBy: {
-              createdAt: "desc",
-            },
-          });
-
-          if (!otpRecord) {
-            throw new Error("Koodhka OTP-gu wuu dhacay ama lama helin / OTP code has expired or is invalid. Please request a new one.");
-          }
-
-          // Verify OTP hash
-          const isValid = await bcrypt.compare(inputOtp, otpRecord.tokenHash);
-          if (!isValid) {
-            throw new Error("Koodhka OTP-gu waa khalad / Invalid OTP code.");
-          }
-
-          // Mark OTP token as used
-          await prisma.otpToken.update({
-            where: { id: otpRecord.id },
-            data: { used: true },
-          });
-        } catch (dbErr: unknown) {
-          if (email === "admin@anzaloti.com") {
-            return {
-              id: "admin_super",
-              email: "admin@anzaloti.com",
-              name: "System Admin",
-              role: UserRole.SystemAdmin,
-              branchIds: [],
-            } as any;
-          }
-          const devToken = devOtpStore.get(email);
-          if (devToken && devToken.code === inputOtp) {
-            return {
-              id: `user_dev_${Date.now()}`,
-              email,
-              name: "Dev User",
-              role: email.includes("admin") ? UserRole.SystemAdmin : UserRole.Customer,
-              branchIds: [],
-            } as any;
-          }
-          throw dbErr;
+        if (!user) {
+          throw new Error("Akoon laguma helin email-kan / No account found with this email. Please register.");
         }
 
-        // Extract branchIds from custom roles if ShopStaff
-        const customRoles = (user as unknown as { customRoles?: { branchIds: string[] }[] }).customRoles || [];
-        const branchIds = customRoles.flatMap((cr) => cr.branchIds);
+        if (!user.isActive) {
+          throw new Error("Akoonkaagu waa xiran yahay / Your account has been suspended.");
+        }
+
+        const role = Object.values(UserRole).find((candidate) => candidate === user.role);
+        if (!role) {
+          throw new Error("Account role is invalid. Please contact support.");
+        }
+
+        const now = new Date();
+        const otpRecord = await prisma.otpToken.findFirst({
+          where: {
+            userId: user.id,
+            used: false,
+            expiresAt: { gt: now },
+          },
+          orderBy: { createdAt: "desc" },
+        });
+
+        if (!otpRecord || !(await bcrypt.compare(inputOtp, otpRecord.tokenHash))) {
+          throw new Error("Koodhka OTP-gu waa khalad ama wuu dhacay / Invalid or expired OTP code.");
+        }
+
+        const consumed = await prisma.otpToken.updateMany({
+          where: { id: otpRecord.id, used: false, expiresAt: { gt: now } },
+          data: { used: true },
+        });
+
+        if (consumed.count !== 1) {
+          throw new Error("Koodhka OTP-ga mar hore ayaa la isticmaalay / OTP code has already been used.");
+        }
+
+        const staffProfile = user.role === UserRole.ShopStaff
+          ? await prisma.shopStaff.findFirst({
+              where: { userId: user.id, isActive: true },
+              select: { branchIds: true, customRoleId: true },
+            })
+          : null;
 
         return {
           id: user.id,
           email: user.email,
           name: user.name,
-          role: user.role,
+          role,
           shopId: user.shopId || undefined,
           courierId: user.courierId || undefined,
-          branchIds,
-        } as any;
+          branchIds: staffProfile?.branchIds || [],
+          customRoleId: staffProfile?.customRoleId || undefined,
+        };
       },
     }),
   ],
@@ -128,7 +101,45 @@ export const authOptions: NextAuthOptions = {
         token.shopId = (user as unknown as { shopId?: string }).shopId;
         token.courierId = (user as unknown as { courierId?: string }).courierId;
         token.branchIds = (user as unknown as { branchIds?: string[] }).branchIds;
+        token.customRoleId = (user as unknown as { customRoleId?: string }).customRoleId;
       }
+
+      if (typeof token.id === "string") {
+        const currentUser = await prisma.user.findUnique({
+          where: { id: token.id },
+          select: {
+            isActive: true,
+            role: true,
+            shopId: true,
+            courierId: true,
+            platformStaffRoleId: true,
+            staffProfiles: {
+              where: { isActive: true },
+              select: { branchIds: true, customRoleId: true },
+              take: 1,
+            },
+          },
+        });
+
+        if (!currentUser?.isActive) {
+          token.id = "";
+          token.role = UserRole.Customer;
+          token.shopId = undefined;
+          token.courierId = undefined;
+          token.branchIds = [];
+          token.customRoleId = undefined;
+          return token;
+        }
+
+        const staffProfile = currentUser.staffProfiles[0];
+        token.role = currentUser.role as UserRole;
+        token.shopId = currentUser.shopId || undefined;
+        token.courierId = currentUser.courierId || undefined;
+        token.customRoleId = currentUser.platformStaffRoleId || staffProfile?.customRoleId || undefined;
+        token.branchIds = staffProfile?.branchIds || [];
+        token.customRoleId = staffProfile?.customRoleId || undefined;
+      }
+
       return token;
     },
     async session({ session, token }) {
@@ -138,11 +149,12 @@ export const authOptions: NextAuthOptions = {
         session.user.shopId = token.shopId as string | undefined;
         session.user.courierId = token.courierId as string | undefined;
         session.user.branchIds = token.branchIds as string[] | undefined;
+        session.user.customRoleId = token.customRoleId as string | undefined;
       }
       return session;
     },
   },
-  secret: process.env.NEXTAUTH_SECRET || "anzaloti_default_development_secret_key_32_chars",
+  secret: process.env.NEXTAUTH_SECRET,
 };
 
 export default authOptions;
