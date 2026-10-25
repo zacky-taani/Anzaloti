@@ -1,0 +1,244 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import AuthHeader from "@/components/auth/AuthHeader";
+import AuthFooter from "@/components/auth/AuthFooter";
+import {
+  Filter,
+  ArrowRight,
+  ShoppingBag,
+  SlidersHorizontal,
+  ChevronDown,
+  CheckCircle2,
+} from "lucide-react";
+
+export default function CategoryProductsPage() {
+  const params = useParams();
+  const slug = params?.slug as string;
+
+  const [lang, setLang] = useState<"en" | "so">("en");
+  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState<any[]>([]);
+  const [categoryName, setCategoryName] = useState({ en: "Category", so: "Qaybta" });
+  const [sort, setSort] = useState("latest");
+  const [maxPrice, setMaxPrice] = useState<number>(100);
+
+  useEffect(() => {
+    if (slug) {
+      fetchCategoryProducts();
+    }
+  }, [slug, sort]);
+
+  async function fetchCategoryProducts() {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/marketplace/products?category=${slug}&sort=${sort}`);
+      const data = await res.json();
+      if (data.success && data.products) {
+        setProducts(data.products);
+        if (data.products[0]?.category) {
+          setCategoryName({
+            en: data.products[0].category.nameEn,
+            so: data.products[0].category.nameSo,
+          });
+        } else {
+          formatSlugName();
+        }
+      } else {
+        setupDemoCategory();
+      }
+    } catch {
+      setupDemoCategory();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function formatSlugName() {
+    const title = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    setCategoryName({ en: title, so: title });
+  }
+
+  function setupDemoCategory() {
+    formatSlugName();
+    setProducts([
+      {
+        id: "prod_demo_1",
+        nameEn: "Fresh Somali Bananas (1kg)",
+        nameSo: "Muus Cusub Oo Soomaali Ah (1kg)",
+        minPrice: 2.5,
+        primaryImage: "/categories/cat-4.png",
+        slug: "fresh-somali-bananas",
+        shop: { name: "Bakaara Fresh Supermarket" },
+      },
+      {
+        id: "prod_demo_2",
+        nameEn: "Somali Camel Milk (1L Pure)",
+        nameSo: "Caano Geel Oo Saafi Ah (1L)",
+        minPrice: 4.0,
+        primaryImage: "/categories/cat-1.png",
+        slug: "somali-camel-milk",
+        shop: { name: "Dalsan Organic Groceries" },
+      },
+      {
+        id: "prod_demo_3",
+        nameEn: "Organic Somali Papaya",
+        nameSo: "Babbaay Dabiici Ah",
+        minPrice: 3.2,
+        primaryImage: "/categories/cat-2.png",
+        slug: "organic-papaya",
+        shop: { name: "Bakaara Fresh Supermarket" },
+      },
+    ]);
+  }
+
+  const filteredProducts = products.filter((p) => (p.minPrice || 0) <= maxPrice);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#171717] font-sans">
+      <AuthHeader />
+
+      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
+        {/* Breadcrumb & Language Switch */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#CCCBD0]/60 gap-4">
+          <div>
+            <div className="flex items-center gap-2 text-xs text-[#6B7280] mb-1">
+              <Link href="/" className="hover:text-[#2F4EFF] transition">
+                {lang === "en" ? "Marketplace" : "Suuqa"}
+              </Link>
+              <span>/</span>
+              <span className="text-[#171717] font-bold">
+                {lang === "en" ? categoryName.en : categoryName.so}
+              </span>
+            </div>
+            <h1 className="text-3xl font-black text-[#171717] tracking-tight">
+              {lang === "en" ? categoryName.en : categoryName.so}
+            </h1>
+          </div>
+
+          <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-[#CCCBD0] self-start sm:self-auto text-xs font-semibold shadow-xs">
+            <span className="text-[#6B7280]">Language:</span>
+            <button
+              onClick={() => setLang("en")}
+              className={`px-2.5 py-1 rounded-full transition ${
+                lang === "en" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+              }`}
+            >
+              EN
+            </button>
+            <button
+              onClick={() => setLang("so")}
+              className={`px-2.5 py-1 rounded-full transition ${
+                lang === "so" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+              }`}
+            >
+              SO
+            </button>
+          </div>
+        </div>
+
+        {/* Filter and Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left Sidebar Filters */}
+          <div className="lg:col-span-3 space-y-6">
+            <div className="bg-white rounded-3xl border border-[#CCCBD0]/70 p-6 shadow-sm space-y-6">
+              <h3 className="font-black text-base text-[#171717] flex items-center gap-2 pb-3 border-b border-[#CCCBD0]/40">
+                <SlidersHorizontal className="w-4 h-4 text-[#2F4EFF]" />
+                {lang === "en" ? "Filters" : "Kala Shaandhee"}
+              </h3>
+
+              {/* Price Filter */}
+              <div>
+                <div className="flex justify-between items-center text-xs font-bold text-[#171717] mb-2">
+                  <span>{lang === "en" ? "Max Price:" : "Kharashka Ugu Sareeya:"}</span>
+                  <span className="text-[#2F4EFF] font-black">${maxPrice}</span>
+                </div>
+                <input
+                  type="range"
+                  min="1"
+                  max="200"
+                  value={maxPrice}
+                  onChange={(e) => setMaxPrice(Number(e.target.value))}
+                  className="w-full accent-[#2F4EFF] cursor-pointer"
+                />
+              </div>
+
+              {/* Sort Order */}
+              <div>
+                <label className="block text-xs font-bold text-[#171717] mb-2">
+                  {lang === "en" ? "Sort By" : "Isku Dubarid"}
+                </label>
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#CCCBD0] text-xs font-medium outline-none focus:border-[#2F4EFF] bg-white"
+                >
+                  <option value="latest">Latest Arrivals (Ugu Cusub)</option>
+                  <option value="oldest">Featured First (Kala Horreysii)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Product Grid */}
+          <div className="lg:col-span-9 space-y-6">
+            {loading ? (
+              <div className="p-16 text-center">
+                <div className="w-10 h-10 border-4 border-[#2F4EFF] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+                <span className="text-xs text-[#6B7280]">Loading products...</span>
+              </div>
+            ) : filteredProducts.length === 0 ? (
+              <div className="bg-white rounded-3xl p-12 text-center border border-[#CCCBD0]/60">
+                <ShoppingBag className="w-12 h-12 text-[#6B7280] mx-auto mb-3 opacity-40" />
+                <h3 className="font-bold text-base text-[#171717] mb-1">
+                  {lang === "en" ? "No products found" : "Badeecooyin lama helin"}
+                </h3>
+                <p className="text-xs text-[#6B7280]">
+                  {lang === "en"
+                    ? "Try adjusting your price filter or check back later."
+                    : "Isku day inaad beddesho shaandhada ama dib u soo noqo mar dambe."}
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {filteredProducts.map((p) => (
+                  <Link
+                    key={p.id}
+                    href={`/product/${p.slug || p.id}`}
+                    className="group bg-white rounded-2xl border border-[#CCCBD0]/70 p-4 hover:shadow-lg hover:border-[#2F4EFF]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
+                  >
+                    <div className="w-full aspect-square bg-[#EFF4FF] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
+                      <img
+                        src={p.primaryImage || "/placeholder-product.png"}
+                        alt={p.nameEn}
+                        className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                      />
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6B7280] block truncate">
+                        {p.shop?.name}
+                      </span>
+                      <h3 className="font-bold text-xs sm:text-sm text-[#171717] group-hover:text-[#2F4EFF] transition line-clamp-2 leading-snug mt-0.5">
+                        {lang === "en" ? p.nameEn : p.nameSo || p.nameEn}
+                      </h3>
+                      <div className="mt-3 flex items-baseline justify-between">
+                        <span className="text-base font-black text-[#2F4EFF]">
+                          ${p.minPrice ? p.minPrice.toFixed(2) : "0.00"}
+                        </span>
+                        <span className="text-[11px] font-bold text-[#6B7280]">View</span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </main>
+
+      <AuthFooter />
+    </div>
+  );
+}
