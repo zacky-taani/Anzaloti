@@ -1,14 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { getSession, signIn } from "next-auth/react";
 import { RefreshCw, AlertCircle, CheckCircle2, ShieldCheck, Mail, ArrowRight } from "lucide-react";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
+import { getRoleRedirectUrl } from "@/lib/rbac";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/";
@@ -22,7 +23,6 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
-  const [devOtp, setDevOtp] = useState<string | null>(null);
   const [timer, setTimer] = useState(600); // 10 minutes countdown
 
   useEffect(() => {
@@ -80,9 +80,6 @@ export default function LoginPage() {
       }
 
       setSuccessMsg("Security OTP sent to your email. Enter code to continue.");
-      if (data.devOtp) {
-        setDevOtp(data.devOtp);
-      }
       setAuthMode("otp-verify");
       setTimer(600);
     } catch {
@@ -98,19 +95,6 @@ export default function LoginPage() {
     setError(null);
 
     try {
-      const verifyRes = await fetch("/api/auth/verify-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: usernameOrEmail, otp: code }),
-      });
-
-      const verifyData = await verifyRes.json();
-      if (!verifyRes.ok || !verifyData.success) {
-        setError(verifyData.error || "Invalid OTP code.");
-        setIsLoading(false);
-        return;
-      }
-
       const signInRes = await signIn("email-otp", {
         email: usernameOrEmail,
         otp: code,
@@ -123,7 +107,15 @@ export default function LoginPage() {
         return;
       }
 
-      const targetDestination = callbackUrl !== "/" ? callbackUrl : verifyData.redirectUrl;
+      const session = await getSession();
+      if (!session?.user?.role) {
+        setError("Login succeeded but your session could not be loaded. Please try again.");
+        setIsLoading(false);
+        return;
+      }
+
+      const targetDestination =
+        callbackUrl !== "/" ? callbackUrl : getRoleRedirectUrl(session.user.role);
       router.push(targetDestination);
       router.refresh();
     } catch {
@@ -196,28 +188,6 @@ export default function LoginPage() {
               <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-[#34BF87] text-sm flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
                 <span>{successMsg}</span>
-              </div>
-            )}
-
-            {devOtp && (
-              <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between">
-                <div>
-                  <span className="font-bold">Dev Mode Auto-OTP: </span>
-                  <span className="font-mono text-base font-black tracking-widest text-[#253D4E]">
-                    {devOtp}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const digits = devOtp.split("");
-                    setOtp(digits);
-                    verifyOtpCode(devOtp);
-                  }}
-                  className="px-3 py-1 bg-amber-200 hover:bg-amber-300 rounded font-semibold text-xs"
-                >
-                  Auto Fill & Sign In
-                </button>
               </div>
             )}
 
@@ -347,5 +317,19 @@ export default function LoginPage() {
 
       <AuthFooter />
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-white">
+          <RefreshCw className="w-6 h-6 animate-spin text-[#2F4EFF]" />
+        </div>
+      }
+    >
+      <LoginForm />
+    </Suspense>
   );
 }
