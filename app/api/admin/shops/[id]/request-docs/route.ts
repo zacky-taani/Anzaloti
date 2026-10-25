@@ -3,6 +3,7 @@ import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { ShopStatus } from "@/types";
 import { sendExtraDocumentRequestEmail } from "@/lib/email";
+import { getPlatformStaffSession } from "@/lib/platform-rbac";
 
 // Schema for extra document request payload
 const RequestDocsSchema = z.object({
@@ -12,6 +13,9 @@ const RequestDocsSchema = z.object({
 
 export async function POST(request: Request, { params }: { params: { id: string } }) {
   try {
+    const auth = await getPlatformStaffSession("shops:request_documents");
+    if ("response" in auth) return auth.response;
+
     const shopId = params.id;
     const body = await request.json();
     const validation = RequestDocsSchema.safeParse(body);
@@ -40,20 +44,21 @@ export async function POST(request: Request, { params }: { params: { id: string 
     const extraDoc = await prisma.extraDocumentRequest.create({
       data: {
         shopId,
-        requestedBy: "admin", // TODO: replace with authenticated admin ID
+        requestedBy: auth.session.user.id,
         reason,
         deadline: deadlineDate,
       },
     });
 
-    // Notify vendor via email (best‑effort, ignore failures)
-    await sendExtraDocumentRequestEmail(shop.email, reason, deadlineDate);
+    const emailSent = await sendExtraDocumentRequestEmail(shop.email, reason, deadlineDate);
 
     return NextResponse.json({
       success: true,
-      message: "Extra document request created and vendor notified",
+      message: emailSent
+        ? "Extra document request created and vendor notified"
+        : "Extra document request created, but the vendor notification email could not be sent",
       request: extraDoc,
-    });
+    }, { status: emailSent ? 201 : 202 });
   } catch (error: unknown) {
     const msg = error instanceof Error ? error.message : "Failed to create extra document request";
     console.error("[Request Docs Error]", error);
