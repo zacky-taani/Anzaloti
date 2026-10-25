@@ -53,20 +53,23 @@ generator client {
 // }
 
 model User {
-  id           String         @id @default(auto()) @map("_id") @db.ObjectId
-  email        String         @unique
-  name         String?
-  phone        String?        @unique
-  role         String         @default("Customer")
-  isActive     Boolean        @default(true)
-  shopId       String?
-  courierId    String?
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  email     String   @unique
+  name      String?
+  phone     String?  @unique
+  role      String   @default("Customer")
+  isActive  Boolean  @default(true)
+  shopId    String?
+  courierId String?
+  platformStaffRoleId String? @db.ObjectId
   // customRoles  UserCustomRole[] // removed for SQLite simplification
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  otps         OtpToken[]
-  sessions     Session[]
+  otps          OtpToken[]
+  sessions      Session[]
+  staffProfiles ShopStaff[]
+  platformStaffRole PlatformStaffRole? @relation(fields: [platformStaffRoleId], references: [id], onDelete: SetNull)
 }
 
 model Session {
@@ -115,78 +118,125 @@ model OtpToken {
 // }
 
 model Shop {
-  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
   name            String
-  slug            String   @unique
+  slug            String    @unique
   description     String?
   logoUrl         String?
-  status          String   @default("Pending") // "Pending", "Approved", "Rejected", "Suspended", "Closed"
-  plan            String   @default("Starter") // "Starter", "Standard", "Premium"
-  ownerId         String   // reference to User
+  status          String    @default("Pending") // "Pending", "Approved", "Rejected", "Suspended", "Closed"
+  plan            String    @default("Starter") // "Starter", "Standard", "Premium"
+  ownerId         String // reference to User
   phone           String
   email           String
   tradeLicense    String?
   rejectionReason String?
   rejectedAt      DateTime?
-  attemptCount    Int      @default(1)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  attemptCount    Int       @default(1)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
-  applications    ShopApplication[]
+  applications     ShopApplication[]
   extraDocRequests ExtraDocumentRequest[]
+  branches         Branch[]
+  staff            ShopStaff[]
+  staffRoles       ShopStaffRole[]
+  products         Product[]
 }
 
 model ShopApplication {
-  id              String   @id @default(auto()) @map("_id") @db.ObjectId
-  shopId          String   @db.ObjectId
-  shop            Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  attemptNumber   Int      @default(1)
-  status          String   @default("Pending") // "Pending", "Approved", "Rejected"
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  shopId          String    @db.ObjectId
+  shop            Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  attemptNumber   Int       @default(1)
+  status          String    @default("Pending") // "Pending", "Approved", "Rejected"
   rejectionReason String?
   rejectedAt      DateTime?
-  submittedAt     DateTime @default(now())
+  submittedAt     DateTime  @default(now())
 
-  documents       ShopDocument[]
+  documents ShopDocument[]
 }
 
 model ShopDocument {
-  id            String   @id @default(auto()) @map("_id") @db.ObjectId
-  applicationId String   @db.ObjectId
+  id            String          @id @default(auto()) @map("_id") @db.ObjectId
+  applicationId String          @db.ObjectId
   application   ShopApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  documentType  String   // "TradeLicense", "NationalId", "Passport", "ProofOfAddress", "Other"
+  documentType  String // "TradeLicense", "NationalId", "Passport", "ProofOfAddress", "Other"
   fileUrl       String
   fileName      String
   fileSize      Int
   mimeType      String
-  uploadedAt    DateTime @default(now())
+  uploadedAt    DateTime        @default(now())
 }
 
 model ExtraDocumentRequest {
-  id          String   @id @default(auto()) @map("_id") @db.ObjectId
-  shopId      String   @db.ObjectId
-  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  requestedBy String   // Admin User ID
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  shopId      String    @db.ObjectId
+  shop        Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  requestedBy String // Admin User ID
   reason      String
   deadline    DateTime
   submittedAt DateTime?
-  status      String   @default("Pending") // "Pending", "Fulfilled", "Overdue"
-  createdAt   DateTime @default(now())
+  status      String    @default("Pending") // "Pending", "Fulfilled", "Overdue"
+  createdAt   DateTime  @default(now())
 }
 
-// model Branch {
-//   id        String @id @default(uuid())
-//   shopId    String // reference to Shop
-//   shop      Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
-//   name      String
-//   city      String
-//   district  String?
-//   address   String
-//   latitude  Float?
-//   longitude Float?
-//   isMain    Boolean @default(false)
-//   createdAt DateTime @default(now())
-//   updatedAt DateTime @updatedAt
-// }
+model Branch {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  shopId       String   @db.ObjectId
+  shop         Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  name         String
+  branchCode   String
+  address      String
+  city         String?
+  district     String?
+  phone        String
+  openingHours String?
+  gpsLat       Float
+  gpsLng       Float
+  managerId    String?
+  isMain       Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([shopId, branchCode])
+}
+
+model ShopStaffRole {
+  id          String      @id @default(auto()) @map("_id") @db.ObjectId
+  shopId      String      @db.ObjectId
+  shop        Shop        @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  name        String
+  permissions String[]
+  staff       ShopStaff[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model PlatformStaffRole {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  permissions String[]
+  users       User[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([name])
+}
+
+model ShopStaff {
+  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String         @db.ObjectId
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shopId       String         @db.ObjectId
+  shop         Shop           @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  branchIds    String[]       @default([])
+  customRoleId String?        @db.ObjectId
+  customRole   ShopStaffRole? @relation(fields: [customRoleId], references: [id])
+  isActive     Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
 
 model EmailLog {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
@@ -198,3 +248,469 @@ model EmailLog {
   createdAt DateTime @default(now())
 }
 
+model Category {
+  id                  String              @id @default(auto()) @map("_id") @db.ObjectId
+  nameEn              String
+  nameSo              String
+  slug                String              @unique
+  parentId            String?             @db.ObjectId
+  parent              Category?           @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  subcategories       Category[]          @relation("CategoryHierarchy")
+  requiresBatchExpiry Boolean             @default(false)
+  attributeSchema     String? // JSON definition of dynamic attributes
+  attributes          CategoryAttribute[]
+  products            Product[]
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+}
+
+model CategoryAttribute {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  categoryId String   @db.ObjectId
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  key        String
+  labelEn    String
+  labelSo    String
+  type       String // "text" | "number" | "select" | "boolean" | "date"
+  required   Boolean  @default(false)
+  options    String[] // for select type
+  createdAt  DateTime @default(now())
+}
+
+model Product {
+  id                 String           @id @default(auto()) @map("_id") @db.ObjectId
+  shopId             String           @db.ObjectId
+  shop               Shop             @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  categoryId         String           @db.ObjectId
+  category           Category         @relation(fields: [categoryId], references: [id])
+  nameEn             String
+  nameSo             String
+  descriptionEn      String?
+  descriptionSo      String?
+  condition          String           @default("New") // "New" | "Refurbished" | "Used"
+  status             String           @default("PendingApproval") // "PendingApproval" | "Approved" | "Rejected"
+  rejectionReason    String?
+  approvedVersion    String? // JSON snapshot of approved version
+  pendingEditVersion String? // JSON snapshot of pending edits
+  variants           ProductVariant[]
+  images             ProductImage[]
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+}
+
+model ProductVariant {
+  id             String         @id @default(auto()) @map("_id") @db.ObjectId
+  productId      String         @db.ObjectId
+  product        Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku            String
+  barcode        String?
+  price          Float
+  compareAtPrice Float?
+  attributes     String? // JSON: {"Size": "L", "Color": "Navy"}
+  images         ProductImage[]
+  isActive       Boolean        @default(true)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model ProductImage {
+  id        String          @id @default(auto()) @map("_id") @db.ObjectId
+  productId String          @db.ObjectId
+  product   Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variantId String?         @db.ObjectId
+  variant   ProductVariant? @relation(fields: [variantId], references: [id])
+  fileUrl   String
+  isPrimary Boolean         @default(false)
+  sortOrder Int             @default(0)
+  createdAt DateTime        @default(now())
+}
+
+// ── Phase 5: Inventory Management ──────────────────────────────────
+
+model StockLevel {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  productVariantId  String   @db.ObjectId
+  branchId          String   @db.ObjectId
+  quantity          Int      @default(0) // available for sale
+  reserved          Int      @default(0) // reserved by pending orders
+  inTransit         Int      @default(0) // in inter-branch transit
+  lowStockThreshold Int      @default(5)
+  allowBackorders   Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([productVariantId, branchId])
+}
+
+model StockMovement {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  productVariantId String   @db.ObjectId
+  branchId         String   @db.ObjectId
+  movementType     String // "Sale" | "Restock" | "TransferOut" | "TransferIn" | "Adjustment" | "WriteOff"
+  quantityBefore   Int
+  quantityAfter    Int
+  delta            Int // positive = increase, negative = decrease
+  actorId          String // userId who performed action
+  reason           String?
+  referenceId      String? // orderId or transferId for traceability
+  createdAt        DateTime @default(now())
+}
+
+model InventoryTransfer {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  shopId         String   @db.ObjectId
+  sourceBranchId String   @db.ObjectId
+  destBranchId   String   @db.ObjectId
+  status         String   @default("Requested") // "Requested" | "Approved" | "Dispatched" | "Received" | "Cancelled"
+  requestedBy    String // userId
+  approvedBy     String? // userId
+  items          String // JSON array: [{variantId, quantity, sku}]
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model InventoryCount {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  branchId    String   @db.ObjectId
+  shopId      String   @db.ObjectId
+  conductedBy String // userId
+  items       String // JSON array: [{variantId, expectedQty, actualQty, variance}]
+  status      String   @default("Draft") // "Draft" | "PendingApproval" | "Approved" | "Applied"
+  approvedBy  String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model RestockRecord {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  branchId         String   @db.ObjectId
+  shopId           String   @db.ObjectId
+  productVariantId String   @db.ObjectId
+  quantity         Int
+  supplier         String?
+  receivedBy       String // userId
+  notes            String?
+  createdAt        DateTime @default(now())
+}
+
+// ── Phase 6: Customer Marketplace & Cart ──────────────────────────
+
+model Cart {
+  id         String     @id @default(auto()) @map("_id") @db.ObjectId
+  customerId String?    @db.ObjectId
+  sessionId  String?    @unique
+  items      CartItem[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
+
+model CartItem {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  cartId           String   @db.ObjectId
+  cart             Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productVariantId String   @db.ObjectId
+  shopId           String   @db.ObjectId
+  branchId         String   @db.ObjectId
+  quantity         Int      @default(1)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+// ── Phase 7: Orders & Fulfillment ──────────────────────────────────
+
+model Order {
+  id                 String               @id @default(auto()) @map("_id") @db.ObjectId
+  orderNumber        String               @unique
+  customerId         String               @db.ObjectId
+  shopId             String               @db.ObjectId
+  branchId           String               @db.ObjectId
+  status             String               @default("PendingPayment") // "PendingPayment" | "Paid" | "Processing" | "ReadyForPickup" | "ReadyForDelivery" | "InTransit" | "Delivered" | "Completed" | "Cancelled" | "Expired"
+  deliveryMethod     String               @default("Anzaloti-Delivery") // "Anzaloti-Delivery" | "Pickup"
+  deliveryFee        Float                @default(0.0)
+  subtotal           Float                @default(0.0)
+  total              Float                @default(0.0)
+  commissionProduct  Float                @default(0.0) // 3%
+  commissionDelivery Float                @default(0.0) // 2%
+  vendorNet          Float                @default(0.0)
+  shippingAddress    String? // JSON or formatted string
+  contactPhone       String?
+  customerName       String?
+  notes              String?
+  paymentStatus      String               @default("Pending") // "Pending" | "UnderReview" | "Confirmed" | "Rejected"
+  cancellationReason String?
+  cancelledBy        String?
+  deliveryOtp        String? // 4-digit handover OTP
+  expiresAt          DateTime? // 15-minute checkout expiry
+  deliveredAt        DateTime?
+  completedAt        DateTime?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  items              OrderItem[]
+  statusHistory      OrderStatusHistory[]
+}
+
+model OrderItem {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderId           String   @db.ObjectId
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productVariantId  String   @db.ObjectId
+  quantity          Int
+  unitPrice         Float
+  subtotal          Float
+  isBackordered     Boolean  @default(false)
+  reservedQuantity  Int      @default(0)
+  productName       String?
+  sku               String?
+  variantAttributes String? // JSON snapshot
+  createdAt         DateTime @default(now())
+}
+
+model OrderStatusHistory {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderId   String   @db.ObjectId
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    String
+  changedBy String // userId or "SYSTEM"
+  note      String?
+  createdAt DateTime @default(now())
+}
+
+model Dispute {
+  id           String            @id @default(auto()) @map("_id") @db.ObjectId
+  orderId      String            @db.ObjectId
+  shopId       String            @db.ObjectId
+  raisedBy     String // customerId
+  reason       String // "damaged" | "incorrect" | "not_as_described" | "missing_item" | "other"
+  description  String
+  status       String            @default("Open") // "Open" | "ShopResponded" | "Escalated" | "Ruled" | "Closed"
+  shopResponse String?
+  evidence     DisputeEvidence[]
+  ruling       DisputeRuling?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model DisputeEvidence {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  disputeId  String   @db.ObjectId
+  dispute    Dispute  @relation(fields: [disputeId], references: [id], onDelete: Cascade)
+  fileUrl    String
+  fileType   String?
+  uploadedBy String // userId
+  uploadedAt DateTime @default(now())
+}
+
+model DisputeRuling {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  disputeId    String   @unique @db.ObjectId
+  dispute      Dispute  @relation(fields: [disputeId], references: [id], onDelete: Cascade)
+  ruledBy      String // adminId
+  outcome      String // "RefundFull" | "RefundPartial" | "FavorShop" | "Replacement"
+  refundAmount Float?
+  notes        String
+  ruledAt      DateTime @default(now())
+}
+
+// ── Phase 8: Manual Pay Flow ───────────────────────────────────────
+
+model ManualPaymentRequest {
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  orderId         String    @db.ObjectId
+  orderNumber     String
+  method          String // "EVCPlus" | "ZAAD" | "SAHAL"
+  merchantNumber  String
+  referenceCode   String
+  amount          Float
+  senderPhone     String?
+  screenshotUrl   String?
+  status          String    @default("Pending") // "Pending" | "UnderReview" | "Confirmed" | "Rejected"
+  rejectionReason String?
+  reviewedBy      String? // adminId
+  reviewedAt      DateTime?
+  notes           String?
+  submittedAt     DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Payment {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  orderId       String    @db.ObjectId
+  amount        Float
+  method        String // "EVCPlus" | "ZAAD" | "SAHAL"
+  referenceCode String?
+  receiptId     String?
+  status        String    @default("Confirmed") // "Confirmed" | "Failed" | "Refunded"
+  confirmedBy   String? // adminId
+  confirmedAt   DateTime?
+  createdAt     DateTime  @default(now())
+}
+
+model Commission {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderId            String   @db.ObjectId
+  shopId             String   @db.ObjectId
+  productCommission  Float // 3% of subtotal
+  deliveryCommission Float // 2% of deliveryFee
+  total              Float
+  rateProduct        Float    @default(0.03)
+  rateDelivery       Float    @default(0.02)
+  createdAt          DateTime @default(now())
+}
+
+model VendorPayout {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  shopId        String    @db.ObjectId
+  orderId       String?   @db.ObjectId
+  netAmount     Float
+  status        String    @default("Held") // "Held" | "Released" | "Paid" | "Disputed"
+  releaseDate   DateTime? // 48-hour dispute window completion
+  payoutBatchId String?   @db.ObjectId
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+// ── Phase 9: Commissions, Payouts & Finance ────────────────────────
+
+model PayoutBatch {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  batchNumber   String   @unique
+  batchDate     DateTime @default(now())
+  processedBy   String // adminId
+  totalVendors  Int      @default(0)
+  totalAmount   Float    @default(0.0)
+  status        String   @default("PendingApproval") // "PendingApproval" | "Approved" | "Rejected" | "Paid"
+  paymentMethod String?
+  notes         String?
+  approvedBy    String?
+  createdAt     DateTime @default(now())
+}
+
+model RefundRecord {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  orderId     String    @db.ObjectId
+  amount      Float
+  reason      String
+  status      String    @default("Pending") // "Pending" | "Approved" | "Rejected" | "Completed" | "Failed"
+  retryCount  Int       @default(0)
+  processedBy String?
+  processedAt DateTime?
+  notes       String?
+  createdAt   DateTime  @default(now())
+}
+
+// ── Phase 10: Anzaloti-Delivery (Fleet & Dispatch) ──────────────────
+
+model Courier {
+  id                    String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId                String    @unique
+  status                String    @default("Offline") // "Offline" | "Online" | "OnRoute"
+  isApproved            Boolean?  @default(false)
+  kycStatus             String?   @default("Pending") // "Pending" | "Approved" | "Rejected"
+  kycDocuments          String?   @default("[]") // JSON metadata for private KYC files
+  mobileMoneyProvider   String?
+  mobileMoneyPhone      String?
+  mobileMoneyVerified   Boolean?  @default(false)
+  backgroundCheckStatus String?   @default("Pending")
+  kycReviewedBy         String?
+  kycReviewedAt         DateTime?
+  rejectionReason       String?
+  vehicleClass          String // "Motorcycle" | "Bicycle" | "Van" | "Car"
+  licenseNumber         String
+  vehiclePlate          String
+  tier                  String    @default("Active") // "Active" | "VerifiedPro" | "EliteCaptain"
+  incidentCount         Int       @default(0)
+  walletBalance         Float     @default(0.0)
+  rating                Float     @default(5.0)
+  totalDeliveries       Int       @default(0)
+  currentLat            Float?
+  currentLng            Float?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+model DeliveryRoute {
+  id              String              @id @default(auto()) @map("_id") @db.ObjectId
+  routeNumber     String              @unique
+  orderIds        String // JSON array of order IDs
+  courierId       String?             @db.ObjectId
+  status          String              @default("Pending") // "Pending" | "Assigned" | "Accepted" | "InTransit" | "Delivered" | "Cancelled"
+  pickupBranchIds String // JSON array of branch IDs
+  deliveryAddress String
+  gpsLat          Float?
+  gpsLng          Float?
+  estimatedFee    Float               @default(0.0)
+  deliveryOtp     String // 4-digit handover OTP
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  assignments     CourierAssignment[]
+  proofOfDelivery ProofOfDelivery?
+}
+
+model CourierAssignment {
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
+  routeId       String        @db.ObjectId
+  route         DeliveryRoute @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  courierId     String        @db.ObjectId
+  assignedAt    DateTime      @default(now())
+  acceptedAt    DateTime?
+  declinedAt    DateTime?
+  declineReason String?
+}
+
+model ProofOfDelivery {
+  id             String        @id @default(auto()) @map("_id") @db.ObjectId
+  routeId        String        @unique @db.ObjectId
+  route          DeliveryRoute @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  deliveryOtp    String
+  otpEnteredAt   DateTime?
+  photoUrl       String?
+  recipientName  String?
+  recipientPhone String?
+  gpsLat         Float?
+  gpsLng         Float?
+  status         String        @default("Pending") // "Pending" | "Verified" | "Failed"
+  createdAt      DateTime      @default(now())
+}
+
+model CourierEarning {
+  id               String    @id @default(auto()) @map("_id") @db.ObjectId
+  courierId        String    @db.ObjectId
+  routeId          String    @db.ObjectId
+  orderId          String?   @db.ObjectId
+  baseFee          Float
+  distanceFee      Float
+  multiBranchBonus Float     @default(0.0)
+  surgeFee         Float     @default(0.0)
+  total            Float
+  settledAt        DateTime?
+  createdAt        DateTime  @default(now())
+}
+
+model VehicleFleet {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  plate             String   @unique
+  vehicleClass      String
+  make              String?
+  model             String?
+  year              Int?
+  assignedCourierId String?
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+}
+
+// ── Phase 11: In-App Notifications ───────────────────────────────
+
+model NotificationLog {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  type      String // "order_status" | "low_stock" | "payment" | "dispute" | "general"
+  titleEn   String
+  titleSo   String
+  bodyEn    String
+  bodySo    String
+  linkUrl   String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
