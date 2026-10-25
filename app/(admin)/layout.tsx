@@ -7,16 +7,16 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#02061D] flex font-sans">
+    <div className="min-h-screen bg-[#F4F5F7] text-[#171717] flex font-sans">
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header matching anzaloti-light-full-sidebar.jpg */}
-        <header className="h-16 border-b border-[#E6E8EC] bg-white px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-16 border-b border-[#CCCBD0] bg-white px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
-            <h2 className="text-sm font-bold text-[#6F767E]">
+            <h2 className="text-sm font-bold text-[#6B7280]">
               Platform Operations & Admin
             </h2>
           </div>
@@ -24,26 +24,26 @@ export default function AdminLayout({
           <div className="flex items-center gap-4">
             <button
               aria-label="Calendar"
-              className="p-2 rounded-xl text-[#6F767E] hover:bg-[#F4F5F7] transition"
+              className="p-2 rounded-xl text-[#6B7280] hover:bg-[#F4F5F7] transition"
             >
               <Calendar className="w-5 h-5" />
             </button>
             <div className="relative">
               <button
                 aria-label="Notifications"
-                className="p-2 rounded-xl text-[#6F767E] hover:bg-[#F4F5F7] transition relative"
+                className="p-2 rounded-xl text-[#6B7280] hover:bg-[#F4F5F7] transition relative"
               >
                 <Bell className="w-5 h-5" />
                 <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#FF4747]" />
               </button>
             </div>
-            <div className="flex items-center gap-3 pl-2 border-l border-[#E6E8EC]">
-              <div className="w-9 h-9 rounded-full bg-[#3B59E4] text-white font-bold flex items-center justify-center text-sm shadow-sm">
+            <div className="flex items-center gap-3 pl-2 border-l border-[#CCCBD0]">
+              <div className="w-9 h-9 rounded-full bg-[#2F4EFF] text-white font-bold flex items-center justify-center text-sm shadow-sm">
                 SA
               </div>
               <div className="hidden sm:flex flex-col">
-                <span className="text-xs font-bold text-[#02061D]">System Admin</span>
-                <span className="text-[10px] text-[#6F767E]">admin@anzaloti.com</span>
+                <span className="text-xs font-bold text-[#171717]">System Admin</span>
+                <span className="text-[10px] text-[#6B7280]">admin@anzaloti.com</span>
               </div>
             </div>
           </div>

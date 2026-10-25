@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { sendOtpEmail } from "@/lib/email";
+import { isAccountLocked } from "@/lib/auth-security";
 import { UserRole } from "@/types";
 
 const SendOtpSchema = z.object({
@@ -44,10 +45,32 @@ export async function POST(request: Request) {
           isActive: true,
         },
       });
-    } else if (!user.isActive) {
+    } else {
+      if (!user.isActive) {
+        return NextResponse.json(
+          { success: false, error: "This account is suspended." },
+          { status: 403 }
+        );
+      }
+
+      if (isAccountLocked(user.lockedUntil)) {
+        return NextResponse.json(
+          { success: false, error: "Too many failed attempts. Try again in 30 minutes." },
+          { status: 423 }
+        );
+      }
+    }
+
+    const recentOtpRequests = await prisma.otpToken.count({
+      where: {
+        userId: user.id,
+        createdAt: { gte: new Date(Date.now() - 15 * 60 * 1000) },
+      },
+    });
+    if (recentOtpRequests >= 5) {
       return NextResponse.json(
-        { success: false, error: "This account is suspended." },
-        { status: 403 }
+        { success: false, error: "Too many OTP requests. Try again in 15 minutes." },
+        { status: 429 }
       );
     }
 

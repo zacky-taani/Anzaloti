@@ -38,6 +38,8 @@ export default function AdminSidebar() {
     },
     { label: "Branches", href: "/admin/branches", icon: Store },
     { label: "Anzaloti-Delivery", href: "/admin/delivery", icon: Truck },
+    { label: "Couriers & Fleet", href: "/couriers", icon: Truck },
+    { label: "Roles & Staff", href: "/roles", icon: UserCog },
     { label: "Earnings", href: "/admin/earnings", icon: DollarSign },
     { label: "Promotion", href: "/admin/promotions", icon: Tag },
     { label: "Customer", href: "/admin/customers", icon: Users },
@@ -45,36 +47,36 @@ export default function AdminSidebar() {
   ];
 
   return (
-    <aside className="w-64 bg-white border-r border-[#E6E8EC] min-h-screen flex flex-col justify-between p-4 shrink-0 font-sans">
+    <aside className="w-64 bg-white border-r border-[#CCCBD0] min-h-screen flex flex-col justify-between p-4 shrink-0 font-sans">
       <div>
         {/* Brand Header */}
         <div className="flex items-center justify-between px-3 py-4 mb-4">
           <Link href="/admin" className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#3B59E4] flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+            <div className="w-9 h-9 rounded-xl bg-[#2F4EFF] flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
               A
             </div>
-            <span className="text-xl font-black text-[#02061D] tracking-tight">Anzaloti</span>
+            <span className="text-xl font-black text-[#171717] tracking-tight">Anzaloti</span>
           </Link>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-[#3B59E4] uppercase">
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EFF4FF] text-[#2F4EFF] uppercase">
             Admin
           </span>
         </div>
 
         {/* Main Navigation Group */}
         <div className="space-y-1">
-          <div className="px-3 text-[11px] font-bold text-[#6F767E] uppercase tracking-wider mb-2">
+          <div className="px-3 text-[11px] font-bold text-[#6B7280] uppercase tracking-wider mb-2">
             Main
           </div>
           {navItems.map((item, idx) => (
             <div key={idx}>
               {item.children ? (
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-[#02061D] hover:bg-[#F4F5F7] transition cursor-pointer">
+                  <div className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-[#171717] hover:bg-[#F4F5F7] transition cursor-pointer">
                     <div className="flex items-center gap-3">
-                      <item.icon className="w-4 h-4 text-[#6F767E]" />
+                      <item.icon className="w-4 h-4 text-[#6B7280]" />
                       <span>{item.label}</span>
                     </div>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#6F767E]" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#6B7280]" />
                   </div>
                   <div className="pl-9 space-y-1">
                     {item.children.map((sub, sIdx) => {
@@ -85,8 +87,8 @@ export default function AdminSidebar() {
                           href={sub.href}
                           className={`block px-3 py-2 rounded-xl text-xs font-bold transition ${
                             isActive
-                              ? "bg-blue-50 text-[#3B59E4]"
-                              : "text-[#6F767E] hover:text-[#02061D] hover:bg-[#F4F5F7]"
+                              ? "bg-[#E1EAFF] text-[#2F4EFF]"
+                              : "text-[#6B7280] hover:text-[#171717] hover:bg-[#F4F5F7]"
                           }`}
                         >
                           {sub.label}
@@ -100,8 +102,8 @@ export default function AdminSidebar() {
                   href={item.href || "#"}
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition ${
                     pathname === item.href
-                      ? "bg-[#3B59E4] text-white"
-                      : "text-[#6F767E] hover:text-[#02061D] hover:bg-[#F4F5F7]"
+                      ? "bg-[#2F4EFF] text-white"
+                      : "text-[#6B7280] hover:text-[#171717] hover:bg-[#F4F5F7]"
                   }`}
                 >
                   <item.icon className="w-4 h-4" />
@@ -114,12 +116,12 @@ export default function AdminSidebar() {
 
         {/* Product & Operations */}
         <div className="mt-6 space-y-1">
-          <div className="px-3 text-[11px] font-bold text-[#6F767E] uppercase tracking-wider mb-2">
+          <div className="px-3 text-[11px] font-bold text-[#6B7280] uppercase tracking-wider mb-2">
             Product & Operations
           </div>
           <Link
             href="/admin/returns"
-            className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-[#6F767E] hover:bg-[#F4F5F7] transition"
+            className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-[#6B7280] hover:bg-[#F4F5F7] transition"
           >
             <div className="flex items-center gap-3">
               <RotateCcw className="w-4 h-4" />
@@ -131,7 +133,7 @@ export default function AdminSidebar() {
           </Link>
           <Link
             href="/admin/disputes"
-            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-[#6F767E] hover:bg-[#F4F5F7] transition"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-[#6B7280] hover:bg-[#F4F5F7] transition"
           >
             <ShieldAlert className="w-4 h-4" />
             <span>Disputes</span>
@@ -140,10 +142,10 @@ export default function AdminSidebar() {
       </div>
 
       {/* Account Settings */}
-      <div className="pt-6 border-t border-[#E6E8EC] space-y-1">
+      <div className="pt-6 border-t border-[#CCCBD0] space-y-1">
         <Link
           href="/admin/settings"
-          className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-[#6F767E] hover:text-[#02061D] hover:bg-[#F4F5F7] transition"
+          className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-[#6B7280] hover:text-[#171717] hover:bg-[#F4F5F7] transition"
         >
           <Settings className="w-4 h-4" />
           <span>Settings</span>

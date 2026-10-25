@@ -3,24 +3,30 @@
 @tailwind utilities;
 
 :root {
-  /* Anzaloti Brand Identity Tokens */
-  --color-primary: #3B59E4;
-  --color-primary-hover: #2F47B8;
+  /* Anzaloti Brand Identity Tokens (Approved Palette) */
+  --color-primary: #2F4EFF;
+  --color-primary-hover: #263FD4;
+  --color-near-black: #171717;
+  --color-pale-blue: #EFF4FF;
+  --color-dark-gray: #3D3D3D;
+  --color-soft-blue: #E1EAFF;
+  --color-muted-gray: #6B7280;
+  --color-hairline-gray: #CCCBD0;
+
   --color-accent-orange: #FE974A;
   --color-accent-green: #34BF87;
   --color-danger: #FF4747;
-  --color-dark-base: #02061D;
   --color-pure-white: #FFFFFF;
 
   /* Surface Tokens (Default: Light Mode) */
   --bg-page: #F4F5F7;
   --bg-surface: #FFFFFF;
   --bg-header: #FFFFFF;
-  --border-subtle: #E6E8EC;
-  --text-primary: #02061D;
-  --text-muted: #6F767E;
-  --nav-active-bg: rgba(59, 89, 228, 0.08);
-  --nav-active-text: #3B59E4;
+  --border-subtle: #CCCBD0;
+  --text-primary: #171717;
+  --text-muted: #6B7280;
+  --nav-active-bg: #E1EAFF;
+  --nav-active-text: #2F4EFF;
 
   /* Status Badges - Light Mode */
   --status-pending-bg: rgba(254, 151, 74, 0.12);
@@ -33,13 +39,13 @@
 
 .dark {
   /* Surface Tokens (Dark Mode) */
-  --bg-page: #111315;
-  --bg-surface: #1A1D1F;
-  --bg-header: #16181A;
-  --border-subtle: #272B30;
+  --bg-page: #171717;
+  --bg-surface: #242424;
+  --bg-header: #171717;
+  --border-subtle: #3D3D3D;
   --text-primary: #FFFFFF;
   --text-muted: #9A9FA5;
-  --nav-active-bg: #272B30;
+  --nav-active-bg: #3D3D3D;
   --nav-active-text: #FFFFFF;
 
   /* Status Badges - Dark Mode */
@@ -90,4 +96,14 @@ body {
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.fleet-map-marker {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #2f4eff;
+  box-shadow: 0 1px 6px rgba(23, 23, 23, 0.45);
 }

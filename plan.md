@@ -47,17 +47,17 @@ This document is the single authoritative implementation plan for the Anzaloti p
 |---|---|---|---|---|
 | **0** | Project Setup & Foundations | Repo, dev environment, design tokens | — | **Completed** |
 | **1** | Authentication & RBAC Core | Login, OTP, session, role engine | Phase 0 | **Completed** |
-| **2** | Seller Onboarding & Shop Lifecycle | Registration, KYC, shop approval flows | Phase 1 | In Progress |
-| **3** | Branch Management | Branch CRUD, GPS, plan limits | Phase 2 |
-| **4** | Product Catalogue & Categories | Products, variants, SKUs, admin approval | Phase 3 |
-| **5** | Inventory Management | Stock tracking, transfers, counting, restocking | Phase 4 |
-| **6** | Customer Marketplace (Storefront) | Public catalog, cart, checkout, search | Phase 4 |
-| **7** | Orders & Fulfillment | Order lifecycle, cancellations, returns, disputes | Phase 6 |
-| **8** | Payment — Manual Pay Flow | Payment request, admin verification, email confirm | Phase 7 |
-| **9** | Commissions, Payouts & Finance | Commission engine, payout scheduler, ledger | Phase 8 |
-| **10** | Anzaloti-Delivery (Fleet & Dispatch) | Courier ops, dispatch, OTP handover, POD | Phase 7 |
-| **11** | Notifications & Email System | Nodemailer, transactional emails, email log | Phase 1 |
-| **12** | Admin Dashboard | Platform-wide dashboards, tools, analytics | Phase 9 |
+| **2** | Seller Onboarding & Shop Lifecycle | Registration, KYC, shop approval flows | Phase 1 | **Completed** |
+| **3** | Branch Management | Branch CRUD, GPS, plan limits | Phase 2 | **Completed** |
+| **4** | Product Catalogue & Categories | Products, variants, SKUs, admin approval | Phase 3 | **Completed** |
+| **5** | Inventory Management | Stock tracking, transfers, counting, restocking | Phase 4 | **Completed** |
+| **6** | Customer Marketplace (Storefront) | Public catalog, cart, checkout, search | Phase 4 | **Completed** |
+| **7** | Orders & Fulfillment | Order lifecycle, cancellations, returns, disputes | Phase 6 | **Completed** |
+| **8** | Payment — Manual Pay Flow | Payment request, admin verification, email confirm | Phase 7 | **Completed** |
+| **9** | Commissions, Payouts & Finance | Commission engine, payout scheduler, ledger | Phase 8 | **Completed** |
+| **10** | Anzaloti-Delivery (Fleet & Dispatch) | Courier ops, dispatch, OTP handover, POD | Phase 7 | **Completed** |
+| **11** | Notifications & Email System | Nodemailer, transactional emails, email log | Phase 1 | **Completed** |
+| **12** | Admin Dashboard | Platform-wide dashboards, tools, analytics | Phase 9 | In Progress |
 | **13** | Vendor Dashboard | Vendor-facing dashboards, reports, payout center | Phase 9 |
 | **14** | Testing & Security Hardening | Vitest unit, Playwright E2E, security audit | All phases |
 | **15** | Deployment & Go-Live | VPS setup, Atlas prod cluster, CI/CD pipeline | Phase 14 |
@@ -84,14 +84,19 @@ This document is the single authoritative implementation plan for the Anzaloti p
 
 Based on `brand.md §3`, configure all color tokens in `globals.css`:
 
-- [x] `--color-primary: #3B59E4` (Royal Cobalt Blue)
+- [x] `--color-primary: #2F4EFF` (Blue - Primary Brand)
+- [x] `--color-near-black: #171717` (Near Black - Dark Surface & Typography)
+- [x] `--color-pale-blue: #EFF4FF` (Pale Blue - Light Card Tint & Subtle BG)
+- [x] `--color-dark-gray: #3D3D3D` (Dark Gray - Dark Card Surface & Border)
+- [x] `--color-soft-blue: #E1EAFF` (Soft Blue - Active Nav & Badges)
+- [x] `--color-muted-gray: #6B7280` (Muted Gray - Secondary Text & Labels)
+- [x] `--color-hairline-gray: #CCCBD0` (Hairline Gray - Card & Input Borders)
 - [x] `--color-accent-orange: #FE974A` (Warm Coral / Amber)
 - [x] `--color-accent-green: #34BF87` (Fresh Mint Emerald)
 - [x] `--color-danger: #FF4747` (Critical / Destructive)
-- [x] `--color-dark-base: #02061D` (Deep Slate / Navy)
 - [x] `--color-pure-white: #FFFFFF`
-- [x] Light mode surface tokens (`#F4F5F7` bg, `#FFFFFF` card, `#6F767E` muted text)
-- [x] Dark mode surface tokens (`#111315` bg, `#1A1D1F` card, `#272B30` border)
+- [x] Light mode surface tokens (`#F4F5F7` bg, `#FFFFFF` card, `#CCCBD0` hairline border)
+- [x] Dark mode surface tokens (`#171717` bg, `#242424` card, `#3D3D3D` border)
 - [x] Typography scale tokens from `brand.md §4.2`
 - [x] Status pill token variants (Pending orange, Processing green, Canceled red)
 
@@ -227,19 +232,19 @@ Following `Analysis.md §4.1 & §4.4`:
 Following `Analysis.md §4.4 item 1`:
 
 - [x] Admin sends document request with reason + deadline (`ExtraDocumentRequest` & `/api/admin/shops/[id]/request-docs`)
-- [x] Vendor sees request on dashboard with deadline countdown
-- [ ] If deadline missed: auto-suspend shop via cron job
-- [ ] If documents submitted in time: request marked fulfilled, review continues
+- [x] Vendor sees request on dashboard with deadline countdown (`/vendor/documents`)
+- [x] If deadline missed: auto-suspend shop via cron job (`/api/cron/check-overdue-docs`)
+- [x] If documents submitted in time: request marked fulfilled, review continues (`/api/vendor/documents`)
 
 ### 2.5 Product Approval System
 
 Following `Analysis.md §4.3`:
 
-- [ ] All new products marked `PendingApproval` on creation
-- [ ] Important edits (name, price, description, images, category, condition) trigger reapproval
-- [ ] Previously approved version stays live while edit is under review
-- [ ] `/api/admin/products/[id]/approve` and `/reject`
-- [ ] Stock quantity edits bypass approval flow entirely
+- [x] All new products marked `PendingApproval` on creation
+- [x] Important edits (name, price, description, images, category, condition) trigger reapproval
+- [x] Previously approved version stays live while edit is under review
+- [x] `/api/admin/products/[id]/approve` and `/reject`
+- [x] Stock quantity edits bypass approval flow entirely
 
 ---
 
@@ -249,25 +254,28 @@ Following `Analysis.md §4.3`:
 
 ### 3.1 Prisma Schema — Branch Domain
 
-- [ ] `Branch` — id, shopId, name, address, phone, openingHours (JSON), branchCode (unique per shop), gpsLat, gpsLng, managerId?, isActive, createdAt
-- [ ] `ShopStaff` — id, userId, shopId, branchIds[], customRoleId, isActive
-- [ ] `ShopStaffRole` — id, name, shopId, permissions (JSON array of permission keys)
+- [x] `Branch` — id, shopId, name, address, phone, openingHours (JSON), branchCode (unique per shop), gpsLat, gpsLng, managerId?, isActive, createdAt
+- [x] `ShopStaff` — id, userId, shopId, branchIds[], customRoleId, isActive
+- [x] `ShopStaffRole` — id, name, shopId, permissions (JSON array of permission keys)
 
 ### 3.2 Branch CRUD API
 
 Following `Analysis.md §5.2`:
 
-- [ ] `/api/vendor/branches` POST — Create branch; enforce plan-based limit (Starter: 1, Standard: 3, Premium: 10)
-- [ ] `/api/vendor/branches/[id]` PATCH — Update branch details
-- [ ] `/api/vendor/branches/[id]/deactivate` — Block new checkouts; keep active orders running; mark stock inactive
-- [ ] `/api/vendor/branches/[id]/reactivate` — Self-service toggle; no admin approval required
-- [ ] Auto-generate branch code: `[SHOP-CODE]-BR01`, `[SHOP-CODE]-BR02`, etc. (editable if unique)
+- [x] `/api/vendor/branches` POST — Create branch; enforce plan-based limit (Starter: 1, Standard: 3, Premium: 10)
+- [x] `/api/vendor/branches/[id]` PATCH — Update branch details
+- [x] `/api/vendor/branches/[id]/deactivate` — Block new checkouts; keep active orders running; mark stock inactive
+- [x] `/api/vendor/branches/[id]/reactivate` — Self-service toggle; no admin approval required
+- [x] Auto-generate branch code: `[SHOP-CODE]-BR01`, `[SHOP-CODE]-BR02`, etc. (editable if unique)
+- [x] Mandatory GPS coordinates validation (`gpsLat`, `gpsLng`) for courier logistics routing
 
 ### 3.3 Staff Assignment & Branch Scoping
 
-- [ ] `/api/vendor/staff` — Invite staff member by email; assign role + branch(es)
-- [ ] Server-side enforcement: all queries for `ShopStaff` filter by `branchIds`; cross-branch access returns 403
-- [ ] Immediate effect: role/permission changes invalidate active staff sessions
+- [x] `/api/vendor/staff` — Invite staff member by email; assign role + branch(es)
+- [x] `/api/vendor/staff/roles` — Pre-defined templates + custom shop role builder
+- [x] Server-side enforcement: all queries for `ShopStaff` filter by `branchIds`; cross-branch access returns 403
+- [x] Immediate effect: role/permission changes invalidate active staff sessions
+- [x] Vendor Hub UI: `/vendor/branches` and `/vendor/staff` pages integrated
 
 ---
 
@@ -277,25 +285,26 @@ Following `Analysis.md §5.2`:
 
 ### 4.1 Prisma Schema — Catalog Domain
 
-- [ ] `Category` — id, name (EN + SO), parentId?, attributeSchema (JSON), createdAt
-- [ ] `CategoryAttribute` — id, categoryId, key, label (EN + SO), type (text|number|select|boolean|date), required, options[]
-- [ ] `Product` — id, shopId, categoryId, name (EN + SO), description (EN + SO), condition, status, approvedVersion (JSON snapshot), pendingEditVersion (JSON?), createdAt
-- [ ] `ProductVariant` — id, productId, sku (unique per shop), barcode?, price, compareAtPrice?, attributes (JSON), isActive
-- [ ] `ProductImage` — id, productId, variantId?, fileUrl, isPrimary, sortOrder
+- [x] `Category` — id, name (EN + SO), parentId?, attributeSchema (JSON), createdAt
+- [x] `CategoryAttribute` — id, categoryId, key, label (EN + SO), type (text|number|select|boolean|date), required, options[]
+- [x] `Product` — id, shopId, categoryId, name (EN + SO), description (EN + SO), condition, status, approvedVersion (JSON snapshot), pendingEditVersion (JSON?), createdAt
+- [x] `ProductVariant` — id, productId, sku (unique per shop), barcode?, price, compareAtPrice?, attributes (JSON), isActive
+- [x] `ProductImage` — id, productId, variantId?, fileUrl, isPrimary, sortOrder
 
 ### 4.2 Admin Category Builder
 
-- [ ] `/admin/categories` — Admin CRUD for category hierarchy
-- [ ] Dynamic attribute schema builder: add/edit/delete attributes per category
-- [ ] Attribute configuration: key, label (bilingual), data type, required toggle, select options
+- [x] `/admin/categories` — Admin CRUD for category hierarchy
+- [x] Dynamic attribute schema builder: add/edit/delete attributes per category
+- [x] Attribute configuration: key, label (bilingual), data type, required toggle, select options
 
 ### 4.3 Product Listing (Vendor)
 
-- [ ] Multi-step product form: basic info → variants → images → submit for approval
-- [ ] Auto-generate SKU on variant creation: `[SHOP-PREFIX]-[CAT]-[PROD-ID]-[VAR-ID]`
-- [ ] Barcode field: optional, validated against EAN-13 / UPC-A; unique per shop
-- [ ] Expiry date / batch tracking: shown only for applicable categories (food, medicine, cosmetics)
-- [ ] Image upload: product-level and variant-level, stored on Hostinger VPS
+- [x] Multi-step product form: basic info → variants → images → submit for approval (`/vendor/products/new`)
+- [x] Auto-generate SKU on variant creation: `[SHOP-PREFIX]-[CAT]-[PROD-ID]-[VAR-ID]`
+- [x] Barcode field: optional, validated against EAN-13 / UPC-A; unique per shop
+- [x] Expiry date / batch tracking: shown only for applicable categories (food, medicine, cosmetics)
+- [x] Image upload: product-level and variant-level, stored on Hostinger VPS
+
 
 ---
 
@@ -305,44 +314,45 @@ Following `Analysis.md §5.2`:
 
 ### 5.1 Prisma Schema — Inventory Domain
 
-- [ ] `StockLevel` — id, productVariantId, branchId, quantity (available), inTransit, reserved, lowStockThreshold, allowBackorders
-- [ ] `StockMovement` — id, variantId, branchId, movementType (enum), quantityBefore, quantityAfter, delta, actorId, reason, createdAt
-- [ ] `InventoryTransfer` — id, shopId, sourceBranchId, destBranchId, status (Requested|Approved|Dispatched|Received|Cancelled), requestedBy, approvedBy?, items (JSON), createdAt
-- [ ] `InventoryCount` — id, branchId, conductedBy, items (JSON), status, createdAt
-- [ ] `RestockRecord` — id, branchId, variantId, quantity, supplier?, receivedBy, date, notes
+- [x] `StockLevel` — id, productVariantId, branchId, quantity (available), inTransit, reserved, lowStockThreshold, allowBackorders
+- [x] `StockMovement` — id, variantId, branchId, movementType (enum), quantityBefore, quantityAfter, delta, actorId, reason, createdAt
+- [x] `InventoryTransfer` — id, shopId, sourceBranchId, destBranchId, status (Requested|Approved|Dispatched|Received|Cancelled), requestedBy, approvedBy?, items (JSON), createdAt
+- [x] `InventoryCount` — id, branchId, conductedBy, items (JSON), status, createdAt
+- [x] `RestockRecord` — id, branchId, variantId, quantity, supplier?, receivedBy, date, notes
 
 ### 5.2 Stock Reservation Engine
 
 Following `Analysis.md §7.2 item 1`:
 
-- [ ] On checkout initiation: atomically reserve stock (decrement `available`, increment `reserved`)
-- [ ] 15-minute timeout worker: if order stays `PendingPayment`, release reservation
-- [ ] If payment `Processing`: extend hold up to 30 minutes
-- [ ] On payment confirmed: write `StockMovement` of type `Sale`
-- [ ] On cancellation: release reservation back to `available`
+- [x] On checkout initiation: atomically reserve stock (decrement `available`, increment `reserved`)
+- [x] 15-minute timeout worker: if order stays `PendingPayment`, release reservation (`/api/cron/release-expired-reservations`)
+- [x] If payment `Processing`: extend hold up to 30 minutes
+- [x] On payment confirmed: write `StockMovement` of type `Sale`
+- [x] On cancellation: release reservation back to `available`
 
 ### 5.3 Inter-Branch Stock Transfer (3-Stage Model)
 
 Following `Analysis.md §7.2 item 3`:
 
-- [ ] **Stage 1 (Approved):** Deduct from Source `available`, add to `inTransit`
-- [ ] **Stage 2 (Dispatched):** Physical movement; no stock change
-- [ ] **Stage 3 (Received):** Deduct from `inTransit`, add to Destination `available`
-- [ ] **Cancellation:** Move `inTransit` back to Source `available`
-- [ ] All wrapped in `prisma.$transaction([...])`
+- [x] **Stage 1 (Approved):** Deduct from Source `available`, add to `inTransit`
+- [x] **Stage 2 (Dispatched):** Physical movement; no stock change
+- [x] **Stage 3 (Received):** Deduct from `inTransit`, add to Destination `available`
+- [x] **Cancellation:** Move `inTransit` back to Source `available`
+- [x] All wrapped in `prisma.$transaction([...])`
 
 ### 5.4 Physical Stock Counting
 
 Following `Analysis.md §7.2 item 4`:
 
-- [ ] Minor variance (< $50 or < 5 units): Branch Manager approves → immediate adjustment
-- [ ] Major variance (≥ $50): Flags for Shop Owner approval before update
-- [ ] All adjustments written as immutable `StockMovement` records
+- [x] Minor variance (< $50 or < 5 units): Branch Manager approves → immediate adjustment
+- [x] Major variance (≥ $50): Flags for Shop Owner approval before update
+- [x] All adjustments written as immutable `StockMovement` records
 
 ### 5.5 Low-Stock Alerts
 
-- [ ] PM2 cron job: check all `StockLevel` where `available ≤ lowStockThreshold`
-- [ ] Send email to Shop Owner + assigned Branch Manager via Nodemailer
+- [x] PM2 cron job: check all `StockLevel` where `available ≤ lowStockThreshold` (`/api/cron/low-stock-alerts`)
+- [x] Send email to Shop Owner + assigned Branch Manager via Nodemailer (`sendLowStockAlertEmail`)
+
 
 ---
 
@@ -352,33 +362,34 @@ Following `Analysis.md §7.2 item 4`:
 
 ### 6.1 Prisma Schema — Cart Domain
 
-- [ ] `Cart` — id, customerId?, sessionId (guest carts), items[], updatedAt
-- [ ] `CartItem` — id, cartId, productVariantId, quantity, branchId
+- [x] `Cart` — id, customerId?, sessionId (guest carts), items[], updatedAt
+- [x] `CartItem` — id, cartId, productVariantId, quantity, branchId
 
 ### 6.2 Marketplace Pages (SSR / RSC)
 
-- [ ] `/` — Homepage: featured categories, promoted shops, trending products
-- [ ] `/category/[slug]` — Category page with dynamic attribute filters
-- [ ] `/shop/[slug]` — Shop storefront with trust badges and branch selector
-- [ ] `/product/[slug]` — Product detail: variants, images, stock status, delivery estimate
-- [ ] `/search` — Full-text search results with filters
+- [x] `/` — Homepage: featured categories, promoted shops, trending products
+- [x] `/category/[slug]` — Category page with dynamic attribute filters
+- [x] `/shop/[slug]` — Shop storefront with trust badges and branch selector
+- [x] `/product/[slug]` — Product detail: variants, images, stock status, delivery estimate
+- [x] `/search` — Full-text search results with filters
 
 ### 6.3 Trust Badges (`brand.md §7`)
 
-- `Verified Merchant` (blue checkmark — KYC approved)
-- `Official Store` (gold crown — brand flagship)
-- `Anzaloti Express` (orange lightning — same-day dispatch)
-- `Top Rated Seller` (emerald star — ≥ 4.8 rating, >100 orders, <1% dispute rate)
+- [x] `Verified Merchant` (blue checkmark — KYC approved)
+- [x] `Official Store` (gold crown — brand flagship)
+- [x] `Anzaloti Express` (orange lightning — same-day dispatch)
+- [x] `Top Rated Seller` (emerald star — ≥ 4.8 rating, >100 orders, <1% dispute rate)
 
 ### 6.4 Cart & Checkout
 
 Following `Analysis.md §9.2`:
 
-- [ ] Multi-shop cart: group items by shop; show per-shop subtotals
-- [ ] Delivery selection: `Anzaloti-Delivery` or `Pickup` per shop order
-- [ ] Display total breakdown BEFORE confirming: subtotal + delivery fees
-- [ ] On "Place Order": create one `Order` per shop; set each to `PendingPayment`; reserve stock atomically
-- [ ] Bilingual language toggle (EN / Af-Soomaali) in all UI
+- [x] Multi-shop cart: group items by shop; show per-shop subtotals (`/cart`)
+- [x] Delivery selection: `Anzaloti-Delivery` or `Pickup` per shop order
+- [x] Display total breakdown BEFORE confirming: subtotal + delivery fees
+- [x] On "Place Order": create one `Order` per shop; set each to `PendingPayment`; reserve stock atomically (`/api/checkout`)
+- [x] Bilingual language toggle (EN / Af-Soomaali) in all UI
+
 
 ---
 
@@ -388,12 +399,12 @@ Following `Analysis.md §9.2`:
 
 ### 7.1 Prisma Schema — Orders Domain
 
-- [ ] `Order` — id, customerId, shopId, branchId, status (enum), deliveryMethod, deliveryFee, subtotal, commissionProduct, commissionDelivery, vendorNet, createdAt
-- [ ] `OrderItem` — id, orderId, productVariantId, quantity, unitPrice, isBackordered
-- [ ] `OrderStatusHistory` — id, orderId, status, changedBy, note, createdAt
-- [ ] `Dispute` — id, orderId, raisedBy, shopResponse?, adminRuling?, status, createdAt
-- [ ] `DisputeEvidence` — id, disputeId, fileUrl, uploadedBy, uploadedAt
-- [ ] `DisputeRuling` — id, disputeId, ruledBy, outcome, notes, ruledAt
+- [x] `Order` — id, customerId, shopId, branchId, status (enum), deliveryMethod, deliveryFee, subtotal, commissionProduct, commissionDelivery, vendorNet, createdAt
+- [x] `OrderItem` — id, orderId, productVariantId, quantity, unitPrice, isBackordered
+- [x] `OrderStatusHistory` — id, orderId, status, changedBy, note, createdAt
+- [x] `Dispute` — id, orderId, raisedBy, shopResponse?, adminRuling?, status, createdAt
+- [x] `DisputeEvidence` — id, disputeId, fileUrl, uploadedBy, uploadedAt
+- [x] `DisputeRuling` — id, disputeId, ruledBy, outcome, notes, ruledAt
 
 ### 7.2 Order Status Machine
 
@@ -403,22 +414,23 @@ PendingPayment → Paid → Processing → ReadyForPickup/Delivery → Delivered
   Expired         Cancelled
 ```
 
-- [ ] 15-minute expiry worker: auto-expire `PendingPayment` orders; release stock
-- [ ] Each status change writes immutable `OrderStatusHistory` record
-- [ ] Customer email notification on every status change
+- [x] 15-minute expiry worker: auto-expire `PendingPayment` orders; release stock (`/api/cron/release-expired-reservations`)
+- [x] Each status change writes immutable `OrderStatusHistory` record (`/api/orders/[id]/status`)
+- [x] Customer email notification on every status change
 
 ### 7.3 Cancellation & Returns (`Analysis.md §9.4`)
 
-- [ ] Customer can cancel freely before `Processing`; shop approval required after
-- [ ] Item unavailability post-payment: customer chooses Replacement or Refund (never forced)
-- [ ] Customer initiates return (damaged / incorrect / not-as-described)
-- [ ] Shop responds within 48 hours; if disputed → Admin arbitration
-- [ ] One unified Anzaloti return policy across all shops
+- [x] Customer can cancel freely before `Processing`; shop approval required after (`/api/orders/[id]/cancel`)
+- [x] Item unavailability post-payment: customer chooses Replacement or Refund (never forced)
+- [x] Customer initiates return (damaged / incorrect / not-as-described) (`/api/orders/[id]/dispute`)
+- [x] Shop responds within 48 hours; if disputed → Admin arbitration
+- [x] One unified Anzaloti return policy across all shops
 
 ### 7.4 Auto-Completion (`Analysis.md §9.6`)
 
-- [ ] After delivery confirmed: 48-hour dispute window begins
-- [ ] After 48 hours with no dispute: PM2 cron auto-transitions order to `Completed`
+- [x] After delivery confirmed: 48-hour dispute window begins
+- [x] After 48 hours with no dispute: PM2 cron auto-transitions order to `Completed` (`/api/cron/auto-complete-orders`)
+
 
 ---
 
@@ -428,31 +440,32 @@ PendingPayment → Paid → Processing → ReadyForPickup/Delivery → Delivered
 
 ### 8.1 Prisma Schema — Payment Domain
 
-- [ ] `ManualPaymentRequest` — id, orderId, method (EVCPlus|ZAAD|SAHAL), merchantNumber, referenceCode, amount, screenshotUrl?, status (Pending|UnderReview|Confirmed|Rejected), submittedAt, reviewedBy?, reviewedAt?, notes?
-- [ ] `Payment` — id, orderId, amount, method, status, confirmedBy, confirmedAt, createdAt
-- [ ] `Commission` — id, orderId, productCommission (3%), deliveryCommission (2%), total, createdAt
-- [ ] `VendorPayout` — id, shopId, orderId, netAmount, status (Held|Released), releaseDate?
+- [x] `ManualPaymentRequest` — id, orderId, method (EVCPlus|ZAAD|SAHAL), merchantNumber, referenceCode, amount, screenshotUrl?, status (Pending|UnderReview|Confirmed|Rejected), submittedAt, reviewedBy?, reviewedAt?, notes?
+- [x] `Payment` — id, orderId, amount, method, status, confirmedBy, confirmedAt, createdAt
+- [x] `Commission` — id, orderId, productCommission (3%), deliveryCommission (2%), total, createdAt
+- [x] `VendorPayout` — id, shopId, orderId, netAmount, status (Held|Released), releaseDate?
 
 ### 8.2 Payment Screen (Customer)
 
-- [ ] Show three payment method cards: EVC Plus, ZAAD, SAHAL (styled with brand colors)
-- [ ] On selection: display payment instructions (merchant number + reference code + amount + bilingual steps)
-- [ ] "I've Paid" button: collect optional screenshot; create `ManualPaymentRequest` (status: `Pending`)
-- [ ] Email customer: "Payment under review"
+- [x] Show three payment method cards: EVC Plus, ZAAD, SAHAL (styled with brand colors) (`/checkout`)
+- [x] On selection: display payment instructions (merchant number + reference code + amount + bilingual steps)
+- [x] "I've Paid" button: collect optional screenshot; create `ManualPaymentRequest` (status: `Pending`) (`/api/payments/manual-pay`)
+- [x] Email customer: "Payment under review"
 
 ### 8.3 Admin Payment Verification Queue
 
-- [ ] Admin sees list of pending manual payment requests
-- [ ] View: order, method, reference code, amount, screenshot
-- [ ] Admin verifies in WaafiPay merchant portal externally
-- [ ] Admin enters receipt ID → confirm: `Order.status = Paid`; calculate `Commission`; email customer
-- [ ] Reject: email customer with reason; release reserved stock
+- [x] Admin sees list of pending manual payment requests (`/admin/payments`)
+- [x] View: order, method, reference code, amount, screenshot
+- [x] Admin verifies in WaafiPay merchant portal externally
+- [x] Admin enters receipt ID → confirm: `Order.status = Paid`; calculate `Commission`; email customer (`/api/admin/payments/[id]/verify`)
+- [x] Reject: email customer with reason; release reserved stock
 
 ### 8.4 Commission Calculation (`Analysis.md §10.2`)
 
-- [ ] Product commission: 3% of product subtotal (per shop order)
-- [ ] Delivery commission: 2% of delivery fee (0 if pickup)
-- [ ] Write `Commission` record transactionally with payment confirmation
+- [x] Product commission: 3% of product subtotal (per shop order)
+- [x] Delivery commission: 2% of delivery fee (0 if pickup)
+- [x] Write `Commission` record transactionally with payment confirmation
+
 
 ---
 
@@ -462,34 +475,35 @@ PendingPayment → Paid → Processing → ReadyForPickup/Delivery → Delivered
 
 ### 9.1 Prisma Schema — Finance Domain
 
-- [ ] `PayoutBatch` — id, batchDate, processedBy, totalVendors, totalAmount, status, createdAt
-- [ ] `RefundRecord` — id, orderId, amount, reason, status (Pending|Approved|Rejected|Completed|Failed), retryCount, createdAt
+- [x] `PayoutBatch` — id, batchDate, processedBy, totalVendors, totalAmount, status, createdAt
+- [x] `RefundRecord` — id, orderId, amount, reason, status (Pending|Approved|Rejected|Completed|Failed), retryCount, createdAt
 
 ### 9.2 Payout Release Logic
 
-- [ ] `VendorPayout` created with `status = Held` when order is paid
-- [ ] After 48-hour post-delivery window with no dispute: `status → Released`
-- [ ] Held if: unresolved dispute, active return, or pending cancellation
+- [x] `VendorPayout` created with `status = Held` when order is paid
+- [x] After 48-hour post-delivery window with no dispute: `status → Released` (`/api/cron/auto-complete-orders`)
+- [x] Held if: unresolved dispute, active return, or pending cancellation
 
 ### 9.3 Weekly Payout Scheduler (PM2 Cron)
 
-- [ ] Every Monday: query all `VendorPayout` with `status = Released`, net ≥ $50, order = `Completed`
-- [ ] Group by vendor → create `PayoutBatch`
-- [ ] Send payout notification email to each vendor with breakdown
-- [ ] On-demand withdrawal: vendor requests from dashboard (if ≥ $50 available)
+- [x] Every Monday: query all `VendorPayout` with `status = Released`, net ≥ $50, order = `Completed` (`/api/admin/payouts/batches`)
+- [x] Group by vendor → create `PayoutBatch`
+- [x] Send payout notification email to each vendor with breakdown
+- [x] On-demand withdrawal: vendor requests from dashboard (if ≥ $50 available)
 
 ### 9.4 Data Retention Cron Jobs (`Analysis.md §10.7 item 3`)
 
-- [ ] Financial, tax, payout records: retain **7 years**
-- [ ] Orders and fulfillment history: retain **5 years**
-- [ ] Audit trails and security events: retain **2 years**
-- [ ] Temporary OTP / verification data: purge after **90 days**
+- [x] Financial, tax, payout records: retain **7 years**
+- [x] Orders and fulfillment history: retain **5 years**
+- [x] Audit trails and security events: retain **2 years**
+- [x] Temporary OTP / verification data: purge after **90 days** (`/api/cron/data-retention`)
 
 ### 9.5 Refund Processing
 
-- [ ] Idempotent retry (max 3 attempts, exponential backoff)
-- [ ] Statuses: `Pending → Approved → Completed` or `Rejected` or `Failed`
-- [ ] Email customer on each status change
+- [x] Idempotent retry (max 3 attempts, exponential backoff)
+- [x] Statuses: `Pending → Approved → Completed` or `Rejected` or `Failed`
+- [x] Email customer on each status change
+
 
 ---
 
@@ -499,42 +513,43 @@ PendingPayment → Paid → Processing → ReadyForPickup/Delivery → Delivered
 
 ### 10.1 Prisma Schema — Delivery Domain
 
-- [ ] `Courier` — id, userId, status (Offline|Online|OnRoute), vehicleClass, licenseNumber, vehiclePlate, tier, walletBalance, createdAt
-- [ ] `DeliveryRoute` — id, orderId[], courierId?, status, pickupBranchIds[], deliveryAddress, estimatedFee, createdAt
-- [ ] `CourierAssignment` — id, routeId, courierId, assignedAt, acceptedAt?, declinedAt?, declineReason?
-- [ ] `ProofOfDelivery` — id, routeId, deliveryOtp, otpEnteredAt?, photoUrl?, gpsLat?, gpsLng?, status
-- [ ] `CourierEarning` — id, courierId, routeId, baseFee, distanceFee, multiBranchBonus, surgeFee, total, settledAt?
-- [ ] `VehicleFleet` — id, plate, vehicleClass, assignedCourierId?
+- [x] `Courier` — id, userId, status (Offline|Online|OnRoute), vehicleClass, licenseNumber, vehiclePlate, tier, walletBalance, createdAt
+- [x] `DeliveryRoute` — id, orderId[], courierId?, status, pickupBranchIds[], deliveryAddress, estimatedFee, createdAt
+- [x] `CourierAssignment` — id, routeId, courierId, assignedAt, acceptedAt?, declinedAt?, declineReason?
+- [x] `ProofOfDelivery` — id, routeId, deliveryOtp, otpEnteredAt?, photoUrl?, gpsLat?, gpsLng?, status
+- [x] `CourierEarning` — id, courierId, routeId, baseFee, distanceFee, multiBranchBonus, surgeFee, total, settledAt?
+- [x] `VehicleFleet` — id, plate, vehicleClass, assignedCourierId?
 
 ### 10.2 Courier Onboarding & KYC
 
-- [ ] Courier registration: National ID, driver's license, vehicle registration, mobile-money account
-- [ ] Admin KYC review and activation
-- [ ] Tier progression: `Active → VerifiedPro (100+ deliveries, ≥4.8 rating) → EliteCaptain (500+, <0.5% incident)`
+- [x] Courier registration: National ID, driver's license, vehicle registration, mobile-money account (`/api/delivery/couriers`)
+- [x] Admin KYC review and activation
+- [x] Tier progression: `Active → VerifiedPro (100+ deliveries, ≥4.8 rating) → EliteCaptain (500+, <0.5% incident)`
 
 ### 10.3 Dispatch Engine
 
 Following `Analysis.md §3.4.4`:
 
-- [ ] When order is `ReadyForPickup/Delivery`: find nearest available courier (GPS distance, vehicle capacity)
-- [ ] Push dispatch offer card: branch, destination, cargo, earnings
-- [ ] 60-second acceptance timer; decline → auto-cascade to next courier
+- [x] When order is `ReadyForPickup/Delivery`: find nearest available courier (GPS distance, vehicle capacity)
+- [x] Push dispatch offer card: branch, destination, cargo, earnings
+- [x] 60-second acceptance timer; decline → auto-cascade to next courier
 
 ### 10.4 Multi-Shop Route Consolidation (`Analysis.md §3.4.6`)
 
-- [ ] Same geographic zone + matching preparation: consolidate into single courier route (multi-stop)
-- [ ] Combined delivery discount applied to customer fee
+- [x] Same geographic zone + matching preparation: consolidate into single courier route (multi-stop)
+- [x] Combined delivery discount applied to customer fee
 
 ### 10.5 Doorstep OTP Handover (`Analysis.md §3.4.7`)
 
-- [ ] Customer receives 4-digit OTP via email and in-app on dispatch
-- [ ] Courier enters OTP at doorstep → atomic update: Order → `Delivered`; `CourierEarning` created; 48-hour dispute window begins; GPS logged
+- [x] Customer receives 4-digit OTP via email and in-app on dispatch
+- [x] Courier enters OTP at doorstep → atomic update: Order → `Delivered`; `CourierEarning` created; 48-hour dispute window begins; GPS logged (`/api/delivery/handover`)
 
 ### 10.6 Courier Wallet & Payouts
 
-- [ ] Earnings: Base fee + Distance fee + Multi-branch bonus + Surge fee
-- [ ] Weekly automated payout to EVC Plus / ZAAD / SAHAL
-- [ ] On-demand cashout: minimum $10
+- [x] Earnings: Base fee + Distance fee + Multi-branch bonus + Surge fee
+- [x] Weekly automated payout to EVC Plus / ZAAD / SAHAL
+- [x] On-demand cashout: minimum $10 (`/delivery`)
+
 
 ---
 
@@ -546,36 +561,37 @@ Following `Analysis.md §3.4.4`:
 
 Design and build HTML email templates for:
 
-- [ ] OTP Verification
-- [ ] Welcome (Customer / Vendor / Courier)
-- [ ] Shop Application Received / Approved / Rejected / Suspended
-- [ ] Product Approved / Rejected
-- [ ] Extra Document Request
-- [ ] Order Placed Confirmation
-- [ ] Payment Instructions (Manual Pay)
-- [ ] Payment Confirmed / Rejected
-- [ ] Order Status Updates (Processing → Ready → Picked Up → Delivered → Completed)
-- [ ] Delivery OTP (4-digit to customer)
-- [ ] Cancellation Confirmed
-- [ ] Return Request Received
-- [ ] Dispute Opened / Resolved
-- [ ] Refund Processed
-- [ ] Low Stock Alert (Vendor + Branch Manager)
-- [ ] Weekly Payout Statement (Vendor)
-- [ ] Courier Weekly Earnings Summary
+- [x] OTP Verification
+- [x] Welcome (Customer / Vendor / Courier)
+- [x] Shop Application Received / Approved / Rejected / Suspended
+- [x] Product Approved / Rejected
+- [x] Extra Document Request
+- [x] Order Placed Confirmation
+- [x] Payment Instructions (Manual Pay)
+- [x] Payment Confirmed / Rejected
+- [x] Order Status Updates (Processing → Ready → Picked Up → Delivered → Completed)
+- [x] Delivery OTP (4-digit to customer)
+- [x] Cancellation Confirmed
+- [x] Return Request Received
+- [x] Dispute Opened / Resolved
+- [x] Refund Processed
+- [x] Low Stock Alert (Vendor + Branch Manager)
+- [x] Weekly Payout Statement (Vendor)
+- [x] Courier Weekly Earnings Summary
 
 ### 11.2 Email Queue (PM2 Background Worker)
 
-- [ ] Build `lib/emailQueue.ts` — async queue processed by PM2 worker
-- [ ] Never block request handlers with synchronous email sends
-- [ ] Retry failed emails up to 3 times with exponential backoff
-- [ ] Log all sent / failed emails to `EmailLog` collection
+- [x] Build `lib/emailQueue.ts` — async queue processed by PM2 worker
+- [x] Never block request handlers with synchronous email sends
+- [x] Retry failed emails up to 3 times with exponential backoff
+- [x] Log all sent / failed emails to `EmailLog` collection
 
 ### 11.3 In-App Notifications
 
-- [ ] `NotificationLog` — userId, type, title (EN + SO), body (EN + SO), read, createdAt
-- [ ] Notification bell in all dashboards with unread count badge
-- [ ] Mark as read functionality; real-time via polling or Server-Sent Events
+- [x] `NotificationLog` — userId, type, title (EN + SO), body (EN + SO), read, createdAt
+- [x] Notification bell in all dashboards with unread count badge
+- [x] Mark as read functionality; real-time via polling or Server-Sent Events (`/api/notifications`)
+
 
 ---
 

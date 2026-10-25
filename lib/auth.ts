@@ -3,6 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import prisma from "./prisma";
 import { UserRole } from "../types";
+import { getLoginLockUntil, isAccountLocked } from "./auth-security";
 
 if (process.env.NODE_ENV === "production" && !process.env.NEXTAUTH_SECRET) {
   throw new Error("NEXTAUTH_SECRET must be configured in production.");
@@ -45,12 +46,16 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Akoonkaagu waa xiran yahay / Your account has been suspended.");
         }
 
+        const now = new Date();
+        if (isAccountLocked(user.lockedUntil, now)) {
+          throw new Error("Too many failed attempts. Try again in 30 minutes.");
+        }
+
         const role = Object.values(UserRole).find((candidate) => candidate === user.role);
         if (!role) {
           throw new Error("Account role is invalid. Please contact support.");
         }
 
-        const now = new Date();
         const otpRecord = await prisma.otpToken.findFirst({
           where: {
             userId: user.id,
@@ -60,7 +65,20 @@ export const authOptions: NextAuthOptions = {
           orderBy: { createdAt: "desc" },
         });
 
-        if (!otpRecord || !(await bcrypt.compare(inputOtp, otpRecord.tokenHash))) {
+        const validOtp = otpRecord && await bcrypt.compare(inputOtp, otpRecord.tokenHash);
+        if (!validOtp) {
+          const failedUser = await prisma.user.update({
+            where: { id: user.id },
+            data: { failedLoginAttempts: { increment: 1 } },
+            select: { failedLoginAttempts: true },
+          });
+          const lockedUntil = getLoginLockUntil(failedUser.failedLoginAttempts, now);
+          if (lockedUntil) {
+            await prisma.user.update({
+              where: { id: user.id },
+              data: { lockedUntil },
+            });
+          }
           throw new Error("Koodhka OTP-gu waa khalad ama wuu dhacay / Invalid or expired OTP code.");
         }
 
@@ -72,6 +90,11 @@ export const authOptions: NextAuthOptions = {
         if (consumed.count !== 1) {
           throw new Error("Koodhka OTP-ga mar hore ayaa la isticmaalay / OTP code has already been used.");
         }
+
+        await prisma.user.update({
+          where: { id: user.id },
+          data: { failedLoginAttempts: 0, lockedUntil: null },
+        });
 
         const staffProfile = user.role === UserRole.ShopStaff
           ? await prisma.shopStaff.findFirst({
@@ -137,7 +160,6 @@ export const authOptions: NextAuthOptions = {
         token.courierId = currentUser.courierId || undefined;
         token.customRoleId = currentUser.platformStaffRoleId || staffProfile?.customRoleId || undefined;
         token.branchIds = staffProfile?.branchIds || [];
-        token.customRoleId = staffProfile?.customRoleId || undefined;
       }
 
       return token;

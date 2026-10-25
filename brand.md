@@ -68,26 +68,39 @@ All critical UI elements, SMS notifications, order status badges, and receipts s
 
 ---
 
-## 3. Color Palette & Visual System (Based on e-Dokani Design System)
+## 3. Color Palette & Visual System (Based on e-Dokani Design System & Approved Palette)
 
-The Anzaloti visual system is directly informed by modern, high-contrast, premium e-commerce dashboard aesthetics (inspired by the e-Dokani design language). It features a versatile palette anchored by Cobalt Royal Blue, energetic Warm Coral, vibrant Emerald Mint, and deep matte Slate/Charcoal.
+The Anzaloti visual system is directly informed by modern, high-contrast, premium e-commerce dashboard aesthetics. It is anchored by the official brand palette: vibrant Primary Blue, deep Near Black, Pale & Soft Blues, Dark Gray, Muted Gray, and Hairline Gray, complemented by Warm Coral and Fresh Mint status accents.
 
-### 3.1 Core Color Tokens
+### 3.1 Core Color Tokens (Official Approved Palette)
 
 ```text
-[ #3B59E4 ]          [ #FE974A ]            [ #34BF87 ]           [ #02061D ]           [ #FFFFFF ]
-Royal Cobalt Blue    Warm Coral / Amber     Fresh Mint Emerald    Deep Slate / Navy     Pure White
-(Primary Brand/CTA)  (Pending / Alert)      (Success / Active)    (Text / Dark Surface) (Light Surface / Contrast)
+[ #2F4EFF ]          [ #171717 ]          [ #EFF4FF ]          [ #3D3D3D ]
+Blue (Primary)       Near Black           Pale Blue            Dark Gray
+
+[ #E1EAFF ]          [ #6B7280 ]          [ #CCCBD0 ]
+Soft Blue            Muted Gray           Hairline Gray
+```
+
+#### Supporting Operational Status Colors
+```text
+[ #FE974A ]                    [ #34BF87 ]                    [ #FF4747 ]
+Warm Coral (Pending / Warning) Fresh Mint (Success / Active)  Danger Red (Canceled / Error)
 ```
 
 | Token | Hex Code | Semantic Role & UI Application |
 |---|---|---|
-| `--color-primary` | `#3B59E4` | Primary brand color, primary action buttons (*"Print Label"*, *"Buy Now"*), active nav indicators, links |
+| `--color-primary` / `Blue` | `#2F4EFF` | Primary brand color, primary action buttons (*"Print Label"*, *"Buy Now"*, *"Save"*), active brand accents, links |
+| `--color-near-black` / `Near Black` | `#171717` | High-contrast dark typography in light mode, primary dark surface canvas in dark mode |
+| `--color-pale-blue` / `Pale Blue` | `#EFF4FF` | Light tinted card background, subtle hover fills, light pill background |
+| `--color-dark-gray` / `Dark Gray` | `#3D3D3D` | Dark mode container borders, elevated card backgrounds, dark hover states |
+| `--color-soft-blue` / `Soft Blue` | `#E1EAFF` | Active navigation pill wash, badge backgrounds, selected row highlights |
+| `--color-muted-gray` / `Muted Gray` | `#6B7280` | Secondary / muted text, SKU labels, timestamps, table metadata |
+| `--color-hairline-gray` / `Hairline Gray` | `#CCCBD0` | Hairline dividers, table row borders, card outlines, subtle inputs |
 | `--color-accent-orange` | `#FE974A` | Secondary accent, pending status badges, delivery notifications, promotional tags |
-| `--color-accent-green` | `#34BF87` | Success indicators, verified badges, order *"Processing"* / *"Delivered"* pills, positive metric trends (+10%) |
+| `--color-accent-green` | `#34BF87` | Success indicators, verified badges, order *"Processing"* / *"Delivered"* pills |
 | `--color-danger` | `#FF4747` | Critical warnings, *"Not Paid"*, *"Canceled"*, *"Refund Failed"* tags, destructive action buttons |
-| `--color-dark-base` | `#02061D` | Deep slate-navy text in light mode, high-contrast accents |
-| `--color-pure-white` | `#FFFFFF` | Light mode surface background, dark mode primary typography |
+| `--color-pure-white` | `#FFFFFF` | Light mode surface card background, dark mode primary typography |
 
 ---
 
@@ -97,10 +110,11 @@ Royal Cobalt Blue    Warm Coral / Amber     Fresh Mint Emerald    Deep Slate / N
   - [View Anzaloti Light Mode Full Sidebar UI](file:///c:/Users/mrzaa/Desktop/Anzaloti/img/anzaloti-light-full-sidebar.jpg)
   - [View Anzaloti Light Mode Dashboard Overview](file:///c:/Users/mrzaa/Desktop/Anzaloti/img/anzaloti-light-dashboard.jpg)
 - **Page Background:** `#F4F5F7` (Soft, clean neutral canvas)
-- **Card & Container Surface:** `#FFFFFF` (Pure white with `1px solid #E6E8EC` border and subtle `border-radius: 14px`)
-- **Primary Text:** `#02061D` (Deep, crisp contrast for titles and metrics)
-- **Secondary / Muted Text:** `#6F767E` (Subtle gray for timestamps, SKUs, and labels)
-- **Active Navigation Pill:** Light blue wash (`rgba(59, 89, 228, 0.08)`) with `#3B59E4` text and icon
+- **Card & Container Surface:** `#FFFFFF` (Pure white with `1px solid #CCCBD0` hairline border and subtle `border-radius: 14px`)
+- **Primary Text:** `#171717` (Near Black — deep, crisp contrast for titles and metrics)
+- **Secondary / Muted Text:** `#6B7280` (Muted Gray for timestamps, SKUs, and labels)
+- **Borders & Dividers:** `#CCCBD0` (Hairline Gray)
+- **Active Navigation Pill:** Soft Blue wash (`#E1EAFF` / `#EFF4FF`) with `#2F4EFF` text and icon
 - **Status Pills:**
   - *Pending:* Background `rgba(254, 151, 74, 0.12)`, Text `#FE974A`
   - *Processing / Completed:* Background `rgba(52, 191, 135, 0.12)`, Text `#34BF87`
@@ -113,15 +127,15 @@ Royal Cobalt Blue    Warm Coral / Amber     Fresh Mint Emerald    Deep Slate / N
 - **Visual References:**
   - [View Anzaloti Dark Mode Full Sidebar UI](file:///c:/Users/mrzaa/Desktop/Anzaloti/img/anzaloti-full-sidebar-dashboard.jpg)
   - [View Anzaloti Dark Mode Dashboard Overview](file:///c:/Users/mrzaa/Desktop/Anzaloti/img/anzaloti-dark-dashboard.jpg)
-- **Page Background:** `#111315` (Deep matte charcoal/black)
-- **Sidebar & Header Surface:** `#16181A` with subtle right border `1px solid #272B30`
-- **Card & Data Table Containers:** `#1A1D1F` (Elevated dark slate with `1px solid #272B30` border)
-- **Table Row Separators:** `1px solid #272B30` (with subtle hover highlight `#202427`)
-- **Active Navigation Pill:** Dark pill `#272B30` with high-contrast pure white text `#FFFFFF`
+- **Page Background:** `#171717` (Near Black — deep matte canvas)
+- **Sidebar & Header Surface:** `#171717` with subtle border `1px solid #3D3D3D`
+- **Card & Data Table Containers:** `#242424` / `#1E1E1E` with `1px solid #3D3D3D` (Dark Gray border)
+- **Table Row Separators:** `1px solid #3D3D3D`
+- **Active Navigation Pill:** Dark pill `#3D3D3D` with high-contrast pure white text `#FFFFFF`
 - **Primary Text:** `#FFFFFF` (Pure white for maximum readability)
-- **Secondary / Muted Text:** `#6F767E` / `#9A9FA5` (Muted silver for secondary metadata)
+- **Secondary / Muted Text:** `#6B7280` / `#9A9FA5` (Muted Gray for secondary metadata)
 - **Status Pills & Action Buttons:**
-  - *Primary Button ("Print Label", "Export"):* Solid `#3B59E4` with white text `#FFFFFF`
+  - *Primary Button ("Print Label", "Export"):* Solid `#2F4EFF` with white text `#FFFFFF`
   - *Pending Badge:* Dark orange pill `#2A2219` with `#FE974A` text
   - *Processing Badge:* Dark green pill `#152A20` with `#34BF87` text
   - *Not Paid / Canceled Badge:* Solid or bordered `#FF4747` pill
@@ -186,9 +200,9 @@ The **Anzaloti** logo combines two symbolic motifs:
 ```
 
 ### 5.2 Logo Variations
-- **Primary Logo:** Full-color mark + wordmark (Navy & Electric Coral `#FE974A` on White background).
-- **Inverted Logo:** White mark + wordmark on Deep Slate (`#02061D`) background.
-- **App Icon (Square / Favicon):** Cobalt Blue (`#3B59E4`) rounded container with clean white monogram.
+- **Primary Logo:** Full-color mark + wordmark (Near Black `#171717` & Electric Coral `#FE974A` on White background).
+- **Inverted Logo:** White mark + wordmark on Near Black (`#171717`) background.
+- **App Icon (Square / Favicon):** Brand Blue (`#2F4EFF`) rounded container with clean white monogram.
 
 ### 5.3 Clear Space & Minimum Sizing
 - **Clear Space:** Equal to 50% of the height of the "A" mark around the perimeter. No text or graphic elements may encroach on this zone.
@@ -232,7 +246,7 @@ To mirror the clean line-icon aesthetic from the reference designs, Anzaloti sta
 ```
 
 ### 6.1 Fleet & Courier Identity
-- **Primary Vehicle Color:** Pure White or Deep Slate base with high-visibility **Warm Orange (`#FE974A`)** chevrons and reflective trim.
+- **Primary Vehicle Color:** Pure White or Near Black (`#171717`) base with high-visibility **Warm Orange (`#FE974A`)** chevrons and reflective trim.
 - **Courier Gear:**
   - High-visibility branded vests/jackets with reflective strips.
   - Insulated delivery backpacks (motorcycles) bearing the Anzaloti-Delivery logo and 24/7 support hotline.
@@ -248,7 +262,7 @@ To help customers instantly gauge shop trustworthiness and delivery speed, Anzal
 
 | Badge | Visual Appearance | Meaning / Qualification |
 |---|---|---|
-| **Verified Merchant** | Blue Checkmark Shield (`#3B59E4`) | Full business KYC approved, tax registration verified by Anzaloti Trust & Safety. |
+| **Verified Merchant** | Blue Checkmark Shield (`#2F4EFF`) | Full business KYC approved, tax registration verified by Anzaloti Trust & Safety. |
 | **Official Store** | Gold Crown Ribbon (`#FE974A`) | Authorized brand distributor or manufacturer flagship store. |
 | **Anzaloti Express** | Orange Lightning Bolt (`#FE974A`) | Items stocked in central warehouse or ready for immediate same-day courier dispatch. |
 | **Top Rated Seller** | Emerald Star (`#34BF87`) | Store rating $\ge 4.8 / 5.0$ with over 100 completed orders and $< 1\%$ dispute rate. |

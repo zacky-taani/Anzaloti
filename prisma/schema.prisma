@@ -53,36 +53,38 @@ generator client {
 // }
 
 model User {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  email     String   @unique
-  name      String?
-  phone     String?  @unique
-  role      String   @default("Customer")
-  isActive  Boolean  @default(true)
-  shopId    String?
-  courierId String?
-  platformStaffRoleId String? @db.ObjectId
+  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
+  email               String   @unique
+  name                String?
+  phone               String?  @unique
+  role                String   @default("Customer")
+  isActive            Boolean  @default(true)
+  failedLoginAttempts Int      @default(0)
+  lockedUntil         DateTime?
+  shopId              String?
+  courierId           String?
+  platformStaffRoleId String?  @db.ObjectId
   // customRoles  UserCustomRole[] // removed for SQLite simplification
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
 
-  otps          OtpToken[]
-  sessions      Session[]
-  staffProfiles ShopStaff[]
+  otps              OtpToken[]
+  sessions          Session[]
+  staffProfiles     ShopStaff[]
   platformStaffRole PlatformStaffRole? @relation(fields: [platformStaffRoleId], references: [id], onDelete: SetNull)
 }
 
 model Session {
   id           String   @id @default(auto()) @map("_id") @db.ObjectId
   sessionToken String   @unique
-  userId       String
+  userId       String   @db.ObjectId
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   expires      DateTime
 }
 
 model OtpToken {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  userId    String
+  userId    String   @db.ObjectId
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   tokenHash String
   expiresAt DateTime
@@ -440,6 +442,8 @@ model Order {
   notes              String?
   paymentStatus      String               @default("Pending") // "Pending" | "UnderReview" | "Confirmed" | "Rejected"
   cancellationReason String?
+  cancellationRequestReason String?
+  cancellationRequestedAt DateTime?
   cancelledBy        String?
   deliveryOtp        String? // 4-digit handover OTP
   expiresAt          DateTime? // 15-minute checkout expiry
@@ -582,6 +586,7 @@ model PayoutBatch {
   totalAmount   Float    @default(0.0)
   status        String   @default("PendingApproval") // "PendingApproval" | "Approved" | "Rejected" | "Paid"
   paymentMethod String?
+  paymentAccount String?
   notes         String?
   approvedBy    String?
   createdAt     DateTime @default(now())
@@ -620,6 +625,7 @@ model Courier {
   licenseNumber         String
   vehiclePlate          String
   tier                  String    @default("Active") // "Active" | "VerifiedPro" | "EliteCaptain"
+  tierOverride          String?
   incidentCount         Int       @default(0)
   walletBalance         Float     @default(0.0)
   rating                Float     @default(5.0)

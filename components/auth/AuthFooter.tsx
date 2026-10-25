@@ -201,7 +201,7 @@ export default function AuthFooter() {
             <h4 className="text-[17px] font-bold text-[#253D4E] mb-4">Company</h4>
             <ul className="space-y-2.5 text-[14px] text-[#7E7E7E] font-medium">
               <li><Link href="/about" className="hover:text-[#3BB77E] transition">About Us</Link></li>
-              <li><Link href="/delivery" className="hover:text-[#3BB77E] transition">Delivery Information</Link></li>
+              <li><Link href="/courier-application" className="hover:text-[#3BB77E] transition">Become a Courier</Link></li>
               <li><Link href="/privacy" className="hover:text-[#3BB77E] transition">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-[#3BB77E] transition">Terms & Conditions</Link></li>
               <li><Link href="/contact" className="hover:text-[#3BB77E] transition">Contact Us</Link></li>
