@@ -1,15 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
-import { UserRole, ShopStatus } from "@/types";
+import { UserRole } from "@/types";
 
 const RegisterSchema = z.object({
   name: z.string().min(2, "Magacu waa inuu ka badnaadaa 2 xaraf / Name must be at least 2 characters"),
   email: z.string().email("Fadlan geli email sax ah / Please provide a valid email"),
   phone: z.string().optional(),
-  role: z.nativeEnum(UserRole).default(UserRole.Customer),
-  // Vendor specific fields
-  shopName: z.string().optional(),
+  role: z.literal(UserRole.Customer).default(UserRole.Customer),
 });
 
 export async function POST(request: Request) {
@@ -24,7 +22,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { name, email, phone, role, shopName } = validation.data;
+    const { name, email, phone } = validation.data;
     const normalizedEmail = email.toLowerCase().trim();
 
     // Check if user already exists
@@ -42,48 +40,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // If registering as a ShopOwner, create both user and initial Shop
-    if (role === UserRole.ShopOwner) {
-      const shopSlug = (shopName || name)
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") + "-" + Math.random().toString(36).substring(2, 6);
-
-      const newUser = await prisma.user.create({
-        data: {
-          name,
-          email: normalizedEmail,
-          phone: phone || null,
-          role: UserRole.ShopOwner,
-          isActive: true,
-        },
-      });
-
-      const shop = await prisma.shop.create({
-        data: {
-          name: shopName || `${name}'s Shop`,
-          slug: shopSlug,
-          ownerId: newUser.id,
-          phone: phone || "",
-          email: normalizedEmail,
-          status: ShopStatus.Pending,
-        },
-      });
-
-      // Link shopId to user
-      await prisma.user.update({
-        where: { id: newUser.id },
-        data: { shopId: shop.id },
-      });
-
-      return NextResponse.json({
-        success: true,
-        message: "Akoonka ganacsadaha waa la abuuray! / Vendor account created successfully!",
-        user: { id: newUser.id, email: newUser.email, role: newUser.role, shopId: shop.id },
-      });
-    }
-
-    // Default Customer creation
     const newUser = await prisma.user.create({
       data: {
         name,
