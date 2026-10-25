@@ -1,0 +1,90 @@
+import { NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const search = searchParams.get("search")?.trim();
+    const categorySlug = searchParams.get("category");
+    const shopSlug = searchParams.get("shop");
+    const sort = searchParams.get("sort") || "latest"; // "latest" | "price_asc" | "price_desc"
+    const limit = Math.min(Number(searchParams.get("limit")) || 24, 100);
+
+    const where: any = {
+      OR: [
+        { status: "Approved" },
+        { status: "PendingApproval", approvedVersion: { not: null } },
+      ],
+      shop: { status: "Approved" },
+    };
+
+    if (search) {
+      where.OR = [
+        { nameEn: { contains: search, mode: "insensitive" } },
+        { nameSo: { contains: search, mode: "insensitive" } },
+        { descriptionEn: { contains: search, mode: "insensitive" } },
+        { descriptionSo: { contains: search, mode: "insensitive" } },
+      ];
+    }
+
+    if (categorySlug) {
+      const category = await prisma.category.findUnique({
+        where: { slug: categorySlug },
+      });
+      if (category) {
+        where.categoryId = category.id;
+      }
+    }
+
+    if (shopSlug) {
+      const shop = await prisma.shop.findUnique({
+        where: { slug: shopSlug },
+      });
+      if (shop) {
+        where.shopId = shop.id;
+      }
+    }
+
+    let orderBy: any = { createdAt: "desc" };
+    if (sort === "oldest") orderBy = { createdAt: "asc" };
+
+    const products = await prisma.product.findMany({
+      where,
+      include: {
+        category: { select: { id: true, nameEn: true, nameSo: true, slug: true } },
+        variants: { where: { isActive: true } },
+        images: { orderBy: { sortOrder: "asc" } },
+      },
+      orderBy,
+      take: limit,
+    });
+
+    // Also get shop info for each product
+    const shopIds = Array.from(new Set(products.map((p) => p.shopId)));
+    const shops = await prisma.shop.findMany({
+      where: { id: { in: shopIds } },
+      select: { id: true, name: true, slug: true, status: true, plan: true },
+    });
+    const shopMap = new Map(shops.map((s) => [s.id, s]));
+
+    const enriched = products.map((p) => ({
+      ...p,
+      shop: shopMap.get(p.shopId) || null,
+      primaryImage: p.images.find((img) => img.isPrimary)?.fileUrl || p.images[0]?.fileUrl || "/placeholder-product.png",
+      minPrice: p.variants.length > 0 ? Math.min(...p.variants.map((v) => v.price)) : 0,
+      maxPrice: p.variants.length > 0 ? Math.max(...p.variants.map((v) => v.price)) : 0,
+    }));
+
+    return NextResponse.json({
+      success: true,
+      products: enriched,
+      total: enriched.length,
+    });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : "Failed to fetch products";
+    console.error("[Marketplace Products Error]:", error);
+    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+  }
+}
