@@ -3,53 +3,97 @@ import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { UserRole } from "./types";
 
+function authorizationFailure(request: NextRequest, status: 401 | 403, message: string) {
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.json({ success: false, error: message }, { status });
+  }
+
+  if (status === 401) {
+    const loginUrl = new URL("/login", request.url);
+    loginUrl.searchParams.set("callbackUrl", request.nextUrl.pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  return NextResponse.redirect(new URL("/", request.url));
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const adminSurface =
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/api/admin") ||
+    ["/shops", "/products", "/payments", "/categories", "/disputes", "/finance", "/couriers", "/roles"]
+      .some((surface) => pathname === surface || pathname.startsWith(`${surface}/`));
+  const vendorSurface =
+    pathname.startsWith("/vendor") ||
+    pathname.startsWith("/api/vendor") ||
+    ["/branches", "/inventory", "/staff"]
+      .some((surface) => pathname === surface || pathname.startsWith(`${surface}/`));
 
-  // Static assets and internal next routes bypass
-  if (
-    pathname.startsWith("/_next") ||
-    pathname.startsWith("/api") ||
-    pathname.includes(".")
-  ) {
+  if (pathname.startsWith("/_next")) {
     return NextResponse.next();
   }
 
   // Get NextAuth token from request
   const token = await getToken({
     req: request,
-    secret: process.env.NEXTAUTH_SECRET || "anzaloti_default_development_secret_key_32_chars",
+    secret: process.env.NEXTAUTH_SECRET,
   });
 
   const role = token?.role as UserRole | undefined;
 
   // Protect Admin Portal
-  if (pathname.startsWith("/admin")) {
+  if (adminSurface) {
     if (!token) {
-      return NextResponse.redirect(new URL("/login?callbackUrl=" + encodeURIComponent(pathname), request.url));
+      return authorizationFailure(request, 401, "Authentication required");
     }
     if (role !== UserRole.SystemAdmin && role !== UserRole.SystemStaff) {
-      return NextResponse.redirect(new URL("/?unauthorized=admin", request.url));
+      return authorizationFailure(request, 403, "Admin access required");
     }
   }
 
   // Protect Vendor Portal
-  if (pathname.startsWith("/vendor")) {
+  if (vendorSurface && !pathname.startsWith("/api/vendor/apply")) {
     if (!token) {
-      return NextResponse.redirect(new URL("/login?callbackUrl=" + encodeURIComponent(pathname), request.url));
+      return authorizationFailure(request, 401, "Authentication required");
     }
     if (role !== UserRole.ShopOwner && role !== UserRole.ShopStaff && role !== UserRole.SystemAdmin) {
-      return NextResponse.redirect(new URL("/?unauthorized=vendor", request.url));
+      return authorizationFailure(request, 403, "Vendor access required");
+    }
+  }
+
+  if (pathname.startsWith("/api/vendor/apply")) {
+    if (!token) {
+      return NextResponse.json(
+        { success: false, error: "Authentication required" },
+        { status: 401 }
+      );
+    }
+    if (
+      role !== UserRole.Customer &&
+      role !== UserRole.ShopOwner &&
+      role !== UserRole.SystemAdmin
+    ) {
+      return authorizationFailure(request, 403, "You are not authorized to apply for a shop");
+    }
+  }
+
+  if (pathname.startsWith("/courier-application")) {
+    if (!token) {
+      return authorizationFailure(request, 401, "Authentication required");
+    }
+    if (role !== UserRole.Customer && role !== UserRole.Courier) {
+      return authorizationFailure(request, 403, "Courier application access required");
     }
   }
 
   // Protect Delivery Courier Portal
-  if (pathname.startsWith("/delivery")) {
+  if (pathname.startsWith("/delivery") || pathname.startsWith("/api/delivery")) {
     if (!token) {
-      return NextResponse.redirect(new URL("/login?callbackUrl=" + encodeURIComponent(pathname), request.url));
+      return authorizationFailure(request, 401, "Authentication required");
     }
     if (role !== UserRole.Courier && role !== UserRole.SystemAdmin) {
-      return NextResponse.redirect(new URL("/?unauthorized=courier", request.url));
+      return authorizationFailure(request, 403, "Courier access required");
     }
   }
 
@@ -59,7 +103,22 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     "/admin/:path*",
+    "/api/admin/:path*",
+    "/shops/:path*",
+    "/products/:path*",
+    "/payments/:path*",
+    "/categories/:path*",
+    "/disputes/:path*",
+    "/finance/:path*",
+    "/couriers/:path*",
+    "/roles/:path*",
     "/vendor/:path*",
+    "/api/vendor/:path*",
+    "/branches/:path*",
+    "/inventory/:path*",
+    "/staff/:path*",
     "/delivery/:path*",
+    "/courier-application/:path*",
+    "/api/delivery/:path*",
   ],
 };

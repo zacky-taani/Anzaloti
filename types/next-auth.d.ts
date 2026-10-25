@@ -9,6 +9,7 @@ declare module "next-auth" {
       shopId?: string;
       courierId?: string;
       branchIds?: string[];
+      customRoleId?: string;
     } & DefaultSession["user"];
   }
 
@@ -18,6 +19,7 @@ declare module "next-auth" {
     shopId?: string;
     courierId?: string;
     branchIds?: string[];
+    customRoleId?: string;
   }
 }
 
@@ -28,5 +30,6 @@ declare module "next-auth/jwt" {
     shopId?: string;
     courierId?: string;
     branchIds?: string[];
+    customRoleId?: string;
   }
 }
