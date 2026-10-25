@@ -141,7 +141,7 @@ export default function MarketplaceHomePage() {
             {CATEGORIES.map((cat) => (
               <Link
                 key={cat.id}
-                href={`/shop?category=${encodeURIComponent(cat.name)}`}
+                href={`/category/${cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                 className="group p-4 rounded-[16px] border border-[#ECECEC] text-center flex flex-col items-center justify-between hover:shadow-lg hover:border-[#BCE3C9] transition-all transform hover:-translate-y-1"
                 style={{ backgroundColor: cat.bg }}
               >
@@ -162,9 +162,215 @@ export default function MarketplaceHomePage() {
             ))}
           </div>
         </section>
+
+        {/* 4. POPULAR FRESH PRODUCTS (Dynamic Marketplace Grid) */}
+        <section className="space-y-6 pt-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-3xl font-black text-[#253D4E] tracking-tight">
+                Popular Products
+              </h2>
+              <p className="text-sm text-[#7E7E7E] mt-1">
+                Authentic fresh groceries, camel milk, and daily essentials delivered to your door
+              </p>
+            </div>
+            <Link
+              href="/search"
+              className="text-sm font-bold text-[#2F4EFF] hover:underline flex items-center gap-1"
+            >
+              <span>View All Products</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+            {[
+              {
+                id: "p1",
+                name: "Fresh Somali Bananas (1kg)",
+                shop: "Bakaara Fresh Supermarket",
+                price: 2.5,
+                oldPrice: 3.0,
+                rating: 4.9,
+                image: "/categories/cat-4.png",
+                slug: "fresh-somali-bananas",
+                badge: "Anzaloti Express",
+              },
+              {
+                id: "p2",
+                name: "Somali Camel Milk (1L Pure)",
+                shop: "Dalsan Organic Farm",
+                price: 4.0,
+                oldPrice: 5.0,
+                rating: 5.0,
+                image: "/categories/cat-1.png",
+                slug: "somali-camel-milk",
+                badge: "Official Store",
+              },
+              {
+                id: "p3",
+                name: "Organic Sweet Papaya",
+                shop: "Bakaara Fresh Supermarket",
+                price: 3.2,
+                rating: 4.8,
+                image: "/categories/cat-2.png",
+                slug: "organic-papaya",
+                badge: "Verified Merchant",
+              },
+              {
+                id: "p4",
+                name: "Red Apple Box (Selected)",
+                shop: "Bakaara Fresh Supermarket",
+                price: 5.5,
+                oldPrice: 6.5,
+                rating: 4.9,
+                image: "/categories/cat-4.png",
+                slug: "red-apple-box",
+                badge: "Top Rated Seller",
+              },
+              {
+                id: "p5",
+                name: "Somali Spiced Coffee & Tea",
+                shop: "Dalsan Organic Farm",
+                price: 6.0,
+                rating: 4.9,
+                image: "/categories/cat-10.png",
+                slug: "spiced-tea-coffee",
+                badge: "Anzaloti Express",
+              },
+            ].map((p) => (
+              <Link
+                key={p.id}
+                href={`/product/${p.slug}`}
+                className="group bg-white rounded-2xl border border-[#ECECEC] p-4 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
+              >
+                <div className="relative w-full aspect-square bg-[#F8F9FA] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                  />
+                  {p.badge && (
+                    <span className="absolute top-2 left-2 bg-[#2F4EFF] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">
+                      {p.badge}
+                    </span>
+                  )}
+                </div>
+
+                <div>
+                  <span className="text-[11px] text-[#7E7E7E] block truncate">{p.shop}</span>
+                  <h3 className="font-bold text-sm text-[#253D4E] group-hover:text-[#2F4EFF] transition line-clamp-2 leading-snug mt-0.5">
+                    {p.name}
+                  </h3>
+
+                  <div className="mt-3 flex items-baseline justify-between pt-2 border-t border-[#F2F3F4]">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-base font-black text-[#2F4EFF]">
+                        ${p.price.toFixed(2)}
+                      </span>
+                      {p.oldPrice && (
+                        <span className="text-xs line-through text-[#7E7E7E]">
+                          ${p.oldPrice.toFixed(2)}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-xs font-bold text-[#34BF87]">★ {p.rating}</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. PROMOTED VERIFIED SHOPS SECTION */}
+        <section className="space-y-6 pt-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-3xl font-black text-[#253D4E] tracking-tight">
+                Promoted Verified Shops
+              </h2>
+              <p className="text-sm text-[#7E7E7E] mt-1">
+                Top rated certified merchants in Mogadishu with same-day express dispatch
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {[
+              {
+                id: "s1",
+                name: "Bakaara Fresh Supermarket",
+                slug: "bakaara-fresh-supermarket",
+                desc: "Mogadishu's leading fresh groceries, fruits, vegetables and household distributor.",
+                branches: 2,
+                rating: 4.9,
+                plan: "Standard Partner",
+                badges: ["Verified Merchant", "Anzaloti Express"],
+              },
+              {
+                id: "s2",
+                name: "Dalsan Organic Groceries",
+                slug: "dalsan-organic-groceries",
+                desc: "Certified organic camel milk, river valley honey and natural Somali farm produce.",
+                branches: 1,
+                rating: 5.0,
+                plan: "Premium Flagship",
+                badges: ["Official Store", "Top Rated Seller"],
+              },
+              {
+                id: "s3",
+                name: "Hodan Daily Essentials",
+                slug: "hodan-daily-essentials",
+                desc: "High quality pantry items, rice, pasta, cooking oil and local spices in Hodan.",
+                branches: 1,
+                rating: 4.8,
+                plan: "Verified Partner",
+                badges: ["Verified Merchant"],
+              },
+            ].map((shop) => (
+              <Link
+                key={shop.id}
+                href={`/shop/${shop.slug}`}
+                className="group bg-white rounded-3xl border border-[#ECECEC] p-6 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-bold text-[#2F4EFF] bg-[#EFF4FF] px-2.5 py-0.5 rounded-full">
+                      {shop.plan}
+                    </span>
+                    <span className="text-xs font-bold text-[#34BF87]">★ {shop.rating}</span>
+                  </div>
+
+                  <h3 className="text-lg font-black text-[#253D4E] group-hover:text-[#2F4EFF] transition mb-1.5">
+                    {shop.name}
+                  </h3>
+                  <p className="text-xs text-[#7E7E7E] leading-relaxed line-clamp-2 mb-4">
+                    {shop.desc}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {shop.badges.map((b) => (
+                      <span
+                        key={b}
+                        className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F4F5F7] text-[#253D4E] border border-[#ECECEC]"
+                      >
+                        ✓ {b}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-[#ECECEC] flex items-center justify-between text-xs font-bold text-[#2F4EFF]">
+                  <span>Visit Shop Storefront</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition transform" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
 
-      {/* 4. NEWSLETTER BANNER, 5 VALUE FEATURES & MULTI-COLUMN FOOTER */}
+      {/* 6. NEWSLETTER BANNER, 5 VALUE FEATURES & MULTI-COLUMN FOOTER */}
       <AuthFooter />
     </div>
   );
