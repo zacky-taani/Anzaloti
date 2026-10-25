@@ -25,6 +25,11 @@ export default function RegisterPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (role === UserRole.ShopOwner) {
+      router.push("/register/vendor");
+      return;
+    }
+
     if (!username || !email) {
       setError("Please fill in your username and email address.");
       return;
@@ -46,8 +51,7 @@ export default function RegisterPage() {
         body: JSON.stringify({
           name: username,
           email: email.trim(),
-          role,
-          shopName: role === UserRole.ShopOwner ? (shopName || `${username}'s Shop`) : undefined,
+          role: UserRole.Customer,
         }),
       });
 
