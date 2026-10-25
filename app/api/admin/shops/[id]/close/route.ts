@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { ShopStatus } from "@/types";
+import { getAuthorizedSession } from "@/lib/api-auth";
+import { UserRole } from "@/types";
 
 const CloseSchema = z.object({
   reason: z.string().min(5, "Mandatory reason required for shop closure (min 5 characters)"),
@@ -12,6 +14,9 @@ export async function POST(
   { params }: { params: { id: string } }
 ) {
   try {
+    const auth = await getAuthorizedSession(UserRole.SystemAdmin);
+    if ("response" in auth) return auth.response;
+
     const shopId = params.id;
     const body = await request.json();
     const validation = CloseSchema.safeParse(body);
