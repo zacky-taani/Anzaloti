@@ -9,26 +9,28 @@
     "lint": "next lint",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed": "node scripts/seedInitialData.mjs"
   },
   "dependencies": {
-    "@next/swc-wasm-nodejs": "^14.2.18",
+    "@next/swc-wasm-nodejs": "^15.5.28",
     "@prisma/client": "^5.22.0",
+    "@sentry/nextjs": "^10.76.2",
     "@types/bcryptjs": "^2.4.6",
     "@types/nodemailer": "^8.0.2",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.460.0",
-    "next": "14.2.18",
+    "next": "^15.5.28",
     "next-auth": "^4.24.15",
-    "nodemailer": "^7.0.13",
+    "nodemailer": "^10.2.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.53.2",
     "react-leaflet": "^4.2.1",
     "tailwind-merge": "^2.5.4",
-    "zod": "^3.23.8",
+    "zod": "^4.6.7",
     "zustand": "^5.0.1"
   },
   "devDependencies": {
@@ -38,12 +40,16 @@
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
-    "eslint-config-next": "14.2.18",
-    "postcss": "^8.4.49",
+    "eslint-config-next": "^15.5.28",
+    "postcss": "^8.5.23",
     "prisma": "^5.22.0",
     "sharp": "^0.35.5",
     "tailwindcss": "^3.4.15",
     "typescript": "^5.6.3",
-    "vitest": "^2.1.5"
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "postcss": "^8.5.23"
   }
 }

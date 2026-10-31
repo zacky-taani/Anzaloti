@@ -1,0 +1,6 @@
+# Install with: crontab -e
+*/15 * * * * /bin/sh /var/www/anzaloti/deploy/run-cron.sh /api/cron/release-expired-reservations
+15 * * * * /bin/sh /var/www/anzaloti/deploy/run-cron.sh /api/cron/auto-complete-orders
+30 * * * * /bin/sh /var/www/anzaloti/deploy/run-cron.sh /api/cron/check-overdue-docs
+0 9 * * * /bin/sh /var/www/anzaloti/deploy/run-cron.sh /api/cron/low-stock-alerts
+15 3 * * * /bin/sh /var/www/anzaloti/deploy/run-cron.sh /api/cron/data-retention
