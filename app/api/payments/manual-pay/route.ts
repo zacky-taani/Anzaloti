@@ -8,10 +8,21 @@ import {
   roundCurrency,
 } from "@/lib/marketplace";
 
+import { checkIpRateLimit } from "@/lib/auth-security";
+
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   try {
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
+    const rateLimit = checkIpRateLimit(`pay_submit_${ip}`, 10, 60 * 1000);
+    if (!rateLimit.allowed) {
+      return NextResponse.json(
+        { success: false, error: "Too many payment submission attempts. Please wait a moment." },
+        { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } }
+      );
+    }
+
     const session = await getServerSession(authOptions);
     const body = await request.json();
     const validation = ManualPaymentSubmitSchema.safeParse(body);
