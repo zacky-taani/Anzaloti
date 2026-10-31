@@ -1,0 +1,188 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import AuthHeader from "@/components/auth/AuthHeader";
+import AuthFooter from "@/components/auth/AuthFooter";
+import {
+  ShieldCheck,
+  Truck,
+  Store,
+  Users,
+  Award,
+  Sparkles,
+  HeartHandshake,
+  CheckCircle2,
+  ArrowRight,
+} from "lucide-react";
+
+export default function AboutPage() {
+  const [lang, setLang] = useState<"en" | "so">("en");
+
+  useEffect(() => {
+    try {
+      const savedLang = localStorage.getItem("anzaloti_lang");
+      if (savedLang === "so" || savedLang === "en") setLang(savedLang);
+    } catch {}
+  }, []);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#171717] font-sans">
+      <AuthHeader />
+
+      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full space-y-16">
+        {/* Hero Section */}
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 bg-[#EFF4FF] text-[#2F4EFF] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+            <Sparkles className="w-4 h-4 text-[#FE974A]" />
+            <span>{lang === "en" ? "About Anzaloti Marketplace" : "Nagu Saabsan Anzaloti"}</span>
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-black text-[#171717] tracking-tight leading-tight">
+            {lang === "en"
+              ? "Connecting Somali Households With Fresh Produce & Verified Merchants"
+              : "Isku Xirka Qoysaska Soomaaliyeed Iyo Raashinka Cusub"}
+          </h1>
+          <p className="text-base sm:text-lg text-[#6B7280] leading-relaxed">
+            {lang === "en"
+              ? "Anzaloti is Somalia's premier multi-vendor grocery and mart platform. We combine local merchant empowerment with reliable distributed delivery, strict hygiene standards, and secure manual payments."
+              : "Anzaloti waa suuqa ugu weyn ee dukaamada raashinka iyo khudaarta Soomaaliya, anagoo dhisnay nidaam casri ah oo aamin ah."}
+          </p>
+        </div>
+
+        {/* 4 Pillars Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 space-y-4 shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#2F4EFF] flex items-center justify-center">
+              <ShieldCheck className="w-7 h-7" />
+            </div>
+            <h2 className="text-lg font-bold text-[#171717]">
+              {lang === "en" ? "100% KYC Verified" : "Dukaamo La Hubiyay"}
+            </h2>
+            <p className="text-xs text-[#6B7280] leading-relaxed">
+              {lang === "en"
+                ? "Every merchant completes commercial registry and tax document validation before listing products on our marketplace."
+                : "Ganacsi kasta waxaa la marsiiyaa hubin adag oo dukumentiyada ah ka hor inta uusan alaab soo gelin."}
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 space-y-4 shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-[#34BF87] flex items-center justify-center">
+              <Truck className="w-7 h-7" />
+            </div>
+            <h2 className="text-lg font-bold text-[#171717]">
+              {lang === "en" ? "Anzaloti-Delivery Fleet" : "Gaadiidka Gaarsiinta"}
+            </h2>
+            <p className="text-xs text-[#6B7280] leading-relaxed">
+              {lang === "en"
+                ? "A distributed pool of professional couriers operating motorcycles, bajaj, and cars with 4-digit doorstep handover OTP."
+                : "Darawallo xirfad leh oo leh mootooyin iyo baabuur daboosha xaafadaha oo dhan, kuna wareejiya lambarka sirta ah."}
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 space-y-4 shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-amber-50 text-[#FE974A] flex items-center justify-center">
+              <Store className="w-7 h-7" />
+            </div>
+            <h2 className="text-lg font-bold text-[#171717]">
+              {lang === "en" ? "Multi-Branch Engine" : "Maamulka Laamaha"}
+            </h2>
+            <p className="text-xs text-[#6B7280] leading-relaxed">
+              {lang === "en"
+                ? "Merchants operate separate inventory across city branches so orders are fulfilled from the nearest location with lowest transit time."
+                : "Dukaanku wuxuu maamuli karaa laamo kala duwan si alaabta looga soo qaado laanta kuugu dhow."}
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 space-y-4 shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <HeartHandshake className="w-7 h-7" />
+            </div>
+            <h2 className="text-lg font-bold text-[#171717]">
+              {lang === "en" ? "Fair Community Commerce" : "Ganacsi Caddaalad ah"}
+            </h2>
+            <p className="text-xs text-[#6B7280] leading-relaxed">
+              {lang === "en"
+                ? "Transparent 3% product commission and 2% delivery margin that powers fair compensation and high-dignity driver payouts."
+                : "Komiishan caddaalad ah (3%) oo lagu xoojinayo ganacsiga maxalliga ah iyo dakhliga darawallada."}
+            </p>
+          </div>
+        </div>
+
+        {/* Story Section */}
+        <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 sm:p-14 shadow-sm grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div className="space-y-6">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
+              {lang === "en"
+                ? "Our Mission: Modernizing Somali Grocery Distribution"
+                : "Hadafkayaga: Casriyeynta Gaarsiinta Raashinka"}
+            </h2>
+            <p className="text-sm text-[#6B7280] leading-relaxed">
+              {lang === "en"
+                ? "From the fertile agricultural riverbanks of the Shabelle valley to urban neighborhood grocers in Mogadishu, Anzaloti bridges the gap between authentic fresh harvest and modern digital convenience."
+                : "Laga soo bilaabo beeraha webiga Shabeelle ilaa dukaamada xaafadaha Muqdisho, Anzaloti waxay fududeynaysaa in dadku helaan raashin cusub oo dabiici ah."}
+            </p>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#171717]">
+                <CheckCircle2 className="w-5 h-5 text-[#34BF87] shrink-0" />
+                <span>
+                  {lang === "en"
+                    ? "Direct riverbank sourcing of bananas, papaya, and farm greens"
+                    : "Khudaar toos looga keeno beeraha dalka"}
+                </span>
+              </div>
+              <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#171717]">
+                <CheckCircle2 className="w-5 h-5 text-[#34BF87] shrink-0" />
+                <span>
+                  {lang === "en"
+                    ? "Pure, unadulterated Somali camel milk delivered cold-chain"
+                    : "Caano geel oo saafi ah oo si qabow loo soo gaarsiiyo"}
+                </span>
+              </div>
+              <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#171717]">
+                <CheckCircle2 className="w-5 h-5 text-[#34BF87] shrink-0" />
+                <span>
+                  {lang === "en"
+                    ? "Safe manual payments via EVC Plus, e-Dahab, and Premier Wallet"
+                    : "Lacag-bixin aamin ah oo gacanta lagu xaqiijiyo"}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-gradient-to-tr from-[#DEF9EC] to-[#EFF4FF] rounded-3xl p-8 sm:p-10 flex flex-col justify-between space-y-6 border border-[#BCE3C9]/40">
+            <div className="space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#34BF87]">
+                {lang === "en" ? "Join The Platform" : "Nagu Soo Biir"}
+              </span>
+              <h3 className="text-xl font-black text-[#171717]">
+                {lang === "en" ? "Are you a store owner or driver?" : "Ma tahay ganacsade ama darawal?"}
+              </h3>
+              <p className="text-xs text-[#6B7280] leading-relaxed">
+                {lang === "en"
+                  ? "Grow your sales by opening your shop on Anzaloti or earn high flexible income as a certified courier."
+                  : "Kordhi iibkaaga adigoo dukaankaaga ka furaya Anzaloti ama ka shaqeyso gaarsiinta adigoo dakhli fiican helaya."}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/register/vendor"
+                className="px-5 py-3 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-xl text-xs text-center transition shadow-xs"
+              >
+                {lang === "en" ? "Become a Vendor" : "Fur Dukaan"}
+              </Link>
+              <Link
+                href="/courier-application"
+                className="px-5 py-3 bg-[#34BF87] hover:bg-[#2eaa75] text-white font-bold rounded-xl text-xs text-center transition shadow-xs"
+              >
+                {lang === "en" ? "Drive with Delivery" : "Noqo Darawal"}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <AuthFooter />
+    </div>
+  );
+}
