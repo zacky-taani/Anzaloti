@@ -1,5 +1,6 @@
 ﻿import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { authorizeCronRequest } from "@/lib/cron-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +11,8 @@ export const dynamic = "force-dynamic";
  * Protected by CRON_SECRET env variable.
  */
 export async function GET(request: Request) {
+  const authError = authorizeCronRequest(request);
+  if (authError) return authError;
   const authHeader = request.headers.get("authorization");
   const cronSecret = process.env.CRON_SECRET;
 

@@ -4,7 +4,12 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { sendOtpEmail } from "@/lib/email";
-import { isAccountLocked } from "@/lib/auth-security";
+import {
+  isAccountLocked,
+  OTP_REQUEST_LIMIT,
+  OTP_REQUEST_WINDOW_MS,
+  checkIpRateLimit,
+} from "@/lib/auth-security";
 import { UserRole } from "@/types";
 
 const SendOtpSchema = z.object({
@@ -14,12 +19,22 @@ const SendOtpSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    const forwardedHeader = request.headers.get("x-forwarded-for");
+    const clientIp = forwardedHeader ? forwardedHeader.split(",")[0].trim() : (request.headers.get("x-real-ip") || "127.0.0.1");
+    const ipCheck = checkIpRateLimit(clientIp, OTP_REQUEST_LIMIT, OTP_REQUEST_WINDOW_MS);
+    if (!ipCheck.allowed) {
+      return NextResponse.json(
+        { success: false, error: "Too many OTP requests from this IP. Try again in 15 minutes." },
+        { status: 429, headers: { "Retry-After": ipCheck.retryAfterSeconds.toString() } }
+      );
+    }
+
     const body = await request.json();
     const validation = SendOtpSchema.safeParse(body);
 
     if (!validation.success) {
       return NextResponse.json(
-        { success: false, error: validation.error.errors[0].message },
+        { success: false, error: validation.error.issues[0].message },
         { status: 400 }
       );
     }
@@ -64,10 +79,10 @@ export async function POST(request: Request) {
     const recentOtpRequests = await prisma.otpToken.count({
       where: {
         userId: user.id,
-        createdAt: { gte: new Date(Date.now() - 15 * 60 * 1000) },
+        createdAt: { gte: new Date(Date.now() - OTP_REQUEST_WINDOW_MS) },
       },
     });
-    if (recentOtpRequests >= 5) {
+    if (recentOtpRequests >= OTP_REQUEST_LIMIT) {
       return NextResponse.json(
         { success: false, error: "Too many OTP requests. Try again in 15 minutes." },
         { status: 429 }

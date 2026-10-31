@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { DISPUTE_WINDOW_HOURS } from "@/lib/marketplace";
+import { authorizeCronRequest } from "@/lib/cron-auth";
+import { isEligibleForPayoutRelease } from "@/lib/payout-policy";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +14,8 @@ export const dynamic = "force-dynamic";
  * Protected by CRON_SECRET.
  */
 export async function GET(request: Request) {
+  const authError = authorizeCronRequest(request);
+  if (authError) return authError;
   const authHeader = request.headers.get("authorization");
   const cronSecret = process.env.CRON_SECRET;
 
@@ -44,6 +48,7 @@ export async function GET(request: Request) {
     let completedCount = 0;
 
     for (const order of deliveredOrders) {
+      if (!isEligibleForPayoutRelease(order.deliveredAt, now)) continue;
       // Check if there is an active dispute for this order
       const activeDispute = await prisma.dispute.findFirst({
         where: {
