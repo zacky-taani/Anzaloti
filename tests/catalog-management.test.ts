@@ -3,7 +3,11 @@ import {
   generateVariantSku,
   isValidBarcode,
   hasImportantProductEdits,
+  CategoryCreateSchema,
+  CategoryUpdateSchema,
   ProductCreateSchema,
+  ProductUpdateSchema,
+  validateVariantAttributes,
 } from "../lib/catalog";
 
 describe("Phase 4 — Product Catalogue, Variants & Approval Unit Tests", () => {
@@ -84,6 +88,53 @@ describe("Phase 4 — Product Catalogue, Variants & Approval Unit Tests", () => 
       };
       expect(hasImportantProductEdits(baseProduct, untouched)).toBe(false);
     });
+
+    it("should require re-approval for variant pricing and image changes", () => {
+      const current = {
+        ...baseProduct,
+        variants: [{
+          id: "507f1f77bcf86cd799439011",
+          sku: "SHOP-PROD-01",
+          barcode: null,
+          price: 10,
+          compareAtPrice: null,
+          attributes: { Color: "Blue" },
+          isActive: true,
+        }],
+        images: ["/product.jpg"],
+      };
+      expect(hasImportantProductEdits(current, {
+        variants: [{ ...current.variants[0], price: 12 }],
+      })).toBe(true);
+      expect(hasImportantProductEdits(current, { images: ["/updated.jpg"] })).toBe(true);
+      expect(hasImportantProductEdits(current, {
+        variants: current.variants,
+        images: current.images,
+      })).toBe(false);
+    });
+  });
+
+  describe("Product update schema validation", () => {
+    it("accepts valid variant and image updates", () => {
+      const result = ProductUpdateSchema.safeParse({
+        variants: [{
+          id: "507f1f77bcf86cd799439011",
+          sku: "SHOP-PROD-01",
+          price: 12,
+          compareAtPrice: null,
+          barcode: null,
+          attributes: { Color: "Blue" },
+          isActive: true,
+        }],
+        images: ["/product.jpg"],
+      });
+      expect(result.success).toBe(true);
+    });
+
+    it("rejects unsafe image URLs and unexpected fields", () => {
+      expect(ProductUpdateSchema.safeParse({ images: ["javascript:alert(1)"] }).success).toBe(false);
+      expect(ProductUpdateSchema.safeParse({ status: "Approved" }).success).toBe(false);
+    });
   });
 
   describe("4.4 Product Creation Schema Validation", () => {
@@ -110,6 +161,49 @@ describe("Phase 4 — Product Catalogue, Variants & Approval Unit Tests", () => 
 
       const result = ProductCreateSchema.safeParse(validProduct);
       expect(result.success).toBe(true);
+    });
+
+    describe("Category schema validation", () => {
+      const baseAttribute = {
+        key: "color",
+        labelEn: "Color",
+        labelSo: "Midab",
+        type: "select",
+        required: false,
+        options: ["Blue", "Black"],
+      };
+
+      it("accepts category attributes on create and update", () => {
+        expect(CategoryCreateSchema.safeParse({
+          nameEn: "Electronics",
+          nameSo: "Elektarooniga",
+          attributes: [baseAttribute],
+        }).success).toBe(true);
+        expect(CategoryUpdateSchema.safeParse({ attributes: [baseAttribute] }).success).toBe(true);
+      });
+
+      it("rejects duplicate or incomplete select attributes", () => {
+        expect(CategoryCreateSchema.safeParse({
+          nameEn: "Electronics",
+          nameSo: "Elektarooniga",
+          attributes: [baseAttribute, baseAttribute],
+        }).success).toBe(false);
+        expect(CategoryUpdateSchema.safeParse({
+          attributes: [{ ...baseAttribute, options: [] }],
+        }).success).toBe(false);
+      });
+
+      it("validates required, select, numeric, and boolean variant attributes", () => {
+        const definitions = [
+          { key: "color", type: "select", required: true, options: ["Blue", "Black"] },
+          { key: "weight", type: "number", required: true, options: [] },
+          { key: "waterproof", type: "boolean", required: false, options: [] },
+        ];
+        expect(validateVariantAttributes({ color: "Blue", weight: "2.5", waterproof: "true" }, definitions)).toBeNull();
+        expect(validateVariantAttributes({ color: "Red", weight: "2.5" }, definitions)).toContain("configured options");
+        expect(validateVariantAttributes({ color: "Blue", weight: "heavy" }, definitions)).toContain("valid number");
+        expect(validateVariantAttributes({ color: "Blue", weight: "1", waterproof: "yes" }, definitions)).toContain("true or false");
+      });
     });
 
     it("should fail validation when variant price is non-positive or variants array is empty", () => {
@@ -282,4 +376,3 @@ describe("Phase 4 — Product Catalogue, Variants & Approval Unit Tests", () => 
     });
   });
 });
-

@@ -4,7 +4,14 @@ import {
   isAccountLocked,
   LOGIN_LOCKOUT_MS,
   MAX_FAILED_LOGIN_ATTEMPTS,
+  OTP_REQUEST_LIMIT,
+  OTP_REQUEST_WINDOW_MS,
+  SESSION_MAX_AGE_SECONDS,
+  canAccessWithTwoFactor,
+  checkIpRateLimit,
+  resetIpRateLimit,
 } from "../lib/auth-security";
+import { UserRole } from "../types";
 
 describe("authentication lockout policy", () => {
   const now = new Date("2025-01-01T12:00:00.000Z");
@@ -19,5 +26,42 @@ describe("authentication lockout policy", () => {
     expect(isAccountLocked(new Date(now.getTime() + 1), now)).toBe(true);
     expect(isAccountLocked(now, now)).toBe(false);
     expect(isAccountLocked(null, now)).toBe(false);
+  });
+
+  it("enforces the configured session age and OTP request window", () => {
+    expect(SESSION_MAX_AGE_SECONDS).toBe(30 * 60);
+    expect(OTP_REQUEST_LIMIT).toBe(5);
+    expect(OTP_REQUEST_WINDOW_MS).toBe(15 * 60 * 1000);
+  });
+
+  it("requires verified two-factor authentication for platform staff only", () => {
+    expect(canAccessWithTwoFactor(UserRole.SystemAdmin, false)).toBe(false);
+    expect(canAccessWithTwoFactor(UserRole.SystemStaff, undefined)).toBe(false);
+    expect(canAccessWithTwoFactor(UserRole.SystemStaff, true)).toBe(true);
+    expect(canAccessWithTwoFactor(UserRole.SystemStaff, false, true)).toBe(true);
+    expect(canAccessWithTwoFactor(UserRole.Customer, false)).toBe(true);
+  });
+
+  it("enforces sliding-window IP rate limiting against concurrent/IP abuse", () => {
+    const testIp = "192.168.1.100";
+    resetIpRateLimit(testIp);
+
+    const baseTime = 1000000;
+    // 5 attempts allowed within limit
+    for (let i = 0; i < 5; i++) {
+      const result = checkIpRateLimit(testIp, 5, 15 * 60 * 1000, baseTime + i * 1000);
+      expect(result.allowed).toBe(true);
+    }
+
+    // 6th attempt rejected
+    const blockedResult = checkIpRateLimit(testIp, 5, 15 * 60 * 1000, baseTime + 6000);
+    expect(blockedResult.allowed).toBe(false);
+    expect(blockedResult.retryAfterSeconds).toBeGreaterThan(0);
+
+    // After window expires (15 minutes = 900,000ms), allowed again
+    const windowExpiredResult = checkIpRateLimit(testIp, 5, 15 * 60 * 1000, baseTime + 900000 + 1000);
+    expect(windowExpiredResult.allowed).toBe(true);
+
+    resetIpRateLimit(testIp);
   });
 });

@@ -14,6 +14,8 @@ import {
   DEFAULT_DELIVERY_FEE,
   CartItemInput,
 } from "../lib/marketplace";
+import { isEligibleForPayoutRelease, isEligibleForPayoutRequest } from "../lib/payout-policy";
+import { getRefundActionTransition } from "../lib/refund-policy";
 
 describe("Phase 6: Trust Badges Evaluation", () => {
   it("should evaluate Verified Merchant only for Approved shops", () => {
@@ -178,6 +180,40 @@ describe("Phase 8: Commission & Vendor Net Calculation", () => {
     expect(comm.deliveryCommission).toBe(0.05); // 2% of $2.50 = $0.05
     expect(comm.totalCommission).toBe(3.05);
     expect(comm.vendorNet).toBe(97.0); // $100 - $3.00
+  });
+
+  describe("Phase 9: Payout eligibility", () => {
+    const deliveredAt = new Date("2026-10-20T12:00:00.000Z");
+    const after48Hours = new Date(deliveredAt.getTime() + 48 * 60 * 60 * 1000);
+
+    it("holds payouts until the full 48-hour dispute window has elapsed", () => {
+      expect(isEligibleForPayoutRelease(null, after48Hours)).toBe(false);
+      expect(isEligibleForPayoutRelease(deliveredAt, new Date(after48Hours.getTime() - 1))).toBe(false);
+      expect(isEligibleForPayoutRelease(deliveredAt, after48Hours)).toBe(true);
+    });
+
+    it("requires at least $50 of finite released payout balance", () => {
+      expect(isEligibleForPayoutRequest(49.99)).toBe(false);
+      expect(isEligibleForPayoutRequest(50)).toBe(true);
+      expect(isEligibleForPayoutRequest(Number.NaN)).toBe(false);
+      expect(isEligibleForPayoutRequest(Number.POSITIVE_INFINITY)).toBe(false);
+    });
+  });
+
+  describe("Phase 14: Refund action idempotency", () => {
+    it("allows only the next valid transition, preventing replayed actions", () => {
+      expect(getRefundActionTransition("Pending", "approve")).toEqual({
+        expectedStatus: "Pending",
+        nextStatus: "Approved",
+      });
+      expect(getRefundActionTransition("Approved", "complete")).toEqual({
+        expectedStatus: "Approved",
+        nextStatus: "Completed",
+      });
+      expect(getRefundActionTransition("Pending", "complete")).toBeNull();
+      expect(getRefundActionTransition("Completed", "complete")).toBeNull();
+      expect(getRefundActionTransition("Rejected", "approve")).toBeNull();
+    });
   });
 
   it("should charge 0% delivery commission on Pickup orders", () => {

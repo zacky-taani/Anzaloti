@@ -69,6 +69,13 @@ describe("Inventory Management — Phase 5", () => {
       expect(requiresOwnerApproval(items, 25)).toBe(true);
     });
 
+    it("uses the actual product price when present for variance approval", () => {
+      const items: CountItem[] = [
+        { variantId: "v1", expectedQty: 10, actualQty: 9, unitPrice: 75 },
+      ];
+      expect(requiresOwnerApproval(items)).toBe(true);
+    });
+
     it("returns false for zero variance", () => {
       const items: CountItem[] = [
         { variantId: "v1", expectedQty: 100, actualQty: 100 },
@@ -171,6 +178,18 @@ describe("Inventory Management — Phase 5", () => {
       });
       expect(result.success).toBe(false);
     });
+
+    it("rejects duplicate variants in one transfer", () => {
+      const result = TransferCreateSchema.safeParse({
+        sourceBranchId: "br-source",
+        destBranchId: "br-dest",
+        items: [
+          { variantId: "v1", quantity: 2 },
+          { variantId: "v1", quantity: 3 },
+        ],
+      });
+      expect(result.success).toBe(false);
+    });
   });
 
   describe("CountCreateSchema", () => {
@@ -197,6 +216,17 @@ describe("Inventory Management — Phase 5", () => {
       const result = CountCreateSchema.safeParse({
         branchId: "br123",
         items: [{ variantId: "v1", expectedQty: 10, actualQty: -3 }],
+      });
+      expect(result.success).toBe(false);
+    });
+
+    it("rejects duplicate variants in one count", () => {
+      const result = CountCreateSchema.safeParse({
+        branchId: "br123",
+        items: [
+          { variantId: "v1", expectedQty: 10, actualQty: 9 },
+          { variantId: "v1", expectedQty: 10, actualQty: 8 },
+        ],
       });
       expect(result.success).toBe(false);
     });
@@ -339,4 +369,3 @@ describe("Inventory Management — Phase 5", () => {
     });
   });
 });
-
