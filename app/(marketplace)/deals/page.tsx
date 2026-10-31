@@ -120,12 +120,44 @@ export default function DealsPage() {
   const [lang, setLang] = useState<"en" | "so">("en");
   const [activeCategory, setActiveCategory] = useState("All");
   const [addedId, setAddedId] = useState<string | null>(null);
+  const [deals, setDeals] = useState<DealItem[]>(DEALS);
 
   useEffect(() => {
     try {
       const savedLang = localStorage.getItem("anzaloti_lang");
       if (savedLang === "so" || savedLang === "en") setLang(savedLang);
     } catch {}
+
+    fetch("/api/marketplace/products?limit=20")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.products) && data.products.length > 0) {
+          const discountProducts = data.products.map((p: any, idx: number) => {
+            const v = p.variants?.[0] || {};
+            const original = v.compareAtPrice || (v.price ? v.price * 1.25 : 3.0);
+            const deal = v.price || 2.5;
+            const discount = Math.max(10, Math.round(((original - deal) / original) * 100));
+            return {
+              id: p.id,
+              slug: p.slug,
+              nameEn: p.nameEn,
+              nameSo: p.nameSo || p.nameEn,
+              category: p.category?.nameEn || "Fresh Groceries",
+              originalPrice: original,
+              dealPrice: deal,
+              discountPercent: discount,
+              image: p.primaryImage || p.images?.[0]?.fileUrl || `/categories/cat-${(idx % 10) + 1}.png`,
+              shopName: p.shop?.name || "Bakaara Fresh Supermarket",
+              endsInHours: 4 + (idx % 14),
+              badge: idx % 2 === 0 ? "Flash Deal" : "Special Offer",
+            };
+          });
+          if (discountProducts.length > 0) {
+            setDeals(discountProducts);
+          }
+        }
+      })
+      .catch(() => {});
   }, []);
 
   function addToCart(deal: DealItem) {
@@ -160,7 +192,7 @@ export default function DealsPage() {
 
   const categories = ["All", "Fresh Fruits", "Camel Milk & Dairy", "Coffee & Tea"];
   const filteredDeals =
-    activeCategory === "All" ? DEALS : DEALS.filter((d) => d.category === activeCategory);
+    activeCategory === "All" ? deals : deals.filter((d) => d.category === activeCategory);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#171717] font-sans">

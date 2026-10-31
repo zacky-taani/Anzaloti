@@ -94,15 +94,33 @@ const VENDORS: VendorProfile[] = [
 export default function VendorsDirectoryPage() {
   const [lang, setLang] = useState<"en" | "so">("en");
   const [search, setSearch] = useState("");
+  const [vendors, setVendors] = useState<VendorProfile[]>(VENDORS);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     try {
       const savedLang = localStorage.getItem("anzaloti_lang");
       if (savedLang === "so" || savedLang === "en") setLang(savedLang);
     } catch {}
+
+    fetchShops();
   }, []);
 
-  const filtered = VENDORS.filter(
+  async function fetchShops() {
+    try {
+      const res = await fetch("/api/marketplace/shops");
+      const data = await res.json();
+      if (data.success && Array.isArray(data.shops) && data.shops.length > 0) {
+        setVendors(data.shops);
+      }
+    } catch {
+      // Keep initial fallback
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const filtered = vendors.filter(
     (v) =>
       v.name.toLowerCase().includes(search.toLowerCase()) ||
       v.location.toLowerCase().includes(search.toLowerCase()) ||

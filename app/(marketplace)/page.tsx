@@ -1,27 +1,190 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, ArrowLeft, ArrowRight, Send } from "lucide-react";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 
-const CATEGORIES = [
-  { id: 1, name: "Cake & Milk", items: "3 items", image: "/categories/cat-1.png", bg: "#F2FCE4" },
-  { id: 2, name: "Organic Kiwi", items: "15 items", image: "/categories/cat-2.png", bg: "#FFFCEB" },
-  { id: 3, name: "Peach", items: "3 items", image: "/categories/cat-3.png", bg: "#ECFFEC" },
-  { id: 4, name: "Red Apple", items: "3 items", image: "/categories/cat-4.png", bg: "#FEEFEA" },
-  { id: 5, name: "Snack", items: "10 items", image: "/categories/cat-5.png", bg: "#FFF3EB" },
-  { id: 6, name: "Vegetables", items: "7 items", image: "/categories/cat-6.png", bg: "#FFF3FF" },
-  { id: 7, name: "Strawberry", items: "5 items", image: "/categories/cat-7.png", bg: "#F2FCE4" },
-  { id: 8, name: "Black plum", items: "10 items", image: "/categories/cat-8.png", bg: "#FEEFEA" },
-  { id: 9, name: "Custard Apple", items: "3 items", image: "/categories/cat-9.png", bg: "#FFFCEB" },
-  { id: 10, name: "Coffee & Tea", items: "7 items", image: "/categories/cat-10.png", bg: "#FEEFEA" },
+const DEFAULT_CATEGORIES = [
+  { id: "c1", name: "Cake & Milk", nameSo: "Keeg & Caano", items: "3 items", image: "/categories/cat-1.png", bg: "#F2FCE4", slug: "cake-milk" },
+  { id: "c2", name: "Organic Kiwi", nameSo: "Kiwi Dabiici ah", items: "15 items", image: "/categories/cat-2.png", bg: "#FFFCEB", slug: "fruits" },
+  { id: "c3", name: "Peach", nameSo: "Fersig", items: "3 items", image: "/categories/cat-3.png", bg: "#ECFFEC", slug: "fruits" },
+  { id: "c4", name: "Red Apple", nameSo: "Tufaax Cas", items: "3 items", image: "/categories/cat-4.png", bg: "#FEEFEA", slug: "fruits" },
+  { id: "c5", name: "Snack", nameSo: "Cunto Fudud", items: "10 items", image: "/categories/cat-5.png", bg: "#FFF3EB", slug: "snack" },
+  { id: "c6", name: "Vegetables", nameSo: "Khudaar Cagaaran", items: "7 items", image: "/categories/cat-6.png", bg: "#FFF3FF", slug: "vegetables" },
+  { id: "c7", name: "Strawberry", nameSo: "Faraawlo", items: "5 items", image: "/categories/cat-7.png", bg: "#F2FCE4", slug: "fruits" },
+  { id: "c8", name: "Black plum", nameSo: "Plum Madow", items: "10 items", image: "/categories/cat-8.png", bg: "#FEEFEA", slug: "fruits" },
+  { id: "c9", name: "Custard Apple", nameSo: "Tufaaxa Macaan", items: "3 items", image: "/categories/cat-9.png", bg: "#FFFCEB", slug: "fruits" },
+  { id: "c10", name: "Coffee & Tea", nameSo: "Bun & Shaah", items: "7 items", image: "/categories/cat-10.png", bg: "#FEEFEA", slug: "coffee-tea" },
+];
+
+const DEFAULT_PRODUCTS = [
+  {
+    id: "p1",
+    name: "Fresh Somali Bananas (1kg)",
+    nameSo: "Muus Cusub Oo Soomaali Ah (1kg)",
+    shop: "Bakaara Fresh Supermarket",
+    price: 2.5,
+    oldPrice: 3.0,
+    rating: 4.9,
+    image: "/categories/cat-4.png",
+    slug: "fresh-somali-bananas",
+    badge: "Anzaloti Express",
+  },
+  {
+    id: "p2",
+    name: "Somali Camel Milk (1L Pure)",
+    nameSo: "Caano Geel Oo Saafi Ah (1L)",
+    shop: "Dalsan Organic Farm",
+    price: 4.0,
+    oldPrice: 5.0,
+    rating: 5.0,
+    image: "/categories/cat-1.png",
+    slug: "somali-camel-milk",
+    badge: "Official Store",
+  },
+  {
+    id: "p3",
+    name: "Organic Sweet Papaya",
+    nameSo: "Babaay Macaan Oo Dabiici Ah",
+    shop: "Bakaara Fresh Supermarket",
+    price: 3.2,
+    oldPrice: null,
+    rating: 4.8,
+    image: "/categories/cat-2.png",
+    slug: "organic-sweet-papaya",
+    badge: "Verified Merchant",
+  },
+  {
+    id: "p4",
+    name: "Red Apple Box (Selected)",
+    nameSo: "Sanduuq Tufaax Cas Ah (2kg)",
+    shop: "Bakaara Fresh Supermarket",
+    price: 5.5,
+    oldPrice: 6.5,
+    rating: 4.9,
+    image: "/categories/cat-4.png",
+    slug: "red-apple-box",
+    badge: "Top Rated Seller",
+  },
+  {
+    id: "p5",
+    name: "Somali Spiced Coffee & Tea",
+    nameSo: "Shaah & Bun Soomaali Ah Oo Xawaash Leh",
+    shop: "Dalsan Organic Farm",
+    price: 6.0,
+    oldPrice: null,
+    rating: 4.9,
+    image: "/categories/cat-10.png",
+    slug: "spiced-tea-coffee",
+    badge: "Anzaloti Express",
+  },
+];
+
+const DEFAULT_SHOPS = [
+  {
+    id: "s1",
+    name: "Bakaara Fresh Supermarket",
+    slug: "bakaara-fresh-supermarket",
+    desc: "Mogadishu's leading fresh groceries, fruits, vegetables and household distributor.",
+    branches: 2,
+    rating: 4.9,
+    plan: "Standard Partner",
+    badges: ["Verified Merchant", "Anzaloti Express"],
+  },
+  {
+    id: "s2",
+    name: "Dalsan Organic Groceries",
+    slug: "dalsan-organic-groceries",
+    desc: "Certified organic camel milk, river valley honey and natural Somali farm produce.",
+    branches: 1,
+    rating: 5.0,
+    plan: "Premium Flagship",
+    badges: ["Official Store", "Top Rated Seller"],
+  },
+  {
+    id: "s3",
+    name: "Hodan Daily Essentials",
+    slug: "hodan-daily-essentials",
+    desc: "High quality pantry items, rice, pasta, cooking oil and local spices in Hodan.",
+    branches: 1,
+    rating: 4.8,
+    plan: "Verified Partner",
+    badges: ["Verified Merchant"],
+  },
 ];
 
 export default function MarketplaceHomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [email, setEmail] = useState("");
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+  const [products, setProducts] = useState(DEFAULT_PRODUCTS);
+  const [shops, setShops] = useState(DEFAULT_SHOPS);
+
+  useEffect(() => {
+    // 1. Fetch categories
+    fetch("/api/categories")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.categories) && data.categories.length > 0) {
+          const bgColors = ["#F2FCE4", "#FFFCEB", "#ECFFEC", "#FEEFEA", "#FFF3EB", "#FFF3FF"];
+          const mapped = data.categories.slice(0, 10).map((c: any, idx: number) => ({
+            id: c.id,
+            name: c.nameEn,
+            nameSo: c.nameSo,
+            items: `${c.subcategories?.length || 5} items`,
+            image: `/categories/cat-${(idx % 10) + 1}.png`,
+            bg: bgColors[idx % bgColors.length],
+            slug: c.slug,
+          }));
+          setCategories(mapped);
+        }
+      })
+      .catch(() => {});
+
+    // 2. Fetch products
+    fetch("/api/marketplace/products?limit=10")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.products) && data.products.length > 0) {
+          const mapped = data.products.map((p: any) => ({
+            id: p.id,
+            name: p.nameEn,
+            nameSo: p.nameSo,
+            shop: p.shop?.name || "Verified Merchant",
+            price: p.minPrice || p.variants?.[0]?.price || 2.5,
+            oldPrice: p.variants?.[0]?.compareAtPrice || null,
+            rating: 4.9,
+            image: p.primaryImage || p.images?.[0]?.fileUrl || "/categories/cat-1.png",
+            slug: p.slug,
+            badge: "Anzaloti Express",
+          }));
+          setProducts(mapped);
+        }
+      })
+      .catch(() => {});
+
+    // 3. Fetch shops
+    fetch("/api/marketplace/shops?limit=6")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.shops) && data.shops.length > 0) {
+          const mapped = data.shops.map((s: any) => ({
+            id: s.id,
+            name: s.name,
+            slug: s.slug,
+            desc: `${s.branchesCount} branch(es) in ${s.location}. Express fulfillment.`,
+            branches: s.branchesCount,
+            rating: s.rating || 4.9,
+            plan: s.plan,
+            badges: s.isOfficialStore ? ["Official Store", "Anzaloti Express"] : ["Verified Merchant"],
+          }));
+          setShops(mapped);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-white font-sans text-[#253D4E]">
@@ -138,7 +301,7 @@ export default function MarketplaceHomePage() {
 
           {/* 10 Category Cards Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-4">
-            {CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <Link
                 key={cat.id}
                 href={`/category/${cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
@@ -184,62 +347,7 @@ export default function MarketplaceHomePage() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
-            {[
-              {
-                id: "p1",
-                name: "Fresh Somali Bananas (1kg)",
-                shop: "Bakaara Fresh Supermarket",
-                price: 2.5,
-                oldPrice: 3.0,
-                rating: 4.9,
-                image: "/categories/cat-4.png",
-                slug: "fresh-somali-bananas",
-                badge: "Anzaloti Express",
-              },
-              {
-                id: "p2",
-                name: "Somali Camel Milk (1L Pure)",
-                shop: "Dalsan Organic Farm",
-                price: 4.0,
-                oldPrice: 5.0,
-                rating: 5.0,
-                image: "/categories/cat-1.png",
-                slug: "somali-camel-milk",
-                badge: "Official Store",
-              },
-              {
-                id: "p3",
-                name: "Organic Sweet Papaya",
-                shop: "Bakaara Fresh Supermarket",
-                price: 3.2,
-                rating: 4.8,
-                image: "/categories/cat-2.png",
-                slug: "organic-papaya",
-                badge: "Verified Merchant",
-              },
-              {
-                id: "p4",
-                name: "Red Apple Box (Selected)",
-                shop: "Bakaara Fresh Supermarket",
-                price: 5.5,
-                oldPrice: 6.5,
-                rating: 4.9,
-                image: "/categories/cat-4.png",
-                slug: "red-apple-box",
-                badge: "Top Rated Seller",
-              },
-              {
-                id: "p5",
-                name: "Somali Spiced Coffee & Tea",
-                nameSo: "Shaah & Bun Soomaali Ah Oo Xawaash Leh",
-                shop: "Dalsan Organic Farm",
-                price: 6.0,
-                rating: 4.9,
-                image: "/categories/cat-10.png",
-                slug: "spiced-tea-coffee",
-                badge: "Anzaloti Express",
-              },
-            ].map((p) => (
+            {products.map((p) => (
               <div
                 key={p.id}
                 className="group bg-white rounded-2xl border border-[#ECECEC] p-4 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all flex flex-col justify-between"
@@ -363,38 +471,7 @@ export default function MarketplaceHomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {[
-              {
-                id: "s1",
-                name: "Bakaara Fresh Supermarket",
-                slug: "bakaara-fresh-supermarket",
-                desc: "Mogadishu's leading fresh groceries, fruits, vegetables and household distributor.",
-                branches: 2,
-                rating: 4.9,
-                plan: "Standard Partner",
-                badges: ["Verified Merchant", "Anzaloti Express"],
-              },
-              {
-                id: "s2",
-                name: "Dalsan Organic Groceries",
-                slug: "dalsan-organic-groceries",
-                desc: "Certified organic camel milk, river valley honey and natural Somali farm produce.",
-                branches: 1,
-                rating: 5.0,
-                plan: "Premium Flagship",
-                badges: ["Official Store", "Top Rated Seller"],
-              },
-              {
-                id: "s3",
-                name: "Hodan Daily Essentials",
-                slug: "hodan-daily-essentials",
-                desc: "High quality pantry items, rice, pasta, cooking oil and local spices in Hodan.",
-                branches: 1,
-                rating: 4.8,
-                plan: "Verified Partner",
-                badges: ["Verified Merchant"],
-              },
-            ].map((shop) => (
+            {shops.map((shop) => (
               <Link
                 key={shop.id}
                 href={`/shop/${shop.slug}`}

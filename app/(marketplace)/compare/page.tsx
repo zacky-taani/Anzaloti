@@ -75,11 +75,46 @@ export default function ComparePage() {
     try {
       const savedLang = localStorage.getItem("anzaloti_lang");
       if (savedLang === "so" || savedLang === "en") setLang(savedLang);
+
+      const storedCompare = localStorage.getItem("anzaloti_compare");
+      if (storedCompare) {
+        const parsed = JSON.parse(storedCompare);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setProducts(parsed);
+          return;
+        }
+      }
     } catch {}
+
+    // Dynamic database products fallback
+    fetch("/api/marketplace/products?limit=3")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.products) && data.products.length > 0) {
+          const mapped = data.products.map((p: any) => ({
+            id: p.id,
+            nameEn: p.nameEn,
+            nameSo: p.nameSo || p.nameEn,
+            slug: p.slug,
+            price: p.minPrice || p.variants?.[0]?.price || 2.5,
+            image: p.primaryImage || p.images?.[0]?.fileUrl || "/categories/cat-1.png",
+            shopName: p.shop?.name || "Bakaara Fresh Supermarket",
+            category: p.category?.nameEn || "Fresh Produce",
+            deliveryMethod: "Anzaloti-Delivery ($1.50) & Pickup",
+            stockStatus: "In Stock",
+          }));
+          setProducts(mapped);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   function removeProduct(id: string) {
-    setProducts(products.filter((p) => p.id !== id));
+    const updated = products.filter((p) => p.id !== id);
+    setProducts(updated);
+    try {
+      localStorage.setItem("anzaloti_compare", JSON.stringify(updated));
+    } catch {}
   }
 
   function addToCart(p: CompareProduct) {

@@ -36,6 +36,7 @@ export default function AuthHeader() {
   const router = useRouter();
 
   // Search and Category State
+  const [categoryList, setCategoryList] = useState(CATEGORIES);
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [categoryDropdownOpen, setCategoryDropdownOpen] = useState(false);
   const [browseCategoriesOpen, setBrowseCategoriesOpen] = useState(false);
@@ -105,6 +106,23 @@ export default function AuthHeader() {
 
     syncBadges();
 
+    // Fetch dynamic categories
+    fetch("/api/categories")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.categories) && data.categories.length > 0) {
+          const apiCats = data.categories.map((c: any) => ({
+            id: c.id,
+            name: c.nameEn,
+            nameSo: c.nameSo,
+            slug: c.slug,
+            icon: "📦",
+          }));
+          setCategoryList([{ id: "all", name: "All Categories", slug: "" }, ...apiCats]);
+        }
+      })
+      .catch(() => {});
+
     // Listen to custom sync events
     window.addEventListener("anzaloti-cart-updated", syncBadges);
     window.addEventListener("anzaloti-wishlist-updated", syncBadges);
@@ -143,7 +161,7 @@ export default function AuthHeader() {
     if (query) {
       router.push(`/search?q=${encodeURIComponent(query)}${categoryParam}`);
     } else if (selectedCategory !== "All Categories") {
-      const match = CATEGORIES.find((c) => c.name === selectedCategory);
+      const match = categoryList.find((c) => c.name === selectedCategory);
       if (match?.slug) {
         router.push(`/category/${match.slug}`);
       } else {
@@ -310,8 +328,8 @@ export default function AuthHeader() {
 
               {/* Category Dropdown Menu */}
               {categoryDropdownOpen && (
-                <div className="absolute left-0 mt-3 w-56 bg-white border border-[#ECECEC] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2">
-                  {CATEGORIES.map((cat) => (
+                <div className="absolute left-0 mt-3 w-56 bg-white border border-[#ECECEC] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 max-h-72 overflow-y-auto">
+                  {categoryList.map((cat) => (
                     <button
                       key={cat.id}
                       type="button"
@@ -449,8 +467,8 @@ export default function AuthHeader() {
                   <div className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#7E7E7E]">
                     {currentLang === "en" ? "Top Categories" : "Qaybaha Ugu Caansan"}
                   </div>
-                  <div className="py-2">
-                    {CATEGORIES.filter((c) => c.slug).map((c) => (
+                  <div className="py-2 max-h-80 overflow-y-auto">
+                    {categoryList.filter((c) => c.slug).map((c) => (
                       <Link
                         key={c.id}
                         href={`/category/${c.slug}`}
@@ -649,8 +667,8 @@ export default function AuthHeader() {
               <span className="text-xs font-bold uppercase tracking-wider text-[#7E7E7E] block mb-2">
                 {currentLang === "en" ? "Categories" : "Qaybaha"}
               </span>
-              <div className="grid grid-cols-1 gap-1 text-xs font-medium text-[#253D4E]">
-                {CATEGORIES.filter((c) => c.slug).map((c) => (
+              <div className="grid grid-cols-1 gap-1 text-xs font-medium text-[#253D4E] max-h-48 overflow-y-auto">
+                {categoryList.filter((c) => c.slug).map((c) => (
                   <Link
                     key={c.id}
                     href={`/category/${c.slug}`}
