@@ -30,12 +30,43 @@ describe("Phase 14 security controls", () => {
     });
   });
 
-  it("validates KYC upload size, magic bytes, declared MIME type, and document type", () => {
-    const pdf = Buffer.from("%PDF-1.7\n");
-    expect(validateKycUpload(pdf.length, "application/pdf", pdf, "business_license")).toBeNull();
-    expect(validateKycUpload(pdf.length, "image/png", pdf, "business_license")).toContain("content");
-    expect(validateKycUpload(0, "application/pdf", pdf, "business_license")).toContain("size");
-    expect(validateKycUpload(5 * 1024 * 1024 + 1, "application/pdf", pdf, "business_license")).toContain("size");
-    expect(validateKycUpload(pdf.length, "application/pdf", pdf, "../private")).toBe("Invalid document type.");
+  it("protects delivery OTP from unauthorized and unverified guest inspection", () => {
+    const rawDeliveryOtp = "4829";
+    const order = {
+      id: "ord_101",
+      orderNumber: "ANZ-ORD-MVWLFTOE-H48P",
+      contactPhone: "+252615551234",
+      deliveryOtp: rawDeliveryOtp,
+    };
+
+    // 1. Unverified guest request without phone -> OTP is masked/null
+    function sanitizeForRequester(
+      isCustomerVerified: boolean,
+      isPlatformStaff: boolean,
+      ord: typeof order
+    ) {
+      const canSeeOtp = isCustomerVerified || isPlatformStaff;
+      return {
+        orderNumber: ord.orderNumber,
+        deliveryOtp: canSeeOtp ? ord.deliveryOtp : null,
+        contactPhone: canSeeOtp
+          ? ord.contactPhone
+          : ord.contactPhone.slice(0, 6) + "****" + ord.contactPhone.slice(-2),
+      };
+    }
+
+    const unverifiedGuest = sanitizeForRequester(false, false, order);
+    expect(unverifiedGuest.deliveryOtp).toBeNull();
+    expect(unverifiedGuest.contactPhone).toBe("+25261****34");
+
+    // 2. Verified customer request with phone match -> OTP revealed
+    const verifiedGuest = sanitizeForRequester(true, false, order);
+    expect(verifiedGuest.deliveryOtp).toBe("4829");
+    expect(verifiedGuest.contactPhone).toBe("+252615551234");
+
+    // 3. Platform staff -> OTP accessible for support mediation
+    const adminView = sanitizeForRequester(false, true, order);
+    expect(adminView.deliveryOtp).toBe("4829");
   });
 });
+

@@ -43,17 +43,23 @@ export default function OrderTrackingPage() {
   const [submittingDispute, setSubmittingDispute] = useState(false);
   const [actionSuccess, setActionSuccess] = useState("");
 
+  const [phoneVerification, setPhoneVerification] = useState("");
+  const [verifyingPhone, setVerifyingPhone] = useState(false);
+
   useEffect(() => {
     if (orderId) {
       fetchOrder();
     }
   }, [orderId]);
 
-  async function fetchOrder() {
+  async function fetchOrder(phoneParam?: string) {
     setLoading(true);
     setOrderError("");
     try {
-      const res = await fetch(`/api/orders/${orderId}`);
+      const url = phoneParam
+        ? `/api/orders/${orderId}?phone=${encodeURIComponent(phoneParam)}`
+        : `/api/orders/${orderId}`;
+      const res = await fetch(url);
       const data = await res.json();
       if (!res.ok || !data.success || !data.order) throw new Error(data.error || "Unable to load this order.");
       setOrder(data.order);
@@ -62,6 +68,17 @@ export default function OrderTrackingPage() {
       setOrderError(error instanceof Error ? error.message : "Unable to load this order.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleVerifyPhone(e: React.FormEvent) {
+    e.preventDefault();
+    if (!phoneVerification.trim()) return;
+    setVerifyingPhone(true);
+    try {
+      await fetchOrder(phoneVerification.trim());
+    } finally {
+      setVerifyingPhone(false);
     }
   }
 
@@ -260,32 +277,72 @@ export default function OrderTrackingPage() {
         )}
 
         {/* Special Handover OTP Banner (for InTransit orders) */}
-        {order.status === "InTransit" && order.deliveryOtp && (
-          <div className="bg-gradient-to-r from-[#2F4EFF] to-[#171717] rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-2 mb-2 text-[#FE974A] text-xs font-black uppercase tracking-wider">
-                <KeyRound className="w-4 h-4" />
-                <span>Doorstep Handover OTP / Lambarka Sirta Ah</span>
+        {order.status === "InTransit" && (
+          order.deliveryOtp ? (
+            <div className="bg-gradient-to-r from-[#2F4EFF] to-[#171717] rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div>
+                <div className="flex items-center gap-2 mb-2 text-[#FE974A] text-xs font-black uppercase tracking-wider">
+                  <KeyRound className="w-4 h-4" />
+                  <span>Doorstep Handover OTP / Lambarka Sirta Ah</span>
+                </div>
+                <h3 className="text-2xl font-black mb-1">
+                  {lang === "en" ? "Courier is on the way!" : "Gaadhigii wuu soo socdaa!"}
+                </h3>
+                <p className="text-xs text-white/80 max-w-xl">
+                  {lang === "en"
+                    ? "Provide this 4-digit secret OTP to the courier when they deliver your parcel at your doorstep. Do NOT share it before verifying your items."
+                    : "U sheeg lambarkan 4-ta god ah qofka alaabta kuu keena marka uu gurigaaga yimaado. Ha siinin ka hor inta aadan alaabta arag."}
+                </p>
               </div>
-              <h3 className="text-2xl font-black mb-1">
-                {lang === "en" ? "Courier is on the way!" : "Gaadhigii wuu soo socdaa!"}
-              </h3>
-              <p className="text-xs text-white/80 max-w-xl">
-                {lang === "en"
-                  ? "Provide this 4-digit secret OTP to the courier when they deliver your parcel at your doorstep. Do NOT share it before verifying your items."
-                  : "U sheeg lambarkan 4-ta god ah qofka alaabta kuu keena marka uu gurigaaga yimaado. Ha siinin ka hor inta aadan alaabta arag."}
-              </p>
-            </div>
 
-            <div className="bg-white/10 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/20 text-center shrink-0">
-              <span className="text-[10px] uppercase font-bold text-white/70 block mb-1">
-                Your Handover OTP
-              </span>
-              <span className="text-3xl font-mono font-black tracking-widest text-[#FE974A]">
-                {order.deliveryOtp}
-              </span>
+              <div className="bg-white/10 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/20 text-center shrink-0">
+                <span className="text-[10px] uppercase font-bold text-white/70 block mb-1">
+                  Your Handover OTP
+                </span>
+                <span className="text-3xl font-mono font-black tracking-widest text-[#FE974A]">
+                  {order.deliveryOtp}
+                </span>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="bg-gradient-to-r from-[#171717] to-[#253D4E] rounded-3xl p-6 sm:p-8 text-white shadow-lg space-y-4">
+              <div className="flex items-center gap-2 text-[#FE974A] text-xs font-black uppercase tracking-wider">
+                <KeyRound className="w-4 h-4" />
+                <span>Protected Delivery OTP / Koodhka Sirta Ah</span>
+              </div>
+              <div>
+                <h3 className="text-xl font-bold mb-1">
+                  {lang === "en"
+                    ? "Verify phone number to view doorstep handover OTP"
+                    : "Xaqiiji taleefankaaga si aad u aragto koodhka albaabka"}
+                </h3>
+                <p className="text-xs text-white/80 max-w-xl">
+                  {lang === "en"
+                    ? "To protect against unauthorized package interception, the 4-digit OTP is hidden. Enter the contact phone number used when placing this order to reveal it."
+                    : "Ammaanka xirmadaada darted, koodhka waxa loo muujinayaa qofka dalbaday oo kaliya. Geli taleefankii aad ku dalbatay."}
+                </p>
+              </div>
+
+              <form onSubmit={handleVerifyPhone} className="flex flex-col sm:flex-row gap-3 max-w-md pt-1">
+                <input
+                  type="tel"
+                  value={phoneVerification}
+                  onChange={(e) => setPhoneVerification(e.target.value)}
+                  placeholder="+252 61..."
+                  className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 text-sm outline-none flex-1 focus:border-[#34BF87]"
+                />
+                <button
+                  type="submit"
+                  disabled={verifyingPhone}
+                  className="px-5 py-2.5 bg-[#34BF87] hover:bg-[#2eaa75] text-white font-bold rounded-xl text-xs transition shadow-sm"
+                >
+                  {verifyingPhone
+                    ? (lang === "en" ? "Verifying..." : "Hubin...")
+                    : (lang === "en" ? "Reveal My OTP" : "Tus Koodhkayga")}
+                </button>
+              </form>
+            </div>
+          )
         )}
 
         {/* Order Details & Summary Grid */}

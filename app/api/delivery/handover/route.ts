@@ -3,6 +3,8 @@ import prisma from "@/lib/prisma";
 import { DoorstepHandoverSchema, verifyDoorstepOtp, calculateCourierEarning } from "@/lib/delivery";
 import { getAuthorizedSession } from "@/lib/api-auth";
 import { UserRole } from "@/types";
+import { checkIpRateLimit } from "@/lib/auth-security";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
@@ -63,6 +65,19 @@ export async function POST(request: Request) {
     ) {
       return NextResponse.json({ success: false, error: "This order is not ready for courier handover." }, { status: 409 });
     }
+    // Brute-force protection on 4-digit handover OTP (max 5 attempts per 15 minutes per order)
+    const rateKey = `handover_otp_${order.id}_${courier.id}`;
+    const rateCheck = checkIpRateLimit(rateKey, 5, 15 * 60 * 1000);
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Too many incorrect OTP attempts for this order. Please wait before retrying.",
+        },
+        { status: 429, headers: { "Retry-After": String(rateCheck.retryAfterSeconds) } }
+      );
+    }
+
     if (!verifyDoorstepOtp(order.deliveryOtp || "", deliveryOtp)) {
       return NextResponse.json({
         success: false,
