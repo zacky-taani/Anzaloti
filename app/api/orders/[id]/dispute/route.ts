@@ -10,20 +10,20 @@ export const dynamic = "force-dynamic";
 
 export async function POST(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = await getAuthorizedSession(UserRole.Customer);
     if ("response" in auth) return auth.response;
     const userId = auth.session.user.id;
 
-    const orderId = params.id;
+    const orderId = (await params).id;
     const body = await request.json();
     const validation = DisputeCreateSchema.safeParse({ ...body, orderId });
 
     if (!validation.success) {
       return NextResponse.json(
-        { success: false, error: validation.error.errors[0].message },
+        { success: false, error: validation.error.issues[0].message },
         { status: 400 }
       );
     }

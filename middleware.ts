@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { UserRole } from "./types";
+import { canAccessWithTwoFactor } from "./lib/auth-security";
 
 function authorizationFailure(request: NextRequest, status: 401 | 403, message: string) {
   if (request.nextUrl.pathname.startsWith("/api/")) {
@@ -22,7 +23,7 @@ export async function middleware(request: NextRequest) {
   const adminSurface =
     pathname.startsWith("/admin") ||
     pathname.startsWith("/api/admin") ||
-    ["/shops", "/products", "/payments", "/categories", "/disputes", "/finance", "/couriers", "/roles"]
+    ["/shops", "/products", "/payments", "/categories", "/disputes", "/finance", "/couriers", "/roles", "/security"]
       .some((surface) => pathname === surface || pathname.startsWith(`${surface}/`));
   const vendorSurface =
     pathname.startsWith("/vendor") ||
@@ -49,6 +50,10 @@ export async function middleware(request: NextRequest) {
     }
     if (role !== UserRole.SystemAdmin && role !== UserRole.SystemStaff) {
       return authorizationFailure(request, 403, "Admin access required");
+    }
+    const isTwoFactorSetup = pathname === "/security" || pathname.startsWith("/security/");
+    if (!canAccessWithTwoFactor(role, token.twoFactorVerified, isTwoFactorSetup)) {
+      return authorizationFailure(request, 403, "Complete two-factor authentication before accessing platform operations.");
     }
   }
 
@@ -112,6 +117,7 @@ export const config = {
     "/finance/:path*",
     "/couriers/:path*",
     "/roles/:path*",
+    "/security/:path*",
     "/vendor/:path*",
     "/api/vendor/:path*",
     "/branches/:path*",

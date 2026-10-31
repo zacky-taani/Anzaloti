@@ -27,9 +27,20 @@ type PayoutBatch = {
   payouts: { id: string; shopName: string; netAmount: number; status: string }[];
 };
 
+type RefundRecord = {
+  id: string;
+  orderId: string;
+  amount: number;
+  reason: string;
+  status: string;
+  externalReference: string | null;
+  createdAt: string;
+};
+
 export default function AdminEarningsPage() {
   const [ledger, setLedger] = useState<LedgerEntry[]>([]);
   const [batches, setBatches] = useState<PayoutBatch[]>([]);
+  const [refunds, setRefunds] = useState<RefundRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -37,15 +48,22 @@ export default function AdminEarningsPage() {
   const loadFinance = useCallback(async () => {
     setLoading(true);
     try {
-      const [ledgerResponse, batchResponse] = await Promise.all([
+      const [ledgerResponse, batchResponse, refundResponse] = await Promise.all([
         fetch("/api/admin/finance/ledger"),
         fetch("/api/admin/payouts/batches"),
+        fetch("/api/admin/refunds"),
       ]);
-      const [ledgerData, batchData] = await Promise.all([ledgerResponse.json(), batchResponse.json()]);
+      const [ledgerData, batchData, refundData] = await Promise.all([
+        ledgerResponse.json(),
+        batchResponse.json(),
+        refundResponse.json(),
+      ]);
       if (!ledgerResponse.ok || !ledgerData.success) throw new Error(ledgerData.error || "Unable to load ledger.");
       if (!batchResponse.ok || !batchData.success) throw new Error(batchData.error || "Unable to load payout batches.");
+      if (!refundResponse.ok || !refundData.success) throw new Error(refundData.error || "Unable to load refunds.");
       setLedger(ledgerData.ledger);
       setBatches(batchData.batches);
+      setRefunds(refundData.refunds);
     } catch (error) {
       setMessage({ type: "error", text: error instanceof Error ? error.message : "Unable to load finance data." });
     } finally {
@@ -90,6 +108,32 @@ export default function AdminEarningsPage() {
       await loadFinance();
     } catch (error) {
       setMessage({ type: "error", text: error instanceof Error ? error.message : "Could not review payout batch." });
+    } finally {
+      setActing(false);
+    }
+  };
+
+  const reviewRefund = async (refundId: string, action: "approve" | "reject" | "complete") => {
+    const notes = action === "reject" ? window.prompt("Reason for rejecting this refund") : undefined;
+    if (action === "reject" && !notes?.trim()) return;
+    const externalReference = action === "complete"
+      ? window.prompt("Enter the external mobile-money transfer reference")
+      : undefined;
+    if (action === "complete" && !externalReference?.trim()) return;
+    setActing(true);
+    setMessage(null);
+    try {
+      const response = await fetch("/api/admin/refunds", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refundId, action, notes, externalReference }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "Could not update refund.");
+      setMessage({ type: "success", text: data.message });
+      await loadFinance();
+    } catch (error) {
+      setMessage({ type: "error", text: error instanceof Error ? error.message : "Could not update refund." });
     } finally {
       setActing(false);
     }
@@ -160,6 +204,37 @@ export default function AdminEarningsPage() {
                   <div className="mt-1 text-[#6B7280]">${payout.netAmount.toFixed(2)} · {payout.status}</div>
                 </div>
               ))}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="space-y-3">
+        <div>
+          <h2 className="text-lg font-black text-[#171717]">Refund review</h2>
+          <p className="text-xs text-[#6B7280]">Approval does not transfer funds. Record completion only after an external transfer and enter its reference.</p>
+        </div>
+        {loading ? <div className="rounded-xl bg-white p-8 text-center text-sm text-[#6B7280]">Loading refunds...</div> : refunds.length === 0 ? (
+          <div className="rounded-xl border border-[#CCCBD0] bg-white p-8 text-center text-sm text-[#6B7280]">No refunds are awaiting review.</div>
+        ) : refunds.map((refund) => (
+          <article key={refund.id} className="flex flex-col gap-3 rounded-xl border border-[#CCCBD0] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-bold text-[#171717]">Order {refund.orderId} · ${refund.amount.toFixed(2)}</p>
+              <p className="mt-1 text-xs text-[#6B7280]">{refund.reason}</p>
+              <p className="mt-1 text-xs text-[#6B7280]">
+                {refund.status}{refund.externalReference ? ` · Transfer reference: ${refund.externalReference}` : ""}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {refund.status === "Pending" && (
+                <>
+                  <button onClick={() => reviewRefund(refund.id, "approve")} disabled={acting} className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Approve</button>
+                  <button onClick={() => reviewRefund(refund.id, "reject")} disabled={acting} className="rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Reject</button>
+                </>
+              )}
+              {refund.status === "Approved" && (
+                <button onClick={() => reviewRefund(refund.id, "complete")} disabled={acting} className="rounded-lg bg-[#253D4E] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Record external transfer</button>
+              )}
             </div>
           </article>
         ))}

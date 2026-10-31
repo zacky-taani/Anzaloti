@@ -10,6 +10,9 @@ declare module "next-auth" {
       courierId?: string;
       branchIds?: string[];
       customRoleId?: string;
+      twoFactorVerified: boolean;
+      twoFactorSetupRequired: boolean;
+      twoFactorSetupRequired: boolean;
     } & DefaultSession["user"];
   }
 
@@ -20,6 +23,7 @@ declare module "next-auth" {
     courierId?: string;
     branchIds?: string[];
     customRoleId?: string;
+    twoFactorVerified?: boolean;
   }
 }
 
@@ -31,5 +35,6 @@ declare module "next-auth/jwt" {
     courierId?: string;
     branchIds?: string[];
     customRoleId?: string;
+    twoFactorVerified: boolean;
   }
 }

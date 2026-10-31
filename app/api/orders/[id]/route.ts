@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = await getAuthorizedSession(
@@ -19,7 +19,7 @@ export async function GET(
     );
     if ("response" in auth) return auth.response;
 
-    const orderId = params.id;
+    const orderId = (await params).id;
 
     const order = await prisma.order.findUnique({
       where: { id: orderId },

@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 import { canAccessVendorBranch, getVendorAccess, hasVendorPermission } from "@/lib/vendor-access";
 import {
   TransferCreateSchema,
@@ -10,6 +12,12 @@ import {
   receiveTransfer,
   cancelTransfer,
 } from "@/lib/inventory";
+
+const TransferActionSchema = z.object({
+  transferId: z.string().regex(/^[a-f\d]{24}$/i),
+  action: z.enum(["approve", "dispatch", "receive", "cancel"]),
+  reason: z.string().trim().min(5).max(500).optional(),
+}).strict();
 
 // GET /api/vendor/inventory/transfers — list transfers for the shop
 export async function GET(request: Request) {
@@ -165,11 +173,29 @@ export async function POST(request: Request) {
       },
     });
 
+    await recordAuditEvent({
+      actorId: access.userId,
+      actorRole: session.user.role,
+      action: "inventory_transfer.created",
+      entityType: "InventoryTransfer",
+      entityId: transfer.id,
+      metadata: {
+        shopId: shop.id,
+        sourceBranchId: transfer.sourceBranchId,
+        destBranchId: transfer.destBranchId,
+        itemCount: parsed.data.items.length,
+      },
+    });
+
     return NextResponse.json(
       { message: "Transfer request created", transfer },
       { status: 201 }
     );
   } catch (error: any) {
+    if (error instanceof AuditLogError) {
+      console.error("[Transfers Audit Error]:", error.cause);
+      return NextResponse.json({ error: "Transfer request was created, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     console.error("[Transfers POST]", error);
     return NextResponse.json(
       { error: error.message || "Failed to create transfer" },
@@ -191,15 +217,11 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
-    const body = await request.json();
-    const { transferId, action: transferAction } = body;
-
-    if (!transferId || !transferAction) {
-      return NextResponse.json(
-        { error: "transferId and action are required" },
-        { status: 400 }
-      );
+    const parsedAction = TransferActionSchema.safeParse(await request.json());
+    if (!parsedAction.success) {
+      return NextResponse.json({ error: parsedAction.error.issues[0]?.message || "Invalid transfer action." }, { status: 400 });
     }
+    const { transferId, action: transferAction, reason } = parsedAction.data;
 
     // Verify transfer belongs to user's shop
     const transfer = await prisma.inventoryTransfer.findUnique({
@@ -237,7 +259,7 @@ export async function PATCH(request: Request) {
         result = await receiveTransfer(transferId, access.userId);
         break;
       case "cancel":
-        result = await cancelTransfer(transferId, access.userId, body.reason);
+        result = await cancelTransfer(transferId, access.userId, reason);
         break;
       default:
         return NextResponse.json(
@@ -250,10 +272,32 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: result.error }, { status: 400 });
     }
 
+    await recordAuditEvent({
+      actorId: access.userId,
+      actorRole: session.user.role,
+      action: `inventory_transfer.${{
+        approve: "approved",
+        dispatch: "dispatched",
+        receive: "received",
+        cancel: "cancelled",
+      }[transferAction]}`,
+      entityType: "InventoryTransfer",
+      entityId: transfer.id,
+      metadata: {
+        shopId: shop.id,
+        previousStatus: transfer.status,
+        ...(transferAction === "cancel" && reason ? { reason } : {}),
+      },
+    });
+
     return NextResponse.json({
       message: `Transfer ${transferAction}d successfully`,
     });
   } catch (error: any) {
+    if (error instanceof AuditLogError) {
+      console.error("[Transfers Audit Error]:", error.cause);
+      return NextResponse.json({ error: "Transfer status was changed, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     console.error("[Transfers PATCH]", error);
     return NextResponse.json(
       { error: error.message || "Failed to update transfer" },

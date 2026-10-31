@@ -1,16 +1,27 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { getPlatformStaffSession } from "@/lib/platform-rbac";
+import { getRefundActionTransition } from "@/lib/refund-policy";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request) {
+const RefundActionSchema = z.object({
+  refundId: z.string().regex(/^[a-f\d]{24}$/i),
+  action: z.enum(["approve", "reject", "complete"]),
+  notes: z.string().trim().max(1000).optional(),
+  externalReference: z.string().trim().min(4).max(120).optional(),
+}).strict();
+
+export async function GET() {
   try {
     const auth = await getPlatformStaffSession("finance:view_ledger");
     if ("response" in auth) return auth.response;
 
     const refunds = await prisma.refundRecord.findMany({
       orderBy: { createdAt: "desc" },
+      take: 100,
     });
 
     return NextResponse.json({
@@ -31,8 +42,23 @@ export async function POST(request: Request) {
     if ("response" in auth) return auth.response;
     const adminId = auth.session.user.id;
 
-    const body = await request.json();
-    const { refundId, action } = body; // action: "process" | "reject"
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ success: false, error: "Invalid request body." }, { status: 400 });
+    }
+    const parsed = RefundActionSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
+    }
+    const { refundId, action, notes, externalReference } = parsed.data;
+    if (action === "reject" && !notes) {
+      return NextResponse.json({ success: false, error: "A reason is required to reject a refund." }, { status: 400 });
+    }
+    if (action === "complete" && !externalReference) {
+      return NextResponse.json({ success: false, error: "An external transfer reference is required to record a completed refund." }, { status: 400 });
+    }
 
     const refund = await prisma.refundRecord.findUnique({
       where: { id: refundId },
@@ -45,58 +71,55 @@ export async function POST(request: Request) {
       );
     }
 
-    if (refund.status === "Completed") {
+    const transition = getRefundActionTransition(refund.status, action);
+    if (!transition) {
+      const expectedAction = action === "approve" ? "approved" : action === "reject" ? "rejected" : "completed";
       return NextResponse.json(
-        { success: false, error: "Refund is already completed" },
-        { status: 400 }
+        { success: false, error: `Refund is not eligible to be ${expectedAction}.` },
+        { status: 409 }
       );
     }
 
-    // Idempotent retry logic per plan.md §9.5: max 3 attempts
-    if (refund.retryCount >= 3) {
-      await prisma.refundRecord.update({
-        where: { id: refund.id },
-        data: { status: "Failed", notes: "Max 3 retry attempts exceeded" },
-      });
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Xadka tijaabooyinka dib-u-celinta (3 jeer) waa la dhaafeeyay / Maximum retry limit (3) exceeded",
-        },
-        { status: 400 }
-      );
-    }
-
-    if (action === "reject") {
-      const updated = await prisma.refundRecord.update({
-        where: { id: refund.id },
-        data: {
-          status: "Rejected",
-          processedBy: adminId,
-          processedAt: new Date(),
-        },
-      });
-      return NextResponse.json({ success: true, message: "Refund rejected", refund: updated });
-    }
-
-    // Process refund
-    const updated = await prisma.refundRecord.update({
-      where: { id: refund.id },
+    const updated = await prisma.refundRecord.updateMany({
+      where: { id: refund.id, status: transition.expectedStatus },
       data: {
-        status: "Completed",
-        retryCount: refund.retryCount + 1,
+        status: transition.nextStatus,
         processedBy: adminId,
         processedAt: new Date(),
-        notes: `Refund processed to original mobile money method`,
+        ...(notes ? { notes } : {}),
+        ...(action === "complete" ? { externalReference } : {}),
       },
     });
-
+    if (updated.count !== 1) {
+      return NextResponse.json({ success: false, error: "Refund state changed during review. Refresh and try again." }, { status: 409 });
+    }
+    await recordAuditEvent({
+      actorId: adminId,
+      actorRole: auth.session.user.role,
+      action: `refund.${action}`,
+      entityType: "RefundRecord",
+      entityId: refund.id,
+      metadata: {
+        previousStatus: transition.expectedStatus,
+        status: transition.nextStatus,
+      },
+    });
+    const result = await prisma.refundRecord.findUnique({ where: { id: refund.id } });
     return NextResponse.json({
       success: true,
-      message: "Lacag-celinta si guul leh ayaa loo fuliyay / Refund completed successfully",
-      refund: updated,
+      message: action === "complete"
+        ? "Refund completion recorded with the external transfer reference."
+        : action === "approve" ? "Refund approved for external processing." : "Refund rejected.",
+      refund: result,
     });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Process Refund Audit Error]:", error.cause);
+      return NextResponse.json({
+        success: false,
+        error: "The refund action was applied, but its audit event was not recorded. Do not retry; contact an administrator.",
+      }, { status: 503 });
+    }
     const msg = error instanceof Error ? error.message : "Failed to process refund";
     console.error("[Process Refund Error]:", error);
     return NextResponse.json({ success: false, error: msg }, { status: 500 });

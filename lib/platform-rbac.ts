@@ -5,10 +5,12 @@ import prisma from "@/lib/prisma";
 import { UserRole } from "@/types";
 
 export const PLATFORM_PERMISSIONS = [
+  { key: "dashboard:view", label: "View platform dashboard", group: "Platform Operations" },
   { key: "shops:view", label: "View Applications", group: "Shop Governance" },
   { key: "shops:review", label: "Approve or reject shops", group: "Shop Governance" },
   { key: "shops:request_documents", label: "Request documents", group: "Shop Governance" },
   { key: "shops:suspend", label: "Suspend or unsuspend shops", group: "Shop Governance" },
+  { key: "shops:close", label: "Permanently close shops", group: "Shop Governance" },
   { key: "catalog:manage_categories", label: "Manage categories and attributes", group: "Catalogue & QA" },
   { key: "catalog:approve_products", label: "Approve products and edits", group: "Catalogue & QA" },
   { key: "catalog:review_flagged", label: "Review flagged listings", group: "Catalogue & QA" },
@@ -38,15 +40,26 @@ export const PlatformStaffRoleSchema = z.object({
 
 export async function getPlatformStaffSession(...permissions: PlatformPermission[]) {
   const auth = await getAuthorizedSession(UserRole.SystemAdmin, UserRole.SystemStaff);
-  if ("response" in auth || auth.session.user.role === UserRole.SystemAdmin) return auth;
+  if ("response" in auth) return auth;
 
   const user = await prisma.user.findUnique({
     where: { id: auth.session.user.id },
     select: {
       isActive: true,
+      twoFactorEnabled: true,
       platformStaffRole: { select: { permissions: true } },
     },
   });
+  if (!user?.isActive || !user.twoFactorEnabled || !auth.session.user.twoFactorVerified) {
+    return {
+      response: NextResponse.json(
+        { success: false, error: "Complete two-factor authentication setup before using platform operations." },
+        { status: 403 }
+      ),
+    };
+  }
+  if (auth.session.user.role === UserRole.SystemAdmin) return auth;
+
   const assigned = user?.platformStaffRole?.permissions || [];
   if (!user?.isActive || !permissions.every((permission) => assigned.includes(permission))) {
     return {

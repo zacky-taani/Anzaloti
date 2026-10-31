@@ -46,6 +46,26 @@ const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string }
   Rejected: { label: "Rejected", color: "text-[#FF4747]", bg: "bg-red-50" },
 };
 
+function formatSnapshot(snapshot?: string): string {
+  if (!snapshot) return "{}";
+  try {
+    return JSON.stringify(JSON.parse(snapshot), null, 2);
+  } catch {
+    return "Pending edit snapshot is invalid and requires manual review.";
+  }
+}
+
+function parseVariantAttributes(attributes?: string): [string, string][] {
+  if (!attributes) return [];
+  try {
+    const parsed: unknown = JSON.parse(attributes);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return [];
+    return Object.entries(parsed).map(([key, value]) => [key, String(value)]);
+  } catch {
+    return [];
+  }
+}
+
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<ProductItem[]>([]);
   const [counts, setCounts] = useState({ pending: 0, approved: 0, rejected: 0 });
@@ -60,19 +80,20 @@ export default function AdminProductsPage() {
   const [rejectReason, setRejectReason] = useState("");
   const [actionLoading, setActionLoading] = useState(false);
   const [actionMsg, setActionMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const fetchProducts = useCallback(async () => {
     setIsLoading(true);
+    setLoadError(null);
     try {
       const params = statusFilter !== "ALL" ? `?status=${statusFilter}` : "";
       const res = await fetch(`/api/admin/products${params}`);
       const data = await res.json();
-      if (data.success) {
-        setProducts(data.products);
-        setCounts(data.counts);
-      }
+      if (!res.ok || !data.success) throw new Error(data.error || "Unable to load product approval queue.");
+      setProducts(data.products);
+      setCounts(data.counts);
     } catch (err) {
-      console.error(err);
+      setLoadError(err instanceof Error ? err.message : "Unable to load product approval queue.");
     } finally {
       setIsLoading(false);
     }
@@ -190,6 +211,9 @@ export default function AdminProductsPage() {
           ))}
         </div>
       </div>
+      {loadError && !isLoading && (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{loadError}</div>
+      )}
 
       {/* Products Table */}
       <div className="bg-white rounded-[18px] border border-[#CCCBD0] overflow-hidden shadow-sm">
@@ -198,9 +222,7 @@ export default function AdminProductsPage() {
             <RefreshCw className="w-6 h-6 animate-spin text-[#2F4EFF]" />
           </div>
         ) : filtered.length === 0 ? (
-          <div className="py-16 text-center text-[#6B7280] text-sm">
-            No products found in this category.
-          </div>
+            <div className="py-16 text-center text-[#6B7280] text-sm">No products found in this category.</div>
         ) : (
           <div className="divide-y divide-[#CCCBD0]">
             {filtered.map((product) => {
@@ -260,7 +282,7 @@ export default function AdminProductsPage() {
                       {product.variants.length} variant{product.variants.length !== 1 ? "s" : ""}
                       <br />
                       <span className="font-bold text-[#171717]">
-                        ${Math.min(...product.variants.map((v) => v.price)).toFixed(2)}
+                        ${product.variants.length ? Math.min(...product.variants.map((v) => v.price)).toFixed(2) : "—"}
                         {product.variants.length > 1 ? "+" : ""}
                       </span>
                     </div>
@@ -324,7 +346,7 @@ export default function AdminProductsPage() {
                             <div className="mt-3 p-3 bg-amber-50 rounded-xl text-xs text-[#FE974A]">
                               <strong>Pending Edit:</strong> Vendor submitted changes that require re-approval.
                               <pre className="mt-1 text-[10px] overflow-auto max-h-24">
-                                {JSON.stringify(JSON.parse(product.pendingEditVersion || "{}"), null, 2)}
+                                {formatSnapshot(product.pendingEditVersion)}
                               </pre>
                             </div>
                           )}
@@ -343,8 +365,8 @@ export default function AdminProductsPage() {
                                 {v.barcode && <div className="text-[#6B7280] mt-0.5">Barcode: {v.barcode}</div>}
                                 {v.attributes && (
                                   <div className="text-[#6B7280] mt-0.5">
-                                    {Object.entries(JSON.parse(v.attributes)).map(([k, val]) => (
-                                      <span key={k} className="mr-2">{k}: {String(val)}</span>
+                                    {parseVariantAttributes(v.attributes).map(([k, val]) => (
+                                      <span key={k} className="mr-2">{k}: {val}</span>
                                     ))}
                                   </div>
                                 )}

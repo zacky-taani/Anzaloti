@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { getPlatformStaffSession } from "@/lib/platform-rbac";
 import { UserRole } from "@/types";
 import { evaluateCourierTier } from "@/lib/delivery";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
@@ -227,6 +228,21 @@ export async function PATCH(request: Request) {
         }
         return reviewed;
       });
+
+      await recordAuditEvent({
+        actorId: auth.session.user.id,
+        actorRole: auth.session.user.role,
+        action: decision === "Approved" ? "courier.approved" : "courier.rejected",
+        entityType: "Courier",
+        entityId: courier.id,
+        metadata: {
+          decision,
+          mobileMoneyVerified,
+          backgroundCheckStatus,
+          rejectionReason: decision === "Rejected" ? rejectionReason : null,
+        },
+      });
+
       return NextResponse.json({ success: true, courier: updated });
     }
 
@@ -245,6 +261,20 @@ export async function PATCH(request: Request) {
           tierOverride: tierUpdate.data.tier === maxEligibleTier ? null : tierUpdate.data.tier,
         },
       });
+
+      await recordAuditEvent({
+        actorId: auth.session.user.id,
+        actorRole: auth.session.user.role,
+        action: "courier.tier_updated",
+        entityType: "Courier",
+        entityId: courier.id,
+        metadata: {
+          previousTier: courier.tier,
+          newTier: tierUpdate.data.tier,
+          tierOverride: updated.tierOverride,
+        },
+      });
+
       return NextResponse.json({ success: true, courier: updated });
     }
 
@@ -296,8 +326,28 @@ export async function PATCH(request: Request) {
     if (!assignment) {
       return NextResponse.json({ success: false, error: "Route changed while reassignment was in progress. Refresh and try again." }, { status: 409 });
     }
+
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: "dispatch.reassigned",
+      entityType: "DeliveryRoute",
+      entityId: routeId,
+      metadata: {
+        previousCourierId: route.courierId,
+        newCourierId: courierId,
+      },
+    });
+
     return NextResponse.json({ success: true, assignment });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Courier Audit Error]:", error.cause);
+      return NextResponse.json(
+        { success: false, error: "Fleet action was applied, but its audit event could not be recorded. Contact an administrator." },
+        { status: 503 }
+      );
+    }
     console.error("[Admin Courier Management Error]:", error);
     return NextResponse.json({ success: false, error: "Failed to update courier fleet." }, { status: 500 });
   }

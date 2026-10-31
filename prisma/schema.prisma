@@ -61,6 +61,9 @@ model User {
   isActive            Boolean  @default(true)
   failedLoginAttempts Int      @default(0)
   lockedUntil         DateTime?
+  twoFactorSecret     String?
+  twoFactorEnabled    Boolean  @default(false)
+  twoFactorRecoveryCodes String[] @default([])
   shopId              String?
   courierId           String?
   platformStaffRoleId String?  @db.ObjectId
@@ -90,6 +93,23 @@ model OtpToken {
   expiresAt DateTime
   used      Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+model AuditEvent {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  actorId    String?
+  actorRole  String?
+  action     String
+  entityType String
+  entityId   String?
+  outcome    String   @default("success")
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+  @@index([action, createdAt])
+  @@map("audit_events")
 }
 
 // model CustomRole { (commented out for SQLite compatibility)
@@ -133,6 +153,10 @@ model Shop {
   tradeLicense    String?
   rejectionReason String?
   rejectedAt      DateTime?
+  closedAt        DateTime?
+  payoutHoldUntil DateTime?
+  closureReason   String?
+  closedBy        String?
   attemptCount    Int       @default(1)
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
@@ -143,6 +167,17 @@ model Shop {
   staff            ShopStaff[]
   staffRoles       ShopStaffRole[]
   products         Product[]
+  closureEvents    ShopClosureEvent[]
+}
+
+model ShopClosureEvent {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  shopId          String   @db.ObjectId
+  shop            Shop     @relation(fields: [shopId], references: [id], onDelete: Restrict)
+  actorId         String
+  reason          String
+  payoutHoldUntil DateTime
+  createdAt       DateTime @default(now())
 }
 
 model ShopApplication {
@@ -601,6 +636,7 @@ model RefundRecord {
   retryCount  Int       @default(0)
   processedBy String?
   processedAt DateTime?
+  externalReference String?
   notes       String?
   createdAt   DateTime  @default(now())
 }

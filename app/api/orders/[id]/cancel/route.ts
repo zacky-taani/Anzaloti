@@ -16,7 +16,7 @@ class CancellationConflictError extends Error {}
 
 export async function POST(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = await getAuthorizedSession(
@@ -29,11 +29,11 @@ export async function POST(
 
     const parsed = CancellationSchema.safeParse(await request.json());
     if (!parsed.success) {
-      return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+      return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
     }
 
     const order = await prisma.order.findUnique({
-      where: { id: params.id },
+      where: { id: (await params).id },
       include: { items: true },
     });
     if (!order) return NextResponse.json({ success: false, error: "Order not found." }, { status: 404 });

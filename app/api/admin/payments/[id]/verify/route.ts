@@ -3,6 +3,8 @@ import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { roundCurrency } from "@/lib/marketplace";
 import { getPlatformStaffSession } from "@/lib/platform-rbac";
+import { sendManualPaymentStatusEmail } from "@/lib/email";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +25,7 @@ class PaymentTransitionError extends Error {}
 
 export async function POST(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = await getPlatformStaffSession("payments:verify");
@@ -31,11 +33,11 @@ export async function POST(
 
     const parsed = VerificationSchema.safeParse(await request.json());
     if (!parsed.success) {
-      return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+      return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
     }
 
     const paymentRequest = await prisma.manualPaymentRequest.findUnique({
-      where: { id: params.id },
+      where: { id: (await params).id },
     });
     if (!paymentRequest) {
       return NextResponse.json({ success: false, error: "Payment request not found." }, { status: 404 });
@@ -172,6 +174,17 @@ export async function POST(
             note: `Payment confirmed. Receipt: ${parsed.data.receiptId}`,
           },
         });
+        await tx.notificationLog.create({
+          data: {
+            userId: order.customerId,
+            type: "payment",
+            titleEn: "Payment confirmed",
+            titleSo: "Lacag-bixinta waa la xaqiijiyay",
+            bodyEn: `Payment for order ${order.orderNumber} has been confirmed.`,
+            bodySo: `Lacag-bixinta dalabka ${order.orderNumber} waa la xaqiijiyay.`,
+            linkUrl: `/orders/${order.id}`,
+          },
+        });
         return "Payment confirmed successfully.";
       }
 
@@ -227,11 +240,60 @@ export async function POST(
           note: `Payment rejected: ${parsed.data.rejectionReason}`,
         },
       });
+      await tx.notificationLog.create({
+        data: {
+          userId: order.customerId,
+          type: "payment",
+          titleEn: "Payment could not be verified",
+          titleSo: "Lacag-bixinta lama xaqiijin",
+          bodyEn: `Payment for order ${order.orderNumber} was rejected: ${parsed.data.rejectionReason}`,
+          bodySo: `Lacag-bixinta dalabka ${order.orderNumber} waa la diiday.`,
+          linkUrl: `/orders/${order.id}`,
+        },
+      });
       return "Payment rejected and order cancelled.";
     });
 
-    return NextResponse.json({ success: true, message: result });
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: parsed.data.action === "confirm" ? "payment.confirmed" : "payment.rejected",
+      entityType: "ManualPaymentRequest",
+      entityId: paymentRequest.id,
+      metadata: {
+        orderId: order.id,
+        amount: paymentRequest.amount,
+        referenceCode: paymentRequest.referenceCode,
+        ...(parsed.data.action === "confirm"
+          ? { receiptId: parsed.data.receiptId }
+          : { rejectionReason: parsed.data.rejectionReason }),
+      },
+    });
+
+    const customer = await prisma.user.findUnique({
+      where: { id: order.customerId },
+      select: { email: true },
+    });
+    const emailSent = customer
+      ? await sendManualPaymentStatusEmail(
+          customer.email,
+          order.orderNumber,
+          parsed.data.action === "confirm" ? "Confirmed" : "Rejected",
+          parsed.data.action === "reject" ? parsed.data.rejectionReason : undefined,
+        )
+      : false;
+
+    return NextResponse.json({
+      success: true,
+      message: result,
+      emailSent,
+      ...(emailSent ? {} : { warning: "Payment was updated, but the customer email could not be sent." }),
+    });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Admin Payment Audit Error]:", error.cause);
+      return NextResponse.json({ success: false, error: "Payment review was applied, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     if (error instanceof PaymentTransitionError) {
       return NextResponse.json({ success: false, error: error.message }, { status: 409 });
     }

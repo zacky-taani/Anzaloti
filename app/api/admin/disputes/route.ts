@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { getPlatformStaffSession } from "@/lib/platform-rbac";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
@@ -77,7 +78,7 @@ export async function PATCH(request: Request) {
 
     const parsed = RulingSchema.safeParse(await request.json());
     if (!parsed.success) {
-      return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+      return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
     }
     const { disputeId, outcome, refundAmount, notes } = parsed.data;
     const dispute = await prisma.dispute.findUnique({ where: { id: disputeId }, include: { ruling: true } });
@@ -143,8 +144,25 @@ export async function PATCH(request: Request) {
     if (!ruling) {
       return NextResponse.json({ success: false, error: "Another admin already ruled on this dispute." }, { status: 409 });
     }
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: "dispute.ruled",
+      entityType: "Dispute",
+      entityId: dispute.id,
+      metadata: {
+        outcome,
+        refundAmount: approvedRefundAmount,
+        orderId: dispute.orderId,
+        rulingId: ruling.id,
+      },
+    });
     return NextResponse.json({ success: true, message: "Dispute ruling recorded.", ruling });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Dispute Ruling Audit Error]:", error.cause);
+      return NextResponse.json({ success: false, error: "The dispute ruling was applied, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     console.error("[Dispute Ruling Error]:", error);
     return NextResponse.json({ success: false, error: "Failed to record dispute ruling." }, { status: 500 });
   }

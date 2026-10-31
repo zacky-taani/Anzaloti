@@ -518,7 +518,7 @@ Unpaid orders expire after 15 minutes unless reported as processing. Late paymen
 The platform adheres to the 45 established security controls covering account security, authentication, session isolation, audit trails, and multi-vendor data segregation.
 
 ### 11.1 Core security controls
-- Mandatory 2FA for System Admin and System Staff; optional for Vendors and Customers.
+- Mandatory email OTP plus authenticator-app TOTP for System Admin and System Staff; optional for Vendors and Customers. Authenticator secrets are encrypted at rest, staff platform APIs require a TOTP-verified session, and one-time recovery codes are stored as hashes.
 - Account lockout after 3 failed attempts (30-minute lockout).
 - Session expiration after 30 minutes of inactivity across all roles.
 - Strict multi-vendor server-side data isolation: vendors can only access data belonging to their own `shop_id`.
@@ -530,6 +530,7 @@ The platform adheres to the 45 established security controls covering account se
 Both the **System Admin** and **Shop Owners** can create custom roles from scratch or customize pre-built templates by toggling granular permissions:
 
 #### A. Platform Staff Permission Switches (Admin Tier)
+- **Platform Operations:** `View platform dashboard`.
 - **Shop Governance:** `View Applications`, `Approve/Reject Shops`, `Request Documents`, `Suspend/Unsuspend Shops`.
 - **Catalogue & QA:** `Manage Categories & Custom Attributes`, `Approve Products & Edits`, `Review Flagged Listings`.
 - **Logistics & Fleet:** `View Live Delivery Map`, `Manage Couriers (Anzaloti-Delivery)`, `Reassign Deliveries`, `Review Delivery Proofs`.

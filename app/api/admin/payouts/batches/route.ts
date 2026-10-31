@@ -4,7 +4,10 @@ import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { MIN_PAYOUT_AMOUNT, roundCurrency } from "@/lib/marketplace";
 import { getPlatformStaffSession } from "@/lib/platform-rbac";
+import { canApproveHighValuePayout } from "@/lib/payout-approval";
 import { decryptPayoutAccount, PayoutEncryptionConfigError } from "@/lib/payout-encryption";
+import { UserRole } from "@/types";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +39,10 @@ export async function GET() {
       success: true,
       batches: batches.map((batch) => ({
         ...batch,
-        paymentAccount: batch.paymentAccount ? decryptPayoutAccount(batch.paymentAccount) : null,
+        paymentAccount:
+          auth.session.user.role === UserRole.SystemAdmin && batch.paymentAccount
+            ? decryptPayoutAccount(batch.paymentAccount)
+            : null,
         payouts: payouts
           .filter((payout) => payout.payoutBatchId === batch.id)
           .map((payout) => ({ ...payout, shopName: shopNames.get(payout.shopId) || "Shop" })),
@@ -57,8 +63,18 @@ export async function POST() {
     if ("response" in auth) return auth.response;
     const adminId = auth.session.user.id;
 
+    const payoutHeldShops = await prisma.shop.findMany({
+      where: { status: "Closed", payoutHoldUntil: { gt: new Date() } },
+      select: { id: true },
+    });
     const releasedPayouts = await prisma.vendorPayout.findMany({
-      where: { status: "Released", payoutBatchId: null },
+      where: {
+        status: "Released",
+        payoutBatchId: null,
+        ...(payoutHeldShops.length
+          ? { shopId: { notIn: payoutHeldShops.map((shop) => shop.id) } }
+          : {}),
+      },
     });
     if (releasedPayouts.length === 0) {
       return NextResponse.json({ success: false, error: "No released payouts are available for batching." }, { status: 409 });
@@ -110,6 +126,15 @@ export async function POST() {
       return created;
     });
 
+    await recordAuditEvent({
+      actorId: adminId,
+      actorRole: auth.session.user.role,
+      action: "payout_batch.created",
+      entityType: "PayoutBatch",
+      entityId: batch.id,
+      metadata: { totalAmount, totalVendors, payoutCount: eligiblePayoutIds.length },
+    });
+
     return NextResponse.json({
       success: true,
       message: `Payout batch ${batchNumber} is waiting for approval.`,
@@ -117,6 +142,13 @@ export async function POST() {
       eligibleVendorsCount: totalVendors,
     }, { status: 201 });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Create Payout Batch Audit Error]:", error.cause);
+      return NextResponse.json({
+        success: false,
+        error: "The payout batch was created, but its audit event was not recorded. Do not retry; contact an administrator.",
+      }, { status: 503 });
+    }
     if (error instanceof BatchTransitionError) {
       return NextResponse.json({ success: false, error: error.message }, { status: 409 });
     }
@@ -131,7 +163,7 @@ export async function PATCH(request: Request) {
     if ("response" in auth) return auth.response;
     const parsed = BatchActionSchema.safeParse(await request.json());
     if (!parsed.success) {
-      return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+      return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
     }
     const { batchId, action, notes } = parsed.data;
     const batch = await prisma.payoutBatch.findUnique({ where: { id: batchId } });
@@ -139,8 +171,33 @@ export async function PATCH(request: Request) {
     if (batch.status !== "PendingApproval") {
       return NextResponse.json({ success: false, error: "Payout batch is no longer awaiting approval." }, { status: 409 });
     }
-    if (action === "approve" && batch.totalAmount > 1000 && batch.processedBy === auth.session.user.id) {
+    if (action === "approve" && !canApproveHighValuePayout(
+      batch.totalAmount,
+      batch.processedBy,
+      auth.session.user.id,
+      auth.session.user.role,
+    )) {
       return NextResponse.json({ success: false, error: "A different System Admin must approve batches over $1,000." }, { status: 403 });
+    }
+    if (action === "approve") {
+      const batchPayouts = await prisma.vendorPayout.findMany({
+        where: { payoutBatchId: batch.id },
+        select: { shopId: true },
+      });
+      const heldShop = await prisma.shop.findFirst({
+        where: {
+          id: { in: [...new Set(batchPayouts.map((payout) => payout.shopId))] },
+          status: "Closed",
+          payoutHoldUntil: { gt: new Date() },
+        },
+        select: { payoutHoldUntil: true },
+      });
+      if (heldShop) {
+        return NextResponse.json({
+          success: false,
+          error: `This payout batch contains a closed shop and cannot be approved before ${heldShop.payoutHoldUntil?.toISOString()}.`,
+        }, { status: 409 });
+      }
     }
 
     const result = await prisma.$transaction(async (tx) => {
@@ -163,11 +220,31 @@ export async function PATCH(request: Request) {
     });
     if (!result) return NextResponse.json({ success: false, error: "Another admin already reviewed this batch." }, { status: 409 });
 
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: action === "approve" ? "payout_batch.approved" : "payout_batch.rejected",
+      entityType: "PayoutBatch",
+      entityId: batch.id,
+      metadata: {
+        amount: batch.totalAmount,
+        previousStatus: batch.status,
+        status: action === "approve" ? "Approved" : "Rejected",
+      },
+    });
+
     return NextResponse.json({
       success: true,
       message: action === "approve" ? "Payout batch approved for external payment." : "Payout batch rejected and returned to the release queue.",
     });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Review Payout Batch Audit Error]:", error.cause);
+      return NextResponse.json({
+        success: false,
+        error: "The payout batch review was applied, but its audit event was not recorded. Do not retry; contact an administrator.",
+      }, { status: 503 });
+    }
     console.error("[Review Payout Batch Error]:", error);
     return NextResponse.json({ success: false, error: "Failed to review payout batch." }, { status: 500 });
   }

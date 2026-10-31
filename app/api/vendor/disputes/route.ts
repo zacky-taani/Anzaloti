@@ -63,7 +63,7 @@ export async function PATCH(request: Request) {
 
     const parsed = DisputeResponseSchema.safeParse(await request.json());
     if (!parsed.success) {
-      return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+      return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
     }
     const dispute = await prisma.dispute.findFirst({
       where: { id: parsed.data.disputeId, shopId: access.shopId },

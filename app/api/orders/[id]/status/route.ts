@@ -21,7 +21,7 @@ class OrderTransitionConflictError extends Error {}
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = await getAuthorizedSession(
@@ -32,11 +32,11 @@ export async function PATCH(
     if ("response" in auth) return auth.response;
     const userId = auth.session.user.id;
 
-    const orderId = params.id;
+    const orderId = (await params).id;
     const parsed = StatusUpdateSchema.safeParse(await request.json());
     if (!parsed.success) {
       return NextResponse.json(
-        { success: false, error: parsed.error.errors[0].message },
+        { success: false, error: parsed.error.issues[0].message },
         { status: 400 }
       );
     }

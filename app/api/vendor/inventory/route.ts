@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 import {
   StockLevelCreateSchema,
   RestockCreateSchema,
@@ -41,10 +42,12 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "Branch not found" }, { status: 404 });
     }
     const branchIds = branchId ? [branchId] : access.branchIds;
+    const productVariantIds = shop.products.flatMap((product) => product.variants.map((variant) => variant.id));
 
     const stockLevels = await prisma.stockLevel.findMany({
       where: {
         branchId: { in: branchIds },
+        productVariantId: { in: productVariantIds },
       },
       orderBy: { updatedAt: "desc" },
     });
@@ -115,7 +118,10 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { action } = body;
+    const action = body && typeof body === "object" ? body.action : undefined;
+    if (action !== undefined && action !== "restock" && action !== "initialize") {
+      return NextResponse.json({ error: "Invalid inventory action. Use restock or initialize." }, { status: 400 });
+    }
 
     if (action === "restock") {
       if (!hasVendorPermission(access, "inventory:restock")) {
@@ -157,6 +163,19 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: result.error }, { status: 400 });
       }
 
+      await recordAuditEvent({
+        actorId: access.userId,
+        actorRole: session.user.role,
+        action: "inventory.restocked",
+        entityType: "StockLevel",
+        entityId: `${parsed.data.productVariantId}:${parsed.data.branchId}`,
+        metadata: {
+          shopId: shop.id,
+          quantity: parsed.data.quantity,
+          supplier: parsed.data.supplier,
+        },
+      });
+
       return NextResponse.json({ message: "Restock successful" }, { status: 201 });
     } else {
       if (!hasVendorPermission(access, "inventory:adjust")) {
@@ -194,62 +213,94 @@ export async function POST(request: Request) {
         },
       });
 
-      if (existing) {
-        // Update existing stock level
-        const updated = await prisma.stockLevel.update({
+      const stockLevel = await prisma.$transaction(async (tx) => {
+        if (existing) {
+          const changed = await tx.stockLevel.updateMany({
+            where: {
+              productVariantId: parsed.data.productVariantId,
+              branchId: parsed.data.branchId,
+              quantity: existing.quantity,
+              reserved: existing.reserved,
+            },
+            data: {
+              quantity: parsed.data.quantity,
+              lowStockThreshold: parsed.data.lowStockThreshold,
+              allowBackorders: parsed.data.allowBackorders,
+            },
+          });
+          if (changed.count !== 1) throw new Error("Stock changed. Refresh and retry the adjustment.");
+          if (existing.quantity !== parsed.data.quantity) {
+            await tx.stockMovement.create({
+              data: {
+                productVariantId: parsed.data.productVariantId,
+                branchId: parsed.data.branchId,
+                movementType: "Adjustment",
+                quantityBefore: existing.quantity,
+                quantityAfter: parsed.data.quantity,
+                delta: parsed.data.quantity - existing.quantity,
+                actorId: access.userId,
+                reason: "Manual stock adjustment",
+              },
+            });
+          }
+        } else {
+          await tx.stockLevel.create({
+            data: {
+              productVariantId: parsed.data.productVariantId,
+              branchId: parsed.data.branchId,
+              quantity: parsed.data.quantity,
+              lowStockThreshold: parsed.data.lowStockThreshold,
+              allowBackorders: parsed.data.allowBackorders,
+            },
+          });
+          await tx.stockMovement.create({
+            data: {
+              productVariantId: parsed.data.productVariantId,
+              branchId: parsed.data.branchId,
+              movementType: "Restock",
+              quantityBefore: 0,
+              quantityAfter: parsed.data.quantity,
+              delta: parsed.data.quantity,
+              actorId: access.userId,
+              reason: "Initial stock level setup",
+            },
+          });
+        }
+        return tx.stockLevel.findUnique({
           where: {
             productVariantId_branchId: {
               productVariantId: parsed.data.productVariantId,
               branchId: parsed.data.branchId,
             },
           },
-          data: {
-            quantity: parsed.data.quantity,
-            lowStockThreshold: parsed.data.lowStockThreshold,
-            allowBackorders: parsed.data.allowBackorders,
-          },
         });
+      });
 
-        return NextResponse.json({
-          message: "Stock level updated",
-          stockLevel: updated,
-        });
-      }
-
-      const stockLevel = await prisma.stockLevel.create({
-        data: {
-          productVariantId: parsed.data.productVariantId,
-          branchId: parsed.data.branchId,
+      await recordAuditEvent({
+        actorId: access.userId,
+        actorRole: session.user.role,
+        action: existing ? "inventory.adjusted" : "inventory.initialized",
+        entityType: "StockLevel",
+        entityId: `${parsed.data.productVariantId}:${parsed.data.branchId}`,
+        metadata: {
+          shopId: shop.id,
+          previousQuantity: existing?.quantity ?? 0,
           quantity: parsed.data.quantity,
-          lowStockThreshold: parsed.data.lowStockThreshold,
-          allowBackorders: parsed.data.allowBackorders,
+          delta: parsed.data.quantity - (existing?.quantity ?? 0),
         },
       });
 
-      // Write initial stock movement
-      await prisma.stockMovement.create({
-        data: {
-          productVariantId: parsed.data.productVariantId,
-          branchId: parsed.data.branchId,
-          movementType: "Restock",
-          quantityBefore: 0,
-          quantityAfter: parsed.data.quantity,
-          delta: parsed.data.quantity,
-          actorId: access.userId,
-          reason: "Initial stock level setup",
-        },
-      });
-
-      return NextResponse.json(
-        { message: "Stock level created", stockLevel },
-        { status: 201 }
-      );
+      return NextResponse.json({ message: existing ? "Stock level updated" : "Stock level created", stockLevel }, { status: existing ? 200 : 201 });
     }
   } catch (error: any) {
+    if (error instanceof AuditLogError) {
+      console.error("[Inventory Audit Error]:", error.cause);
+      return NextResponse.json({ error: "Inventory was updated, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     console.error("[Inventory POST]", error);
     return NextResponse.json(
       { error: error.message || "Failed to update inventory" },
-      { status: 500 }
+      { status: error.message?.startsWith("Stock changed.") ? 409 : 500 }
     );
   }
 }

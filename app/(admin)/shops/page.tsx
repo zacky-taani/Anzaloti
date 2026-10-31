@@ -58,7 +58,7 @@ export default function AdminShopsPage() {
 
   // Modal States
   const [selectedShop, setSelectedShop] = useState<ShopItem | null>(null);
-  const [actionType, setActionType] = useState<"approve" | "reject" | "suspend" | "request-docs" | "view-docs" | null>(null);
+  const [actionType, setActionType] = useState<"approve" | "reject" | "suspend" | "close" | "request-docs" | "view-docs" | null>(null);
   const [actionReason, setActionReason] = useState("");
   const [actionDeadline, setActionDeadline] = useState(() => {
     const d = new Date();
@@ -113,6 +113,9 @@ export default function AdminShopsPage() {
       bodyData = { reason: actionReason || "Documentation does not meet platform criteria" };
     } else if (actionType === "suspend") {
       endpoint = `/api/admin/shops/${selectedShop.id}/suspend`;
+    } else if (actionType === "close") {
+      endpoint = `/api/admin/shops/${selectedShop.id}/close`;
+      bodyData = { reason: actionReason };
     } else if (actionType === "request-docs") {
       endpoint = `/api/admin/shops/${selectedShop.id}/request-docs`;
       const deadlineIso = new Date(actionDeadline).toISOString();
@@ -373,6 +376,17 @@ export default function AdminShopsPage() {
                               Suspend
                             </button>
                           )}
+                          {["Approved", "Suspended"].includes(shop.status) && (
+                            <button
+                              onClick={() => {
+                                setSelectedShop(shop);
+                                setActionType("close");
+                              }}
+                              className="px-3 py-1.5 rounded-lg border border-red-200 text-red-700 font-bold hover:bg-red-50 transition"
+                            >
+                              Close
+                            </button>
+                          )}
 
                           <button
                             onClick={() => {
@@ -451,6 +465,8 @@ export default function AdminShopsPage() {
                     ? `Reject Application: ${selectedShop.name}`
                     : actionType === "suspend"
                     ? `Suspend Shop: ${selectedShop.name}`
+                    : actionType === "close"
+                    ? `Permanently close Shop: ${selectedShop.name}`
                     : `Request Extra Documents from: ${selectedShop.name}`}
                 </h3>
 
@@ -461,20 +477,23 @@ export default function AdminShopsPage() {
                     ? "This initiates the 7-day cooldown before the applicant can submit their next attempt."
                     : actionType === "suspend"
                     ? "The shop will be hidden from customer checkouts while keeping the vendor portal accessible."
+                    : actionType === "close"
+                    ? "This permanently closes the shop, removes it from sale, records the reason, and holds payout settlement for 30 days."
                     : "Send a formal compliance request with a 7-day countdown deadline."}
                 </p>
 
-                {(actionType === "reject" || actionType === "request-docs") && (
+                {(actionType === "reject" || actionType === "request-docs" || actionType === "close") && (
                   <div className="my-4 space-y-3">
                     <div>
                       <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
-                        Reason / Instructions *
+                        {actionType === "close" ? "Closure reason *" : "Reason / Instructions *"}
                       </label>
                       <textarea
                         rows={3}
                         value={actionReason}
                         onChange={(e) => setActionReason(e.target.value)}
-                        placeholder="Specify the reason or missing documents..."
+                        placeholder={actionType === "close" ? "Record the legal, fraud, or policy reason for closing this shop..." : "Specify the reason or missing documents..."}
+                        required
                         className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
                       />
                     </div>
@@ -521,7 +540,7 @@ export default function AdminShopsPage() {
                     Cancel
                   </button>
                   <button
-                    disabled={actionLoading}
+                    disabled={actionLoading || ((actionType === "reject" || actionType === "request-docs" || actionType === "close") && actionReason.trim().length < 5)}
                     onClick={handleExecuteAction}
                     className={`px-6 py-2.5 rounded-xl text-xs font-bold text-white shadow-sm flex items-center gap-2 ${
                       actionType === "approve"

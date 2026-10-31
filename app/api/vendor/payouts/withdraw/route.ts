@@ -6,6 +6,9 @@ import { MIN_PAYOUT_AMOUNT, roundCurrency } from "@/lib/marketplace";
 import { getAuthorizedSession } from "@/lib/api-auth";
 import { encryptPayoutAccount, PayoutEncryptionConfigError } from "@/lib/payout-encryption";
 import { UserRole } from "@/types";
+import { isShopPayoutHoldActive } from "@/lib/shop-closure";
+import { isEligibleForPayoutRequest } from "@/lib/payout-policy";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
@@ -43,10 +46,16 @@ export async function POST(request: Request) {
 
     const shop = await prisma.shop.findFirst({
       where: { ownerId: auth.session.user.id, ...(auth.session.user.shopId ? { id: auth.session.user.shopId } : {}) },
-      select: { id: true },
+      select: { id: true, status: true, payoutHoldUntil: true },
     });
     if (!shop) {
       return NextResponse.json({ success: false, error: "An active shop owned by this account is required." }, { status: 403 });
+    }
+    if (isShopPayoutHoldActive(shop.status, shop.payoutHoldUntil)) {
+      return NextResponse.json({
+        success: false,
+        error: `Payout settlement is on hold until ${shop.payoutHoldUntil?.toISOString()} due to shop closure.`,
+      }, { status: 409 });
     }
 
     const releasedPayouts = await prisma.vendorPayout.findMany({
@@ -54,7 +63,7 @@ export async function POST(request: Request) {
       select: { id: true, netAmount: true },
     });
     const totalAvailable = roundCurrency(releasedPayouts.reduce((sum, payout) => sum + payout.netAmount, 0));
-    if (totalAvailable < MIN_PAYOUT_AMOUNT) {
+    if (!isEligibleForPayoutRequest(totalAvailable)) {
       return NextResponse.json({
         success: false,
         error: `Available balance ($${totalAvailable}) is below the $${MIN_PAYOUT_AMOUNT} minimum threshold.`,
@@ -86,6 +95,20 @@ export async function POST(request: Request) {
       return created;
     });
 
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: "payout_withdrawal.requested",
+      entityType: "PayoutBatch",
+      entityId: batch.id,
+      metadata: {
+        shopId: shop.id,
+        amount: totalAvailable,
+        paymentMethod: parsed.data.paymentMethod,
+        payoutCount: payoutIds.length,
+      },
+    });
+
     return NextResponse.json({
       success: true,
       message: `Withdrawal request of $${totalAvailable} submitted for administrative review. Funds have not been transferred.`,
@@ -97,6 +120,10 @@ export async function POST(request: Request) {
       },
     }, { status: 201 });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Vendor Withdrawal Audit Error]:", error.cause);
+      return NextResponse.json({ success: false, error: "Withdrawal request was created, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     if (error instanceof PayoutEncryptionConfigError) {
       return NextResponse.json({ success: false, error: "Payout requests are unavailable until secure account encryption is configured." }, { status: 503 });
     }

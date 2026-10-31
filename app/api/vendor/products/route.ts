@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { ProductCreateSchema, generateVariantSku, isValidBarcode } from "@/lib/catalog";
+import { ProductCreateSchema, generateVariantSku, isValidBarcode, validateVariantAttributes } from "@/lib/catalog";
 import { getAuthorizedSession } from "@/lib/api-auth";
 import { getVendorAccess, hasVendorPermission } from "@/lib/vendor-access";
 import { UserRole } from "@/types";
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
     const validation = ProductCreateSchema.safeParse(body);
     if (!validation.success) {
       return NextResponse.json(
-        { success: false, error: validation.error.errors[0].message },
+        { success: false, error: validation.error.issues[0].message },
         { status: 400 }
       );
     }
@@ -97,10 +97,17 @@ export async function POST(request: Request) {
     // Verify category exists
     const category = await prisma.category.findUnique({
       where: { id: data.categoryId },
+      include: { attributes: true },
     });
 
     if (!category) {
       return NextResponse.json({ success: false, error: "Qaybta alaabta lama helin / Category not found" }, { status: 404 });
+    }
+    for (let index = 0; index < data.variants.length; index++) {
+      const attributeError = validateVariantAttributes(data.variants[index].attributes, category.attributes);
+      if (attributeError) {
+        return NextResponse.json({ success: false, error: `Variant ${index + 1}: ${attributeError}` }, { status: 400 });
+      }
     }
 
     const productCount = await prisma.product.count({ where: { shopId } });

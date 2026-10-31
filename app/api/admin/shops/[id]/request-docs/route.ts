@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { ShopStatus } from "@/types";
 import { sendExtraDocumentRequestEmail } from "@/lib/email";
 import { getPlatformStaffSession } from "@/lib/platform-rbac";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 // Schema for extra document request payload
 const RequestDocsSchema = z.object({
@@ -11,18 +12,18 @@ const RequestDocsSchema = z.object({
   deadline: z.string().refine((d) => !isNaN(Date.parse(d)), { message: "Invalid ISO date" }),
 });
 
-export async function POST(request: Request, { params }: { params: { id: string } }) {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const auth = await getPlatformStaffSession("shops:request_documents");
     if ("response" in auth) return auth.response;
 
-    const shopId = params.id;
+    const shopId = (await params).id;
     const body = await request.json();
     const validation = RequestDocsSchema.safeParse(body);
 
     if (!validation.success) {
       return NextResponse.json(
-        { success: false, error: validation.error.errors[0].message },
+        { success: false, error: validation.error.issues[0].message },
         { status: 400 }
       );
     }
@@ -50,6 +51,15 @@ export async function POST(request: Request, { params }: { params: { id: string 
       },
     });
 
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: "shop.documents_requested",
+      entityType: "Shop",
+      entityId: shopId,
+      metadata: { requestId: extraDoc.id, deadline: deadlineDate.toISOString(), reason },
+    });
+
     const emailSent = await sendExtraDocumentRequestEmail(shop.email, reason, deadlineDate);
 
     return NextResponse.json({
@@ -60,6 +70,10 @@ export async function POST(request: Request, { params }: { params: { id: string 
       request: extraDoc,
     }, { status: emailSent ? 201 : 202 });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Request Docs Audit Error]:", error.cause);
+      return NextResponse.json({ success: false, error: "The document request was created, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     const msg = error instanceof Error ? error.message : "Failed to create extra document request";
     console.error("[Request Docs Error]", error);
     return NextResponse.json({ success: false, error: msg }, { status: 500 });

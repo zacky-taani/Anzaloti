@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { getAuthorizedSession } from "@/lib/api-auth";
 import { PLATFORM_PERMISSIONS, PlatformStaffRoleSchema } from "@/lib/platform-rbac";
 import { UserRole } from "@/types";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
@@ -46,8 +47,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
     }
     const role = await prisma.platformStaffRole.create({ data: parsed.data });
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: "platform_staff_role.created",
+      entityType: "PlatformStaffRole",
+      entityId: role.id,
+      metadata: { name: role.name, permissions: role.permissions },
+    });
     return NextResponse.json({ success: true, role }, { status: 201 });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Platform Staff Role Audit Error]:", error.cause);
+      return NextResponse.json({ success: false, error: "Platform role was created, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     if (error && typeof error === "object" && "code" in error && error.code === "P2002") {
       return NextResponse.json({ success: false, error: "A platform staff role with this name already exists." }, { status: 409 });
     }
@@ -65,9 +78,28 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
     }
     const { id, ...data } = parsed.data;
+    const previousRole = await prisma.platformStaffRole.findUnique({ where: { id } });
+    if (!previousRole) return NextResponse.json({ success: false, error: "Platform staff role not found." }, { status: 404 });
     const role = await prisma.platformStaffRole.update({ where: { id }, data });
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: "platform_staff_role.updated",
+      entityType: "PlatformStaffRole",
+      entityId: role.id,
+      metadata: {
+        previousName: previousRole.name,
+        name: role.name,
+        previousPermissions: previousRole.permissions,
+        permissions: role.permissions,
+      },
+    });
     return NextResponse.json({ success: true, role });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Platform Staff Role Audit Error]:", error.cause);
+      return NextResponse.json({ success: false, error: "Platform role was updated, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     if (error && typeof error === "object" && "code" in error && error.code === "P2025") {
       return NextResponse.json({ success: false, error: "Platform staff role not found." }, { status: 404 });
     }
@@ -88,9 +120,23 @@ export async function DELETE(request: Request) {
     if (assignedStaff > 0) {
       return NextResponse.json({ success: false, error: "Reassign staff members before deleting this role." }, { status: 409 });
     }
+    const role = await prisma.platformStaffRole.findUnique({ where: { id: parsed.data.id } });
+    if (!role) return NextResponse.json({ success: false, error: "Platform staff role not found." }, { status: 404 });
     await prisma.platformStaffRole.delete({ where: { id: parsed.data.id } });
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: "platform_staff_role.deleted",
+      entityType: "PlatformStaffRole",
+      entityId: role.id,
+      metadata: { name: role.name, permissions: role.permissions },
+    });
     return NextResponse.json({ success: true });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Platform Staff Role Audit Error]:", error.cause);
+      return NextResponse.json({ success: false, error: "Platform role was deleted, but its audit event was not recorded. Contact an administrator." }, { status: 503 });
+    }
     if (error && typeof error === "object" && "code" in error && error.code === "P2025") {
       return NextResponse.json({ success: false, error: "Platform staff role not found." }, { status: 404 });
     }

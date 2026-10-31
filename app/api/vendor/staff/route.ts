@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { StaffAssignSchema } from "@/lib/staff";
 import { UserRole } from "@/types";
 import { getAuthorizedSession } from "@/lib/api-auth";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
@@ -73,7 +74,7 @@ export async function POST(request: Request) {
     const validation = StaffAssignSchema.safeParse(body);
     if (!validation.success) {
       return NextResponse.json(
-        { success: false, error: validation.error.errors[0].message },
+        { success: false, error: validation.error.issues[0].message },
         { status: 400 }
       );
     }
@@ -169,6 +170,15 @@ export async function POST(request: Request) {
         include: { user: true, customRole: true },
       });
 
+      await recordAuditEvent({
+        actorId: auth.session.user.id,
+        actorRole: auth.session.user.role,
+        action: "shop_staff.assignment_updated",
+        entityType: "ShopStaff",
+        entityId: updated.id,
+        metadata: { shopId, branchIds, customRoleId: customRoleId || existingStaff.customRoleId },
+      });
+
       return NextResponse.json({
         success: true,
         message: `Shaqaalaha "${user.name || user.email}" xilkiisa iyo laamaha ayaa la cusbooneysiiyey / Staff member branches and role updated successfully.`,
@@ -188,6 +198,15 @@ export async function POST(request: Request) {
       include: { user: true, customRole: true },
     });
 
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: "shop_staff.assigned",
+      entityType: "ShopStaff",
+      entityId: newStaff.id,
+      metadata: { shopId, branchIds, customRoleId },
+    });
+
     return NextResponse.json(
       {
         success: true,
@@ -197,6 +216,10 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Assign Staff Audit Error]:", error.cause);
+      return NextResponse.json({ success: false, error: "Staff assignment was applied, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     const msg = error instanceof Error ? error.message : "Failed to assign staff member";
     console.error("[Assign Staff Error]:", error);
     return NextResponse.json({ success: false, error: msg }, { status: 500 });

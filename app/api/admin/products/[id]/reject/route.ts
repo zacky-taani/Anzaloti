@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { getPlatformStaffSession } from "@/lib/platform-rbac";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
@@ -11,18 +12,18 @@ const RejectionSchema = z.object({
 
 export async function POST(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = await getPlatformStaffSession("catalog:approve_products");
     if ("response" in auth) return auth.response;
 
-    const productId = params.id;
+    const productId = (await params).id;
     const body = await request.json();
     const validation = RejectionSchema.safeParse(body);
     if (!validation.success) {
       return NextResponse.json(
-        { success: false, error: validation.error.errors[0].message },
+        { success: false, error: validation.error.issues[0].message },
         { status: 400 }
       );
     }
@@ -83,6 +84,14 @@ export async function POST(
       if (!restored) {
         return NextResponse.json({ success: false, error: "Rejected product could not be reloaded." }, { status: 500 });
       }
+      await recordAuditEvent({
+        actorId: auth.session.user.id,
+        actorRole: auth.session.user.role,
+        action: "product.edit_rejected",
+        entityType: "Product",
+        entityId: productId,
+        metadata: { shopId: restored.shopId, reason },
+      });
       return NextResponse.json({
         success: true,
         message: "Product edit rejected; previously approved version remains published.",
@@ -105,12 +114,25 @@ export async function POST(
       return NextResponse.json({ success: false, error: "Rejected product could not be reloaded." }, { status: 500 });
     }
 
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: "product.rejected",
+      entityType: "Product",
+      entityId: productId,
+      metadata: { shopId: updated.shopId, reason },
+    });
+
     return NextResponse.json({
       success: true,
       message: `Alaabta "${updated.nameEn}" waa la diiday / Product rejected.`,
       product: updated,
     });
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Admin Reject Product Audit Error]:", error.cause);
+      return NextResponse.json({ success: false, error: "Product rejection was applied, but its audit event was not recorded. Do not retry; contact an administrator." }, { status: 503 });
+    }
     const msg = error instanceof Error ? error.message : "Failed to reject product";
     console.error("[Admin Reject Product Error]:", error);
     return NextResponse.json({ success: false, error: msg }, { status: 500 });

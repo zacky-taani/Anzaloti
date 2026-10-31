@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = await getAuthorizedSession(UserRole.ShopOwner);
@@ -16,7 +16,7 @@ export async function GET(
     const shopId = auth.session.user.shopId;
     if (!shopId) return NextResponse.json({ success: false, error: "Shop not found for this account" }, { status: 403 });
 
-    const branchId = params.id;
+    const branchId = (await params).id;
 
     const branch = await prisma.branch.findUnique({
       where: { id: branchId },
@@ -47,7 +47,7 @@ export async function GET(
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = await getAuthorizedSession(UserRole.ShopOwner);
@@ -55,13 +55,13 @@ export async function PATCH(
     const shopId = auth.session.user.shopId;
     if (!shopId) return NextResponse.json({ success: false, error: "Shop not found for this account" }, { status: 403 });
 
-    const branchId = params.id;
+    const branchId = (await params).id;
     const body = await request.json();
 
     const validation = BranchUpdateSchema.safeParse(body);
     if (!validation.success) {
       return NextResponse.json(
-        { success: false, error: validation.error.errors[0].message },
+        { success: false, error: validation.error.issues[0].message },
         { status: 400 }
       );
     }

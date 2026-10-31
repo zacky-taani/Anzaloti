@@ -41,12 +41,19 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "Branch not found" }, { status: 404 });
     }
     const branchIds = branchId ? [branchId] : access.branchIds;
+    const variants = await prisma.productVariant.findMany({
+      where: { product: { shopId: shop.id }, ...(variantId ? { id: variantId } : {}) },
+      select: { id: true },
+    });
+    if (variantId && variants.length === 0) {
+      return NextResponse.json({ error: "Product variant not found in this shop." }, { status: 404 });
+    }
 
     const where: any = {
       branchId: { in: branchIds },
+      productVariantId: { in: variants.map((variant) => variant.id) },
     };
 
-    if (variantId) where.productVariantId = variantId;
     if (movementType) where.movementType = movementType;
 
     const [movements, total] = await Promise.all([

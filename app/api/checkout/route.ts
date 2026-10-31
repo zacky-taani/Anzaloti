@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     const validation = CheckoutInputSchema.safeParse(await request.json());
     if (!validation.success) {
       return NextResponse.json(
-        { success: false, error: validation.error.errors[0].message },
+        { success: false, error: validation.error.issues[0].message },
         { status: 400 }
       );
     }

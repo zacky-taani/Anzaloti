@@ -3,7 +3,8 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import prisma from "./prisma";
 import { UserRole } from "../types";
-import { getLoginLockUntil, isAccountLocked } from "./auth-security";
+import { getLoginLockUntil, isAccountLocked, SESSION_MAX_AGE_SECONDS } from "./auth-security";
+import { decryptTotpSecret, hashRecoveryCode, verifyTotpCode } from "./two-factor";
 
 if (process.env.NODE_ENV === "production" && !process.env.NEXTAUTH_SECRET) {
   throw new Error("NEXTAUTH_SECRET must be configured in production.");
@@ -12,7 +13,7 @@ if (process.env.NODE_ENV === "production" && !process.env.NEXTAUTH_SECRET) {
 export const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt",
-    maxAge: 30 * 60, // 30-minute inactivity expiry per Analysis.md §11.1
+    maxAge: SESSION_MAX_AGE_SECONDS,
   },
   pages: {
     signIn: "/login",
@@ -25,6 +26,7 @@ export const authOptions: NextAuthOptions = {
       credentials: {
         email: { label: "Email", type: "email" },
         otp: { label: "OTP Code", type: "text" },
+        totp: { label: "Authenticator Code", type: "text" },
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.otp) {
@@ -82,6 +84,32 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Koodhka OTP-gu waa khalad ama wuu dhacay / Invalid or expired OTP code.");
         }
 
+        const isPlatformStaff = user.role === UserRole.SystemAdmin || user.role === UserRole.SystemStaff;
+        let recoveryCodeHash: string | null = null;
+        if (isPlatformStaff && user.twoFactorEnabled) {
+          let validTotp = false;
+          if (credentials.totp && user.twoFactorSecret) {
+            const authenticatorInput = credentials.totp.trim().toUpperCase();
+            validTotp = verifyTotpCode(decryptTotpSecret(user.twoFactorSecret), authenticatorInput);
+            if (!validTotp && /^[A-F0-9]{20}$/.test(authenticatorInput)) {
+              recoveryCodeHash = hashRecoveryCode(authenticatorInput);
+              validTotp = user.twoFactorRecoveryCodes.includes(recoveryCodeHash);
+            }
+          }
+          if (!validTotp) {
+            const failedUser = await prisma.user.update({
+              where: { id: user.id },
+              data: { failedLoginAttempts: { increment: 1 } },
+              select: { failedLoginAttempts: true },
+            });
+            const lockedUntil = getLoginLockUntil(failedUser.failedLoginAttempts, now);
+            if (lockedUntil) {
+              await prisma.user.update({ where: { id: user.id }, data: { lockedUntil } });
+            }
+            throw new Error("A valid authenticator code is required.");
+          }
+        }
+
         const consumed = await prisma.otpToken.updateMany({
           where: { id: otpRecord.id, used: false, expiresAt: { gt: now } },
           data: { used: true },
@@ -89,6 +117,20 @@ export const authOptions: NextAuthOptions = {
 
         if (consumed.count !== 1) {
           throw new Error("Koodhka OTP-ga mar hore ayaa la isticmaalay / OTP code has already been used.");
+        }
+
+        if (recoveryCodeHash) {
+          const recoveryCodeConsumed = await prisma.user.updateMany({
+            where: { id: user.id, twoFactorRecoveryCodes: { has: recoveryCodeHash } },
+            data: {
+              twoFactorRecoveryCodes: {
+                set: user.twoFactorRecoveryCodes.filter((hash) => hash !== recoveryCodeHash),
+              },
+            },
+          });
+          if (recoveryCodeConsumed.count !== 1) {
+            throw new Error("Authenticator recovery code has already been used.");
+          }
         }
 
         await prisma.user.update({
@@ -112,6 +154,7 @@ export const authOptions: NextAuthOptions = {
           courierId: user.courierId || undefined,
           branchIds: staffProfile?.branchIds || [],
           customRoleId: staffProfile?.customRoleId || undefined,
+          twoFactorVerified: isPlatformStaff && user.twoFactorEnabled,
         };
       },
     }),
@@ -125,6 +168,7 @@ export const authOptions: NextAuthOptions = {
         token.courierId = (user as unknown as { courierId?: string }).courierId;
         token.branchIds = (user as unknown as { branchIds?: string[] }).branchIds;
         token.customRoleId = (user as unknown as { customRoleId?: string }).customRoleId;
+        token.twoFactorVerified = (user as unknown as { twoFactorVerified?: boolean }).twoFactorVerified === true;
       }
 
       if (typeof token.id === "string") {
@@ -133,6 +177,7 @@ export const authOptions: NextAuthOptions = {
           select: {
             isActive: true,
             role: true,
+            twoFactorEnabled: true,
             shopId: true,
             courierId: true,
             platformStaffRoleId: true,
@@ -156,6 +201,12 @@ export const authOptions: NextAuthOptions = {
 
         const staffProfile = currentUser.staffProfiles[0];
         token.role = currentUser.role as UserRole;
+        if (currentUser.role === UserRole.SystemAdmin || currentUser.role === UserRole.SystemStaff) {
+          token.twoFactorSetupRequired = !currentUser.twoFactorEnabled;
+        } else {
+          token.twoFactorSetupRequired = false;
+          token.twoFactorVerified = false;
+        }
         token.shopId = currentUser.shopId || undefined;
         token.courierId = currentUser.courierId || undefined;
         token.customRoleId = currentUser.platformStaffRoleId || staffProfile?.customRoleId || undefined;
@@ -172,6 +223,8 @@ export const authOptions: NextAuthOptions = {
         session.user.courierId = token.courierId as string | undefined;
         session.user.branchIds = token.branchIds as string[] | undefined;
         session.user.customRoleId = token.customRoleId as string | undefined;
+        session.user.twoFactorVerified = token.twoFactorVerified === true;
+        session.user.twoFactorSetupRequired = token.twoFactorSetupRequired === true;
       }
       return session;
     },

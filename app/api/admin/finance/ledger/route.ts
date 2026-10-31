@@ -71,7 +71,9 @@ export async function GET() {
         orderNumber: orderNumbers.get(entry.orderId) || entry.orderId,
         amount: entry.amount,
         status: entry.status,
-        reference: entry.reason,
+        reference: entry.externalReference
+          ? `${entry.reason} · External transfer: ${entry.externalReference}`
+          : entry.reason,
         createdAt: entry.createdAt,
       })),
     ].sort((left, right) => right.createdAt.getTime() - left.createdAt.getTime()).slice(0, 250);

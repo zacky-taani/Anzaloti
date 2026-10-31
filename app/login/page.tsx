@@ -19,6 +19,7 @@ function LoginForm() {
   const [usernameOrEmail, setUsernameOrEmail] = useState(searchParams.get("email") || "");
   const [passwordOrOtp, setPasswordOrOtp] = useState("");
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  const [authenticatorCode, setAuthenticatorCode] = useState("");
   
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -98,6 +99,7 @@ function LoginForm() {
       const signInRes = await signIn("email-otp", {
         email: usernameOrEmail,
         otp: code,
+        totp: authenticatorCode,
         redirect: false,
       });
 
@@ -111,6 +113,11 @@ function LoginForm() {
       if (!session?.user?.role) {
         setError("Login succeeded but your session could not be loaded. Please try again.");
         setIsLoading(false);
+        return;
+      }
+      if (session.user.twoFactorSetupRequired) {
+        router.push("/security");
+        router.refresh();
         return;
       }
 
@@ -261,6 +268,9 @@ function LoginForm() {
                 }}
                 className="space-y-6"
               >
+                <p className="mb-4 text-sm text-gray-600">
+                  System Admin and System Staff must also enter an authenticator-app code or a one-time recovery code.
+                </p>
                 <div>
                   <label className="block text-xs font-bold text-[#7E7E7E] uppercase tracking-wider mb-3">
                     Enter 6-Digit Verification Code
@@ -279,6 +289,23 @@ function LoginForm() {
                         className="w-full h-14 text-center text-2xl font-black text-[#253D4E] bg-white border border-[#ECECEC] rounded-[10px] focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] outline-none shadow-sm transition"
                       />
                     ))}
+                  </div>
+
+                  <div>
+                    <label htmlFor="authenticator-code" className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#7E7E7E]">
+                      Authenticator or recovery code (platform staff)
+                    </label>
+                    <input
+                      id="authenticator-code"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      maxLength={20}
+                      value={authenticatorCode}
+                      onChange={(event) => setAuthenticatorCode(event.target.value.toUpperCase().replace(/[^A-F0-9]/g, "").slice(0, 20))}
+                      placeholder="6-digit code or 20-character recovery code"
+                      className="h-12 w-full rounded-[10px] border border-[#ECECEC] px-4 font-mono outline-none focus:border-[#3BB77E]"
+                    />
                   </div>
                 </div>
 

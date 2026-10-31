@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   _request: Request,
-  { params }: { params: { path: string[] } }
+  { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
     const auth = await getAuthorizedSession(
@@ -20,11 +20,12 @@ export async function GET(
     );
     if ("response" in auth) return auth.response;
 
-    const [ownerId, filename] = params.path;
+    const routeParams = await params;
+    const [ownerId, filename] = routeParams.path;
     if (
       !ownerId ||
       !filename ||
-      params.path.length !== 2 ||
+      routeParams.path.length !== 2 ||
       !/^[A-Za-z0-9_-]{1,40}$/.test(ownerId) ||
       !/^[0-9a-f-]{36}\.(pdf|jpg|png|webp)$/.test(filename)
     ) {

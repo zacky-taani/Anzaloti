@@ -4,6 +4,18 @@ import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { RefreshCw, Check, AlertTriangle, ChevronLeft, Info } from "lucide-react";
 
+type VariantDraft = {
+  id?: string;
+  sku: string;
+  barcode: string;
+  price: string;
+  compareAtPrice: string;
+  attributesJson: string;
+  isActive: boolean;
+};
+
+type CategoryOption = { id: string; nameEn: string; nameSo: string };
+
 export default function EditProductPage() {
   const router = useRouter();
   const params = useParams();
@@ -12,14 +24,17 @@ export default function EditProductPage() {
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({ nameEn: "", nameSo: "", descriptionEn: "", descriptionSo: "", condition: "New", categoryId: "" });
+  const [variants, setVariants] = useState<VariantDraft[]>([]);
+  const [images, setImages] = useState<string[]>([]);
+  const [categories, setCategories] = useState<CategoryOption[]>([]);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
     fetch(`/api/vendor/products/${productId}`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.success) {
+      .then(async (response) => {
+          const d = await response.json();
+          if (!response.ok || !d.success) throw new Error(d.error || "Unable to load product.");
           setProduct(d.product);
           setForm({
             nameEn: d.product.nameEn,
@@ -29,10 +44,42 @@ export default function EditProductPage() {
             condition: d.product.condition,
             categoryId: d.product.categoryId,
           });
-        }
+          setVariants((d.product.variants || []).map((variant: any) => {
+            let attributes = {};
+            try {
+              attributes = variant.attributes ? JSON.parse(variant.attributes) : {};
+            } catch {
+              attributes = {};
+            }
+            return {
+              id: variant.id,
+              sku: variant.sku,
+              barcode: variant.barcode || "",
+              price: String(variant.price),
+              compareAtPrice: variant.compareAtPrice == null ? "" : String(variant.compareAtPrice),
+              attributesJson: JSON.stringify(attributes, null, 2),
+              isActive: variant.isActive,
+            };
+          }));
+          setImages((d.product.images || []).sort((a: any, b: any) => a.sortOrder - b.sortOrder).map((image: any) => image.fileUrl));
+      })
+      .catch((error: unknown) => {
+          setMsg({ type: "error", text: error instanceof Error ? error.message : "Unable to load product." });
       })
       .finally(() => setLoading(false));
   }, [productId]);
+
+  useEffect(() => {
+    fetch("/api/categories")
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.error || "Unable to load categories.");
+        setCategories(data.categories);
+      })
+      .catch((error: unknown) => {
+        setMsg({ type: "error", text: error instanceof Error ? error.message : "Unable to load categories." });
+      });
+  }, []);
 
   const handleSave = async () => {
     if (!form.nameEn.trim() || !form.nameSo.trim()) {
@@ -42,10 +89,31 @@ export default function EditProductPage() {
     setSaving(true);
     setMsg(null);
     try {
+      const variantPayload = variants.map((variant) => {
+        let attributes: Record<string, string> = {};
+        try {
+          attributes = JSON.parse(variant.attributesJson || "{}");
+        } catch {
+          throw new Error(`Variant ${variant.sku || "without SKU"} has invalid attributes JSON.`);
+        }
+        if (!attributes || typeof attributes !== "object" || Array.isArray(attributes) ||
+          Object.values(attributes).some((value) => typeof value !== "string")) {
+          throw new Error(`Variant ${variant.sku || "without SKU"} attributes must be a JSON object of string values.`);
+        }
+        return {
+          ...(variant.id ? { id: variant.id } : {}),
+          sku: variant.sku,
+          barcode: variant.barcode || null,
+          price: Number(variant.price),
+          compareAtPrice: variant.compareAtPrice ? Number(variant.compareAtPrice) : null,
+          attributes,
+          isActive: variant.isActive,
+        };
+      });
       const res = await fetch(`/api/vendor/products/${productId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, variants: variantPayload, images: images.filter((image) => image.trim()) }),
       });
       const data = await res.json();
       if (data.success) {
@@ -57,8 +125,8 @@ export default function EditProductPage() {
       } else {
         setMsg({ type: "error", text: data.error });
       }
-    } catch {
-      setMsg({ type: "error", text: "Network error. Please try again." });
+    } catch (error: unknown) {
+      setMsg({ type: "error", text: error instanceof Error ? error.message : "Network error. Please try again." });
     } finally {
       setSaving(false);
     }
@@ -71,7 +139,9 @@ export default function EditProductPage() {
   );
 
   if (!product) return (
-    <div className="text-center py-16 text-[#6B7280]">Product not found.</div>
+    <div role={msg?.type === "error" ? "alert" : undefined} className={`text-center py-16 ${msg?.type === "error" ? "text-red-600" : "text-[#6B7280]"}`}>
+      {msg?.text || "Product not found."}
+    </div>
   );
 
   return (
@@ -90,7 +160,7 @@ export default function EditProductPage() {
       <div className="p-4 bg-[#EFF4FF] border border-[#E1EAFF] rounded-[16px] flex items-start gap-3">
         <Info className="w-5 h-5 text-[#2F4EFF] mt-0.5 shrink-0" />
         <div className="text-xs text-[#2F4EFF]">
-          <strong>Important edits</strong> (name, description, condition, category) will trigger admin re-approval. Your currently approved version stays live during review. Stock quantity updates bypass approval.
+          <strong>Important edits</strong> (name, description, condition, category, variants, prices, and images) will trigger admin re-approval. Your currently approved version stays live during review. Stock quantity updates bypass approval.
         </div>
       </div>
 
@@ -131,6 +201,15 @@ export default function EditProductPage() {
           </div>
         </div>
 
+        <label className="block text-xs font-bold text-[#171717] uppercase">
+          Category
+          <select value={form.categoryId} onChange={(event) => setForm({ ...form, categoryId: event.target.value })}
+            className="mt-1 w-full h-10 px-3 text-xs font-normal border border-[#CCCBD0] rounded-xl bg-white">
+            {categories.length === 0 && <option value={form.categoryId}>{product.category?.nameEn || "Current category"}</option>}
+            {categories.map((category) => <option key={category.id} value={category.id}>{category.nameEn} / {category.nameSo}</option>)}
+          </select>
+        </label>
+
         <div>
           <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Description (EN)</label>
           <textarea rows={3} value={form.descriptionEn} onChange={(e) => setForm({ ...form, descriptionEn: e.target.value })}
@@ -141,6 +220,64 @@ export default function EditProductPage() {
           <textarea rows={3} value={form.descriptionSo} onChange={(e) => setForm({ ...form, descriptionSo: e.target.value })}
             className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]" />
         </div>
+
+        <section className="space-y-3 border-t border-[#E5E7EB] pt-5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold text-[#171717]">Variants and pricing</h2>
+            <button type="button" onClick={() => setVariants((current) => [...current, {
+              sku: "", barcode: "", price: "", compareAtPrice: "", attributesJson: "{}", isActive: true,
+            }])} className="text-xs font-bold text-[#2F4EFF]">Add variant</button>
+          </div>
+          {variants.map((variant, index) => (
+            <div key={variant.id || `new-${index}`} className="space-y-3 rounded-xl border border-[#CCCBD0] p-4">
+              <div className="grid grid-cols-2 gap-3">
+                <label className="text-xs font-bold text-[#171717]">SKU
+                  <input value={variant.sku} onChange={(event) => setVariants((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, sku: event.target.value } : item))}
+                    className="mt-1 w-full h-10 px-3 font-normal border border-[#CCCBD0] rounded-xl" />
+                </label>
+                <label className="text-xs font-bold text-[#171717]">Barcode
+                  <input value={variant.barcode} onChange={(event) => setVariants((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, barcode: event.target.value } : item))}
+                    className="mt-1 w-full h-10 px-3 font-normal border border-[#CCCBD0] rounded-xl" />
+                </label>
+                <label className="text-xs font-bold text-[#171717]">Price
+                  <input type="number" min="0.01" step="0.01" value={variant.price} onChange={(event) => setVariants((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, price: event.target.value } : item))}
+                    className="mt-1 w-full h-10 px-3 font-normal border border-[#CCCBD0] rounded-xl" />
+                </label>
+                <label className="text-xs font-bold text-[#171717]">Compare-at price
+                  <input type="number" min="0.01" step="0.01" value={variant.compareAtPrice} onChange={(event) => setVariants((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, compareAtPrice: event.target.value } : item))}
+                    className="mt-1 w-full h-10 px-3 font-normal border border-[#CCCBD0] rounded-xl" />
+                </label>
+              </div>
+              <label className="block text-xs font-bold text-[#171717]">Attributes (JSON)
+                <textarea rows={3} value={variant.attributesJson} onChange={(event) => setVariants((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, attributesJson: event.target.value } : item))}
+                  className="mt-1 w-full p-3 font-mono font-normal border border-[#CCCBD0] rounded-xl" />
+              </label>
+              <label className="flex items-center gap-2 text-xs text-[#171717]">
+                <input type="checkbox" checked={variant.isActive} onChange={(event) => setVariants((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, isActive: event.target.checked } : item))} />
+                Active and available for sale
+              </label>
+              {!variant.id && (
+                <button type="button" onClick={() => setVariants((current) => current.filter((_, itemIndex) => itemIndex !== index))}
+                  className="text-xs text-red-600">Remove unsaved variant</button>
+              )}
+            </div>
+          ))}
+        </section>
+
+        <section className="space-y-3 border-t border-[#E5E7EB] pt-5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold text-[#171717]">Product images</h2>
+            <button type="button" onClick={() => setImages((current) => [...current, ""])} className="text-xs font-bold text-[#2F4EFF]">Add image</button>
+          </div>
+          {images.map((image, index) => (
+            <div key={index} className="flex gap-2">
+              <input value={image} onChange={(event) => setImages((current) => current.map((url, imageIndex) => imageIndex === index ? event.target.value : url))}
+                placeholder="https://... or /uploads/..." className="h-10 flex-1 px-3 text-xs border border-[#CCCBD0] rounded-xl" />
+              <button type="button" onClick={() => setImages((current) => current.filter((_, imageIndex) => imageIndex !== index))}
+                className="px-3 text-xs text-red-600">Remove</button>
+            </div>
+          ))}
+        </section>
 
         {msg && (
           <div className={`p-3 rounded-xl text-xs ${msg.type === "success" ? "bg-emerald-50 text-[#34BF87]" : "bg-red-50 text-[#FF4747]"}`}>

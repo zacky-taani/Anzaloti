@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
   CreditCard,
   CheckCircle2,
@@ -47,58 +47,30 @@ export default function AdminPaymentsPage() {
   const [processing, setProcessing] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; msg: string } | null>(null);
 
-  useEffect(() => {
-    fetchPayments();
-  }, [filter]);
-
-  async function fetchPayments() {
+  const fetchPayments = useCallback(async () => {
     setLoading(true);
+    setFeedback(null);
     try {
       const res = await fetch(`/api/admin/payments?status=${filter}`);
       const data = await res.json();
-      if (data.success) {
-        setPayments(data.payments || []);
-      } else {
-        // Fallback demo data if DB is empty
-        setupDemoPayments();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Unable to load payment requests.");
       }
-    } catch {
-      setupDemoPayments();
+      setPayments(data.payments || []);
+    } catch (error) {
+      setPayments([]);
+      setFeedback({
+        type: "error",
+        msg: error instanceof Error ? error.message : "Unable to load payment requests.",
+      });
     } finally {
       setLoading(false);
     }
-  }
+  }, [filter]);
 
-  function setupDemoPayments() {
-    setPayments([
-      {
-        id: "pay_req_1",
-        orderId: "ord_demo_1",
-        orderNumber: "ANZ-ORD-DEMO-9921",
-        method: "EVCPlus",
-        merchantNumber: "615998877",
-        referenceCode: "TXN-884920",
-        amount: 17.5,
-        senderPhone: "+252 61 511 2233",
-        status: "Pending",
-        submittedAt: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
-      },
-      {
-        id: "pay_req_2",
-        orderId: "ord_demo_2",
-        orderNumber: "ANZ-ORD-DEMO-8812",
-        method: "ZAAD",
-        merchantNumber: "555223344",
-        referenceCode: "ZAAD-991204",
-        amount: 34.0,
-        senderPhone: "+252 63 440 1199",
-        status: "Confirmed",
-        reviewedBy: "admin_user",
-        reviewedAt: new Date(Date.now() - 3600 * 1000).toISOString(),
-        submittedAt: new Date(Date.now() - 7200 * 1000).toISOString(),
-      },
-    ]);
-  }
+  useEffect(() => {
+    void fetchPayments();
+  }, [fetchPayments]);
 
   async function handleVerifyAction(e: React.FormEvent) {
     e.preventDefault();
@@ -126,7 +98,9 @@ export default function AdminPaymentsPage() {
       setFeedback({
         type: "success",
         msg:
-          modalMode === "confirm"
+          data.emailSent === false
+            ? `${data.message} Customer email could not be sent.`
+            : modalMode === "confirm"
             ? "Payment verified! Order marked as Paid and commissions calculated."
             : "Payment rejected. Order cancelled and inventory reservations released.",
       });
@@ -135,7 +109,7 @@ export default function AdminPaymentsPage() {
       setSelectedReq(null);
       setReceiptId("");
       setRejectionReason("");
-      fetchPayments();
+      await       await fetchPayments();
     } catch (err: any) {
       setFeedback({ type: "error", msg: err.message || "Failed to process verification" });
     } finally {

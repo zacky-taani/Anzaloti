@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = await getAuthorizedSession(UserRole.ShopOwner);
@@ -21,7 +21,7 @@ export async function POST(
     const shopId = auth.session.user.shopId;
     if (!shopId) return NextResponse.json({ success: false, error: "Shop not found for this account" }, { status: 403 });
 
-    const branchId = params.id;
+    const branchId = (await params).id;
 
     const branch = await prisma.branch.findUnique({
       where: { id: branchId },

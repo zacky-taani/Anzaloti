@@ -148,7 +148,7 @@ export async function POST(request: Request) {
     }
     const parsed = CartItemSchema.safeParse(await request.json());
     if (!parsed.success) {
-      return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+      return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
     }
 
     const userId = session?.user?.id;
@@ -218,7 +218,7 @@ export async function PATCH(request: Request) {
       quantity: z.number().int().min(0).max(99),
     }).safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+      return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
     }
     const cart = await getCartForRequest(request, session?.user?.id);
     if (!cart) return NextResponse.json({ success: false, error: "Cart not found." }, { status: 404 });

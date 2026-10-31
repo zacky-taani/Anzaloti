@@ -95,6 +95,11 @@ export default function NewProductPage() {
         if (!v.price || isNaN(Number(v.price)) || Number(v.price) <= 0) {
           errs.push(`Variant ${i + 1}: valid price is required`);
         }
+        for (const attribute of selectedCat?.attributes || []) {
+          if (attribute.required && !v.attributes[attribute.key]?.trim()) {
+            errs.push(`Variant ${i + 1}: ${attribute.labelEn} is required`);
+          }
+        }
       });
       if (variants.length === 0) errs.push("At least one variant is required");
     }
@@ -324,6 +329,14 @@ export default function NewProductPage() {
                             className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none">
                             <option value="">—</option>
                             {attr.options.map((o) => <option key={o} value={o}>{o}</option>)}
+                          </select>
+                        ) : attr.type === "boolean" ? (
+                          <select value={v.attributes[attr.key] || ""}
+                            onChange={(e) => updateVariantAttr(idx, attr.key, e.target.value)}
+                            className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none">
+                            <option value="">—</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
                           </select>
                         ) : (
                           <input type={attr.type === "number" ? "number" : attr.type === "date" ? "date" : "text"}

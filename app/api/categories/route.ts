@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { CategoryCreateSchema } from "@/lib/catalog";
 import { getPlatformStaffSession } from "@/lib/platform-rbac";
+import { AuditLogError, recordAuditEvent } from "@/lib/audit-log";
 
 export const dynamic = "force-dynamic";
 
@@ -37,12 +38,15 @@ export async function POST(request: Request) {
 
     if (!validation.success) {
       return NextResponse.json(
-        { success: false, error: validation.error.errors[0].message },
+        { success: false, error: validation.error.issues[0].message },
         { status: 400 }
       );
     }
 
-    const { nameEn, nameSo, parentId, requiresBatchExpiry, attributeSchema } = validation.data;
+    const { nameEn, nameSo, parentId, requiresBatchExpiry, attributeSchema, attributes } = validation.data;
+    if (parentId && !await prisma.category.findUnique({ where: { id: parentId }, select: { id: true } })) {
+      return NextResponse.json({ success: false, error: "Parent category not found." }, { status: 404 });
+    }
 
     const slug = validation.data.slug || nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -65,8 +69,23 @@ export async function POST(request: Request) {
         parentId: parentId || null,
         requiresBatchExpiry: requiresBatchExpiry || false,
         attributeSchema: attributeSchema || null,
+        attributes: { create: attributes },
       },
       include: { attributes: true },
+    });
+
+    await recordAuditEvent({
+      actorId: auth.session.user.id,
+      actorRole: auth.session.user.role,
+      action: "category.created",
+      entityType: "Category",
+      entityId: category.id,
+      metadata: {
+        slug: category.slug,
+        nameEn: category.nameEn,
+        nameSo: category.nameSo,
+        parentId: category.parentId,
+      },
     });
 
     return NextResponse.json(
@@ -78,6 +97,13 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (error: unknown) {
+    if (error instanceof AuditLogError) {
+      console.error("[Category Audit Error]:", error.cause);
+      return NextResponse.json(
+        { success: false, error: "Category was created, but its audit event could not be recorded. Contact an administrator." },
+        { status: 503 }
+      );
+    }
     const msg = error instanceof Error ? error.message : "Failed to create category";
     console.error("[Create Category Error]:", error);
     return NextResponse.json({ success: false, error: msg }, { status: 500 });

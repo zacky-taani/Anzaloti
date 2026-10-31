@@ -107,6 +107,71 @@ export async function sendOtpEmail(toEmail: string, otpCode: string): Promise<bo
   }
 }
 
+export async function sendManualPaymentStatusEmail(
+  toEmail: string,
+  orderNumber: string,
+  status: "Confirmed" | "Rejected",
+  reason?: string,
+): Promise<boolean> {
+  const escapeHtml = (value: string) =>
+    value.replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    })[character] || character);
+  const confirmed = status === "Confirmed";
+  const subject = `Anzaloti — Payment ${confirmed ? "confirmed" : "not verified"} for ${orderNumber}`;
+  const statusMessage = confirmed
+    ? "Your mobile-money payment has been verified. Your order is now being processed."
+    : `Your payment could not be verified. ${reason ? `Reason: ${reason}` : "Please contact support if you believe this is an error."}`;
+  const html = `
+    <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:24px;color:#171717">
+      <h1 style="color:#2F4EFF">Anzaloti</h1>
+      <h2>Payment ${confirmed ? "confirmed" : "not verified"}</h2>
+      <p>Order: <strong>${escapeHtml(orderNumber)}</strong></p>
+      <p>${escapeHtml(statusMessage)}</p>
+    </div>`;
+
+  let messageId: string;
+  try {
+    if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
+      throw new Error("GMAIL_USER and GMAIL_APP_PASSWORD must be configured to send payment status email.");
+    }
+    const info = await transporter.sendMail({
+      from: `"Anzaloti" <${process.env.GMAIL_USER}>`,
+      to: toEmail,
+      subject,
+      html,
+    });
+    messageId = info.messageId;
+    if (!messageId) {
+      throw new Error("Mail provider did not return a message ID.");
+    }
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error("[Email Error] Failed to send payment status email:", errorMessage);
+    try {
+      await prisma.emailLog.create({
+        data: { to: toEmail, subject, template: "manual_payment_status", status: "Failed", error: errorMessage },
+      });
+    } catch (logError) {
+      console.error("[EmailLog DB Failure]:", logError);
+    }
+    return false;
+  }
+
+  try {
+    await prisma.emailLog.create({
+      data: { to: toEmail, subject, template: "manual_payment_status", status: "Sent" },
+    });
+  } catch (error) {
+    console.error(`[EmailLog DB Failure] Email ${messageId} was sent but its delivery log could not be stored:`, error);
+  }
+  return true;
+}
+
 /**
  * Send request for extra KYC documents email (Bilingual: Somali + English)
  * Matches Phase 2 requirement per tech-stack.md §3.1 & plan.md §2

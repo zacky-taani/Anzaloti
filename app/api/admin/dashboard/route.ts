@@ -1,13 +1,12 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getAuthorizedSession } from "@/lib/api-auth";
-import { UserRole } from "@/types";
+import { getPlatformStaffSession } from "@/lib/platform-rbac";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const auth = await getAuthorizedSession(UserRole.SystemAdmin);
+    const auth = await getPlatformStaffSession("dashboard:view");
     if ("response" in auth) return auth.response;
 
     const now = new Date();
@@ -25,7 +24,6 @@ export async function GET() {
       pendingPayments,
       activeDisputes,
       recentOrders,
-      chartOrders,
       pendingApplications,
       activityPayments,
       activityDisputes,
@@ -53,17 +51,6 @@ export async function GET() {
           status: true,
           paymentStatus: true,
           createdAt: true,
-        },
-      }),
-      prisma.order.findMany({
-        where: { createdAt: { gte: rangeStart } },
-        take: 10000,
-        orderBy: { createdAt: "asc" },
-        select: {
-          createdAt: true,
-          total: true,
-          paymentStatus: true,
-          items: { select: { productVariantId: true, quantity: true, unitPrice: true } },
         },
       }),
       prisma.shopApplication.findMany({
@@ -100,42 +87,57 @@ export async function GET() {
       return { date: key, revenue: 0, orders: 0 };
     });
     const daysByKey = new Map(days.map((day) => [day.date, day]));
-    const variantIds = [...new Set(chartOrders.flatMap((order) => order.items.map((item) => item.productVariantId)))];
-    const variants = variantIds.length
-      ? await prisma.productVariant.findMany({
-          where: { id: { in: variantIds } },
-          select: {
-            id: true,
-            product: {
-              select: {
-                category: { select: { id: true, nameEn: true, nameSo: true } },
+    const categoryRevenue = new Map<string, { name: string; revenue: number }>();
+    let chartCursorId: string | undefined;
+    while (true) {
+      const chartOrders = await prisma.order.findMany({
+        where: { createdAt: { gte: rangeStart, lte: now } },
+        take: 500,
+        ...(chartCursorId ? { cursor: { id: chartCursorId }, skip: 1 } : {}),
+        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+        select: {
+          id: true,
+          createdAt: true,
+          total: true,
+          paymentStatus: true,
+          items: { select: { productVariantId: true, quantity: true, unitPrice: true } },
+        },
+      });
+      if (chartOrders.length === 0) break;
+      chartCursorId = chartOrders[chartOrders.length - 1].id;
+      const variantIds = [...new Set(chartOrders.flatMap((order) => order.items.map((item) => item.productVariantId)))];
+      const variants = variantIds.length
+        ? await prisma.productVariant.findMany({
+            where: { id: { in: variantIds } },
+            select: {
+              id: true,
+              product: {
+                select: { category: { select: { id: true, nameEn: true, nameSo: true } } },
               },
             },
-          },
-        })
-      : [];
-    const categoriesByVariant = new Map(
-      variants.map((variant) => [variant.id, variant.product.category])
-    );
-    const categoryRevenue = new Map<string, { name: string; revenue: number }>();
+          })
+        : [];
+      const categoriesByVariant = new Map(variants.map((variant) => [variant.id, variant.product.category]));
 
-    for (const order of chartOrders) {
-      const day = daysByKey.get(order.createdAt.toISOString().slice(0, 10));
-      if (day) {
-        day.orders += 1;
-        if (order.paymentStatus === "Confirmed") day.revenue += order.total;
+      for (const order of chartOrders) {
+        const day = daysByKey.get(order.createdAt.toISOString().slice(0, 10));
+        if (day) {
+          day.orders += 1;
+          if (order.paymentStatus === "Confirmed") day.revenue += order.total;
+        }
+        if (order.paymentStatus !== "Confirmed") continue;
+        for (const item of order.items) {
+          const category = categoriesByVariant.get(item.productVariantId);
+          if (!category) continue;
+          const value = categoryRevenue.get(category.id) || {
+            name: category.nameEn || category.nameSo,
+            revenue: 0,
+          };
+          value.revenue += item.quantity * item.unitPrice;
+          categoryRevenue.set(category.id, value);
+        }
       }
-      if (order.paymentStatus !== "Confirmed") continue;
-      for (const item of order.items) {
-        const category = categoriesByVariant.get(item.productVariantId);
-        if (!category) continue;
-        const value = categoryRevenue.get(category.id) || {
-          name: category.nameEn || category.nameSo,
-          revenue: 0,
-        };
-        value.revenue += item.quantity * item.unitPrice;
-        categoryRevenue.set(category.id, value);
-      }
+      if (chartOrders.length < 500) break;
     }
 
     const activity = [
