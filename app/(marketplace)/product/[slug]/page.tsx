@@ -20,6 +20,7 @@ import {
   MapPin,
   Clock,
   AlertCircle,
+  Heart,
 } from "lucide-react";
 
 export default function ProductDetailPage() {
@@ -35,6 +36,7 @@ export default function ProductDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [addingToCart, setAddingToCart] = useState(false);
   const [addedMessage, setAddedMessage] = useState("");
+  const [isWishlisted, setIsWishlisted] = useState(false);
 
   useEffect(() => {
     if (slug) {
@@ -150,6 +152,10 @@ export default function ProductDetailPage() {
         });
       } catch {}
 
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("anzaloti-cart-updated"));
+      }
+
       if (goToCheckout) {
         router.push("/checkout");
       } else {
@@ -161,6 +167,44 @@ export default function ProductDetailPage() {
     } finally {
       setAddingToCart(false);
     }
+  }
+
+  useEffect(() => {
+    if (product?.id && typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("anzaloti_wishlist");
+        if (stored) {
+          const list = JSON.parse(stored);
+          setIsWishlisted(list.some((item: any) => item.id === product.id));
+        }
+      } catch {}
+    }
+  }, [product?.id]);
+
+  function handleToggleWishlist() {
+    if (!product) return;
+    try {
+      const stored = localStorage.getItem("anzaloti_wishlist");
+      let list = stored ? JSON.parse(stored) : [];
+      const exists = list.some((item: any) => item.id === product.id);
+      if (exists) {
+        list = list.filter((item: any) => item.id !== product.id);
+        setIsWishlisted(false);
+      } else {
+        list.push({
+          id: product.id,
+          slug: product.slug || slug,
+          nameEn: product.nameEn,
+          nameSo: product.nameSo,
+          price: selectedVariant?.price || 0,
+          image: product.images?.[0]?.fileUrl || "/categories/cat-1.png",
+          shopName: product.shop?.name || "Anzaloti Merchant",
+        });
+        setIsWishlisted(true);
+      }
+      localStorage.setItem("anzaloti_wishlist", JSON.stringify(list));
+      window.dispatchEvent(new Event("anzaloti-wishlist-updated"));
+    } catch {}
   }
 
   if (loading) {
@@ -373,6 +417,20 @@ export default function ProductDetailPage() {
                 >
                   <span>{lang === "en" ? "Buy Now" : "Iibso Hadda"}</span>
                   <ArrowRight className="w-4 h-4" />
+                </button>
+
+                {/* Wishlist Button */}
+                <button
+                  type="button"
+                  onClick={handleToggleWishlist}
+                  aria-label="Toggle Wishlist"
+                  className={`p-3.5 rounded-xl border transition flex items-center justify-center ${
+                    isWishlisted
+                      ? "bg-rose-50 border-rose-200 text-rose-500"
+                      : "bg-white border-[#CCCBD0] text-[#6B7280] hover:text-rose-500 hover:border-rose-200"
+                  }`}
+                >
+                  <Heart className={`w-5 h-5 ${isWishlisted ? "fill-rose-500" : ""}`} />
                 </button>
               </div>
 

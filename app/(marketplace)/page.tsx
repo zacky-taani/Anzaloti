@@ -231,6 +231,7 @@ export default function MarketplaceHomePage() {
               {
                 id: "p5",
                 name: "Somali Spiced Coffee & Tea",
+                nameSo: "Shaah & Bun Soomaali Ah Oo Xawaash Leh",
                 shop: "Dalsan Organic Farm",
                 price: 6.0,
                 rating: 4.9,
@@ -239,29 +240,62 @@ export default function MarketplaceHomePage() {
                 badge: "Anzaloti Express",
               },
             ].map((p) => (
-              <Link
+              <div
                 key={p.id}
-                href={`/product/${p.slug}`}
-                className="group bg-white rounded-2xl border border-[#ECECEC] p-4 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
+                className="group bg-white rounded-2xl border border-[#ECECEC] p-4 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all flex flex-col justify-between"
               >
                 <div className="relative w-full aspect-square bg-[#F8F9FA] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
-                  />
+                  <Link href={`/product/${p.slug}`} className="w-full h-full flex items-center justify-center">
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                    />
+                  </Link>
                   {p.badge && (
                     <span className="absolute top-2 left-2 bg-[#2F4EFF] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">
                       {p.badge}
                     </span>
                   )}
+                  {/* Quick Wishlist button */}
+                  <button
+                    onClick={() => {
+                      try {
+                        const stored = localStorage.getItem("anzaloti_wishlist");
+                        let list = stored ? JSON.parse(stored) : [];
+                        const exists = list.some((i: any) => i.id === p.id);
+                        if (exists) {
+                          list = list.filter((i: any) => i.id !== p.id);
+                        } else {
+                          list.push({
+                            id: p.id,
+                            slug: p.slug,
+                            nameEn: p.name,
+                            nameSo: p.nameSo || p.name,
+                            price: p.price,
+                            image: p.image,
+                            shopName: p.shop,
+                          });
+                        }
+                        localStorage.setItem("anzaloti_wishlist", JSON.stringify(list));
+                        window.dispatchEvent(new Event("anzaloti-wishlist-updated"));
+                      } catch {}
+                    }}
+                    aria-label="Wishlist"
+                    className="absolute top-2 right-2 p-1.5 bg-white/90 hover:bg-white text-[#7E7E7E] hover:text-rose-500 rounded-full shadow-sm transition"
+                  >
+                    <span className="text-xs">♥</span>
+                  </button>
                 </div>
 
                 <div>
                   <span className="text-[11px] text-[#7E7E7E] block truncate">{p.shop}</span>
-                  <h3 className="font-bold text-sm text-[#253D4E] group-hover:text-[#2F4EFF] transition line-clamp-2 leading-snug mt-0.5">
+                  <Link
+                    href={`/product/${p.slug}`}
+                    className="font-bold text-sm text-[#253D4E] group-hover:text-[#2F4EFF] transition line-clamp-2 leading-snug mt-0.5 block"
+                  >
                     {p.name}
-                  </h3>
+                  </Link>
 
                   <div className="mt-3 flex items-baseline justify-between pt-2 border-t border-[#F2F3F4]">
                     <div className="flex items-baseline gap-1.5">
@@ -276,8 +310,41 @@ export default function MarketplaceHomePage() {
                     </div>
                     <span className="text-xs font-bold text-[#34BF87]">★ {p.rating}</span>
                   </div>
+
+                  {/* Add to Cart Button */}
+                  <button
+                    onClick={() => {
+                      try {
+                        const stored = localStorage.getItem("anzaloti_checkout_items");
+                        let list = stored ? JSON.parse(stored) : [];
+                        const existing = list.find((i: any) => i.productVariantId === p.id);
+                        if (existing) {
+                          existing.quantity += 1;
+                        } else {
+                          list.push({
+                            productVariantId: p.id,
+                            shopId: "shop_general",
+                            shopName: p.shop,
+                            branchId: "branch_main",
+                            branchName: "Main Branch",
+                            productName: p.name,
+                            productImage: p.image,
+                            sku: `SKU-${p.id.toUpperCase()}`,
+                            quantity: 1,
+                            unitPrice: p.price,
+                            deliveryMethod: "Anzaloti-Delivery",
+                          });
+                        }
+                        localStorage.setItem("anzaloti_checkout_items", JSON.stringify(list));
+                        window.dispatchEvent(new Event("anzaloti-cart-updated"));
+                      } catch {}
+                    }}
+                    className="mt-3 w-full py-2 bg-[#F2FCE4] hover:bg-[#3BB77E] text-[#3BB77E] hover:text-white font-bold rounded-lg text-xs transition flex items-center justify-center gap-1.5"
+                  >
+                    <span>+ Add to Cart</span>
+                  </button>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </section>
