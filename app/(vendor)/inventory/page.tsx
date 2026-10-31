@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 
 type Tab = "stock" | "transfers" | "counts" | "restock" | "movements";
 
@@ -68,6 +68,99 @@ export default function InventoryPage() {
   const [success, setSuccess] = useState("");
   const [lowStockOnly, setLowStockOnly] = useState(false);
   const [lowStockCount, setLowStockCount] = useState(0);
+
+  // Search & Sorting state for stock levels (Phase 13.4)
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedBranch, setSelectedBranch] = useState("all");
+  const [sortField, setSortField] = useState<
+    "productName" | "sku" | "branch" | "quantity" | "reserved" | "inTransit" | "threshold" | "status"
+  >("productName");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
+
+  const handleSort = (
+    field: "productName" | "sku" | "branch" | "quantity" | "reserved" | "inTransit" | "threshold" | "status"
+  ) => {
+    if (sortField === field) {
+      setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
+    } else {
+      setSortField(field);
+      setSortDirection("asc");
+    }
+  };
+
+  const branchesList = useMemo(() => {
+    const map = new Map<string, { id: string; name: string; branchCode: string }>();
+    for (const item of stockItems) {
+      if (item.branch && !map.has(item.branch.id)) {
+        map.set(item.branch.id, item.branch);
+      }
+    }
+    return Array.from(map.values());
+  }, [stockItems]);
+
+  const filteredAndSortedStockItems = useMemo(() => {
+    return stockItems
+      .filter((item) => {
+        if (selectedBranch !== "all" && item.branchId !== selectedBranch) {
+          return false;
+        }
+        if (!searchQuery.trim()) return true;
+        const q = searchQuery.toLowerCase().trim();
+        const prodName = (item.variant?.productName || "").toLowerCase();
+        const sku = (item.variant?.sku || "").toLowerCase();
+        const bName = (item.branch?.name || "").toLowerCase();
+        const bCode = (item.branch?.branchCode || "").toLowerCase();
+        return (
+          prodName.includes(q) ||
+          sku.includes(q) ||
+          bName.includes(q) ||
+          bCode.includes(q)
+        );
+      })
+      .sort((a, b) => {
+        let valA: string | number = "";
+        let valB: string | number = "";
+
+        switch (sortField) {
+          case "productName":
+            valA = (a.variant?.productName || "").toLowerCase();
+            valB = (b.variant?.productName || "").toLowerCase();
+            break;
+          case "sku":
+            valA = (a.variant?.sku || "").toLowerCase();
+            valB = (b.variant?.sku || "").toLowerCase();
+            break;
+          case "branch":
+            valA = (a.branch?.name || "").toLowerCase();
+            valB = (b.branch?.name || "").toLowerCase();
+            break;
+          case "quantity":
+            valA = a.quantity;
+            valB = b.quantity;
+            break;
+          case "reserved":
+            valA = a.reserved;
+            valB = b.reserved;
+            break;
+          case "inTransit":
+            valA = a.inTransit;
+            valB = b.inTransit;
+            break;
+          case "threshold":
+            valA = a.lowStockThreshold;
+            valB = b.lowStockThreshold;
+            break;
+          case "status":
+            valA = a.quantity <= a.lowStockThreshold ? 0 : 1;
+            valB = b.quantity <= b.lowStockThreshold ? 0 : 1;
+            break;
+        }
+
+        if (valA < valB) return sortDirection === "asc" ? -1 : 1;
+        if (valA > valB) return sortDirection === "asc" ? 1 : -1;
+        return 0;
+      });
+  }, [stockItems, searchQuery, selectedBranch, sortField, sortDirection]);
 
   // Transfer form state
   const [showTransferForm, setShowTransferForm] = useState(false);
@@ -329,19 +422,62 @@ export default function InventoryPage() {
         {/* ── Stock Levels Tab ────────────────────────────────────── */}
         {activeTab === "stock" && (
           <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] shadow-sm overflow-hidden">
-            <div className="p-6 border-b border-[#CCCBD0] dark:border-[#3D3D3D] flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-[#171717] dark:text-white">
-                Stock Levels by Branch
-              </h2>
-              <label className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={lowStockOnly}
-                  onChange={(e) => setLowStockOnly(e.target.checked)}
-                  className="rounded border-[#CCCBD0]"
-                />
-                <span className="text-[#6B7280]">Low stock only</span>
-              </label>
+            <div className="p-6 border-b border-[#CCCBD0] dark:border-[#3D3D3D] space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-semibold text-[#171717] dark:text-white">
+                    Stock Levels by Branch
+                  </h2>
+                  <p className="text-xs text-[#6B7280] mt-0.5">
+                    Search and sort real-time inventory across all branch locations
+                  </p>
+                </div>
+                <label className="flex items-center gap-2 text-sm cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={lowStockOnly}
+                    onChange={(e) => setLowStockOnly(e.target.checked)}
+                    className="rounded border-[#CCCBD0] text-[#2F4EFF] focus:ring-[#2F4EFF]"
+                  />
+                  <span className="text-[#6B7280] dark:text-[#CCCBD0]">Low stock only ({lowStockCount})</span>
+                </label>
+              </div>
+
+              {/* Search & Branch Filter Bar */}
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <div className="flex-1 relative">
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search by product name, SKU, or branch..."
+                    className="w-full px-4 py-2 text-sm rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-transparent text-[#171717] dark:text-white focus:outline-none focus:border-[#2F4EFF]"
+                  />
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery("")}
+                      className="absolute right-3 top-2.5 text-xs text-[#6B7280] hover:text-[#171717] dark:hover:text-white"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+
+                <div className="sm:w-64">
+                  <select
+                    value={selectedBranch}
+                    onChange={(e) => setSelectedBranch(e.target.value)}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:outline-none focus:border-[#2F4EFF]"
+                  >
+                    <option value="all">All Branches</option>
+                    {branchesList.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.name} ({b.branchCode})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
             </div>
 
             {loading ? (
@@ -350,23 +486,67 @@ export default function InventoryPage() {
               <div className="p-12 text-center text-[#6B7280]">
                 No stock records found. Add products and initialize stock levels.
               </div>
+            ) : filteredAndSortedStockItems.length === 0 ? (
+              <div className="p-12 text-center text-[#6B7280]">
+                No stock items match your search or filter criteria.
+              </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="bg-[#EFF4FF] dark:bg-[#171717]">
                     <tr>
-                      <th className="px-6 py-3 text-left font-medium text-[#6B7280]">Product</th>
-                      <th className="px-6 py-3 text-left font-medium text-[#6B7280]">SKU</th>
-                      <th className="px-6 py-3 text-left font-medium text-[#6B7280]">Branch</th>
-                      <th className="px-6 py-3 text-right font-medium text-[#6B7280]">Available</th>
-                      <th className="px-6 py-3 text-right font-medium text-[#6B7280]">Reserved</th>
-                      <th className="px-6 py-3 text-right font-medium text-[#6B7280]">In Transit</th>
-                      <th className="px-6 py-3 text-right font-medium text-[#6B7280]">Threshold</th>
-                      <th className="px-6 py-3 text-center font-medium text-[#6B7280]">Status</th>
+                      <th
+                        onClick={() => handleSort("productName")}
+                        className="px-6 py-3 text-left font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
+                      >
+                        Product {sortField === "productName" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                      </th>
+                      <th
+                        onClick={() => handleSort("sku")}
+                        className="px-6 py-3 text-left font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
+                      >
+                        SKU {sortField === "sku" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                      </th>
+                      <th
+                        onClick={() => handleSort("branch")}
+                        className="px-6 py-3 text-left font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
+                      >
+                        Branch {sortField === "branch" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                      </th>
+                      <th
+                        onClick={() => handleSort("quantity")}
+                        className="px-6 py-3 text-right font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
+                      >
+                        Available {sortField === "quantity" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                      </th>
+                      <th
+                        onClick={() => handleSort("reserved")}
+                        className="px-6 py-3 text-right font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
+                      >
+                        Reserved {sortField === "reserved" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                      </th>
+                      <th
+                        onClick={() => handleSort("inTransit")}
+                        className="px-6 py-3 text-right font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
+                      >
+                        In Transit {sortField === "inTransit" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                      </th>
+                      <th
+                        onClick={() => handleSort("threshold")}
+                        className="px-6 py-3 text-right font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
+                      >
+                        Threshold {sortField === "threshold" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                      </th>
+                      <th
+                        onClick={() => handleSort("status")}
+                        className="px-6 py-3 text-center font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
+                      >
+                        Status {sortField === "status" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#CCCBD0] dark:divide-[#3D3D3D]">
-                    {stockItems.map((item) => (
+                    {filteredAndSortedStockItems.map((item) => (
                       <tr
                         key={item.id}
                         className={`hover:bg-[#EFF4FF]/50 dark:hover:bg-[#3D3D3D]/30 ${

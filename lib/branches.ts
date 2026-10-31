@@ -16,10 +16,10 @@ export const BranchCreateSchema = z.object({
   district: z.string().optional(),
   phone: z.string().min(6, "Telefoonka laanta waa khasab / Valid phone number is required"),
   openingHours: z.string().optional(),
-  gpsLat: z.number({ required_error: "GPS Latitude is mandatory for courier routing" })
+  gpsLat: z.number({ error: "GPS Latitude is mandatory for courier routing" })
     .min(-90)
     .max(90),
-  gpsLng: z.number({ required_error: "GPS Longitude is mandatory for courier routing" })
+  gpsLng: z.number({ error: "GPS Longitude is mandatory for courier routing" })
     .min(-180)
     .max(180),
   managerId: z.string().optional(),

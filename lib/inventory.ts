@@ -29,8 +29,8 @@ export type CountStatus = (typeof COUNT_STATUSES)[number];
 // ── Zod Schemas ────────────────────────────────────────────────────
 
 export const StockLevelCreateSchema = z.object({
-  productVariantId: z.string({ required_error: "Product variant is required" }),
-  branchId: z.string({ required_error: "Branch is required" }),
+  productVariantId: z.string({ error: "Product variant is required" }),
+  branchId: z.string({ error: "Branch is required" }),
   quantity: z.number().int().min(0).default(0),
   lowStockThreshold: z.number().int().min(0).default(5),
   allowBackorders: z.boolean().default(false),
@@ -49,9 +49,12 @@ export const TransferItemSchema = z.object({
 });
 
 export const TransferCreateSchema = z.object({
-  sourceBranchId: z.string({ required_error: "Source branch required" }),
-  destBranchId: z.string({ required_error: "Destination branch required" }),
-  items: z.array(TransferItemSchema).min(1, "At least one item required"),
+  sourceBranchId: z.string({ error: "Source branch required" }),
+  destBranchId: z.string({ error: "Destination branch required" }),
+  items: z.array(TransferItemSchema).min(1, "At least one item required").refine(
+    (items) => new Set(items.map((item) => item.variantId)).size === items.length,
+    "Each variant can only appear once in a transfer."
+  ),
   notes: z.string().optional(),
 });
 
@@ -62,14 +65,17 @@ export const CountItemSchema = z.object({
 });
 
 export const CountCreateSchema = z.object({
-  branchId: z.string({ required_error: "Branch is required" }),
-  items: z.array(CountItemSchema).min(1, "At least one item required"),
+  branchId: z.string({ error: "Branch is required" }),
+  items: z.array(CountItemSchema).min(1, "At least one item required").refine(
+    (items) => new Set(items.map((item) => item.variantId)).size === items.length,
+    "Each variant can only appear once in a count."
+  ),
   notes: z.string().optional(),
 });
 
 export const RestockCreateSchema = z.object({
-  branchId: z.string({ required_error: "Branch is required" }),
-  productVariantId: z.string({ required_error: "Product variant is required" }),
+  branchId: z.string({ error: "Branch is required" }),
+  productVariantId: z.string({ error: "Product variant is required" }),
   quantity: z.number().int().positive("Restock quantity must be positive"),
   supplier: z.string().optional(),
   notes: z.string().optional(),
@@ -259,89 +265,47 @@ export async function approveTransfer(
   approverId: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const transfer = await prisma.inventoryTransfer.findUnique({
-      where: { id: transferId },
-    });
-
-    if (!transfer) return { success: false, error: "Transfer not found" };
-    if (transfer.status !== "Requested") {
-      return { success: false, error: `Cannot approve transfer with status: ${transfer.status}` };
-    }
-
-    const items: TransferItem[] = JSON.parse(transfer.items);
-
-    // Validate sufficient stock at source for all items
-    for (const item of items) {
-      const sl = await prisma.stockLevel.findUnique({
-        where: {
-          productVariantId_branchId: {
-            productVariantId: item.variantId,
-            branchId: transfer.sourceBranchId,
-          },
-        },
+    await prisma.$transaction(async (tx) => {
+      const transfer = await tx.inventoryTransfer.findUnique({ where: { id: transferId } });
+      if (!transfer) throw new Error("Transfer not found.");
+      const claimed = await tx.inventoryTransfer.updateMany({
+        where: { id: transferId, status: "Requested" },
+        data: { status: "Approved", approvedBy: approverId },
       });
-      if (!sl || sl.quantity < item.quantity) {
-        return {
-          success: false,
-          error: `Insufficient stock for variant ${item.variantId}. Available: ${sl?.quantity ?? 0}, Requested: ${item.quantity}`,
-        };
-      }
-    }
+      if (claimed.count !== 1) throw new Error(`Transfer state changed; current status is ${transfer.status}.`);
 
-    // Atomic transaction: update all stock levels + movements + transfer status
-    const ops: any[] = [];
-
-    for (const item of items) {
-      const sl = await prisma.stockLevel.findUnique({
-        where: {
-          productVariantId_branchId: {
-            productVariantId: item.variantId,
-            branchId: transfer.sourceBranchId,
-          },
-        },
-      });
-
-      ops.push(
-        prisma.stockLevel.update({
-          where: {
-            productVariantId_branchId: {
-              productVariantId: item.variantId,
-              branchId: transfer.sourceBranchId,
-            },
-          },
-          data: {
-            quantity: { decrement: item.quantity },
-            inTransit: { increment: item.quantity },
-          },
-        }),
-        prisma.stockMovement.create({
+      const items: TransferItem[] = JSON.parse(transfer.items);
+      for (const item of items) {
+        const stockLevel = await tx.stockLevel.findUnique({
+          where: { productVariantId_branchId: { productVariantId: item.variantId, branchId: transfer.sourceBranchId } },
+        });
+        if (!stockLevel || stockLevel.quantity < item.quantity) {
+          throw new Error(`Insufficient stock for variant ${item.variantId}. Available: ${stockLevel?.quantity ?? 0}, requested: ${item.quantity}.`);
+        }
+        const changed = await tx.stockLevel.updateMany({
+          where: { id: stockLevel.id, quantity: stockLevel.quantity, inTransit: stockLevel.inTransit },
+          data: { quantity: { decrement: item.quantity }, inTransit: { increment: item.quantity } },
+        });
+        if (changed.count !== 1) throw new Error(`Stock changed for variant ${item.variantId}; retry the transfer.`);
+        await tx.stockMovement.create({
           data: {
             productVariantId: item.variantId,
             branchId: transfer.sourceBranchId,
             movementType: "TransferOut",
-            quantityBefore: sl!.quantity,
-            quantityAfter: sl!.quantity - item.quantity,
+            quantityBefore: stockLevel.quantity,
+            quantityAfter: stockLevel.quantity - item.quantity,
             delta: -item.quantity,
             actorId: approverId,
             reason: `Transfer approved to branch ${transfer.destBranchId}`,
             referenceId: transferId,
           },
-        })
-      );
-    }
-
-    ops.push(
-      prisma.inventoryTransfer.update({
-        where: { id: transferId },
-        data: { status: "Approved", approvedBy: approverId },
-      })
-    );
-
-    await prisma.$transaction(ops);
+        });
+      }
+    });
 
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Approval failed" };
+  } catch (err: unknown) {
+    return { success: false, error: err instanceof Error ? err.message : "Approval failed" };
   }
 }
 
@@ -352,23 +316,14 @@ export async function dispatchTransfer(
   transferId: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const transfer = await prisma.inventoryTransfer.findUnique({
-      where: { id: transferId },
-    });
-
-    if (!transfer) return { success: false, error: "Transfer not found" };
-    if (transfer.status !== "Approved") {
-      return { success: false, error: `Cannot dispatch transfer with status: ${transfer.status}` };
-    }
-
-    await prisma.inventoryTransfer.update({
-      where: { id: transferId },
+    const updated = await prisma.inventoryTransfer.updateMany({
+      where: { id: transferId, status: "Approved" },
       data: { status: "Dispatched" },
     });
-
+    if (updated.count !== 1) return { success: false, error: "Transfer is not approved or its state changed. Refresh and retry." };
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Dispatch failed" };
+  } catch (err: unknown) {
+    return { success: false, error: err instanceof Error ? err.message : "Dispatch failed" };
   }
 }
 
@@ -380,74 +335,40 @@ export async function receiveTransfer(
   receiverId: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const transfer = await prisma.inventoryTransfer.findUnique({
-      where: { id: transferId },
-    });
-
-    if (!transfer) return { success: false, error: "Transfer not found" };
-    if (transfer.status !== "Dispatched") {
-      return { success: false, error: `Cannot receive transfer with status: ${transfer.status}` };
-    }
-
-    const items: TransferItem[] = JSON.parse(transfer.items);
-    const ops: any[] = [];
-
-    for (const item of items) {
-      // Deduct inTransit from source
-      ops.push(
-        prisma.stockLevel.update({
-          where: {
-            productVariantId_branchId: {
-              productVariantId: item.variantId,
-              branchId: transfer.sourceBranchId,
-            },
-          },
-          data: {
-            inTransit: { decrement: item.quantity },
-          },
-        })
-      );
-
-      // Upsert destination stock level
-      const destStock = await prisma.stockLevel.findUnique({
-        where: {
-          productVariantId_branchId: {
-            productVariantId: item.variantId,
-            branchId: transfer.destBranchId,
-          },
-        },
+    await prisma.$transaction(async (tx) => {
+      const transfer = await tx.inventoryTransfer.findUnique({ where: { id: transferId } });
+      if (!transfer) throw new Error("Transfer not found.");
+      const claimed = await tx.inventoryTransfer.updateMany({
+        where: { id: transferId, status: "Dispatched" },
+        data: { status: "Received" },
       });
+      if (claimed.count !== 1) throw new Error(`Transfer state changed; current status is ${transfer.status}.`);
+      const items: TransferItem[] = JSON.parse(transfer.items);
 
-      if (destStock) {
-        ops.push(
-          prisma.stockLevel.update({
-            where: {
-              productVariantId_branchId: {
-                productVariantId: item.variantId,
-                branchId: transfer.destBranchId,
-              },
-            },
-            data: {
-              quantity: { increment: item.quantity },
-            },
-          }),
-          prisma.stockMovement.create({
-            data: {
-              productVariantId: item.variantId,
-              branchId: transfer.destBranchId,
-              movementType: "TransferIn",
-              quantityBefore: destStock.quantity,
-              quantityAfter: destStock.quantity + item.quantity,
-              delta: item.quantity,
-              actorId: receiverId,
-              reason: `Received from branch ${transfer.sourceBranchId}`,
-              referenceId: transferId,
-            },
-          })
-        );
-      } else {
-        ops.push(
-          prisma.stockLevel.create({
+      for (const item of items) {
+        const sourceStock = await tx.stockLevel.findUnique({
+          where: { productVariantId_branchId: { productVariantId: item.variantId, branchId: transfer.sourceBranchId } },
+        });
+        if (!sourceStock || sourceStock.inTransit < item.quantity) {
+          throw new Error(`In-transit stock is insufficient for variant ${item.variantId}.`);
+        }
+        const sourceChanged = await tx.stockLevel.updateMany({
+          where: { id: sourceStock.id, inTransit: sourceStock.inTransit },
+          data: { inTransit: { decrement: item.quantity } },
+        });
+        if (sourceChanged.count !== 1) throw new Error(`In-transit stock changed for variant ${item.variantId}; retry receipt.`);
+
+        const destinationStock = await tx.stockLevel.findUnique({
+          where: { productVariantId_branchId: { productVariantId: item.variantId, branchId: transfer.destBranchId } },
+        });
+        if (destinationStock) {
+          const destinationChanged = await tx.stockLevel.updateMany({
+            where: { id: destinationStock.id, quantity: destinationStock.quantity },
+            data: { quantity: { increment: item.quantity } },
+          });
+          if (destinationChanged.count !== 1) throw new Error(`Destination stock changed for variant ${item.variantId}; retry receipt.`);
+        } else {
+          await tx.stockLevel.create({
             data: {
               productVariantId: item.variantId,
               branchId: transfer.destBranchId,
@@ -457,36 +378,27 @@ export async function receiveTransfer(
               lowStockThreshold: 5,
               allowBackorders: false,
             },
-          }),
-          prisma.stockMovement.create({
-            data: {
-              productVariantId: item.variantId,
-              branchId: transfer.destBranchId,
-              movementType: "TransferIn",
-              quantityBefore: 0,
-              quantityAfter: item.quantity,
-              delta: item.quantity,
-              actorId: receiverId,
-              reason: `Received from branch ${transfer.sourceBranchId}`,
-              referenceId: transferId,
-            },
-          })
-        );
+          });
+        }
+        await tx.stockMovement.create({
+          data: {
+            productVariantId: item.variantId,
+            branchId: transfer.destBranchId,
+            movementType: "TransferIn",
+            quantityBefore: destinationStock?.quantity ?? 0,
+            quantityAfter: (destinationStock?.quantity ?? 0) + item.quantity,
+            delta: item.quantity,
+            actorId: receiverId,
+            reason: `Received from branch ${transfer.sourceBranchId}`,
+            referenceId: transferId,
+          },
+        });
       }
-    }
-
-    ops.push(
-      prisma.inventoryTransfer.update({
-        where: { id: transferId },
-        data: { status: "Received" },
-      })
-    );
-
-    await prisma.$transaction(ops);
+    });
 
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Receive failed" };
+  } catch (err: unknown) {
+    return { success: false, error: err instanceof Error ? err.message : "Receive failed" };
   }
 }
 
@@ -500,75 +412,51 @@ export async function cancelTransfer(
   reason = "Transfer cancelled"
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const transfer = await prisma.inventoryTransfer.findUnique({
-      where: { id: transferId },
-    });
+    await prisma.$transaction(async (tx) => {
+      const transfer = await tx.inventoryTransfer.findUnique({ where: { id: transferId } });
+      if (!transfer) throw new Error("Transfer not found.");
+      const cancelled = await tx.inventoryTransfer.updateMany({
+        where: { id: transferId, status: { in: ["Requested", "Approved", "Dispatched"] } },
+        data: { status: "Cancelled" },
+      });
+      if (cancelled.count !== 1) throw new Error(`Cannot cancel transfer with status: ${transfer.status}.`);
+      if (transfer.status !== "Approved" && transfer.status !== "Dispatched") return;
 
-    if (!transfer) return { success: false, error: "Transfer not found" };
-    if (transfer.status === "Received" || transfer.status === "Cancelled") {
-      return { success: false, error: `Cannot cancel transfer with status: ${transfer.status}` };
-    }
-
-    const ops: any[] = [];
-
-    // If already Approved or Dispatched, stock was deducted — return it
-    if (transfer.status === "Approved" || transfer.status === "Dispatched") {
       const items: TransferItem[] = JSON.parse(transfer.items);
-
       for (const item of items) {
-        const sl = await prisma.stockLevel.findUnique({
-          where: {
-            productVariantId_branchId: {
-              productVariantId: item.variantId,
-              branchId: transfer.sourceBranchId,
-            },
+        const stockLevel = await tx.stockLevel.findUnique({
+          where: { productVariantId_branchId: { productVariantId: item.variantId, branchId: transfer.sourceBranchId } },
+        });
+        if (!stockLevel || stockLevel.inTransit < item.quantity) {
+          throw new Error(`In-transit stock is insufficient to cancel variant ${item.variantId}.`);
+        }
+        const changed = await tx.stockLevel.updateMany({
+          where: { id: stockLevel.id, quantity: stockLevel.quantity, inTransit: stockLevel.inTransit },
+          data: {
+            quantity: { increment: item.quantity },
+            inTransit: { decrement: item.quantity },
           },
         });
-
-        if (sl) {
-          ops.push(
-            prisma.stockLevel.update({
-              where: {
-                productVariantId_branchId: {
-                  productVariantId: item.variantId,
-                  branchId: transfer.sourceBranchId,
-                },
-              },
-              data: {
-                quantity: { increment: item.quantity },
-                inTransit: { decrement: Math.min(item.quantity, sl.inTransit) },
-              },
-            }),
-            prisma.stockMovement.create({
-              data: {
-                productVariantId: item.variantId,
-                branchId: transfer.sourceBranchId,
-                movementType: "Adjustment",
-                quantityBefore: sl.quantity,
-                quantityAfter: sl.quantity + item.quantity,
-                delta: item.quantity,
-                actorId,
-                reason,
-                referenceId: transferId,
-              },
-            })
-          );
-        }
+        if (changed.count !== 1) throw new Error(`Stock changed while cancelling variant ${item.variantId}; retry cancellation.`);
+        await tx.stockMovement.create({
+          data: {
+            productVariantId: item.variantId,
+            branchId: transfer.sourceBranchId,
+            movementType: "Adjustment",
+            quantityBefore: stockLevel.quantity,
+            quantityAfter: stockLevel.quantity + item.quantity,
+            delta: item.quantity,
+            actorId,
+            reason,
+            referenceId: transferId,
+          },
+        });
       }
-    }
-
-    ops.push(
-      prisma.inventoryTransfer.update({
-        where: { id: transferId },
-        data: { status: "Cancelled" },
-      })
-    );
-
-    await prisma.$transaction(ops);
+    });
 
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Cancellation failed" };
+  } catch (err: unknown) {
+    return { success: false, error: err instanceof Error ? err.message : "Cancellation failed" };
   }
 }
 
@@ -582,6 +470,7 @@ export interface CountItem {
   expectedQty: number;
   actualQty: number;
   variance?: number;
+  unitPrice?: number;
 }
 
 /**
@@ -594,7 +483,7 @@ export function requiresOwnerApproval(
 ): boolean {
   for (const item of items) {
     const variance = Math.abs((item.actualQty ?? 0) - (item.expectedQty ?? 0));
-    const varianceValue = variance * avgUnitPrice;
+    const varianceValue = variance * (item.unitPrice ?? avgUnitPrice);
 
     if (varianceValue >= MINOR_VARIANCE_AMOUNT || variance >= MINOR_VARIANCE_UNITS) {
       return true;
@@ -611,73 +500,71 @@ export async function applyPhysicalCount(
   actorId: string
 ): Promise<{ success: boolean; error?: string; adjusted: number }> {
   try {
-    const count = await prisma.inventoryCount.findUnique({
-      where: { id: countId },
-    });
-
-    if (!count) return { success: false, error: "Count not found", adjusted: 0 };
-    if (count.status !== "Approved") {
-      return { success: false, error: `Count must be approved before applying. Status: ${count.status}`, adjusted: 0 };
-    }
-
-    const items: CountItem[] = JSON.parse(count.items);
-    const ops: any[] = [];
-    let adjustedCount = 0;
-
-    for (const item of items) {
-      const variance = item.actualQty - item.expectedQty;
-      if (variance === 0) continue; // No adjustment needed
-
-      const sl = await prisma.stockLevel.findUnique({
-        where: {
-          productVariantId_branchId: {
-            productVariantId: item.variantId,
-            branchId: count.branchId,
-          },
-        },
+    const adjusted = await prisma.$transaction(async (tx) => {
+      const count = await tx.inventoryCount.findUnique({ where: { id: countId } });
+      if (!count) throw new Error("Count not found.");
+      const claimed = await tx.inventoryCount.updateMany({
+        where: { id: countId, status: "Approved" },
+        data: { status: "Applied" },
       });
+      if (claimed.count !== 1) {
+        throw new Error(`Count must be approved and not previously applied. Status: ${count.status}`);
+      }
 
-      if (!sl) continue; // Skip if no stock level record
+      const items: CountItem[] = JSON.parse(count.items);
+      if (!Array.isArray(items)) throw new Error("Count items are invalid.");
+      let adjustedCount = 0;
+      for (const item of items) {
+        const variance = item.actualQty - item.expectedQty;
+        if (variance === 0) continue;
 
-      const newQty = Math.max(sl.quantity + variance, 0);
+        const stockLevel = await tx.stockLevel.findUnique({
+          where: { productVariantId_branchId: { productVariantId: item.variantId, branchId: count.branchId } },
+        });
+        if (!stockLevel && item.expectedQty !== 0) {
+          throw new Error(`Stock changed after the count for variant ${item.variantId}. Conduct a new count.`);
+        }
+        if (stockLevel && stockLevel.quantity !== item.expectedQty) {
+          throw new Error(`Stock changed after the count for variant ${item.variantId}. Conduct a new count.`);
+        }
 
-      ops.push(
-        prisma.stockLevel.update({
-          where: {
-            productVariantId_branchId: {
+        if (stockLevel) {
+          const changed = await tx.stockLevel.updateMany({
+            where: { id: stockLevel.id, quantity: item.expectedQty },
+            data: { quantity: item.actualQty },
+          });
+          if (changed.count !== 1) throw new Error(`Stock changed while applying variant ${item.variantId}. Retry the count.`);
+        } else if (item.actualQty > 0) {
+          await tx.stockLevel.create({
+            data: {
               productVariantId: item.variantId,
               branchId: count.branchId,
+              quantity: item.actualQty,
+              reserved: 0,
+              inTransit: 0,
+              lowStockThreshold: 5,
+              allowBackorders: false,
             },
-          },
-          data: { quantity: newQty },
-        }),
-        prisma.stockMovement.create({
+          });
+        }
+        await tx.stockMovement.create({
           data: {
             productVariantId: item.variantId,
             branchId: count.branchId,
             movementType: "Adjustment",
-            quantityBefore: sl.quantity,
-            quantityAfter: newQty,
+            quantityBefore: item.expectedQty,
+            quantityAfter: item.actualQty,
             delta: variance,
             actorId,
             reason: `Physical count adjustment (Count #${countId})`,
             referenceId: countId,
           },
-        })
-      );
-      adjustedCount++;
-    }
-
-    ops.push(
-      prisma.inventoryCount.update({
-        where: { id: countId },
-        data: { status: "Applied" },
-      })
-    );
-
-    await prisma.$transaction(ops);
-
-    return { success: true, adjusted: adjustedCount };
+        });
+        adjustedCount++;
+      }
+      return adjustedCount;
+    });
+    return { success: true, adjusted };
   } catch (err: any) {
     return { success: false, error: err.message || "Apply count failed", adjusted: 0 };
   }
