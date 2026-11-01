@@ -35,10 +35,12 @@
   --status-success-text: #34BF87;
   --status-danger-bg: rgba(255, 71, 71, 0.12);
   --status-danger-text: #FF4747;
+
+  color-scheme: light;
 }
 
-.dark {
-  /* Surface Tokens (Dark Mode) */
+html.dark {
+  /* Surface Tokens (Dark Mode) according to brand.md §3.3 */
   --bg-page: #171717;
   --bg-surface: #242424;
   --bg-header: #171717;
@@ -55,6 +57,8 @@
   --status-success-text: #34BF87;
   --status-danger-bg: #2D1818;
   --status-danger-text: #FF4747;
+
+  color-scheme: dark;
 }
 
 body {
@@ -64,7 +68,153 @@ body {
   min-height: 100vh;
 }
 
-/* Custom UI Components for Anzaloti Design Language */
+/* ========================================================
+   GLOBAL COMPREHENSIVE DARK MODE SYSTEM (brand.md §3.3)
+   Ensures ALL pages, cards, headers, tables, dropdowns,
+   forms, and modals transform completely in Dark Mode
+   ======================================================== */
+
+/* Body & Page Canvas */
+html.dark,
+html.dark body {
+  background-color: #171717 !important;
+  color: #FFFFFF !important;
+}
+
+/* Page Containers & Wrappers */
+html.dark .min-h-screen:not([data-theme-ignore]),
+html.dark main:not([data-theme-ignore]) {
+  background-color: #171717 !important;
+  color: #FFFFFF !important;
+}
+
+/* Headers, Navbars, Sidebars */
+html.dark header,
+html.dark aside,
+html.dark nav {
+  background-color: #171717 !important;
+  border-color: #3D3D3D !important;
+}
+
+/* Cards, Panels, Modals, Dropdowns */
+html.dark .bg-white,
+html.dark .bg-\[\#FFFFFF\],
+html.dark .bg-\[\#FAFAFA\],
+html.dark .bg-\[\#F9FAF8\],
+html.dark .bg-\[\#F4F5F7\],
+html.dark .bg-\[\#F4F6FA\] {
+  background-color: #242424 !important;
+}
+
+html.dark .anzaloti-card {
+  background-color: #242424 !important;
+  border-color: #3D3D3D !important;
+}
+
+/* Hairline Borders & Dividers */
+html.dark .border-\[\#CCCBD0\],
+html.dark .border-\[\#CCCBD0\]\/40,
+html.dark .border-\[\#CCCBD0\]\/60,
+html.dark .border-\[\#CCCBD0\]\/70,
+html.dark .border-\[\#ECECEC\],
+html.dark .border-\[\#E1EAFF\],
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
+  border-color: #3D3D3D !important;
+}
+
+html.dark .divide-\[\#CCCBD0\],
+html.dark .divide-\[\#CCCBD0\]\/40,
+html.dark .divide-\[\#CCCBD0\]\/50,
+html.dark .divide-\[\#ECECEC\],
+html.dark .divide-gray-100,
+html.dark .divide-gray-200 {
+  border-color: #3D3D3D !important;
+}
+
+/* Primary Text */
+html.dark .text-\[\#171717\],
+html.dark .text-\[\#253D4E\],
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-black {
+  color: #FFFFFF !important;
+}
+
+/* Secondary / Muted Text */
+html.dark .text-\[\#6B7280\],
+html.dark .text-\[\#7E7E7E\],
+html.dark .text-gray-600,
+html.dark .text-gray-500 {
+  color: #9A9FA5 !important;
+}
+
+/* Form Inputs, Selects, and Textareas */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+html.dark select,
+html.dark textarea {
+  background-color: #1E1E1E !important;
+  border-color: #3D3D3D !important;
+  color: #FFFFFF !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #6B7280 !important;
+}
+
+/* Table Surfaces */
+html.dark table {
+  color: #E0E0E0 !important;
+}
+
+html.dark table thead tr,
+html.dark table th {
+  background-color: #1A1A1A !important;
+  color: #9A9FA5 !important;
+  border-color: #3D3D3D !important;
+}
+
+html.dark table tbody tr {
+  border-color: #3D3D3D !important;
+}
+
+html.dark table tbody tr:hover {
+  background-color: #2D2D2D !important;
+}
+
+html.dark table td {
+  border-color: #3D3D3D !important;
+}
+
+/* Dropdowns & Popovers */
+html.dark [role="dialog"],
+html.dark [role="menu"],
+html.dark .shadow-xl,
+html.dark .shadow-2xl {
+  background-color: #242424 !important;
+  border-color: #3D3D3D !important;
+}
+
+/* Brand Primary Blue Accents Preserved */
+html.dark .bg-\[\#2F4EFF\] {
+  background-color: #2F4EFF !important;
+  color: #FFFFFF !important;
+}
+
+html.dark .text-\[\#2F4EFF\] {
+  color: #7B96FF !important;
+}
+
+/* Pale Blue Wash in Dark Mode */
+html.dark .bg-\[\#EFF4FF\],
+html.dark .bg-\[\#E1EAFF\],
+html.dark .bg-blue-50 {
+  background-color: rgba(47, 78, 255, 0.16) !important;
+}
+
+/* Status Badges */
 .badge-status {
   display: inline-flex;
   align-items: center;

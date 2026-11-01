@@ -33,8 +33,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="so" className={`${inter.variable} ${plusJakartaSans.variable} ${sometypeMono.variable}`}>
-      <body className="antialiased min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
+    <html lang="so" suppressHydrationWarning className={`${inter.variable} ${plusJakartaSans.variable} ${sometypeMono.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function() {
+              try {
+                var stored = localStorage.getItem('anzaloti_theme');
+                if (!stored) {
+                  var match = document.cookie.match(/anzaloti_theme=([^;]+)/);
+                  if (match) stored = match[1];
+                }
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (stored === 'dark' || (!stored && prefersDark)) {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
+              } catch (e) {}
+            })();`,
+          }}
+        />
+      </head>
+      <body className="antialiased min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-150">
         {children}
       </body>
     </html>
