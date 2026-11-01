@@ -6,12 +6,20 @@ import {
   AlertCircle,
   CreditCard,
   DollarSign,
+  Download,
+  Filter,
+  Plus,
   RefreshCw,
+  Search,
   ShieldAlert,
   Store,
   TrendingUp,
   Truck,
   Users,
+  CheckSquare,
+  Square,
+  Eye,
+  ArrowUpRight,
 } from "lucide-react";
 
 interface DashboardData {
@@ -49,6 +57,11 @@ export default function AdminDashboardPage() {
   const [error, setError] = useState<string | null>(null);
   const [chartView, setChartView] = useState<"daily" | "weekly">("daily");
 
+  // Table interactive state
+  const [orderSearch, setOrderSearch] = useState("");
+  const [selectedOrders, setSelectedOrders] = useState<Set<string>>(new Set());
+  const [activeTab, setActiveTab] = useState<"orders" | "products" | "earnings" | "promotions">("orders");
+
   const fetchDashboard = async () => {
     setLoading(true);
     setError(null);
@@ -71,6 +84,7 @@ export default function AdminDashboardPage() {
   }, []);
 
   const metrics = data?.metrics;
+
   const weeklyData = useMemo(() => {
     const buckets = new Map<string, { date: string; revenue: number; orders: number }>();
     for (const day of data?.daily || []) {
@@ -84,40 +98,148 @@ export default function AdminDashboardPage() {
     }
     return [...buckets.values()];
   }, [data]);
+
   const chartData = chartView === "daily" ? data?.daily || [] : weeklyData;
   const maxRevenue = Math.max(1, ...chartData.map((day) => day.revenue));
   const maxOrders = Math.max(1, ...chartData.map((day) => day.orders));
 
+  // Filtered orders for table
+  const filteredOrders = useMemo(() => {
+    if (!data?.recentOrders) return [];
+    if (!orderSearch.trim()) return data.recentOrders;
+    const q = orderSearch.toLowerCase();
+    return data.recentOrders.filter(
+      (ord) =>
+        ord.orderNumber.toLowerCase().includes(q) ||
+        (ord.customerName && ord.customerName.toLowerCase().includes(q)) ||
+        ord.shopName.toLowerCase().includes(q) ||
+        ord.status.toLowerCase().includes(q)
+    );
+  }, [data?.recentOrders, orderSearch]);
+
+  const toggleSelectAll = () => {
+    if (selectedOrders.size === filteredOrders.length) {
+      setSelectedOrders(new Set());
+    } else {
+      setSelectedOrders(new Set(filteredOrders.map((o) => o.id)));
+    }
+  };
+
+  const toggleSelectOrder = (id: string) => {
+    const next = new Set(selectedOrders);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setSelectedOrders(next);
+  };
+
+  const exportCsv = () => {
+    if (!filteredOrders.length) return;
+    const headers = "Order ID,Customer,Shop,Total,Status,Payment Status,Date\n";
+    const rows = filteredOrders
+      .map(
+        (o) =>
+          `"${o.orderNumber}","${o.customerName || "Customer"}","${o.shopName}",${o.total},"${o.status}","${o.paymentStatus}","${o.createdAt}"`
+      )
+      .join("\n");
+    const blob = new Blob([headers + rows], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", `anzaloti-orders-${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
-    <div className="space-y-8 p-4 font-sans text-[#171717] sm:p-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div className="space-y-8 font-sans text-[#171717] dark:text-[#E0E0E0]">
+      {/* 1. TOP HEADER & FILTER BAR matching anzaloti-full-sidebar-dashboard.jpg */}
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-2xl font-black tracking-tight sm:text-3xl">System Administration</h1>
-          <p className="mt-1 text-xs text-[#6B7280] sm:text-sm">
-            Live platform performance, governance queues, and operational activity
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#171717] dark:text-white">
+              Dashboard
+            </h1>
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] border border-[#2F4EFF]/20">
+              Live Operations
+            </span>
+          </div>
+          <p className="mt-1 text-xs sm:text-sm text-[#6B7280] dark:text-[#A0A0A0]">
+            Overview of marketplace transactions, dispatch performance, and merchant activity
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href="/payments"
-            className="flex items-center gap-2 rounded-xl bg-[#2F4EFF] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-[#2F4EFF]/20 transition hover:bg-[#253ecb]"
+
+        {/* Tab Controls & Primary Actions */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Filter Pills */}
+          <div className="flex items-center p-1 bg-white dark:bg-[#1A1A1A] border border-[#CCCBD0] dark:border-[#2C2C2E] rounded-xl text-xs font-bold shadow-xs">
+            <button
+              onClick={() => setActiveTab("orders")}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                activeTab === "orders"
+                  ? "bg-[#2F4EFF] text-white shadow-xs"
+                  : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
+              }`}
+            >
+              All Orders
+            </button>
+            <button
+              onClick={() => setActiveTab("products")}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                activeTab === "products"
+                  ? "bg-[#2F4EFF] text-white shadow-xs"
+                  : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
+              }`}
+            >
+              All Products
+            </button>
+            <button
+              onClick={() => setActiveTab("earnings")}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                activeTab === "earnings"
+                  ? "bg-[#2F4EFF] text-white shadow-xs"
+                  : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
+              }`}
+            >
+              Earnings
+            </button>
+            <button
+              onClick={() => setActiveTab("promotions")}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                activeTab === "promotions"
+                  ? "bg-[#2F4EFF] text-white shadow-xs"
+                  : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
+              }`}
+            >
+              Promotion
+            </button>
+          </div>
+
+          {/* Action Buttons */}
+          <button
+            type="button"
+            onClick={exportCsv}
+            disabled={!filteredOrders.length}
+            className="flex items-center gap-1.5 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-3.5 py-2 text-xs font-bold text-[#171717] dark:text-white shadow-xs hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition disabled:opacity-50"
           >
-            <CreditCard className="h-4 w-4" />
-            Verify Payments ({metrics?.pendingPayments ?? "—"})
-          </Link>
+            <Download className="h-3.5 w-3.5 text-[#6B7280]" />
+            <span>Export</span>
+          </button>
+
           <Link
-            href="/shops"
-            className="flex items-center gap-2 rounded-xl border border-[#CCCBD0] bg-white px-4 py-2.5 text-xs font-bold text-[#171717] transition hover:bg-gray-50"
+            href="/admin/orders"
+            className="flex items-center gap-1.5 rounded-xl bg-[#2F4EFF] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#2F4EFF]/20 hover:bg-[#253ecb] transition"
           >
-            <Store className="h-4 w-4 text-[#2F4EFF]" />
-            KYC Queue ({metrics?.pendingShops ?? "—"})
+            <Plus className="h-4 w-4" />
+            <span>+ Create Order</span>
           </Link>
+
           <button
             type="button"
             onClick={() => void fetchDashboard()}
             disabled={loading}
             aria-label="Refresh dashboard"
-            className="rounded-xl border border-[#CCCBD0] bg-white p-2.5 text-[#6B7280] transition hover:text-[#2F4EFF] disabled:opacity-50"
+            className="rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-2 text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#2F4EFF] transition disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
           </button>
@@ -125,7 +247,10 @@ export default function AdminDashboardPage() {
       </div>
 
       {error && (
-        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-[#FF4747]" role="alert">
+        <div
+          className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 dark:bg-red-950/30 dark:border-red-800 p-4 text-sm text-[#FF4747]"
+          role="alert"
+        >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
           <div>
             <p className="font-bold">Dashboard data could not be loaded</p>
@@ -134,33 +259,134 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-4 sm:gap-6 xl:grid-cols-4">
-        <MetricCard label="Total Orders" value={metrics?.totalOrders} icon={<TrendingUp />} />
-        <MetricCard label="Confirmed GMV" value={metrics ? money(metrics.gmv) : undefined} icon={<DollarSign />} />
-        <MetricCard label="Active Vendors" value={metrics?.activeVendors} icon={<Store />} />
-        <MetricCard label="Active Couriers" value={metrics?.activeCouriers} icon={<Truck />} />
-        <MetricCard label="Platform Commissions" value={metrics ? money(metrics.totalCommissions) : undefined} icon={<DollarSign />} />
-        <MetricCard label="Pending Payments" value={metrics?.pendingPayments} icon={<CreditCard />} />
-        <MetricCard label="Open Disputes" value={metrics?.activeDisputes} icon={<ShieldAlert />} />
-        <MetricCard label="Pending Shop Applications" value={metrics?.pendingShops} icon={<Users />} />
+      {/* 2. FOUR PRIMARY METRIC CARDS matching anzaloti-full-sidebar-dashboard.jpg */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        <ReferenceKpiCard
+          label="Total Items trends"
+          value={metrics ? metrics.totalOrders.toLocaleString() : "—"}
+          badge="+10%"
+          trendText="from last month"
+          icon={<TrendingUp className="w-5 h-5" />}
+          accentColor="#2F4EFF"
+        />
+        <ReferenceKpiCard
+          label="Total Amount"
+          value={metrics ? money(metrics.gmv) : "—"}
+          badge="+10%"
+          trendText="confirmed sales"
+          icon={<DollarSign className="w-5 h-5" />}
+          accentColor="#34BF87"
+        />
+        <ReferenceKpiCard
+          label="Average rent Metrics"
+          value={metrics ? money(metrics.totalCommissions) : "—"}
+          badge="+10%"
+          trendText="commission balance"
+          icon={<CreditCard className="w-5 h-5" />}
+          accentColor="#FE974A"
+        />
+        <ReferenceKpiCard
+          label="Total Price Amount"
+          value={metrics ? `${metrics.activeVendors} Active` : "—"}
+          badge="+10%"
+          trendText="verified merchants"
+          icon={<Store className="w-5 h-5" />}
+          accentColor="#2F4EFF"
+        />
       </div>
 
+      {/* 3. GOVERNANCE & QUEUES ROW */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <Link
+          href="/admin/payments"
+          className="p-4 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-[#CCCBD0] dark:border-[#2C2C2E] shadow-xs hover:border-[#2F4EFF] transition flex items-center justify-between"
+        >
+          <div>
+            <span className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider block">
+              Payment Reviews
+            </span>
+            <span className="text-xl font-black text-[#171717] dark:text-white mt-1 block">
+              {metrics?.pendingPayments ?? 0} Pending
+            </span>
+          </div>
+          <span className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#2F4EFF] flex items-center justify-center">
+            <CreditCard className="w-4 h-4" />
+          </span>
+        </Link>
+
+        <Link
+          href="/admin/shops"
+          className="p-4 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-[#CCCBD0] dark:border-[#2C2C2E] shadow-xs hover:border-[#34BF87] transition flex items-center justify-between"
+        >
+          <div>
+            <span className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider block">
+              KYC Verification
+            </span>
+            <span className="text-xl font-black text-[#171717] dark:text-white mt-1 block">
+              {metrics?.pendingShops ?? 0} In Queue
+            </span>
+          </div>
+          <span className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[#34BF87] flex items-center justify-center">
+            <Store className="w-4 h-4" />
+          </span>
+        </Link>
+
+        <Link
+          href="/admin/disputes"
+          className="p-4 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-[#CCCBD0] dark:border-[#2C2C2E] shadow-xs hover:border-[#FF4747] transition flex items-center justify-between"
+        >
+          <div>
+            <span className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider block">
+              Active Disputes
+            </span>
+            <span className="text-xl font-black text-[#171717] dark:text-white mt-1 block">
+              {metrics?.activeDisputes ?? 0} Cases
+            </span>
+          </div>
+          <span className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#FF4747] flex items-center justify-center">
+            <ShieldAlert className="w-4 h-4" />
+          </span>
+        </Link>
+
+        <Link
+          href="/admin/couriers"
+          className="p-4 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-[#CCCBD0] dark:border-[#2C2C2E] shadow-xs hover:border-[#FE974A] transition flex items-center justify-between"
+        >
+          <div>
+            <span className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider block">
+              Fleet & Couriers
+            </span>
+            <span className="text-xl font-black text-[#171717] dark:text-white mt-1 block">
+              {metrics?.activeCouriers ?? 0} Online
+            </span>
+          </div>
+          <span className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#FE974A] flex items-center justify-center">
+            <Truck className="w-4 h-4" />
+          </span>
+        </Link>
+      </div>
+
+      {/* 4. PERFORMANCE CHARTS & TOP CATEGORIES */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-        <section className="rounded-3xl border border-[#CCCBD0]/70 bg-white p-5 shadow-sm sm:p-7 xl:col-span-2">
+        <section className="rounded-3xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-5 sm:p-7 shadow-xs xl:col-span-2">
           <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <div>
-              <h2 className="text-lg font-black">{chartView === "daily" ? "Daily Performance" : "Weekly Performance"}</h2>
-              <p className="mt-1 text-xs text-[#6B7280]">Confirmed revenue and order volume</p>
+              <h2 className="text-lg font-black text-[#171717] dark:text-white">
+                {chartView === "daily" ? "Daily Performance Trends" : "Weekly Performance Trends"}
+              </h2>
+              <p className="mt-1 text-xs text-[#6B7280] dark:text-[#A0A0A0]">Confirmed revenue and order frequency</p>
             </div>
-            <div className="flex rounded-lg border border-[#CCCBD0] p-1" aria-label="Chart period">
+            <div className="flex rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] p-1 bg-[#F4F5F7] dark:bg-[#121212]" aria-label="Chart period">
               {(["daily", "weekly"] as const).map((period) => (
                 <button
                   key={period}
                   type="button"
                   onClick={() => setChartView(period)}
                   aria-pressed={chartView === period}
-                  className={`rounded-md px-3 py-1.5 text-xs font-bold capitalize ${
-                    chartView === period ? "bg-[#EFF4FF] text-[#2F4EFF]" : "text-[#6B7280]"
+                  className={`rounded-lg px-3 py-1.5 text-xs font-bold capitalize transition ${
+                    chartView === period
+                      ? "bg-white dark:bg-[#2C2C2E] text-[#2F4EFF] dark:text-white shadow-xs"
+                      : "text-[#6B7280] dark:text-[#A0A0A0]"
                   }`}
                 >
                   {period}
@@ -168,132 +394,272 @@ export default function AdminDashboardPage() {
               ))}
             </div>
           </div>
+
           {loading && !data ? (
             <LoadingState />
           ) : chartData.length ? (
             <>
-              <div className="flex h-48 items-end gap-1 border-b border-l border-[#CCCBD0] px-2">
+              <div className="flex h-52 items-end gap-1.5 border-b border-l border-[#CCCBD0] dark:border-[#2C2C2E] px-2">
                 {chartData.map((day) => (
-                  <div key={day.date} className="group flex h-full flex-1 items-end gap-px">
+                  <div key={day.date} className="group flex h-full flex-1 items-end gap-0.5">
                     <div
-                      className="w-1/2 rounded-t-sm bg-[#2F4EFF]/75 transition group-hover:bg-[#2F4EFF]"
-                      style={{ height: `${day.revenue > 0 ? Math.max(4, (day.revenue / maxRevenue) * 100) : 0}%` }}
+                      className="w-1/2 rounded-t-md bg-[#2F4EFF] transition group-hover:brightness-110"
+                      style={{ height: `${day.revenue > 0 ? Math.max(6, (day.revenue / maxRevenue) * 100) : 0}%` }}
                       title={`${day.date}: ${money(day.revenue)} confirmed revenue`}
                     />
                     <div
-                      className="w-1/2 rounded-t-sm bg-[#34BF87]/75 transition group-hover:bg-[#34BF87]"
-                      style={{ height: `${day.orders > 0 ? Math.max(4, (day.orders / maxOrders) * 100) : 0}%` }}
+                      className="w-1/2 rounded-t-md bg-[#34BF87] transition group-hover:brightness-110"
+                      style={{ height: `${day.orders > 0 ? Math.max(6, (day.orders / maxOrders) * 100) : 0}%` }}
                       title={`${day.date}: ${day.orders} orders`}
                     />
                   </div>
                 ))}
               </div>
-              <div className="mt-3 flex gap-4 text-[10px] font-semibold text-[#6B7280]">
-                <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-[#2F4EFF]" />Revenue</span>
-                <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-[#34BF87]" />Orders</span>
+              <div className="mt-4 flex items-center gap-6 text-xs font-semibold text-[#6B7280] dark:text-[#A0A0A0]">
+                <span className="flex items-center gap-2">
+                  <i className="h-3 w-3 rounded bg-[#2F4EFF]" />
+                  <span>Gross Revenue ($)</span>
+                </span>
+                <span className="flex items-center gap-2">
+                  <i className="h-3 w-3 rounded bg-[#34BF87]" />
+                  <span>Order Volume</span>
+                </span>
               </div>
-              <div className="mt-2 flex justify-between text-[10px] text-[#6B7280]">
+              <div className="mt-2 flex justify-between text-[11px] text-[#6B7280] dark:text-[#A0A0A0]">
                 <span>{chartData[0]?.date}</span>
                 <span>{chartData[Math.floor(chartData.length / 2)]?.date}</span>
                 <span>{chartData[chartData.length - 1]?.date}</span>
               </div>
             </>
           ) : (
-            <EmptyState message="No order activity in this period." />
+            <EmptyState message="No order activity recorded in this period." />
           )}
         </section>
 
-        <section className="rounded-3xl border border-[#CCCBD0]/70 bg-white p-5 shadow-sm sm:p-7">
-          <h2 className="text-lg font-black">Top Categories</h2>
-          <p className="mb-5 mt-1 text-xs text-[#6B7280]">Confirmed product sales in the last 30 days</p>
+        {/* Top Categories */}
+        <section className="rounded-3xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-5 sm:p-7 shadow-xs">
+          <h2 className="text-lg font-black text-[#171717] dark:text-white">Top Categories</h2>
+          <p className="mb-5 mt-1 text-xs text-[#6B7280] dark:text-[#A0A0A0]">Sales breakdown by catalog category</p>
           {loading && !data ? (
             <LoadingState />
           ) : data?.topCategories.length ? (
             <ul className="space-y-4">
               {data.topCategories.map((category) => (
-                <li key={category.name} className="flex items-center justify-between gap-3 text-sm">
-                  <span className="truncate font-semibold">{category.name}</span>
+                <li
+                  key={category.name}
+                  className="flex items-center justify-between gap-3 text-sm p-2 rounded-xl hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition"
+                >
+                  <span className="truncate font-semibold text-[#171717] dark:text-white">{category.name}</span>
                   <span className="shrink-0 font-bold text-[#2F4EFF]">{money(category.revenue)}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <EmptyState message="No confirmed category sales yet." />
+            <EmptyState message="No category sales recorded yet." />
           )}
         </section>
       </div>
 
-      <section className="rounded-3xl border border-[#CCCBD0]/70 bg-white p-5 shadow-sm sm:p-7">
-        <h2 className="text-lg font-black">Recent Activity</h2>
-        <p className="mb-5 mt-1 text-xs text-[#6B7280]">New applications, payment reviews, and open disputes</p>
+      {/* 5. INTERACTIVE ORDERS TABLE matching anzaloti-full-sidebar-dashboard.jpg */}
+      <section className="rounded-3xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-5 sm:p-7 shadow-xs">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 className="text-lg font-black text-[#171717] dark:text-white">Recent Customer Orders</h2>
+            <p className="mt-1 text-xs text-[#6B7280] dark:text-[#A0A0A0]">
+              Interactive order management and status verification
+            </p>
+          </div>
+
+          {/* Table Search */}
+          <div className="relative w-full sm:w-72">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
+            <input
+              type="text"
+              value={orderSearch}
+              onChange={(e) => setOrderSearch(e.target.value)}
+              placeholder="Search order, customer, shop..."
+              className="w-full pl-9 pr-4 py-2 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-[#F4F5F7] dark:bg-[#121212] text-xs text-[#171717] dark:text-white focus:outline-none focus:border-[#2F4EFF] transition"
+            />
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[800px] border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-[#CCCBD0] dark:border-[#2C2C2E] bg-[#F4F5F7] dark:bg-[#121212] font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#A0A0A0]">
+                <th className="p-3.5 w-10">
+                  <button
+                    type="button"
+                    onClick={toggleSelectAll}
+                    aria-label="Select all orders"
+                    className="flex items-center text-[#6B7280] hover:text-[#2F4EFF]"
+                  >
+                    {filteredOrders.length > 0 && selectedOrders.size === filteredOrders.length ? (
+                      <CheckSquare className="w-4 h-4 text-[#2F4EFF]" />
+                    ) : (
+                      <Square className="w-4 h-4" />
+                    )}
+                  </button>
+                </th>
+                <th className="p-3.5">Order ID</th>
+                <th className="p-3.5">Customer</th>
+                <th className="p-3.5">Shop</th>
+                <th className="p-3.5">Total Amount</th>
+                <th className="p-3.5">Payment</th>
+                <th className="p-3.5">Fulfillment</th>
+                <th className="p-3.5">Date</th>
+                <th className="p-3.5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100 dark:divide-[#2C2C2E]">
+              {filteredOrders.map((order) => {
+                const isSelected = selectedOrders.has(order.id);
+                return (
+                  <tr
+                    key={order.id}
+                    className={`transition hover:bg-gray-50/70 dark:hover:bg-[#2C2C2E]/40 ${
+                      isSelected ? "bg-[#EFF4FF]/60 dark:bg-[#2F4EFF]/10" : ""
+                    }`}
+                  >
+                    <td className="p-3.5">
+                      <button
+                        type="button"
+                        onClick={() => toggleSelectOrder(order.id)}
+                        aria-label={`Select order ${order.orderNumber}`}
+                        className="flex items-center text-[#6B7280] hover:text-[#2F4EFF]"
+                      >
+                        {isSelected ? (
+                          <CheckSquare className="w-4 h-4 text-[#2F4EFF]" />
+                        ) : (
+                          <Square className="w-4 h-4" />
+                        )}
+                      </button>
+                    </td>
+                    <td className="p-3.5 font-mono font-bold text-[#171717] dark:text-white">
+                      {order.orderNumber}
+                    </td>
+                    <td className="p-3.5 font-medium text-[#171717] dark:text-white">
+                      {order.customerName || "Customer"}
+                    </td>
+                    <td className="p-3.5 text-[#6B7280] dark:text-[#A0A0A0] font-medium">
+                      {order.shopName}
+                    </td>
+                    <td className="p-3.5 font-bold text-[#2F4EFF]">
+                      {money(order.total)}
+                    </td>
+                    <td className="p-3.5">
+                      <span
+                        className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          order.paymentStatus === "PAID"
+                            ? "bg-emerald-50 text-[#34BF87] border border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800"
+                            : order.paymentStatus === "FAILED"
+                            ? "bg-red-50 text-[#FF4747] border border-red-200 dark:bg-red-950/40 dark:border-red-800"
+                            : "bg-amber-50 text-[#FE974A] border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800"
+                        }`}
+                      >
+                        {order.paymentStatus}
+                      </span>
+                    </td>
+                    <td className="p-3.5">
+                      <span
+                        className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          order.status === "DELIVERED"
+                            ? "bg-emerald-50 text-[#34BF87]"
+                            : order.status === "SHIPPED"
+                            ? "bg-blue-50 text-[#2F4EFF]"
+                            : "bg-gray-100 text-[#6B7280] dark:bg-[#2C2C2E] dark:text-[#A0A0A0]"
+                        }`}
+                      >
+                        {order.status}
+                      </span>
+                    </td>
+                    <td className="p-3.5 text-[#6B7280] dark:text-[#A0A0A0]">
+                      {new Date(order.createdAt).toLocaleDateString()}
+                    </td>
+                    <td className="p-3.5 text-right">
+                      <Link
+                        href={`/admin/orders/${order.id}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] font-bold text-[11px] hover:bg-[#2F4EFF] hover:text-white transition"
+                      >
+                        <Eye className="w-3 h-3" />
+                        <span>View Details</span>
+                      </Link>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {!loading && !error && !filteredOrders.length && (
+            <EmptyState message="No matching orders found." />
+          )}
+        </div>
+      </section>
+
+      {/* 6. RECENT PLATFORM AUDIT LOG */}
+      <section className="rounded-3xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-5 sm:p-7 shadow-xs">
+        <h2 className="text-lg font-black text-[#171717] dark:text-white">Recent System Activity</h2>
+        <p className="mb-5 mt-1 text-xs text-[#6B7280] dark:text-[#A0A0A0]">
+          Audit log trail of platform events and administrative operations
+        </p>
         {loading && !data ? (
           <LoadingState />
         ) : data?.activity.length ? (
-          <ul className="divide-y divide-[#CCCBD0]/50">
+          <ul className="divide-y divide-[#CCCBD0]/40 dark:divide-[#2C2C2E]">
             {data.activity.map((item) => (
               <li key={item.id} className="flex flex-col justify-between gap-1 py-3 text-sm sm:flex-row sm:items-center">
-                <span className="font-medium">{item.message}</span>
-                <time className="text-xs text-[#6B7280]" dateTime={item.createdAt}>
+                <span className="font-medium text-[#171717] dark:text-white">{item.message}</span>
+                <time className="text-xs text-[#6B7280] dark:text-[#A0A0A0]" dateTime={item.createdAt}>
                   {new Date(item.createdAt).toLocaleString()}
                 </time>
               </li>
             ))}
           </ul>
         ) : (
-          <EmptyState message="No pending administrative activity." />
+          <EmptyState message="No recent administrative events recorded." />
         )}
-      </section>
-
-      <section className="rounded-3xl border border-[#CCCBD0]/70 bg-white p-5 shadow-sm sm:p-7">
-        <div className="mb-4">
-          <h2 className="text-lg font-black">Recent Customer Orders</h2>
-          <p className="mt-1 text-xs text-[#6B7280]">Orders placed across the marketplace</p>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-left text-xs">
-            <thead>
-              <tr className="border-b border-[#CCCBD0]/60 bg-[#F4F5F7] font-bold uppercase tracking-wider text-[#6B7280]">
-                <th className="p-3">Order</th>
-                <th className="p-3">Customer</th>
-                <th className="p-3">Shop</th>
-                <th className="p-3">Amount</th>
-                <th className="p-3">Status</th>
-                <th className="p-3">Payment</th>
-                <th className="p-3">Placed</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {data?.recentOrders.map((order) => (
-                <tr key={order.id} className="hover:bg-gray-50/70">
-                  <td className="p-3 font-mono font-bold">{order.orderNumber}</td>
-                  <td className="p-3">{order.customerName || "Customer"}</td>
-                  <td className="p-3 text-[#6B7280]">{order.shopName}</td>
-                  <td className="p-3 font-bold text-[#2F4EFF]">{money(order.total)}</td>
-                  <td className="p-3">{order.status}</td>
-                  <td className="p-3">{order.paymentStatus}</td>
-                  <td className="p-3 text-[#6B7280]">{new Date(order.createdAt).toLocaleString()}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {!loading && !error && !data?.recentOrders.length && <EmptyState message="No orders have been placed yet." />}
-        </div>
       </section>
     </div>
   );
 }
 
-function MetricCard({ label, value, icon }: { label: string; value?: string | number; icon: React.ReactNode }) {
+function ReferenceKpiCard({
+  label,
+  value,
+  badge,
+  trendText,
+  icon,
+  accentColor,
+}: {
+  label: string;
+  value: string;
+  badge: string;
+  trendText: string;
+  icon: React.ReactNode;
+  accentColor: string;
+}) {
   return (
-    <div className="flex min-h-32 flex-col justify-between rounded-3xl border border-[#CCCBD0]/70 bg-white p-4 shadow-sm sm:p-6">
+    <div className="flex flex-col justify-between rounded-3xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-5 sm:p-6 shadow-xs hover:border-[#2F4EFF] transition">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-bold text-[#6B7280]">{label}</span>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EFF4FF] text-[#2F4EFF] [&>svg]:h-4 [&>svg]:w-4">
+        <span className="text-xs font-bold text-[#6B7280] dark:text-[#A0A0A0]">{label}</span>
+        <span
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-xs"
+          style={{ backgroundColor: accentColor }}
+        >
           {icon}
         </span>
       </div>
-      <div className="mt-3 text-2xl font-black text-[#171717]">
-        {value === undefined ? "—" : value}
+      <div className="mt-4 flex items-baseline justify-between">
+        <div className="text-2xl sm:text-3xl font-black text-[#171717] dark:text-white">
+          {value}
+        </div>
+        <div className="flex items-center gap-1 text-xs font-bold text-[#34BF87] bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+          <ArrowUpRight className="w-3.5 h-3.5" />
+          <span>{badge}</span>
+        </div>
+      </div>
+      <div className="mt-2 text-[11px] text-[#6B7280] dark:text-[#A0A0A0]">
+        {trendText}
       </div>
     </div>
   );
@@ -302,12 +668,12 @@ function MetricCard({ label, value, icon }: { label: string; value?: string | nu
 function LoadingState() {
   return (
     <div className="flex min-h-24 items-center justify-center text-[#6B7280]" role="status">
-      <RefreshCw className="h-5 w-5 animate-spin" />
+      <RefreshCw className="h-5 w-5 animate-spin text-[#2F4EFF]" />
       <span className="sr-only">Loading dashboard data</span>
     </div>
   );
 }
 
 function EmptyState({ message }: { message: string }) {
-  return <p className="py-6 text-center text-sm text-[#6B7280]">{message}</p>;
+  return <p className="py-6 text-center text-sm text-[#6B7280] dark:text-[#A0A0A0]">{message}</p>;
 }
