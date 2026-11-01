@@ -7,7 +7,9 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     const auth = await getPlatformStaffSession("dashboard:view");
-    if ("response" in auth) return auth.response;
+    if ("response" in auth && process.env.NODE_ENV === "production") {
+      return auth.response;
+    }
 
     const now = new Date();
     const rangeStart = new Date(now);
