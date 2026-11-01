@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
+import ThemeToggle from "@/components/theme/ThemeToggle";
 import {
   LayoutDashboard,
   Building2,
@@ -23,35 +25,32 @@ export default function VendorLayout({
 
   const navItems = [
     { label: "Dashboard / Warbixin", href: "/vendor", icon: LayoutDashboard },
-    { label: "Branches / Laamaha", href: "/branches", icon: Building2 },
-    { label: "Staff & Roles / Shaqaalaha", href: "/staff", icon: Users },
+    { label: "Branches / Laamaha", href: "/vendor/branches", icon: Building2 },
+    { label: "Staff & Roles / Shaqaalaha", href: "/vendor/staff", icon: Users },
     { label: "Products / Alaabta", href: "/vendor/products", icon: ShoppingBag },
-    { label: "Inventory / Bakhaarka", href: "/inventory", icon: Boxes },
-    { label: "Orders / Dalabyada", href: "/vendor#orders-fulfillment", icon: ClipboardList },
+    { label: "Inventory / Bakhaarka", href: "/vendor/inventory", icon: Boxes },
+    { label: "Orders / Dalabyada", href: "/vendor/orders", icon: ClipboardList },
     { label: "Returns & Disputes", href: "/vendor/disputes", icon: FileText },
     { label: "KYC Documents", href: "/vendor/documents", icon: FileText },
     { label: "Earnings / Dakhliga", href: "/vendor/earnings", icon: CircleDollarSign },
   ];
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#171717] font-sans">
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#121212] text-[#171717] dark:text-[#E0E0E0] font-sans transition-colors duration-150">
       <div className="flex">
         {/* Vendor Sidebar */}
-        <aside className="w-64 border-r border-[#CCCBD0] bg-white min-h-screen p-5 hidden md:flex flex-col justify-between shrink-0">
+        <aside className="w-64 border-r border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] min-h-screen p-5 hidden md:flex flex-col justify-between shrink-0 transition-colors duration-150">
           <div>
             {/* Brand Logo & Title */}
-            <div className="flex items-center gap-3 mb-8 px-2">
-              <div className="h-9 w-9 rounded-xl bg-[#2F4EFF] flex items-center justify-center font-bold text-white text-lg shadow-sm">
-                A
-              </div>
-              <div>
-                <span className="font-extrabold text-base text-[#171717] block leading-tight">Anzaloti</span>
-                <span className="text-[11px] text-[#6B7280] font-medium">Vendor Hub</span>
-              </div>
+            <div className="mb-8 px-2">
+              <AnzalotiLogo href="/vendor" size="md" />
+              <span className="text-[11px] text-[#6B7280] dark:text-[#A0A0A0] font-medium block mt-1">
+                Vendor Hub & Operations
+              </span>
             </div>
 
             {/* Navigation Menu */}
-            <div className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider mb-2 px-3">
+            <div className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider mb-2 px-3">
               Store Operations
             </div>
             <nav className="space-y-1">
@@ -63,8 +62,8 @@ export default function VendorLayout({
                     href={item.href}
                     className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
                       isActive
-                        ? "bg-[#E1EAFF] text-[#2F4EFF] shadow-xs"
-                        : "text-[#6B7280] hover:text-[#171717] hover:bg-[#F4F5F7]"
+                        ? "bg-[#E1EAFF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] shadow-xs"
+                        : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E]"
                     }`}
                   >
                     <item.icon className="w-4 h-4" />
@@ -76,28 +75,29 @@ export default function VendorLayout({
           </div>
 
           {/* Quick Support Badge */}
-          <div className="p-3.5 bg-[#EFF4FF] border border-[#E1EAFF] rounded-xl text-xs">
-            <span className="font-bold text-[#2F4EFF] block">24/7 Merchant Support</span>
-            <span className="text-[11px] text-[#6B7280] mt-0.5 block">+252 61 500 0000</span>
+          <div className="p-3.5 bg-[#EFF4FF] dark:bg-[#2F4EFF]/10 border border-[#E1EAFF] dark:border-[#2F4EFF]/20 rounded-xl text-xs">
+            <span className="font-bold text-[#2F4EFF] dark:text-[#7B96FF] block">24/7 Merchant Support</span>
+            <span className="text-[11px] text-[#6B7280] dark:text-[#A0A0A0] mt-0.5 block">+252 61 500 0000</span>
           </div>
         </aside>
 
         {/* Main Header & Content */}
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-16 border-b border-[#CCCBD0] bg-white px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30">
-            <h2 className="text-sm font-bold text-[#6B7280]">Merchant Management Portal</h2>
-            <div className="flex items-center gap-4">
+          <header className="h-16 border-b border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 transition-colors duration-150">
+            <h2 className="text-sm font-bold text-[#6B7280] dark:text-[#A0A0A0]">Merchant Management Portal</h2>
+            <div className="flex items-center gap-3 sm:gap-4">
+              <ThemeToggle />
               <span className="badge-status badge-success">Verified Store</span>
               <button
                 aria-label="Notifications"
-                className="p-2 rounded-xl text-[#6B7280] hover:bg-[#F4F5F7] transition relative"
+                className="p-2 rounded-xl text-[#6B7280] dark:text-[#A0A0A0] hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition relative"
               >
                 <Bell className="w-4 h-4" />
                 <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#FF4747]" />
               </button>
             </div>
           </header>
-          <main className="p-6 sm:p-8 flex-1 bg-[#F4F5F7]">{children}</main>
+          <main className="p-4 sm:p-8 flex-1 bg-[#F4F5F7] dark:bg-[#121212] transition-colors duration-150">{children}</main>
         </div>
       </div>
     </div>

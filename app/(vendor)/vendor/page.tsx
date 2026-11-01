@@ -272,7 +272,7 @@ export default function VendorHubDashboardPage() {
           <div className="text-2xl sm:text-3xl font-black text-[#171717]">
             {shop.branchesCount} / {shop.maxBranches}
           </div>
-          <Link href="/branches" className="text-[11px] font-bold text-[#2F4EFF] hover:underline mt-3 block">
+          <Link href="/vendor/branches" className="text-[11px] font-bold text-[#2F4EFF] hover:underline mt-3 block">
             Manage Branches →
           </Link>
         </div>
@@ -307,7 +307,7 @@ export default function VendorHubDashboardPage() {
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-black text-amber-500">{shop.lowStockCount}</div>
-          <Link href="/inventory" className="text-[11px] font-bold text-[#2F4EFF] hover:underline mt-3 block">
+          <Link href="/vendor/inventory" className="text-[11px] font-bold text-[#2F4EFF] hover:underline mt-3 block">
             Restock Inventory →
           </Link>
         </div>
@@ -316,7 +316,7 @@ export default function VendorHubDashboardPage() {
       {/* Vendor Navigation Hub */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Link
-          href="/inventory"
+          href="/vendor/inventory"
           className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#2F4EFF]/50 transition flex items-center gap-4"
         >
           <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] text-[#2F4EFF] flex items-center justify-center shrink-0">
@@ -333,7 +333,7 @@ export default function VendorHubDashboardPage() {
         </Link>
 
         <Link
-          href="/branches"
+          href="/vendor/branches"
           className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#2F4EFF]/50 transition flex items-center gap-4"
         >
           <div className="w-12 h-12 rounded-xl bg-[#ECFFEC] text-[#34BF87] flex items-center justify-center shrink-0">
@@ -350,7 +350,7 @@ export default function VendorHubDashboardPage() {
         </Link>
 
         {canProcessOrders && <Link
-          href="/staff"
+          href="/vendor/staff"
           className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#2F4EFF]/50 transition flex items-center gap-4"
         >
           <div className="w-12 h-12 rounded-xl bg-[#FFF8EB] text-[#FE974A] flex items-center justify-center shrink-0">
