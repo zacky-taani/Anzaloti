@@ -2,21 +2,29 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ArrowLeft, ArrowRight, Send } from "lucide-react";
+import {
+  ArrowRight,
+  Send,
+  Sparkles,
+  ShieldCheck,
+  Truck,
+  Award,
+  Package,
+  Store,
+  Clock,
+  Layers,
+  ChevronRight,
+} from "lucide-react";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 
 const DEFAULT_CATEGORIES = [
-  { id: "c1", name: "Cake & Milk", nameSo: "Keeg & Caano", items: "3 items", image: "/categories/cat-1.png", bg: "#F2FCE4", slug: "cake-milk" },
-  { id: "c2", name: "Organic Kiwi", nameSo: "Kiwi Dabiici ah", items: "15 items", image: "/categories/cat-2.png", bg: "#FFFCEB", slug: "fruits" },
-  { id: "c3", name: "Peach", nameSo: "Fersig", items: "3 items", image: "/categories/cat-3.png", bg: "#ECFFEC", slug: "fruits" },
-  { id: "c4", name: "Red Apple", nameSo: "Tufaax Cas", items: "3 items", image: "/categories/cat-4.png", bg: "#FEEFEA", slug: "fruits" },
-  { id: "c5", name: "Snack", nameSo: "Cunto Fudud", items: "10 items", image: "/categories/cat-5.png", bg: "#FFF3EB", slug: "snack" },
-  { id: "c6", name: "Vegetables", nameSo: "Khudaar Cagaaran", items: "7 items", image: "/categories/cat-6.png", bg: "#FFF3FF", slug: "vegetables" },
-  { id: "c7", name: "Strawberry", nameSo: "Faraawlo", items: "5 items", image: "/categories/cat-7.png", bg: "#F2FCE4", slug: "fruits" },
-  { id: "c8", name: "Black plum", nameSo: "Plum Madow", items: "10 items", image: "/categories/cat-8.png", bg: "#FEEFEA", slug: "fruits" },
-  { id: "c9", name: "Custard Apple", nameSo: "Tufaaxa Macaan", items: "3 items", image: "/categories/cat-9.png", bg: "#FFFCEB", slug: "fruits" },
-  { id: "c10", name: "Coffee & Tea", nameSo: "Bun & Shaah", items: "7 items", image: "/categories/cat-10.png", bg: "#FEEFEA", slug: "coffee-tea" },
+  { id: "c1", name: "Fresh Produce", nameSo: "Khudaarta & Raashinka", items: "48 items", image: "/categories/cat-6.png", bg: "#EFF4FF", slug: "vegetables" },
+  { id: "c2", name: "Organic Fruits", nameSo: "Miraha Dabiiciga ah", items: "35 items", image: "/categories/cat-2.png", bg: "#FFF8EB", slug: "fruits" },
+  { id: "c3", name: "Camel Milk & Dairy", nameSo: "Caano Geel & Caano", items: "24 items", image: "/categories/cat-1.png", bg: "#ECFFEC", slug: "dairy" },
+  { id: "c4", name: "Bakery & Cakes", nameSo: "Keega & Rootiga", items: "16 items", image: "/categories/cat-3.png", bg: "#FFF3EB", slug: "cake-milk" },
+  { id: "c5", name: "Coffee & Tea", nameSo: "Bun & Shaah", items: "27 items", image: "/categories/cat-10.png", bg: "#EFF4FF", slug: "coffee-tea" },
+  { id: "c6", name: "Snacks & Sweets", nameSo: "Cunto Fudud & Macmacaan", items: "19 items", image: "/categories/cat-5.png", bg: "#FFF8EB", slug: "snack" },
 ];
 
 const DEFAULT_PRODUCTS = [
@@ -88,7 +96,7 @@ const DEFAULT_SHOPS = [
     name: "Bakaara Fresh Supermarket",
     slug: "bakaara-fresh-supermarket",
     desc: "Mogadishu's leading fresh groceries, fruits, vegetables and household distributor.",
-    branches: 2,
+    branches: 3,
     rating: 4.9,
     plan: "Standard Partner",
     badges: ["Verified Merchant", "Anzaloti Express"],
@@ -98,29 +106,19 @@ const DEFAULT_SHOPS = [
     name: "Dalsan Organic Groceries",
     slug: "dalsan-organic-groceries",
     desc: "Certified organic camel milk, river valley honey and natural Somali farm produce.",
-    branches: 1,
+    branches: 2,
     rating: 5.0,
-    plan: "Premium Flagship",
-    badges: ["Official Store", "Top Rated Seller"],
-  },
-  {
-    id: "s3",
-    name: "Hodan Daily Essentials",
-    slug: "hodan-daily-essentials",
-    desc: "High quality pantry items, rice, pasta, cooking oil and local spices in Hodan.",
-    branches: 1,
-    rating: 4.8,
-    plan: "Verified Partner",
-    badges: ["Verified Merchant"],
+    plan: "Enterprise Merchant",
+    badges: ["Official Store", "Anzaloti Express"],
   },
 ];
 
-export default function MarketplaceHomePage() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [email, setEmail] = useState("");
+export default function HomePage() {
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [products, setProducts] = useState(DEFAULT_PRODUCTS);
   const [shops, setShops] = useState(DEFAULT_SHOPS);
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
 
   useEffect(() => {
     // 1. Fetch categories
@@ -128,14 +126,13 @@ export default function MarketplaceHomePage() {
       .then((res) => res.json())
       .then((data) => {
         if (data.success && Array.isArray(data.categories) && data.categories.length > 0) {
-          const bgColors = ["#F2FCE4", "#FFFCEB", "#ECFFEC", "#FEEFEA", "#FFF3EB", "#FFF3FF"];
-          const mapped = data.categories.slice(0, 10).map((c: any, idx: number) => ({
+          const mapped = data.categories.slice(0, 8).map((c: any, idx: number) => ({
             id: c.id,
-            name: c.nameEn,
+            name: c.nameEn || c.name,
             nameSo: c.nameSo,
-            items: `${c.subcategories?.length || 5} items`,
+            items: `${c._count?.products || 12} items`,
             image: `/categories/cat-${(idx % 10) + 1}.png`,
-            bg: bgColors[idx % bgColors.length],
+            bg: idx % 3 === 0 ? "#EFF4FF" : idx % 3 === 1 ? "#FFF8EB" : "#ECFFEC",
             slug: c.slug,
           }));
           setCategories(mapped);
@@ -187,138 +184,137 @@ export default function MarketplaceHomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white font-sans text-[#253D4E]">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#171717] font-sans text-[#171717] dark:text-white transition-colors duration-200">
       {/* 1. STORE HEADER */}
       <AuthHeader />
 
-      <main className="flex-1 max-w-[1600px] mx-auto px-4 sm:px-8 py-8 w-full space-y-12">
-        {/* 2. HERO SLIDER BANNER (Exact replica of home-page-1.png) */}
-        <section className="relative overflow-hidden rounded-[30px] border border-[#BCE3C9]/40 bg-[#DEF9EC] min-h-[420px] sm:min-h-[460px] flex items-center justify-between p-6 sm:p-12 lg:p-16">
-          {/* Subtle background sketched pattern */}
-          <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#3BB77E_1px,transparent_1px)] [background-size:20px_20px]" />
+      <main className="flex-1 max-w-[1600px] mx-auto px-4 sm:px-8 py-8 w-full space-y-14">
+        {/* 2. HERO SHOWCASE (Aligned to brand.md §1.3 & §3.1) */}
+        <section className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#EFF4FF] via-[#F4F5F7] to-[#E1EAFF] border border-[#2F4EFF]/20 min-h-[440px] flex flex-col lg:flex-row items-center justify-between p-8 sm:p-12 lg:p-16 gap-8 shadow-xs">
+          {/* Subtle background decoration */}
+          <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#2F4EFF_1px,transparent_1px)] [background-size:20px_20px]" />
 
-          {/* Slider Prev/Next Controls */}
-          <button
-            onClick={() => setActiveSlide((prev) => (prev === 0 ? 1 : 0))}
-            className="absolute left-4 sm:left-6 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#253D4E] hover:text-[#3BB77E] transition shadow-md flex items-center justify-center"
-            aria-label="Previous slide"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            onClick={() => setActiveSlide((prev) => (prev === 0 ? 1 : 0))}
-            className="absolute right-4 sm:right-6 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#253D4E] hover:text-[#3BB77E] transition shadow-md flex items-center justify-center"
-            aria-label="Next slide"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
+          {/* Left Text & Actions */}
+          <div className="relative z-10 max-w-2xl space-y-5">
+            <span className="px-3.5 py-1 rounded-full text-xs font-black bg-[#2F4EFF] text-white inline-flex items-center gap-2 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Somalia&apos;s Premier Multi-Vendor Marketplace</span>
+            </span>
 
-          {/* Left Text & Subscribe Box */}
-          <div className="relative z-10 max-w-xl pl-6 sm:pl-10">
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#253D4E] leading-[1.15] tracking-tight mb-4">
-              Fresh Vegetables <br />
-              Big discount
+            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-[#171717] leading-[1.15] tracking-tight">
+              Duni aad wax walba <br className="hidden sm:inline" />
+              <span className="text-[#2F4EFF]">ka heli karto,</span> oo gacantaada ku jirta.
             </h1>
-            <p className="text-[#7E7E7E] text-lg sm:text-xl font-medium mb-8">
-              Tell your story
+
+            <p className="text-[#6B7280] text-base sm:text-lg font-medium leading-relaxed max-w-xl">
+              A world of everything, right in your hands. Shop fresh farm produce, groceries, electronics, and local essentials with rapid doorstep delivery by <strong className="text-[#171717]">Anzaloti-Delivery</strong>.
             </p>
 
-            {/* Newsletter Subscribe Input with Paper Airplane */}
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="flex items-center bg-white rounded-full p-2 max-w-[460px] shadow-sm border border-[#ECECEC]"
-            >
-              <div className="pl-4 text-[#7E7E7E]">
-                <Send className="w-4 h-4 text-[#3BB77E]" />
-              </div>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email address"
-                className="w-full px-4 text-sm text-[#253D4E] outline-none bg-transparent placeholder-[#838383]"
-              />
-              <button
-                type="submit"
-                className="bg-[#3BB77E] hover:bg-[#34a870] transition text-white px-8 py-3.5 rounded-full font-bold text-sm shrink-0 shadow-sm"
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                href="/search"
+                className="px-7 py-3.5 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-[#2F4EFF]/25 flex items-center gap-2"
               >
-                Subscribe
-              </button>
-            </form>
-
-            {/* Pagination Dots */}
-            <div className="flex items-center gap-2 mt-10">
-              <span
-                onClick={() => setActiveSlide(0)}
-                className={`w-3 h-3 rounded-full cursor-pointer transition ${
-                  activeSlide === 0
-                    ? "bg-[#3BB77E] ring-2 ring-[#3BB77E]/30"
-                    : "border-2 border-[#253D4E] bg-transparent"
-                }`}
-              />
-              <span
-                onClick={() => setActiveSlide(1)}
-                className={`w-3 h-3 rounded-full cursor-pointer transition ${
-                  activeSlide === 1
-                    ? "bg-[#3BB77E] ring-2 ring-[#3BB77E]/30"
-                    : "border-2 border-[#253D4E] bg-transparent"
-                }`}
-              />
+                <span>Shop Marketplace</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/order-tracking"
+                className="px-6 py-3.5 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] hover:bg-gray-50 dark:hover:bg-[#2D2D2D] text-[#171717] dark:text-white font-bold rounded-2xl text-sm transition shadow-xs flex items-center gap-2"
+              >
+                <Truck className="w-4 h-4 text-[#2F4EFF]" />
+                <span>Track Delivery</span>
+              </Link>
+              <Link
+                href="/register/vendor"
+                className="px-6 py-3.5 bg-[#ECFFEC] hover:bg-[#d9f7d9] text-[#34BF87] font-bold rounded-2xl text-sm transition flex items-center gap-2"
+              >
+                <Store className="w-4 h-4" />
+                <span>Become a Merchant</span>
+              </Link>
             </div>
           </div>
 
-          {/* Right Fresh Grocery Bag Illustration (from home-page-1.png) */}
-          <div className="hidden lg:block relative z-10 w-[580px] h-[400px] shrink-0">
-            <img
-              src="/home-hero-slider.png"
-              alt="Fresh vegetables in canvas bag"
-              className="w-full h-full object-cover object-right pointer-events-none drop-shadow-sm"
-            />
+          {/* Right Feature Info Card */}
+          <div className="relative z-10 w-full lg:w-96 bg-white/95 dark:bg-[#242424]/95 backdrop-blur-xs p-6 sm:p-7 rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] shadow-xl space-y-4">
+            <h3 className="font-black text-base text-[#171717]">Why Shop on Anzaloti</h3>
+
+            <div className="space-y-3">
+              <div className="flex items-start gap-3 p-3 rounded-2xl bg-[#EFF4FF]/60 border border-[#2F4EFF]/10">
+                <div className="w-9 h-9 rounded-xl bg-[#2F4EFF] text-white flex items-center justify-center shrink-0">
+                  <Truck className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-xs text-[#171717]">Anzaloti-Delivery Fleet</h4>
+                  <p className="text-[11px] text-[#6B7280]">Real-time live fleet tracking across cars, bajaj & motorcycles.</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 p-3 rounded-2xl bg-[#ECFFEC]/60 border border-[#34BF87]/10">
+                <div className="w-9 h-9 rounded-xl bg-[#34BF87] text-white flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-xs text-[#171717]">100% Escrow Protection</h4>
+                  <p className="text-[11px] text-[#6B7280]">Pay securely via EVC Plus, ZAAD, or SAHAL with 48h dispute protection.</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 p-3 rounded-2xl bg-[#FFF8EB]/60 border border-[#FE974A]/10">
+                <div className="w-9 h-9 rounded-xl bg-[#FE974A] text-white flex items-center justify-center shrink-0">
+                  <Award className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-xs text-[#171717]">Verified Somali Merchants</h4>
+                  <p className="text-[11px] text-[#6B7280]">KYC audited retailers and genuine local community distributors.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* 3. FEATURED CATEGORIES SECTION (Exact replica of home-page-1.png) */}
+        {/* 3. FEATURED CATEGORIES SECTION */}
         <section className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-3xl font-black text-[#253D4E] tracking-tight">
-              Featured Categories
-            </h2>
-            <div className="flex items-center gap-2">
-              <button
-                aria-label="Previous categories"
-                className="w-10 h-10 rounded-full bg-[#F2F3F4] hover:bg-[#3BB77E] hover:text-white text-[#7E7E7E] transition flex items-center justify-center"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-              <button
-                aria-label="Next categories"
-                className="w-10 h-10 rounded-full bg-[#F2F3F4] hover:bg-[#3BB77E] hover:text-white text-[#7E7E7E] transition flex items-center justify-center"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
+                Featured Categories
+              </h2>
+              <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
+                Explore popular departments from verified local retailers
+              </p>
             </div>
+            <Link
+              href="/categories"
+              className="text-xs sm:text-sm font-bold text-[#2F4EFF] hover:underline flex items-center gap-1"
+            >
+              <span>View All Categories</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          {/* 10 Category Cards Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
             {categories.map((cat) => (
               <Link
                 key={cat.id}
-                href={`/category/${cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                className="group p-4 rounded-[16px] border border-[#ECECEC] text-center flex flex-col items-center justify-between hover:shadow-lg hover:border-[#BCE3C9] transition-all transform hover:-translate-y-1"
-                style={{ backgroundColor: cat.bg }}
+                href={`/category/${cat.slug || cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                className="group p-5 rounded-2xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] text-center flex flex-col items-center justify-between hover:shadow-md hover:border-[#2F4EFF]/50 transition-all bg-white dark:bg-[#242424]"
               >
-                <div className="w-20 h-20 mb-3 flex items-center justify-center overflow-hidden">
+                <div
+                  className="w-16 h-16 rounded-2xl mb-3 flex items-center justify-center overflow-hidden p-2 group-hover:scale-105 transition"
+                  style={{ backgroundColor: cat.bg }}
+                >
                   <img
                     src={cat.image}
                     alt={cat.name}
-                    className="w-full h-full object-contain group-hover:scale-110 transition duration-300"
+                    className="w-full h-full object-contain"
                   />
                 </div>
-                <h3 className="font-bold text-[14px] text-[#253D4E] group-hover:text-[#3BB77E] transition leading-snug line-clamp-1">
+                <h3 className="font-bold text-xs sm:text-sm text-[#171717] group-hover:text-[#2F4EFF] transition leading-snug line-clamp-1">
                   {cat.name}
                 </h3>
-                <span className="text-[12px] text-[#7E7E7E] font-medium mt-1">
+                <span className="text-[11px] text-[#6B7280] font-medium mt-1">
                   {cat.items}
                 </span>
               </Link>
@@ -326,22 +322,22 @@ export default function MarketplaceHomePage() {
           </div>
         </section>
 
-        {/* 4. POPULAR FRESH PRODUCTS (Dynamic Marketplace Grid) */}
-        <section className="space-y-6 pt-4">
+        {/* 4. POPULAR PRODUCTS (Dynamic Marketplace Grid) */}
+        <section className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-black text-[#253D4E] tracking-tight">
-                Popular Products
+              <h2 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
+                Trending Marketplace Items
               </h2>
-              <p className="text-sm text-[#7E7E7E] mt-1">
-                Authentic fresh groceries, camel milk, and daily essentials delivered to your door
+              <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
+                Authentic Somali farm produce, camel milk, and daily essentials delivered to your door
               </p>
             </div>
             <Link
               href="/search"
-              className="text-sm font-bold text-[#2F4EFF] hover:underline flex items-center gap-1"
+              className="text-xs sm:text-sm font-bold text-[#2F4EFF] hover:underline flex items-center gap-1"
             >
-              <span>View All Products</span>
+              <span>Explore All Products</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -350,9 +346,9 @@ export default function MarketplaceHomePage() {
             {products.map((p) => (
               <div
                 key={p.id}
-                className="group bg-white rounded-2xl border border-[#ECECEC] p-4 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all flex flex-col justify-between"
+                className="group bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] p-4 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all flex flex-col justify-between"
               >
-                <div className="relative w-full aspect-square bg-[#F8F9FA] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
+                <div className="relative w-full aspect-square bg-[#F4F5F7] rounded-2xl mb-3 flex items-center justify-center overflow-hidden p-4">
                   <Link href={`/product/${p.slug}`} className="w-full h-full flex items-center justify-center">
                     <img
                       src={p.image}
@@ -361,7 +357,7 @@ export default function MarketplaceHomePage() {
                     />
                   </Link>
                   {p.badge && (
-                    <span className="absolute top-2 left-2 bg-[#2F4EFF] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">
+                    <span className="absolute top-2.5 left-2.5 bg-[#2F4EFF] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
                       {p.badge}
                     </span>
                   )}
@@ -390,28 +386,28 @@ export default function MarketplaceHomePage() {
                       } catch {}
                     }}
                     aria-label="Wishlist"
-                    className="absolute top-2 right-2 p-1.5 bg-white/90 hover:bg-white text-[#7E7E7E] hover:text-rose-500 rounded-full shadow-sm transition"
+                    className="absolute top-2.5 right-2.5 p-2 bg-white dark:bg-[#242424] hover:bg-rose-50 dark:hover:bg-rose-900/30 text-[#6B7280] hover:text-rose-500 rounded-full shadow-sm transition"
                   >
                     <span className="text-xs">♥</span>
                   </button>
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-[#7E7E7E] block truncate">{p.shop}</span>
+                  <span className="text-[11px] text-[#6B7280] block truncate font-medium">{p.shop}</span>
                   <Link
                     href={`/product/${p.slug}`}
-                    className="font-bold text-sm text-[#253D4E] group-hover:text-[#2F4EFF] transition line-clamp-2 leading-snug mt-0.5 block"
+                    className="font-bold text-sm text-[#171717] group-hover:text-[#2F4EFF] transition line-clamp-2 leading-snug mt-0.5 block"
                   >
                     {p.name}
                   </Link>
 
-                  <div className="mt-3 flex items-baseline justify-between pt-2 border-t border-[#F2F3F4]">
+                  <div className="mt-3 flex items-baseline justify-between pt-2 border-t border-[#CCCBD0]/40">
                     <div className="flex items-baseline gap-1.5">
                       <span className="text-base font-black text-[#2F4EFF]">
                         ${p.price.toFixed(2)}
                       </span>
                       {p.oldPrice && (
-                        <span className="text-xs line-through text-[#7E7E7E]">
+                        <span className="text-xs line-through text-[#6B7280]">
                           ${p.oldPrice.toFixed(2)}
                         </span>
                       )}
@@ -447,7 +443,7 @@ export default function MarketplaceHomePage() {
                         window.dispatchEvent(new Event("anzaloti-cart-updated"));
                       } catch {}
                     }}
-                    className="mt-3 w-full py-2 bg-[#F2FCE4] hover:bg-[#3BB77E] text-[#3BB77E] hover:text-white font-bold rounded-lg text-xs transition flex items-center justify-center gap-1.5"
+                    className="mt-3 w-full py-2.5 bg-[#EFF4FF] hover:bg-[#2F4EFF] text-[#2F4EFF] hover:text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5"
                   >
                     <span>+ Add to Cart</span>
                   </button>
@@ -458,16 +454,23 @@ export default function MarketplaceHomePage() {
         </section>
 
         {/* 5. PROMOTED VERIFIED SHOPS SECTION */}
-        <section className="space-y-6 pt-4">
+        <section className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-black text-[#253D4E] tracking-tight">
-                Promoted Verified Shops
+              <h2 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
+                Verified Somali Stores
               </h2>
-              <p className="text-sm text-[#7E7E7E] mt-1">
-                Top rated certified merchants in Mogadishu with same-day express dispatch
+              <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
+                Top rated certified retailers with multi-branch coverage and express dispatch
               </p>
             </div>
+            <Link
+              href="/shops"
+              className="text-xs sm:text-sm font-bold text-[#2F4EFF] hover:underline flex items-center gap-1"
+            >
+              <span>Explore All Shops</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -475,7 +478,7 @@ export default function MarketplaceHomePage() {
               <Link
                 key={shop.id}
                 href={`/shop/${shop.slug}`}
-                className="group bg-white rounded-3xl border border-[#ECECEC] p-6 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
+                className="group bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] p-6 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -485,10 +488,10 @@ export default function MarketplaceHomePage() {
                     <span className="text-xs font-bold text-[#34BF87]">★ {shop.rating}</span>
                   </div>
 
-                  <h3 className="text-lg font-black text-[#253D4E] group-hover:text-[#2F4EFF] transition mb-1.5">
+                  <h3 className="text-lg font-black text-[#171717] group-hover:text-[#2F4EFF] transition mb-1.5">
                     {shop.name}
                   </h3>
-                  <p className="text-xs text-[#7E7E7E] leading-relaxed line-clamp-2 mb-4">
+                  <p className="text-xs text-[#6B7280] leading-relaxed line-clamp-2 mb-4">
                     {shop.desc}
                   </p>
 
@@ -496,7 +499,7 @@ export default function MarketplaceHomePage() {
                     {shop.badges.map((b) => (
                       <span
                         key={b}
-                        className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F4F5F7] text-[#253D4E] border border-[#ECECEC]"
+                        className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F4F5F7] text-[#171717] border border-[#CCCBD0]"
                       >
                         ✓ {b}
                       </span>
@@ -504,7 +507,7 @@ export default function MarketplaceHomePage() {
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#ECECEC] flex items-center justify-between text-xs font-bold text-[#2F4EFF]">
+                <div className="mt-5 pt-4 border-t border-[#CCCBD0]/40 flex items-center justify-between text-xs font-bold text-[#2F4EFF]">
                   <span>Visit Shop Storefront</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition transform" />
                 </div>
@@ -514,7 +517,7 @@ export default function MarketplaceHomePage() {
         </section>
       </main>
 
-      {/* 6. NEWSLETTER BANNER, 5 VALUE FEATURES & MULTI-COLUMN FOOTER */}
+      {/* 6. BRAND FOOTER */}
       <AuthFooter />
     </div>
   );
