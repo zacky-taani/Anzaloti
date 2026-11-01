@@ -72,10 +72,8 @@ export default function RegisterPage() {
         body: JSON.stringify({ email: email.trim() }),
       });
 
-      // 3. Smooth transition to login
-      setTimeout(() => {
-        router.push(`/login?registered=true&email=${encodeURIComponent(email.trim())}`);
-      }, 1500);
+      // 3. Immediate instant transition to login
+      router.push(`/login?registered=true&email=${encodeURIComponent(email.trim())}`);
     } catch {
       setError("Network error. Please try again.");
       setIsLoading(false);
@@ -83,7 +81,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white font-sans text-[#253D4E]">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#171717] font-sans text-[#253D4E] dark:text-white transition-colors duration-200">
       <AuthHeader />
 
       {/* MAIN REGISTER BODY (Exact Replica of register.jpg) */}
@@ -91,10 +89,10 @@ export default function RegisterPage() {
         <div className="w-full max-w-[500px]">
           {/* Header titles matching register.jpg */}
           <div className="text-center mb-8">
-            <h1 className="text-4xl sm:text-[42px] font-black text-[#253D4E] tracking-tight leading-tight mb-2">
+            <h1 className="text-4xl sm:text-[42px] font-black text-[#253D4E] dark:text-white tracking-tight leading-tight mb-2">
               Create an Account
             </h1>
-            <p className="text-[14px] text-[#7E7E7E] font-medium">
+            <p className="text-[14px] text-[#7E7E7E] dark:text-[#9A9FA5] font-medium">
               Already have an account?{" "}
               <Link href="/login" className="text-[#3BB77E] font-semibold hover:underline">
                 Log in
@@ -104,14 +102,14 @@ export default function RegisterPage() {
 
           {/* Error & Success Messages */}
           {error && (
-            <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-[#FF4747] text-sm flex items-start gap-3">
+            <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-sm flex items-start gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-[#34BF87] text-sm flex items-start gap-3">
+            <div className="mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-sm flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
               <span>
                 Account created successfully! Dispatching your login security code...
@@ -122,14 +120,14 @@ export default function RegisterPage() {
           {/* Form container */}
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Account Type Selector (Customer vs Vendor) */}
-            <div className="grid grid-cols-2 p-1 bg-[#F4F6FA] rounded-[12px] border border-[#ECECEC] mb-5">
+            <div className="grid grid-cols-2 p-1 bg-[#F4F6FA] dark:bg-[#1E1E1E] rounded-[12px] border border-[#ECECEC] dark:border-[#3D3D3D] mb-5">
               <button
                 type="button"
                 onClick={() => setRole(UserRole.Customer)}
                 className={`py-2.5 px-4 rounded-[10px] text-xs font-bold transition flex items-center justify-center gap-2 ${
                   role === UserRole.Customer
-                    ? "bg-white text-[#253D4E] shadow-sm"
-                    : "text-[#7E7E7E] hover:text-[#253D4E]"
+                    ? "bg-white dark:bg-[#242424] text-[#253D4E] dark:text-white shadow-sm"
+                    : "text-[#7E7E7E] dark:text-[#9A9FA5] hover:text-[#253D4E] dark:hover:text-white"
                 }`}
               >
                 <User className="w-3.5 h-3.5 text-[#3BB77E]" />
@@ -140,8 +138,8 @@ export default function RegisterPage() {
                 onClick={() => setRole(UserRole.ShopOwner)}
                 className={`py-2.5 px-4 rounded-[10px] text-xs font-bold transition flex items-center justify-center gap-2 ${
                   role === UserRole.ShopOwner
-                    ? "bg-white text-[#253D4E] shadow-sm"
-                    : "text-[#7E7E7E] hover:text-[#253D4E]"
+                    ? "bg-white dark:bg-[#242424] text-[#253D4E] dark:text-white shadow-sm"
+                    : "text-[#7E7E7E] dark:text-[#9A9FA5] hover:text-[#253D4E] dark:hover:text-white"
                 }`}
               >
                 <Store className="w-3.5 h-3.5 text-[#3BB77E]" />
@@ -157,7 +155,7 @@ export default function RegisterPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Username"
-                className="w-full h-[58px] border border-[#ECECEC] rounded-[10px] px-5 text-[15px] text-[#253D4E] placeholder-[#838383] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+                className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
               />
             </div>
 
@@ -169,7 +167,7 @@ export default function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email"
-                className="w-full h-[58px] border border-[#ECECEC] rounded-[10px] px-5 text-[15px] text-[#253D4E] placeholder-[#838383] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+                className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
               />
             </div>
 
@@ -181,7 +179,7 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
-                className="w-full h-[58px] border border-[#ECECEC] rounded-[10px] px-5 text-[15px] text-[#253D4E] placeholder-[#838383] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+                className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
               />
             </div>
 
@@ -193,7 +191,7 @@ export default function RegisterPage() {
                   value={shopName}
                   onChange={(e) => setShopName(e.target.value)}
                   placeholder="Shop / Business Name"
-                  className="w-full h-[58px] border border-[#ECECEC] rounded-[10px] px-5 text-[15px] text-[#253D4E] placeholder-[#838383] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+                  className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
                 />
               </div>
             )}
@@ -205,9 +203,9 @@ export default function RegisterPage() {
                 type="checkbox"
                 checked={agreeTerms}
                 onChange={(e) => setAgreeTerms(e.target.checked)}
-                className="w-4 h-4 rounded text-[#3BB77E] accent-[#3BB77E] border-gray-300"
+                className="w-4 h-4 rounded text-[#3BB77E] accent-[#3BB77E] border-gray-300 dark:border-gray-600"
               />
-              <label htmlFor="terms-checkbox" className="text-[13px] text-[#7E7E7E] cursor-pointer select-none">
+              <label htmlFor="terms-checkbox" className="text-[13px] text-[#7E7E7E] dark:text-[#9A9FA5] cursor-pointer select-none">
                 I agree to <Link href="/terms" className="text-[#3BB77E] hover:underline">terms & Policy</Link>.
               </label>
             </div>
