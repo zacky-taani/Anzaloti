@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
+import ThemeToggle from "@/components/theme/ThemeToggle";
 import {
   Search,
   ChevronDown,
@@ -183,28 +185,28 @@ export default function AuthHeader() {
   }
 
   return (
-    <header className="w-full bg-white font-sans border-b border-[#ECECEC] text-[#253D4E] sticky top-0 z-40 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+    <header className="w-full bg-white dark:bg-[#171717] font-sans border-b border-[#ECECEC] dark:border-[#3D3D3D] text-[#171717] dark:text-white sticky top-0 z-40 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors">
       {/* 1. TOP MICRO-BAR */}
-      <div className="border-b border-[#ECECEC] text-[13px] text-[#7E7E7E] py-2 px-4 sm:px-8 bg-[#FAFAFA]">
+      <div className="border-b border-[#ECECEC] dark:border-[#3D3D3D] text-[13px] text-[#6B7280] dark:text-[#9A9FA5] py-2 px-4 sm:px-8 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
         <div className="max-w-[1600px] mx-auto flex items-center justify-between">
           {/* Top Left Links */}
-          <div className="hidden lg:flex items-center gap-4 divide-x divide-[#ECECEC]">
-            <Link href="/about" className="hover:text-[#3BB77E] transition">
+          <div className="hidden lg:flex items-center gap-4 divide-x divide-[#ECECEC] dark:divide-[#3D3D3D]">
+            <Link href="/about" className="hover:text-[#2F4EFF] transition">
               {currentLang === "en" ? "About Us" : "Nagu Saabsan"}
             </Link>
-            <Link href="/login" className="pl-4 hover:text-[#3BB77E] transition">
+            <Link href="/login" className="pl-4 hover:text-[#2F4EFF] transition">
               {currentLang === "en" ? "My Account" : "Koontadayda"}
             </Link>
-            <Link href="/wishlist" className="pl-4 hover:text-[#3BB77E] transition">
+            <Link href="/wishlist" className="pl-4 hover:text-[#2F4EFF] transition">
               {currentLang === "en" ? "Wishlist" : "Waxyaabaha La Doortay"}
             </Link>
-            <Link href="/order-tracking" className="pl-4 hover:text-[#3BB77E] transition">
+            <Link href="/order-tracking" className="pl-4 hover:text-[#2F4EFF] transition">
               {currentLang === "en" ? "Order Tracking" : "Raadinta Dalabka"}
             </Link>
           </div>
 
           {/* Top Center Announcement */}
-          <div className="text-center flex-1 lg:flex-initial text-xs sm:text-[13px] text-[#7E7E7E]">
+          <div className="text-center flex-1 lg:flex-initial text-xs sm:text-[13px] text-[#6B7280] dark:text-[#9A9FA5]">
             <span>
               {currentLang === "en"
                 ? "100% Secure delivery with 4-digit doorstep handover OTP"
@@ -213,10 +215,10 @@ export default function AuthHeader() {
           </div>
 
           {/* Top Right Help & Localization */}
-          <div className="hidden sm:flex items-center gap-4 divide-x divide-[#ECECEC] text-xs sm:text-[13px]">
+          <div className="hidden sm:flex items-center gap-4 divide-x divide-[#ECECEC] dark:divide-[#3D3D3D] text-xs sm:text-[13px]">
             <div className="flex items-center gap-1">
               <span>{currentLang === "en" ? "Need help? Call Us:" : "Caawinaad ma u baahan tahay?:"}</span>
-              <span className="text-[#3BB77E] font-semibold">+ 1800 900</span>
+              <span className="text-[#2F4EFF] font-semibold">+ 1800 900</span>
             </div>
 
             {/* Language Selector */}
@@ -224,28 +226,28 @@ export default function AuthHeader() {
               <button
                 type="button"
                 onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                className="flex items-center gap-1 cursor-pointer hover:text-[#3BB77E] transition font-medium"
+                className="flex items-center gap-1 cursor-pointer hover:text-[#2F4EFF] transition font-medium"
               >
-                <Globe className="w-3.5 h-3.5 text-[#3BB77E]" />
+                <Globe className="w-3.5 h-3.5 text-[#2F4EFF]" />
                 <span>{currentLang === "en" ? "English" : "Af-Soomaali"}</span>
                 <ChevronDown className="w-3.5 h-3.5" />
               </button>
 
               {langDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-36 bg-white border border-[#ECECEC] rounded-xl shadow-xl py-1 z-50 animate-in fade-in slide-in-from-top-1">
+                <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-[#242424] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-xl shadow-xl py-1 z-50 animate-in fade-in slide-in-from-top-1">
                   <button
                     onClick={() => handleLanguageChange("en")}
-                    className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#F2FCE4] text-[#253D4E] transition"
+                    className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] text-[#171717] dark:text-white transition"
                   >
                     <span>English</span>
-                    {currentLang === "en" && <Check className="w-3.5 h-3.5 text-[#3BB77E]" />}
+                    {currentLang === "en" && <Check className="w-3.5 h-3.5 text-[#2F4EFF]" />}
                   </button>
                   <button
                     onClick={() => handleLanguageChange("so")}
-                    className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#F2FCE4] text-[#253D4E] transition"
+                    className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] text-[#171717] dark:text-white transition"
                   >
                     <span>Af-Soomaali</span>
-                    {currentLang === "so" && <Check className="w-3.5 h-3.5 text-[#3BB77E]" />}
+                    {currentLang === "so" && <Check className="w-3.5 h-3.5 text-[#2F4EFF]" />}
                   </button>
                 </div>
               )}
@@ -256,36 +258,41 @@ export default function AuthHeader() {
               <button
                 type="button"
                 onClick={() => setCurrencyDropdownOpen(!currencyDropdownOpen)}
-                className="flex items-center gap-1 cursor-pointer hover:text-[#3BB77E] transition font-medium"
+                className="flex items-center gap-1 cursor-pointer hover:text-[#2F4EFF] transition font-medium"
               >
                 <span>{currentCurrency === "USD" ? "USD ($)" : "SOS (Sh.So.)"}</span>
                 <ChevronDown className="w-3.5 h-3.5" />
               </button>
 
               {currencyDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-36 bg-white border border-[#ECECEC] rounded-xl shadow-xl py-1 z-50 animate-in fade-in slide-in-from-top-1">
+                <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-[#242424] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-xl shadow-xl py-1 z-50 animate-in fade-in slide-in-from-top-1">
                   <button
                     onClick={() => {
                       setCurrentCurrency("USD");
                       setCurrencyDropdownOpen(false);
                     }}
-                    className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#F2FCE4] text-[#253D4E] transition"
+                    className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] text-[#171717] dark:text-white transition"
                   >
                     <span>USD ($)</span>
-                    {currentCurrency === "USD" && <Check className="w-3.5 h-3.5 text-[#3BB77E]" />}
+                    {currentCurrency === "USD" && <Check className="w-3.5 h-3.5 text-[#2F4EFF]" />}
                   </button>
                   <button
                     onClick={() => {
                       setCurrentCurrency("SOS");
                       setCurrencyDropdownOpen(false);
                     }}
-                    className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#F2FCE4] text-[#253D4E] transition"
+                    className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] text-[#171717] dark:text-white transition"
                   >
                     <span>SOS (Sh.So.)</span>
-                    {currentCurrency === "SOS" && <Check className="w-3.5 h-3.5 text-[#3BB77E]" />}
+                    {currentCurrency === "SOS" && <Check className="w-3.5 h-3.5 text-[#2F4EFF]" />}
                   </button>
                 </div>
               )}
+            </div>
+
+            {/* Dark / Light Mode Switcher */}
+            <div className="pl-4">
+              <ThemeToggle />
             </div>
           </div>
         </div>
@@ -293,42 +300,29 @@ export default function AuthHeader() {
 
       {/* 2. MAIN HEADER BAR */}
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 py-4 sm:py-5 flex items-center justify-between gap-4 sm:gap-6">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 shrink-0">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-tr from-[#34BF87] via-[#3BB77E] to-[#2ecc71] flex items-center justify-center text-white shadow-sm">
-            <span className="font-black text-2xl tracking-tighter">A</span>
-          </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#253D4E] tracking-tight">Anzaloti</span>
-              <span className="w-2 h-2 rounded-full bg-[#3BB77E] mt-2"></span>
-            </div>
-            <span className="text-[9px] sm:text-[10px] tracking-[0.2em] font-bold text-[#7E7E7E] uppercase -mt-1">
-              MART & GROCERY
-            </span>
-          </div>
-        </Link>
+        {/* Brand Logo matching logo-area-full.png */}
+        <AnzalotiLogo href="/" size="lg" />
 
         {/* Center Search Bar */}
         <div className="hidden md:flex flex-1 max-w-[650px] mx-4">
           <form
             onSubmit={handleSearchSubmit}
-            className="w-full flex items-center border-2 border-[#BCE3C9] rounded-lg h-[50px] bg-white px-2 focus-within:border-[#3BB77E] transition shadow-xs"
+            className="w-full flex items-center border-2 border-[#E1EAFF] dark:border-[#3D3D3D] rounded-lg h-[50px] bg-white dark:bg-[#1E1E1E] px-2 focus-within:border-[#2F4EFF] transition shadow-xs"
           >
             {/* Category Dropdown Toggle */}
             <div className="relative shrink-0" ref={categoryRef}>
               <button
                 type="button"
                 onClick={() => setCategoryDropdownOpen(!categoryDropdownOpen)}
-                className="flex items-center gap-2 px-3 text-[14px] font-bold text-[#253D4E] cursor-pointer border-r border-[#ECECEC] hover:text-[#3BB77E] transition"
+                className="flex items-center gap-2 px-3 text-[14px] font-bold text-[#171717] dark:text-white cursor-pointer border-r border-[#ECECEC] dark:border-[#3D3D3D] hover:text-[#2F4EFF] transition"
               >
                 <span className="max-w-[120px] truncate">{selectedCategory}</span>
-                <ChevronDown className="w-4 h-4 text-[#7E7E7E]" />
+                <ChevronDown className="w-4 h-4 text-[#6B7280] dark:text-[#9A9FA5]" />
               </button>
 
               {/* Category Dropdown Menu */}
               {categoryDropdownOpen && (
-                <div className="absolute left-0 mt-3 w-56 bg-white border border-[#ECECEC] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 max-h-72 overflow-y-auto">
+                <div className="absolute left-0 mt-3 w-56 bg-white dark:bg-[#242424] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 max-h-72 overflow-y-auto">
                   {categoryList.map((cat) => (
                     <button
                       key={cat.id}
@@ -337,15 +331,15 @@ export default function AuthHeader() {
                         setSelectedCategory(cat.name);
                         setCategoryDropdownOpen(false);
                       }}
-                      className={`w-full text-left px-4 py-2.5 text-sm flex items-center justify-between hover:bg-[#F2FCE4] transition ${
-                        selectedCategory === cat.name ? "text-[#3BB77E] font-bold bg-[#F2FCE4]/50" : "text-[#253D4E]"
+                      className={`w-full text-left px-4 py-2.5 text-sm flex items-center justify-between hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] transition ${
+                        selectedCategory === cat.name ? "text-[#2F4EFF] font-bold bg-[#EFF4FF]/50 dark:bg-[#2F4EFF]/20" : "text-[#171717] dark:text-white"
                       }`}
                     >
                       <span className="flex items-center gap-2">
                         {cat.icon && <span>{cat.icon}</span>}
                         {cat.name}
                       </span>
-                      {selectedCategory === cat.name && <Check className="w-4 h-4 text-[#3BB77E]" />}
+                      {selectedCategory === cat.name && <Check className="w-4 h-4 text-[#2F4EFF]" />}
                     </button>
                   ))}
                 </div>
@@ -358,31 +352,31 @@ export default function AuthHeader() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={currentLang === "en" ? "I'm looking for fresh groceries, camel milk..." : "Raadi khudaarta, caanaha geela..."}
-              className="flex-1 px-4 text-[14px] text-[#253D4E] placeholder-[#838383] bg-transparent outline-none"
+              className="flex-1 px-4 text-[14px] text-[#171717] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-transparent outline-none"
             />
 
             {/* Search Icon / Button */}
             <button
               type="submit"
               aria-label="Search"
-              className="px-3 text-[#253D4E] hover:text-[#3BB77E] transition"
+              className="px-3 text-[#171717] dark:text-white hover:text-[#2F4EFF] transition"
             >
-              <Search className="w-5 h-5 text-[#7E7E7E]" />
+              <Search className="w-5 h-5 text-[#6B7280] dark:text-[#9A9FA5]" />
             </button>
           </form>
         </div>
 
         {/* Right Action Icons (Compare, Wishlist, Cart, Log in) */}
-        <div className="flex items-center gap-4 sm:gap-7 shrink-0 text-[#253D4E]">
+        <div className="flex items-center gap-4 sm:gap-7 shrink-0 text-[#171717] dark:text-white">
           {/* Compare */}
           <Link
             href="/compare"
-            className="hidden xl:flex items-center gap-2 hover:text-[#3BB77E] transition group"
+            className="hidden xl:flex items-center gap-2 hover:text-[#2F4EFF] transition group"
           >
             <div className="relative">
-              <Repeat className="w-6 h-6 text-[#253D4E] group-hover:text-[#3BB77E] transition" />
+              <Repeat className="w-6 h-6 text-[#171717] dark:text-white group-hover:text-[#2F4EFF] transition" />
             </div>
-            <span className="text-[14px] text-[#7E7E7E] group-hover:text-[#3BB77E] transition">
+            <span className="text-[14px] text-[#6B7280] dark:text-[#9A9FA5] group-hover:text-[#2F4EFF] transition">
               {currentLang === "en" ? "Compare" : "Barbardhig"}
             </span>
           </Link>
@@ -390,17 +384,17 @@ export default function AuthHeader() {
           {/* Wishlist */}
           <Link
             href="/wishlist"
-            className="hidden sm:flex items-center gap-2 hover:text-[#3BB77E] transition group"
+            className="hidden sm:flex items-center gap-2 hover:text-[#2F4EFF] transition group"
           >
             <div className="relative">
-              <Heart className="w-6 h-6 text-[#253D4E] group-hover:text-[#3BB77E] transition" />
+              <Heart className="w-6 h-6 text-[#171717] dark:text-white group-hover:text-[#2F4EFF] transition" />
               {wishlistCount > 0 && (
-                <span className="absolute -top-2 -right-2.5 bg-[#3BB77E] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center animate-in zoom-in">
+                <span className="absolute -top-2 -right-2.5 bg-[#2F4EFF] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center animate-in zoom-in">
                   {wishlistCount}
                 </span>
               )}
             </div>
-            <span className="text-[14px] text-[#7E7E7E] group-hover:text-[#3BB77E] transition">
+            <span className="text-[14px] text-[#6B7280] dark:text-[#9A9FA5] group-hover:text-[#2F4EFF] transition">
               {currentLang === "en" ? "Wishlist" : "La Doortay"}
             </span>
           </Link>
@@ -408,45 +402,55 @@ export default function AuthHeader() {
           {/* Cart */}
           <Link
             href="/cart"
-            className="flex items-center gap-2 hover:text-[#3BB77E] transition group"
+            className="flex items-center gap-2 hover:text-[#2F4EFF] transition group"
           >
             <div className="relative">
-              <ShoppingCart className="w-6 h-6 text-[#253D4E] group-hover:text-[#3BB77E] transition" />
+              <ShoppingCart className="w-6 h-6 text-[#171717] dark:text-white group-hover:text-[#2F4EFF] transition" />
               {cartCount > 0 && (
-                <span className="absolute -top-2 -right-2.5 bg-[#3BB77E] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center animate-in zoom-in">
+                <span className="absolute -top-2 -right-2.5 bg-[#2F4EFF] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center animate-in zoom-in">
                   {cartCount}
                 </span>
               )}
             </div>
-            <span className="hidden sm:inline text-[14px] text-[#7E7E7E] group-hover:text-[#3BB77E] transition">
+            <span className="hidden sm:inline text-[14px] text-[#6B7280] dark:text-[#9A9FA5] group-hover:text-[#2F4EFF] transition">
               {currentLang === "en" ? "Cart" : "Gaadhiga"}
+            </span>
+          </Link>
+
+          {/* Dashboard / Account */}
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/30 text-[#2F4EFF] dark:text-[#7B96FF] transition font-bold text-xs shadow-xs"
+          >
+            <User className="w-4 h-4 text-[#2F4EFF] dark:text-[#7B96FF]" />
+            <span className="hidden sm:inline">
+              {currentLang === "en" ? "Dashboard" : "Akoonka"}
             </span>
           </Link>
 
           {/* Log in */}
           <Link
             href="/login"
-            className="flex items-center gap-2 hover:text-[#3BB77E] transition group"
+            className="flex items-center gap-1.5 text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#2F4EFF] transition"
           >
-            <User className="w-6 h-6 text-[#253D4E] group-hover:text-[#3BB77E] transition" />
-            <span className="text-[14px] text-[#7E7E7E] group-hover:text-[#3BB77E] transition hidden sm:inline">
-              {currentLang === "en" ? "Log in" : "Gal"}
+            <span className="hidden sm:inline">
+              {currentLang === "en" ? "Sign In" : "Gal"}
             </span>
           </Link>
 
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-[#253D4E] p-1.5 rounded-lg hover:bg-[#F2FCE4] transition"
+            className="lg:hidden text-[#171717] dark:text-white p-1.5 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424] transition"
             aria-label="Toggle Navigation"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6 text-[#3BB77E]" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-6 h-6 text-[#2F4EFF]" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
       {/* 3. NAVIGATION BAR (Desktop) */}
-      <div className="border-t border-[#ECECEC] hidden lg:block">
+      <div className="border-t border-[#ECECEC] dark:border-[#3D3D3D] hidden lg:block">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-8 flex items-center justify-between">
           <div className="flex items-center gap-8">
             {/* Browse All Categories Button */}
@@ -454,7 +458,7 @@ export default function AuthHeader() {
               <button
                 type="button"
                 onClick={() => setBrowseCategoriesOpen(!browseCategoriesOpen)}
-                className="bg-[#3BB77E] hover:bg-[#34a870] transition text-white px-5 py-3 rounded-[6px] font-bold text-[15px] flex items-center gap-2.5 shadow-sm"
+                className="bg-[#2F4EFF] hover:bg-[#253ecb] transition text-white px-5 py-3 rounded-[6px] font-bold text-[15px] flex items-center gap-2.5 shadow-sm"
               >
                 <LayoutGrid className="w-4 h-4" />
                 <span>{currentLang === "en" ? "Browse All Categories" : "Qaybaha Badeecadaha"}</span>
@@ -463,8 +467,8 @@ export default function AuthHeader() {
 
               {/* Browse Categories Dropdown Mega-Menu */}
               {browseCategoriesOpen && (
-                <div className="absolute left-0 mt-2 w-72 bg-white border border-[#ECECEC] rounded-2xl shadow-2xl py-3 z-50 animate-in fade-in slide-in-from-top-2 divide-y divide-[#F4F5F7]">
-                  <div className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#7E7E7E]">
+                <div className="absolute left-0 mt-2 w-72 bg-white dark:bg-[#242424] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-2xl shadow-2xl py-3 z-50 animate-in fade-in slide-in-from-top-2 divide-y divide-[#F4F5F7] dark:divide-[#3D3D3D]">
+                  <div className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#9A9FA5]">
                     {currentLang === "en" ? "Top Categories" : "Qaybaha Ugu Caansan"}
                   </div>
                   <div className="py-2 max-h-80 overflow-y-auto">
@@ -473,21 +477,21 @@ export default function AuthHeader() {
                         key={c.id}
                         href={`/category/${c.slug}`}
                         onClick={() => setBrowseCategoriesOpen(false)}
-                        className="flex items-center justify-between px-4 py-2.5 text-sm font-semibold text-[#253D4E] hover:text-[#3BB77E] hover:bg-[#F2FCE4] transition"
+                        className="flex items-center justify-between px-4 py-2.5 text-sm font-semibold text-[#171717] dark:text-white hover:text-[#2F4EFF] hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] transition"
                       >
                         <span className="flex items-center gap-3">
                           <span className="text-base">{c.icon}</span>
                           <span>{c.name}</span>
                         </span>
-                        <span className="text-xs text-[#7E7E7E]">Browse</span>
+                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">Browse</span>
                       </Link>
                     ))}
                   </div>
-                  <div className="p-3 bg-[#F9FAF8] rounded-b-2xl">
+                  <div className="p-3 bg-[#F9FAF8] dark:bg-[#1E1E1E] rounded-b-2xl">
                     <Link
                       href="/search"
                       onClick={() => setBrowseCategoriesOpen(false)}
-                      className="block text-center text-xs font-bold text-[#3BB77E] hover:underline"
+                      className="block text-center text-xs font-bold text-[#2F4EFF] hover:underline"
                     >
                       {currentLang === "en" ? "View all categories →" : "Eeg dhammaan qaybaha →"}
                     </Link>
@@ -497,27 +501,30 @@ export default function AuthHeader() {
             </div>
 
             {/* Nav Links */}
-            <nav className="flex items-center gap-7 text-[15px] font-bold text-[#253D4E]">
-              <Link href="/deals" className="flex items-center gap-1.5 text-[#253D4E] hover:text-[#3BB77E] transition">
-                <Flame className="w-4 h-4 text-[#3BB77E]" />
-                <span>{currentLang === "en" ? "Deals" : "Qiimo Dhimis"}</span>
-              </Link>
-              <Link href="/" className="flex items-center gap-1 hover:text-[#3BB77E] transition">
+            <nav className="flex items-center gap-6 text-[14px] font-bold text-[#171717] dark:text-white">
+              <Link href="/" className="hover:text-[#2F4EFF] transition">
                 <span>{currentLang === "en" ? "Home" : "Hoyga"}</span>
               </Link>
-              <Link href="/about" className="hover:text-[#3BB77E] transition">
-                {currentLang === "en" ? "About" : "Nagu Saabsan"}
+              <Link href="/categories" className="hover:text-[#2F4EFF] transition">
+                <span>{currentLang === "en" ? "Categories" : "Qaybaha"}</span>
               </Link>
-              <Link href="/search" className="flex items-center gap-1 hover:text-[#3BB77E] transition">
-                <span>{currentLang === "en" ? "Shop" : "Dukaanka"}</span>
+              <Link href="/shops" className="hover:text-[#2F4EFF] transition">
+                <span>{currentLang === "en" ? "Shops" : "Dukaamada"}</span>
               </Link>
-              <Link href="/vendors" className="flex items-center gap-1 hover:text-[#3BB77E] transition">
+              <Link href="/vendors" className="hover:text-[#2F4EFF] transition">
                 <span>{currentLang === "en" ? "Vendors" : "Ganacsatada"}</span>
               </Link>
-              <Link href="/order-tracking" className="hover:text-[#3BB77E] transition">
+              <Link href="/deals" className="flex items-center gap-1.5 hover:text-[#2F4EFF] transition">
+                <Flame className="w-4 h-4 text-[#FE974A]" />
+                <span>{currentLang === "en" ? "Deals" : "Qiimo Dhimis"}</span>
+              </Link>
+              <Link href="/order-tracking" className="hover:text-[#2F4EFF] transition">
                 {currentLang === "en" ? "Tracking" : "Raadinta"}
               </Link>
-              <Link href="/contact" className="hover:text-[#3BB77E] transition">
+              <Link href="/dashboard" className="px-3 py-1 rounded-lg bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/30 transition font-black">
+                {currentLang === "en" ? "Dashboard" : "Warbixin"}
+              </Link>
+              <Link href="/contact" className="hover:text-[#2F4EFF] transition">
                 {currentLang === "en" ? "Contact" : "Xiriir"}
               </Link>
             </nav>
@@ -525,10 +532,10 @@ export default function AuthHeader() {
 
           {/* Right Support Hotline */}
           <div className="flex items-center gap-3 py-3">
-            <Headphones className="w-8 h-8 text-[#253D4E]" />
+            <Headphones className="w-8 h-8 text-[#171717] dark:text-white" />
             <div className="flex flex-col">
-              <span className="text-[#3BB77E] font-black text-xl leading-none">1900 - 888</span>
-              <span className="text-[11px] text-[#7E7E7E] tracking-wider uppercase font-medium">
+              <span className="text-[#2F4EFF] font-black text-xl leading-none">1900 - 888</span>
+              <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] tracking-wider uppercase font-medium">
                 {currentLang === "en" ? "24/7 Support Center" : "Xarunta Taageerada 24/7"}
               </span>
             </div>
@@ -546,43 +553,43 @@ export default function AuthHeader() {
           />
 
           {/* Drawer Content */}
-          <div className="relative w-full max-w-xs bg-white h-full shadow-2xl flex flex-col z-50 p-6 overflow-y-auto animate-in slide-in-from-left duration-200">
+          <div className="relative w-full max-w-xs bg-white dark:bg-[#171717] h-full shadow-2xl flex flex-col z-50 p-6 overflow-y-auto animate-in slide-in-from-left duration-200 text-[#171717] dark:text-white">
             {/* Top header with close button */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#ECECEC]">
+            <div className="flex items-center justify-between pb-4 border-b border-[#ECECEC] dark:border-[#3D3D3D]">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#34BF87] to-[#3BB77E] flex items-center justify-center text-white font-black text-lg">
+                <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#34BF87] to-[#2F4EFF] flex items-center justify-center text-white font-black text-lg">
                   A
                 </div>
-                <span className="font-extrabold text-xl text-[#253D4E]">Anzaloti</span>
+                <span className="font-extrabold text-xl text-[#171717] dark:text-white">Anzaloti</span>
               </div>
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-[#7E7E7E] hover:text-[#3BB77E] rounded-lg"
+                className="p-2 text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#2F4EFF] rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Mobile Search */}
-            <form onSubmit={handleSearchSubmit} className="mt-4 flex items-center border border-[#BCE3C9] rounded-lg p-2 bg-[#F9FAF8]">
+            <form onSubmit={handleSearchSubmit} className="mt-4 flex items-center border border-[#E1EAFF] dark:border-[#3D3D3D] rounded-lg p-2 bg-[#F9FAF8] dark:bg-[#1E1E1E]">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={currentLang === "en" ? "Search products..." : "Raadi..."}
-                className="flex-1 bg-transparent text-sm text-[#253D4E] outline-none px-2"
+                className="flex-1 bg-transparent text-sm text-[#171717] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] outline-none px-2"
               />
-              <button type="submit" className="p-1.5 text-[#3BB77E]">
+              <button type="submit" className="p-1.5 text-[#2F4EFF]">
                 <Search className="w-4 h-4" />
               </button>
             </form>
 
             {/* Mobile Nav Links */}
-            <div className="flex flex-col gap-2 mt-6 font-bold text-sm text-[#253D4E]">
+            <div className="flex flex-col gap-2 mt-6 font-bold text-sm text-[#171717] dark:text-white">
               <Link
                 href="/deals"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 py-2 px-3 rounded-lg hover:bg-[#F2FCE4] text-[#3BB77E]"
+                className="flex items-center gap-2 py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424] text-[#2F4EFF]"
               >
                 <Flame className="w-4 h-4" />
                 <span>{currentLang === "en" ? "Deals & Offers" : "Qiimo Dhimis"}</span>
@@ -590,43 +597,43 @@ export default function AuthHeader() {
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 px-3 rounded-lg hover:bg-[#F2FCE4]"
+                className="py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
                 {currentLang === "en" ? "Home" : "Hoyga"}
               </Link>
               <Link
                 href="/search"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 px-3 rounded-lg hover:bg-[#F2FCE4]"
+                className="py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
                 {currentLang === "en" ? "Shop All Products" : "Badeecooyinka"}
               </Link>
               <Link
                 href="/vendors"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 px-3 rounded-lg hover:bg-[#F2FCE4]"
+                className="py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
                 {currentLang === "en" ? "Verified Vendors" : "Ganacsatada"}
               </Link>
               <Link
                 href="/order-tracking"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 py-2 px-3 rounded-lg hover:bg-[#F2FCE4]"
+                className="flex items-center gap-2 py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
-                <Package className="w-4 h-4 text-[#7E7E7E]" />
+                <Package className="w-4 h-4 text-[#6B7280] dark:text-[#9A9FA5]" />
                 <span>{currentLang === "en" ? "Order Tracking" : "Raadinta Dalabka"}</span>
               </Link>
               <Link
                 href="/wishlist"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-[#F2FCE4]"
+                className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
                 <span className="flex items-center gap-2">
-                  <Heart className="w-4 h-4 text-[#7E7E7E]" />
+                  <Heart className="w-4 h-4 text-[#6B7280] dark:text-[#9A9FA5]" />
                   <span>{currentLang === "en" ? "Wishlist" : "Waxyaabaha La Doortay"}</span>
                 </span>
                 {wishlistCount > 0 && (
-                  <span className="bg-[#3BB77E] text-white text-xs px-2 py-0.5 rounded-full font-bold">
+                  <span className="bg-[#2F4EFF] text-white text-xs px-2 py-0.5 rounded-full font-bold">
                     {wishlistCount}
                   </span>
                 )}
@@ -634,14 +641,14 @@ export default function AuthHeader() {
               <Link
                 href="/cart"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-[#F2FCE4]"
+                className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
                 <span className="flex items-center gap-2">
-                  <ShoppingCart className="w-4 h-4 text-[#7E7E7E]" />
+                  <ShoppingCart className="w-4 h-4 text-[#6B7280] dark:text-[#9A9FA5]" />
                   <span>{currentLang === "en" ? "Shopping Cart" : "Gaadhiga"}</span>
                 </span>
                 {cartCount > 0 && (
-                  <span className="bg-[#3BB77E] text-white text-xs px-2 py-0.5 rounded-full font-bold">
+                  <span className="bg-[#2F4EFF] text-white text-xs px-2 py-0.5 rounded-full font-bold">
                     {cartCount}
                   </span>
                 )}
@@ -649,31 +656,31 @@ export default function AuthHeader() {
               <Link
                 href="/about"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 px-3 rounded-lg hover:bg-[#F2FCE4]"
+                className="py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
                 {currentLang === "en" ? "About Us" : "Nagu Saabsan"}
               </Link>
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 px-3 rounded-lg hover:bg-[#F2FCE4]"
+                className="py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
                 {currentLang === "en" ? "Contact Support" : "Xiriir"}
               </Link>
             </div>
 
             {/* Mobile Category List */}
-            <div className="mt-6 pt-4 border-t border-[#ECECEC]">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#7E7E7E] block mb-2">
+            <div className="mt-6 pt-4 border-t border-[#ECECEC] dark:border-[#3D3D3D]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#9A9FA5] block mb-2">
                 {currentLang === "en" ? "Categories" : "Qaybaha"}
               </span>
-              <div className="grid grid-cols-1 gap-1 text-xs font-medium text-[#253D4E] max-h-48 overflow-y-auto">
+              <div className="grid grid-cols-1 gap-1 text-xs font-medium text-[#171717] dark:text-white max-h-48 overflow-y-auto">
                 {categoryList.filter((c) => c.slug).map((c) => (
                   <Link
                     key={c.id}
                     href={`/category/${c.slug}`}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2 py-1.5 px-2 hover:text-[#3BB77E] transition"
+                    className="flex items-center gap-2 py-1.5 px-2 hover:text-[#2F4EFF] transition"
                   >
                     <span>{c.icon}</span>
                     <span>{c.name}</span>
@@ -683,14 +690,19 @@ export default function AuthHeader() {
             </div>
 
             {/* Language & Account Footer */}
-            <div className="mt-auto pt-6 border-t border-[#ECECEC] space-y-4">
+            <div className="mt-auto pt-6 border-t border-[#ECECEC] dark:border-[#3D3D3D] space-y-4">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#7E7E7E]">{currentLang === "en" ? "Language" : "Luuqadda"}:</span>
+                <span className="text-[#6B7280] dark:text-[#9A9FA5]">{currentLang === "en" ? "Theme" : "Muuqaalka"}:</span>
+                <ThemeToggle showLabel />
+              </div>
+
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[#6B7280] dark:text-[#9A9FA5]">{currentLang === "en" ? "Language" : "Luuqadda"}:</span>
                 <div className="flex gap-2">
                   <button
                     onClick={() => handleLanguageChange("en")}
                     className={`px-2 py-1 rounded text-xs font-bold ${
-                      currentLang === "en" ? "bg-[#3BB77E] text-white" : "bg-[#F4F5F7] text-[#253D4E]"
+                      currentLang === "en" ? "bg-[#2F4EFF] text-white" : "bg-[#F4F5F7] dark:bg-[#242424] text-[#171717] dark:text-white"
                     }`}
                   >
                     EN
@@ -698,7 +710,7 @@ export default function AuthHeader() {
                   <button
                     onClick={() => handleLanguageChange("so")}
                     className={`px-2 py-1 rounded text-xs font-bold ${
-                      currentLang === "so" ? "bg-[#3BB77E] text-white" : "bg-[#F4F5F7] text-[#253D4E]"
+                      currentLang === "so" ? "bg-[#2F4EFF] text-white" : "bg-[#F4F5F7] dark:bg-[#242424] text-[#171717] dark:text-white"
                     }`}
                   >
                     SO
@@ -710,7 +722,7 @@ export default function AuthHeader() {
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center py-2.5 bg-[#3BB77E] text-white font-bold rounded-lg text-sm shadow-sm"
+                  className="w-full text-center py-2.5 bg-[#2F4EFF] text-white font-bold rounded-lg text-sm shadow-sm"
                 >
                   {currentLang === "en" ? "Sign In / Register" : "Gal / Is-diiwaangeli"}
                 </Link>
