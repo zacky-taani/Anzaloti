@@ -2,30 +2,21 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Send,
-  Sparkles,
   ShieldCheck,
   Truck,
   Award,
-  Package,
   Store,
   Clock,
-  Layers,
-  ChevronRight,
 } from "lucide-react";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
-
-const DEFAULT_CATEGORIES = [
-  { id: "c1", name: "Fresh Produce", nameSo: "Khudaarta & Raashinka", items: "48 items", image: "/categories/cat-6.png", bg: "#EFF4FF", slug: "vegetables" },
-  { id: "c2", name: "Organic Fruits", nameSo: "Miraha Dabiiciga ah", items: "35 items", image: "/categories/cat-2.png", bg: "#FFF8EB", slug: "fruits" },
-  { id: "c3", name: "Camel Milk & Dairy", nameSo: "Caano Geel & Caano", items: "24 items", image: "/categories/cat-1.png", bg: "#ECFFEC", slug: "dairy" },
-  { id: "c4", name: "Bakery & Cakes", nameSo: "Keega & Rootiga", items: "16 items", image: "/categories/cat-3.png", bg: "#FFF3EB", slug: "cake-milk" },
-  { id: "c5", name: "Coffee & Tea", nameSo: "Bun & Shaah", items: "27 items", image: "/categories/cat-10.png", bg: "#EFF4FF", slug: "coffee-tea" },
-  { id: "c6", name: "Snacks & Sweets", nameSo: "Cunto Fudud & Macmacaan", items: "19 items", image: "/categories/cat-5.png", bg: "#FFF8EB", slug: "snack" },
-];
+import ShopByCategory from "@/components/marketplace/ShopByCategory";
+import WholesaleBanner from "@/components/marketplace/WholesaleBanner";
+import FeaturedWholesaleProducts from "@/components/marketplace/FeaturedWholesaleProducts";
 
 const DEFAULT_PRODUCTS = [
   {
@@ -114,34 +105,14 @@ const DEFAULT_SHOPS = [
 ];
 
 export default function HomePage() {
-  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [products, setProducts] = useState(DEFAULT_PRODUCTS);
   const [shops, setShops] = useState(DEFAULT_SHOPS);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
   useEffect(() => {
-    // 1. Fetch categories
-    fetch("/api/categories")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.categories) && data.categories.length > 0) {
-          const mapped = data.categories.slice(0, 8).map((c: any, idx: number) => ({
-            id: c.id,
-            name: c.nameEn || c.name,
-            nameSo: c.nameSo,
-            items: `${c._count?.products || 12} items`,
-            image: `/categories/cat-${(idx % 10) + 1}.png`,
-            bg: idx % 3 === 0 ? "#EFF4FF" : idx % 3 === 1 ? "#FFF8EB" : "#ECFFEC",
-            slug: c.slug,
-          }));
-          setCategories(mapped);
-        }
-      })
-      .catch(() => {});
-
-    // 2. Fetch products
-    fetch("/api/marketplace/products?limit=10")
+    // 1. Fetch products
+    fetch("/api/marketplace/products?limit=100")
       .then((res) => res.json())
       .then((data) => {
         if (data.success && Array.isArray(data.products) && data.products.length > 0) {
@@ -157,12 +128,12 @@ export default function HomePage() {
             slug: p.slug,
             badge: "Anzaloti Express",
           }));
-          setProducts(mapped);
+          setProducts(mapped.slice(0, 10));
         }
       })
       .catch(() => {});
 
-    // 3. Fetch shops
+    // 2. Fetch shops
     fetch("/api/marketplace/shops?limit=6")
       .then((res) => res.json())
       .then((data) => {
@@ -188,47 +159,42 @@ export default function HomePage() {
       {/* 1. STORE HEADER */}
       <AuthHeader />
 
-      <main className="flex-1 max-w-[1600px] mx-auto px-4 sm:px-8 py-8 w-full space-y-14">
+      <main className="flex-1 max-w-[1360px] mx-auto px-4 sm:px-6 py-6 w-full space-y-8">
         {/* 2. HERO SHOWCASE (Aligned to brand.md §1.3 & §3.1) */}
-        <section className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#EFF4FF] via-[#F4F5F7] to-[#E1EAFF] border border-[#2F4EFF]/20 min-h-[440px] flex flex-col lg:flex-row items-center justify-between p-8 sm:p-12 lg:p-16 gap-8 shadow-xs">
+        <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#EFF4FF] via-[#F4F5F7] to-[#E1EAFF] border border-[#2F4EFF]/20 min-h-[340px] sm:min-h-[380px] flex flex-col lg:flex-row items-center justify-between p-6 sm:p-8 lg:p-10 gap-6 shadow-xs">
           {/* Subtle background decoration */}
           <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#2F4EFF_1px,transparent_1px)] [background-size:20px_20px]" />
 
           {/* Left Text & Actions */}
-          <div className="relative z-10 max-w-2xl space-y-5">
-            <span className="px-3.5 py-1 rounded-full text-xs font-black bg-[#2F4EFF] text-white inline-flex items-center gap-2 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Somalia&apos;s Premier Multi-Vendor Marketplace</span>
-            </span>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-[#171717] leading-[1.15] tracking-tight">
+          <div className="relative z-10 max-w-2xl space-y-4">
+            <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-black text-[#171717] leading-[1.18] tracking-tight">
               Duni aad wax walba <br className="hidden sm:inline" />
               <span className="text-[#2F4EFF]">ka heli karto,</span> oo gacantaada ku jirta.
             </h1>
 
-            <p className="text-[#6B7280] text-base sm:text-lg font-medium leading-relaxed max-w-xl">
+            <p className="text-[#6B7280] text-sm sm:text-base font-medium leading-relaxed max-w-xl">
               A world of everything, right in your hands. Shop fresh farm produce, groceries, electronics, and local essentials with rapid doorstep delivery by <strong className="text-[#171717]">Anzaloti-Delivery</strong>.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/search"
-                className="px-7 py-3.5 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-[#2F4EFF]/25 flex items-center gap-2"
+                className="px-6 py-3 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-xl text-sm transition shadow-lg shadow-[#2F4EFF]/25 flex items-center gap-2"
               >
                 <span>Shop Marketplace</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/order-tracking"
-                className="px-6 py-3.5 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] hover:bg-gray-50 dark:hover:bg-[#2D2D2D] text-[#171717] dark:text-white font-bold rounded-2xl text-sm transition shadow-xs flex items-center gap-2"
+                className="px-5 py-3 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] hover:bg-gray-50 dark:hover:bg-[#2D2D2D] text-[#171717] dark:text-white font-bold rounded-xl text-sm transition shadow-xs flex items-center gap-2"
               >
                 <Truck className="w-4 h-4 text-[#2F4EFF]" />
                 <span>Track Delivery</span>
               </Link>
               <Link
                 href="/register/vendor"
-                className="px-6 py-3.5 bg-[#ECFFEC] hover:bg-[#d9f7d9] text-[#34BF87] font-bold rounded-2xl text-sm transition flex items-center gap-2"
+                className="px-5 py-3 bg-[#ECFFEC] hover:bg-[#d9f7d9] text-[#34BF87] font-bold rounded-xl text-sm transition flex items-center gap-2"
               >
                 <Store className="w-4 h-4" />
                 <span>Become a Merchant</span>
@@ -237,12 +203,12 @@ export default function HomePage() {
           </div>
 
           {/* Right Feature Info Card */}
-          <div className="relative z-10 w-full lg:w-96 bg-white/95 dark:bg-[#242424]/95 backdrop-blur-xs p-6 sm:p-7 rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] shadow-xl space-y-4">
-            <h3 className="font-black text-base text-[#171717]">Why Shop on Anzaloti</h3>
+          <div className="relative z-10 w-full lg:w-88 bg-white/95 dark:bg-[#242424]/95 backdrop-blur-xs p-5 sm:p-6 rounded-2xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] shadow-lg space-y-3.5">
+            <h3 className="font-black text-sm sm:text-base text-[#171717]">Why Shop on Anzaloti</h3>
 
-            <div className="space-y-3">
-              <div className="flex items-start gap-3 p-3 rounded-2xl bg-[#EFF4FF]/60 border border-[#2F4EFF]/10">
-                <div className="w-9 h-9 rounded-xl bg-[#2F4EFF] text-white flex items-center justify-center shrink-0">
+            <div className="space-y-2.5">
+              <div className="flex items-start gap-3 p-2.5 rounded-xl bg-[#EFF4FF]/60 border border-[#2F4EFF]/10">
+                <div className="w-8 h-8 rounded-lg bg-[#2F4EFF] text-white flex items-center justify-center shrink-0">
                   <Truck className="w-4 h-4" />
                 </div>
                 <div>
@@ -251,8 +217,8 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-3 rounded-2xl bg-[#ECFFEC]/60 border border-[#34BF87]/10">
-                <div className="w-9 h-9 rounded-xl bg-[#34BF87] text-white flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3 p-2.5 rounded-xl bg-[#ECFFEC]/60 border border-[#34BF87]/10">
+                <div className="w-8 h-8 rounded-lg bg-[#34BF87] text-white flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
@@ -261,8 +227,8 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-3 rounded-2xl bg-[#FFF8EB]/60 border border-[#FE974A]/10">
-                <div className="w-9 h-9 rounded-xl bg-[#FE974A] text-white flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3 p-2.5 rounded-xl bg-[#FFF8EB]/60 border border-[#FE974A]/10">
+                <div className="w-8 h-8 rounded-lg bg-[#FE974A] text-white flex items-center justify-center shrink-0">
                   <Award className="w-4 h-4" />
                 </div>
                 <div>
@@ -274,53 +240,14 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. FEATURED CATEGORIES SECTION */}
-        <section className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
-                Featured Categories
-              </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
-                Explore popular departments from verified local retailers
-              </p>
-            </div>
-            <Link
-              href="/categories"
-              className="text-xs sm:text-sm font-bold text-[#2F4EFF] hover:underline flex items-center gap-1"
-            >
-              <span>View All Categories</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+        {/* 3. SHOP BY CATEGORY (B2B Wholesale Design Reference) */}
+        <ShopByCategory />
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-            {categories.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/category/${cat.slug || cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                className="group p-5 rounded-2xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] text-center flex flex-col items-center justify-between hover:shadow-md hover:border-[#2F4EFF]/50 transition-all bg-white dark:bg-[#242424]"
-              >
-                <div
-                  className="w-16 h-16 rounded-2xl mb-3 flex items-center justify-center overflow-hidden p-2 group-hover:scale-105 transition"
-                  style={{ backgroundColor: cat.bg }}
-                >
-                  <img
-                    src={cat.image}
-                    alt={cat.name}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <h3 className="font-bold text-xs sm:text-sm text-[#171717] group-hover:text-[#2F4EFF] transition leading-snug line-clamp-1">
-                  {cat.name}
-                </h3>
-                <span className="text-[11px] text-[#6B7280] font-medium mt-1">
-                  {cat.items}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
+        {/* 4. WHOLESALE PRICING & BENEFITS (B2B Wholesale Design Reference) */}
+        <WholesaleBanner />
+
+        {/* 5. FEATURED WHOLESALE PRODUCTS (Exact Reference Grid) */}
+        <FeaturedWholesaleProducts />
 
         {/* 4. POPULAR PRODUCTS (Dynamic Marketplace Grid) */}
         <section className="space-y-6">
@@ -350,9 +277,11 @@ export default function HomePage() {
               >
                 <div className="relative w-full aspect-square bg-[#F4F5F7] rounded-2xl mb-3 flex items-center justify-center overflow-hidden p-4">
                   <Link href={`/product/${p.slug}`} className="w-full h-full flex items-center justify-center">
-                    <img
+                    <Image
                       src={p.image}
                       alt={p.name}
+                      width={400}
+                      height={400}
                       className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
                     />
                   </Link>
