@@ -10,7 +10,6 @@ import {
   Store,
   Users,
   Award,
-  Sparkles,
   HeartHandshake,
   CheckCircle2,
   ArrowRight,
@@ -34,7 +33,7 @@ export default function AboutPage() {
         {/* Hero Section */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 bg-[#EFF4FF] text-[#2F4EFF] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-4 h-4 text-[#FE974A]" />
+            <ShieldCheck className="w-4 h-4 text-[#FE974A]" />
             <span>{lang === "en" ? "About Anzaloti Marketplace" : "Nagu Saabsan Anzaloti"}</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-[#171717] tracking-tight leading-tight">
@@ -44,7 +43,7 @@ export default function AboutPage() {
           </h1>
           <p className="text-base sm:text-lg text-[#6B7280] leading-relaxed">
             {lang === "en"
-              ? "Anzaloti is Somalia's premier multi-vendor grocery and mart platform. We combine local merchant empowerment with reliable distributed delivery, strict hygiene standards, and secure manual payments."
+              ? "Anzaloti is a multi-vendor grocery and mart platform serving customers across Somalia. We combine local merchant empowerment with reliable delivery, strict hygiene standards, and secure manual payments."
               : "Anzaloti waa suuqa ugu weyn ee dukaamada raashinka iyo khudaarta Soomaaliya, anagoo dhisnay nidaam casri ah oo aamin ah."}
           </p>
         </div>

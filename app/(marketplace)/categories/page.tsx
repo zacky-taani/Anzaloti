@@ -9,7 +9,6 @@ import {
   ArrowRight,
   Package,
   Search,
-  Sparkles,
   ShoppingBag,
 } from "lucide-react";
 
@@ -30,8 +29,8 @@ const DEFAULT_CATEGORIES: CategoryItem[] = [
   { id: "c4", name: "Meat & Poultry", nameSo: "Hilibka & Digaagga", slug: "meat", icon: "🥩", productCount: 19 },
   { id: "c5", name: "Coffee, Tea & Spices", nameSo: "Bunka, Shaaha & Xawaashka", slug: "coffee-tea", icon: "☕", productCount: 27 },
   { id: "c6", name: "Bakery, Cakes & Snacks", nameSo: "Keega, Rootiga & Cunto Fudud", slug: "cake-milk", icon: "🍰", productCount: 16 },
-  { id: "c7", name: "Electronics & Mobile Phones", nameSo: "Elektarooniga & Taleefannada", slug: "electronics", icon: "📱", productCount: 42 },
-  { id: "c8", name: "Fashion & Somali Traditional Wear", nameSo: "Dharka & Hidaha Soomaalida", slug: "fashion", icon: "👗", productCount: 31 },
+  { id: "c7", name: "Electronics & Mobile Phones", nameSo: "Elektarooniga & Taleefannada", slug: "electronics-mobile", icon: "📱", productCount: 42 },
+  { id: "c8", name: "Fashion & Somali Traditional Wear", nameSo: "Dharka & Hidaha Soomaalida", slug: "fashion-clothing", icon: "👗", productCount: 31 },
 ];
 
 export default function CategoriesPage() {
@@ -144,4 +143,3 @@ export default function CategoriesPage() {
     </div>
   );
 }
-
