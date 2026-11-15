@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import AuthHeader from "@/components/auth/AuthHeader";
@@ -46,13 +46,7 @@ export default function OrderTrackingPage() {
   const [phoneVerification, setPhoneVerification] = useState("");
   const [verifyingPhone, setVerifyingPhone] = useState(false);
 
-  useEffect(() => {
-    if (orderId) {
-      fetchOrder();
-    }
-  }, [orderId]);
-
-  async function fetchOrder(phoneParam?: string) {
+  const fetchOrder = useCallback(async (phoneParam?: string) => {
     setLoading(true);
     setOrderError("");
     try {
@@ -69,7 +63,11 @@ export default function OrderTrackingPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [orderId]);
+
+  useEffect(() => {
+    if (orderId) fetchOrder();
+  }, [orderId, fetchOrder]);
 
   async function handleVerifyPhone(e: React.FormEvent) {
     e.preventDefault();

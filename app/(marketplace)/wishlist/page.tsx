@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
@@ -190,9 +191,11 @@ export default function WishlistPage() {
               >
                 <div className="relative">
                   <div className="h-48 bg-[#F9FAF8] p-4 flex items-center justify-center overflow-hidden">
-                    <img
+                    <Image
                       src={item.image}
                       alt={item.nameEn}
+                      width={320}
+                      height={192}
                       className="max-h-full object-contain group-hover:scale-105 transition duration-300"
                     />
                   </div>

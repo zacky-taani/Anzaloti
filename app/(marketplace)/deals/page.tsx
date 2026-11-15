@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
@@ -10,7 +11,7 @@ import {
   ShoppingBag,
   ArrowRight,
   Store,
-  Sparkles,
+  Award,
   CheckCircle2,
 } from "lucide-react";
 
@@ -203,7 +204,7 @@ export default function DealsPage() {
         <div className="bg-gradient-to-r from-[#2F4EFF] to-[#34BF87] rounded-3xl p-8 sm:p-12 text-white shadow-lg relative overflow-hidden">
           <div className="relative z-10 max-w-2xl space-y-4">
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-4 h-4 text-amber-300" />
+              <Award className="w-4 h-4 text-amber-300" />
               <span>{lang === "en" ? "Daily Marketplace Flash Deals" : "Qiimo Dhimisyada Maalinlaha Ah"}</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
@@ -257,9 +258,11 @@ export default function DealsPage() {
 
               {/* Image */}
               <div className="h-44 bg-[#F9FAF8] rounded-2xl p-4 flex items-center justify-center overflow-hidden mb-4">
-                <img
+                <Image
                   src={deal.image}
                   alt={deal.nameEn}
+                  width={320}
+                  height={176}
                   className="max-h-full object-contain group-hover:scale-110 transition duration-300"
                 />
               </div>

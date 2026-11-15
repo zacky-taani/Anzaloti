@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
@@ -194,7 +195,7 @@ export default function ComparePage() {
                             <Trash2 className="w-4 h-4" />
                           </button>
                           <div className="h-32 bg-[#F9FAF8] rounded-xl p-3 flex items-center justify-center mb-3">
-                            <img src={p.image} alt={p.nameEn} className="max-h-full object-contain" />
+                            <Image src={p.image} alt={p.nameEn} width={240} height={128} className="max-h-full w-auto object-contain" />
                           </div>
                           <Link
                             href={`/product/${p.slug}`}
