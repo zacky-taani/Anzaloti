@@ -82,6 +82,25 @@ async function seed() {
         { key: "material", labelEn: "Material", labelSo: "Madooyinka", type: "text", required: false, options: [] },
       ],
     },
+    {
+      nameEn: "Industrial",
+      nameSo: "Qalabka Warshadaha",
+      slug: "industrial",
+      requiresBatchExpiry: false,
+      attributes: [
+        { key: "brand", labelEn: "Brand", labelSo: "Nooca", type: "text", required: false, options: [] },
+        { key: "warranty_months", labelEn: "Warranty (Months)", labelSo: "Dammaanad (Bilo)", type: "number", required: false, options: [] },
+      ],
+    },
+    {
+      nameEn: "Office Products",
+      nameSo: "Alaabta Xafiiska",
+      slug: "office-products",
+      requiresBatchExpiry: false,
+      attributes: [
+        { key: "material", labelEn: "Material", labelSo: "Maaddada", type: "text", required: false, options: [] },
+      ],
+    },
   ];
 
   for (const cat of categoriesData) {
@@ -133,7 +152,6 @@ async function seed() {
         email: vendorEmail,
         tradeLicense: "TL-MOG-2026-0042",
         attemptCount: 1,
-        approvedAt: new Date(),
       },
     });
 
@@ -158,6 +176,128 @@ async function seed() {
       },
     });
     console.log("✓ Created Verified Vendor & Main Branch: Bakaara Fresh");
+  }
+
+  const seededProducts = [
+    {
+      categorySlug: "electronics-mobile",
+      nameEn: "Wireless Headphones",
+      nameSo: "Sameecado Wireless ah",
+      descriptionEn: "Noise-isolating wireless headphones with long battery life.",
+      descriptionSo: "Sameecado wireless ah oo leh batari waqti dheer shaqeeya.",
+      price: 29.99,
+      image: "/categories/electronics.png",
+      sku: "ELEC-HEADPHONES-001",
+    },
+    {
+      categorySlug: "electronics-mobile",
+      nameEn: "Digital Camera",
+      nameSo: "Kaamiro Dijitaal ah",
+      descriptionEn: "Compact digital camera for clear photos and video.",
+      descriptionSo: "Kaamiro yar oo sawirro iyo muuqaal tayo leh qaadda.",
+      price: 149.99,
+      image: "/categories/electronics.png",
+      sku: "ELEC-CAMERA-001",
+    },
+    {
+      categorySlug: "electronics-mobile",
+      nameEn: "USB-C Fast Charger",
+      nameSo: "Charger USB-C Degdeg ah",
+      descriptionEn: "Fast USB-C charger for phones, tablets, and accessories.",
+      descriptionSo: "Charger USB-C degdeg ah oo ku habboon taleefanno iyo tablets.",
+      price: 14.99,
+      image: "/categories/electronics.png",
+      sku: "ELEC-CHARGER-001",
+    },
+    {
+      categorySlug: "home-living",
+      nameEn: "Stainless Steel Cookware Set",
+      nameSo: "Qalabka Karinta Birta Ah",
+      descriptionEn: "Durable stainless steel cookware for everyday kitchens.",
+      descriptionSo: "Qalab karis bir ah oo adkeysi leh.",
+      price: 59.99,
+      image: "/categories/home-kitchen.png",
+      sku: "HOME-COOKWARE-001",
+    },
+    {
+      categorySlug: "fashion-clothing",
+      nameEn: "Classic Leather Handbag",
+      nameSo: "Boorsada Maqaarka",
+      descriptionEn: "Elegant everyday handbag with a spacious interior.",
+      descriptionSo: "Boorso qurux badan oo maalin kasta la isticmaali karo.",
+      price: 39.99,
+      image: "/categories/fashion.png",
+      sku: "FASH-HANDBAG-001",
+    },
+    {
+      categorySlug: "beauty-fragrance",
+      nameEn: "Natural Skin Care Set",
+      nameSo: "Xirmada Daryeelka Maqaarka",
+      descriptionEn: "A gentle skin care set made with natural ingredients.",
+      descriptionSo: "Xirmo daryeel maqaarka ah oo ka samaysan waxyaabo dabiici ah.",
+      price: 24.99,
+      image: "/categories/skin-care.png",
+      sku: "BEAUTY-SKINCARE-001",
+    },
+    {
+      categorySlug: "industrial",
+      nameEn: "Cordless Power Drill",
+      nameSo: "Mashiinka Daloolinta Korontada",
+      descriptionEn: "Reliable cordless drill for workshop and construction work.",
+      descriptionSo: "Mashiin daloolin wireless ah oo ku habboon shaqada farsamada.",
+      price: 89.99,
+      image: "/categories/industrial.png",
+      sku: "IND-DRILL-001",
+    },
+    {
+      categorySlug: "office-products",
+      nameEn: "Ergonomic Office Desk Set",
+      nameSo: "Qalabka Miiska Xafiiska",
+      descriptionEn: "Comfortable office desk set for productive workspaces.",
+      descriptionSo: "Qalab miis xafiis oo raaxo leh.",
+      price: 129.99,
+      image: "/categories/office-products.png",
+      sku: "OFF-DESK-001",
+    },
+  ];
+
+  for (const item of seededProducts) {
+    const category = await prisma.category.findUnique({ where: { slug: item.categorySlug } });
+    if (!category) continue;
+
+    const existing = await prisma.product.findFirst({
+      where: { shopId: shop.id, nameEn: item.nameEn },
+    });
+    if (existing) continue;
+
+    const product = await prisma.product.create({
+      data: {
+        shopId: shop.id,
+        categoryId: category.id,
+        nameEn: item.nameEn,
+        nameSo: item.nameSo,
+        descriptionEn: item.descriptionEn,
+        descriptionSo: item.descriptionSo,
+        status: "Approved",
+        variants: {
+          create: {
+            sku: item.sku,
+            price: item.price,
+            isActive: true,
+          },
+        },
+      },
+    });
+
+    await prisma.productImage.create({
+      data: {
+        productId: product.id,
+        fileUrl: item.image,
+        isPrimary: true,
+        sortOrder: 0,
+      },
+    });
+    console.log(`✓ Created demo product: ${item.nameEn}`);
   }
 
   // 4. Seed Verified Courier

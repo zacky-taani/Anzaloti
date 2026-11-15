@@ -35,6 +35,12 @@ export async function GET(request: Request) {
       });
       if (category) {
         where.categoryId = category.id;
+      } else {
+        return NextResponse.json({
+          success: true,
+          products: [],
+          total: 0,
+        });
       }
     }
 

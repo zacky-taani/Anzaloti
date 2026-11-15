@@ -6,7 +6,7 @@ import { UserRole } from "@/types";
 const RegisterSchema = z.object({
   name: z.string().min(2, "Magacu waa inuu ka badnaadaa 2 xaraf / Name must be at least 2 characters"),
   email: z.string().email("Fadlan geli email sax ah / Please provide a valid email"),
-  phone: z.string().optional(),
+  phone: z.string().trim().optional(),
   role: z.literal(UserRole.Customer).default(UserRole.Customer),
 });
 
@@ -24,6 +24,7 @@ export async function POST(request: Request) {
 
     const { name, email, phone } = validation.data;
     const normalizedEmail = email.toLowerCase().trim();
+    const normalizedPhone = phone || undefined;
 
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({
@@ -44,7 +45,7 @@ export async function POST(request: Request) {
       data: {
         name,
         email: normalizedEmail,
-        phone: phone || null,
+        ...(normalizedPhone ? { phone: normalizedPhone } : {}),
         role: UserRole.Customer,
         isActive: true,
       },

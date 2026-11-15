@@ -12,6 +12,9 @@ export async function GET() {
       include: {
         subcategories: true,
         attributes: true,
+        _count: {
+          select: { products: true },
+        },
       },
       orderBy: { nameEn: "asc" },
     });
