@@ -68,6 +68,20 @@ export async function sendOtpEmail(toEmail: string, otpCode: string): Promise<bo
   `;
 
   try {
+    if (process.env.NODE_ENV !== "production" && process.env.LOCAL_EMAIL_FALLBACK === "true") {
+      console.warn(`[DEV OTP EMAIL TO: ${toEmail}] Verification code: ${otpCode}`);
+      await prisma.emailLog.create({
+        data: {
+          to: toEmail,
+          subject,
+          template: "otp_verification",
+          status: "Sent",
+          error: "Local development fallback; no email was sent.",
+        },
+      });
+      return true;
+    }
+
     if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
       throw new Error("GMAIL_USER and GMAIL_APP_PASSWORD must be configured to send OTP email.");
     }
