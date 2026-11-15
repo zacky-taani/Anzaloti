@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
@@ -25,13 +26,50 @@ export default function CategoryProductsPage() {
   const [sort, setSort] = useState("latest");
   const [maxPrice, setMaxPrice] = useState<number>(100);
 
-  useEffect(() => {
-    if (slug) {
-      fetchCategoryProducts();
-    }
-  }, [slug, sort]);
+  const formatSlugName = useCallback(() => {
+    const names: Record<string, string> = {
+      "electronics-mobile": "Electronics",
+      "home-living": "Home & Kitchen",
+      "fashion-clothing": "Fashion",
+      "beauty-fragrance": "Skin Care",
+      industrial: "Industrial",
+      "office-products": "Office Products",
+    };
+    const title = names[slug] || slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    setCategoryName({ en: title, so: title });
+  }, [slug]);
 
-  async function fetchCategoryProducts() {
+  const setupDemoCategory = useCallback(() => {
+    formatSlugName();
+    const productsByCategory: Record<string, any[]> = {
+      "electronics-mobile": [
+        { id: "demo-headphones", nameEn: "Wireless Headphones", nameSo: "Sameecado Wireless ah", minPrice: 29.99, primaryImage: "/categories/electronics.png", slug: "wireless-headphones", shop: { name: "Anzaloti Electronics" } },
+        { id: "demo-camera", nameEn: "Digital Camera", nameSo: "Kaamiro Dijitaal ah", minPrice: 149.99, primaryImage: "/categories/electronics.png", slug: "digital-camera", shop: { name: "Anzaloti Electronics" } },
+        { id: "demo-charger", nameEn: "USB-C Fast Charger", nameSo: "Charger USB-C Degdeg ah", minPrice: 14.99, primaryImage: "/categories/electronics.png", slug: "usb-c-fast-charger", shop: { name: "Anzaloti Electronics" } },
+      ],
+      "home-living": [
+        { id: "demo-cookware", nameEn: "Stainless Steel Cookware Set", nameSo: "Qalabka Karinta Birta Ah", minPrice: 59.99, primaryImage: "/categories/home-kitchen.png", slug: "stainless-steel-cookware", shop: { name: "Anzaloti Home Store" } },
+      ],
+      "fashion-clothing": [
+        { id: "demo-handbag", nameEn: "Classic Leather Handbag", nameSo: "Boorsada Maqaarka", minPrice: 39.99, primaryImage: "/categories/fashion.png", slug: "classic-leather-handbag", shop: { name: "Anzaloti Fashion" } },
+      ],
+      "beauty-fragrance": [
+        { id: "demo-skincare", nameEn: "Natural Skin Care Set", nameSo: "Xirmada Daryeelka Maqaarka", minPrice: 24.99, primaryImage: "/categories/skin-care.png", slug: "natural-skin-care-set", shop: { name: "Anzaloti Beauty" } },
+      ],
+      industrial: [
+        { id: "demo-drill", nameEn: "Cordless Power Drill", nameSo: "Mashiinka Daloolinta Korontada", minPrice: 89.99, primaryImage: "/categories/industrial.png", slug: "cordless-power-drill", shop: { name: "Anzaloti Industrial" } },
+      ],
+      "office-products": [
+        { id: "demo-desk", nameEn: "Ergonomic Office Desk Set", nameSo: "Qalabka Miiska Xafiiska", minPrice: 129.99, primaryImage: "/categories/office-products.png", slug: "ergonomic-office-desk-set", shop: { name: "Anzaloti Office" } },
+      ],
+    };
+    setProducts(productsByCategory[slug] || [
+      { id: "prod_demo_1", nameEn: "Fresh Somali Bananas (1kg)", nameSo: "Muus Cusub Oo Soomaali Ah (1kg)", minPrice: 2.5, primaryImage: "/categories/cat-4.png", slug: "fresh-somali-bananas", shop: { name: "Bakaara Fresh Supermarket" } },
+      { id: "prod_demo_2", nameEn: "Somali Camel Milk (1L Pure)", nameSo: "Caano Geel Oo Saafi Ah (1L)", minPrice: 4.0, primaryImage: "/categories/cat-1.png", slug: "somali-camel-milk", shop: { name: "Dalsan Organic Groceries" } },
+    ]);
+  }, [formatSlugName, slug]);
+
+  const fetchCategoryProducts = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch(`/api/marketplace/products?category=${slug}&sort=${sort}`);
@@ -54,45 +92,11 @@ export default function CategoryProductsPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [slug, sort, formatSlugName, setupDemoCategory]);
 
-  function formatSlugName() {
-    const title = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-    setCategoryName({ en: title, so: title });
-  }
-
-  function setupDemoCategory() {
-    formatSlugName();
-    setProducts([
-      {
-        id: "prod_demo_1",
-        nameEn: "Fresh Somali Bananas (1kg)",
-        nameSo: "Muus Cusub Oo Soomaali Ah (1kg)",
-        minPrice: 2.5,
-        primaryImage: "/categories/cat-4.png",
-        slug: "fresh-somali-bananas",
-        shop: { name: "Bakaara Fresh Supermarket" },
-      },
-      {
-        id: "prod_demo_2",
-        nameEn: "Somali Camel Milk (1L Pure)",
-        nameSo: "Caano Geel Oo Saafi Ah (1L)",
-        minPrice: 4.0,
-        primaryImage: "/categories/cat-1.png",
-        slug: "somali-camel-milk",
-        shop: { name: "Dalsan Organic Groceries" },
-      },
-      {
-        id: "prod_demo_3",
-        nameEn: "Organic Somali Papaya",
-        nameSo: "Babbaay Dabiici Ah",
-        minPrice: 3.2,
-        primaryImage: "/categories/cat-2.png",
-        slug: "organic-papaya",
-        shop: { name: "Bakaara Fresh Supermarket" },
-      },
-    ]);
-  }
+  useEffect(() => {
+    if (slug) fetchCategoryProducts();
+  }, [slug, fetchCategoryProducts]);
 
   const filteredProducts = products.filter((p) => (p.minPrice || 0) <= maxPrice);
 
@@ -210,9 +214,11 @@ export default function CategoryProductsPage() {
                     className="group bg-white rounded-2xl border border-[#CCCBD0]/70 p-4 hover:shadow-lg hover:border-[#2F4EFF]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
                   >
                     <div className="w-full aspect-square bg-[#EFF4FF] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
-                      <img
+                      <Image
                         src={p.primaryImage || "/placeholder-product.png"}
                         alt={p.nameEn}
+                        width={400}
+                        height={400}
                         className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
                       />
                     </div>
