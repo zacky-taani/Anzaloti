@@ -11,7 +11,6 @@ import {
   MapPin,
   Package,
   ArrowRight,
-  Sparkles,
   Search,
   CheckCircle2,
 } from "lucide-react";

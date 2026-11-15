@@ -15,7 +15,6 @@ import {
   AlertCircle,
   Clock,
   Building,
-  Sparkles,
 } from "lucide-react";
 
 export default function ContactPage() {
@@ -189,15 +188,6 @@ export default function ContactPage() {
 
           {/* Visual Regional Grid Map Representation */}
           <div className="w-full h-64 sm:h-80 rounded-2xl bg-gradient-to-br from-[#EFF4FF] via-white to-[#E1EAFF] dark:from-[#1E2333] dark:via-[#161820] dark:to-[#1a223a] border border-[#E1EAFF] dark:border-[#2C2C2E] relative flex items-center justify-center p-4 overflow-hidden">
-            {/* Visual Grid Lines */}
-            <div
-              className="absolute inset-0 opacity-15 dark:opacity-10 pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(#2F4EFF 1px, transparent 1px)",
-                backgroundSize: "24px 24px",
-              }}
-            />
-
             {/* Hub 1: Central Operations */}
             <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
               <div className="w-10 h-10 rounded-full bg-[#2F4EFF] text-white flex items-center justify-center shadow-lg shadow-[#2F4EFF]/30 ring-4 ring-white dark:ring-[#161820] transition-transform group-hover:scale-110">
