@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
@@ -150,9 +151,11 @@ function SearchContent() {
                 className="group bg-white rounded-2xl border border-[#CCCBD0]/70 p-4 hover:shadow-lg hover:border-[#2F4EFF]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
               >
                 <div className="w-full aspect-square bg-[#EFF4FF] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
-                  <img
+                  <Image
                     src={p.primaryImage || "/placeholder-product.png"}
                     alt={p.nameEn}
+                    width={400}
+                    height={400}
                     className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
                   />
                 </div>
