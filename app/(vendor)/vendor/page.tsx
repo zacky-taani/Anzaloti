@@ -13,7 +13,6 @@ import {
   Truck,
   CheckCircle2,
   Clock,
-  Sparkles,
   MapPin,
 } from "lucide-react";
 

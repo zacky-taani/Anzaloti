@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Package, Plus, RefreshCw, Search, CheckCircle2, Clock, XCircle,
   Tag, DollarSign, Edit2, Eye
@@ -173,8 +174,8 @@ export default function VendorProductsPage() {
                   {/* Image */}
                   <div className="w-14 h-14 rounded-xl bg-[#EFF4FF] flex items-center justify-center overflow-hidden shrink-0">
                     {primaryImage ? (
-                      <img src={primaryImage.fileUrl} alt={product.nameEn} className="w-full h-full object-cover"
-                        onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                      <Image src={primaryImage.fileUrl} alt={product.nameEn} fill className="object-cover"
+                        onError={(e) => { e.currentTarget.style.display = "none"; }} />
                     ) : (
                       <Package className="w-6 h-6 text-[#2F4EFF]" />
                     )}

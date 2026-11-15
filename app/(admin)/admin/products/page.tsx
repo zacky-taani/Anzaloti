@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import {
   Package, CheckCircle2, XCircle, Clock, Search, RefreshCw,
   Eye, Tag, Store, ChevronDown, ChevronUp, Image as ImageIcon
@@ -237,12 +238,14 @@ export default function AdminProductsPage() {
                     {/* Image */}
                     <div className="w-14 h-14 rounded-xl bg-[#EFF4FF] flex items-center justify-center overflow-hidden shrink-0">
                       {primaryImage ? (
-                        <img
+                        <Image
                           src={primaryImage.fileUrl}
                           alt={product.nameEn}
+                          width={56}
+                          height={56}
                           className="w-full h-full object-cover"
                           onError={(e) => {
-                            (e.target as HTMLImageElement).style.display = "none";
+                            e.currentTarget.style.display = "none";
                           }}
                         />
                       ) : (
@@ -390,11 +393,13 @@ export default function AdminProductsPage() {
                                   rel="noreferrer"
                                   className="w-20 h-20 rounded-xl bg-[#EFF4FF] overflow-hidden border border-[#CCCBD0] hover:border-[#2F4EFF] transition relative"
                                 >
-                                  <img
+                                  <Image
                                     src={img.fileUrl}
                                     alt="product"
+                                    width={80}
+                                    height={80}
                                     className="w-full h-full object-cover"
-                                    onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                                    onError={(e) => { e.currentTarget.style.display = "none"; }}
                                   />
                                   {img.isPrimary && (
                                     <span className="absolute bottom-0 left-0 right-0 bg-[#2F4EFF] text-white text-[9px] text-center py-0.5 font-bold">
