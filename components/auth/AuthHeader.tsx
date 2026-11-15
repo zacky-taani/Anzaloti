@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import {
@@ -11,7 +11,6 @@ import {
   Repeat,
   Heart,
   ShoppingCart,
-  User,
   LayoutGrid,
   Flame,
   Headphones,
@@ -31,11 +30,16 @@ const CATEGORIES = [
   { id: "meat", name: "Meat & Poultry", slug: "meat", icon: "🥩" },
   { id: "bakery", name: "Cake & Milk", slug: "cake-milk", icon: "🍰" },
   { id: "coffee-tea", name: "Coffee & Tea", slug: "coffee-tea", icon: "☕" },
+  { id: "electronics", name: "Electronics", slug: "electronics-mobile", icon: "📱" },
+  { id: "home-kitchen", name: "Home & Kitchen", slug: "home-living", icon: "🏠" },
+  { id: "fashion", name: "Fashion", slug: "fashion-clothing", icon: "👗" },
+  { id: "beauty", name: "Skin Care", slug: "beauty-fragrance", icon: "🧴" },
   { id: "snacks", name: "Snacks", slug: "snack", icon: "🍿" },
 ];
 
 export default function AuthHeader() {
   const router = useRouter();
+  const pathname = usePathname();
 
   // Search and Category State
   const [categoryList, setCategoryList] = useState(CATEGORIES);
@@ -169,9 +173,14 @@ export default function AuthHeader() {
       } else {
         router.push(`/search?category=${encodeURIComponent(selectedCategory)}`);
       }
+
     } else {
       router.push("/search");
     }
+  }
+
+  function isActiveRoute(route: string) {
+    return route === "/" ? pathname === "/" : pathname === route || pathname.startsWith(`${route}/`);
   }
 
   function handleLanguageChange(lang: "en" | "so") {
@@ -185,10 +194,10 @@ export default function AuthHeader() {
   }
 
   return (
-    <header className="w-full bg-white dark:bg-[#171717] font-sans border-b border-[#ECECEC] dark:border-[#3D3D3D] text-[#171717] dark:text-white sticky top-0 z-40 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors">
+    <header className="w-full bg-white dark:bg-[#171717] font-sans border-b border-[#ECECEC] dark:border-[#3D3D3D] text-[#171717] dark:text-white relative z-40 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors">
       {/* 1. TOP MICRO-BAR */}
-      <div className="border-b border-[#ECECEC] dark:border-[#3D3D3D] text-[13px] text-[#6B7280] dark:text-[#9A9FA5] py-2 px-4 sm:px-8 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-        <div className="max-w-[1600px] mx-auto flex items-center justify-between">
+      <div className="border-b border-[#ECECEC] dark:border-[#3D3D3D] text-[12px] text-[#6B7280] dark:text-[#9A9FA5] py-1.5 px-4 sm:px-6 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between">
           {/* Top Left Links */}
           <div className="hidden lg:flex items-center gap-4 divide-x divide-[#ECECEC] dark:divide-[#3D3D3D]">
             <Link href="/about" className="hover:text-[#2F4EFF] transition">
@@ -299,9 +308,9 @@ export default function AuthHeader() {
       </div>
 
       {/* 2. MAIN HEADER BAR */}
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 py-4 sm:py-5 flex items-center justify-between gap-4 sm:gap-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3 sm:gap-5">
         {/* Brand Logo matching logo-area-full.png */}
-        <AnzalotiLogo href="/" size="lg" />
+        <AnzalotiLogo href="/" size="md" />
 
         {/* Center Search Bar */}
         <div className="hidden md:flex flex-1 max-w-[650px] mx-4">
@@ -367,7 +376,7 @@ export default function AuthHeader() {
         </div>
 
         {/* Right Action Icons (Compare, Wishlist, Cart, Log in) */}
-        <div className="flex items-center gap-4 sm:gap-7 shrink-0 text-[#171717] dark:text-white">
+        <div className="flex items-center gap-3 sm:gap-5 shrink-0 text-[#171717] dark:text-white">
           {/* Compare */}
           <Link
             href="/compare"
@@ -417,17 +426,6 @@ export default function AuthHeader() {
             </span>
           </Link>
 
-          {/* Dashboard / Account */}
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/30 text-[#2F4EFF] dark:text-[#7B96FF] transition font-bold text-xs shadow-xs"
-          >
-            <User className="w-4 h-4 text-[#2F4EFF] dark:text-[#7B96FF]" />
-            <span className="hidden sm:inline">
-              {currentLang === "en" ? "Dashboard" : "Akoonka"}
-            </span>
-          </Link>
-
           {/* Log in */}
           <Link
             href="/login"
@@ -451,8 +449,8 @@ export default function AuthHeader() {
 
       {/* 3. NAVIGATION BAR (Desktop) */}
       <div className="border-t border-[#ECECEC] dark:border-[#3D3D3D] hidden lg:block">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 flex items-center justify-between">
-          <div className="flex items-center gap-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-center justify-between">
+          <div className="flex items-center gap-6">
             {/* Browse All Categories Button */}
             <div className="relative" ref={browseRef}>
               <button
@@ -501,30 +499,30 @@ export default function AuthHeader() {
             </div>
 
             {/* Nav Links */}
-            <nav className="flex items-center gap-6 text-[14px] font-bold text-[#171717] dark:text-white">
-              <Link href="/" className="hover:text-[#2F4EFF] transition">
+            <nav className="flex items-center gap-5 text-[13px] font-bold text-[#171717] dark:text-white">
+              <Link href="/" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/") ? "bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF]" : "hover:text-[#2F4EFF]"}`}>
                 <span>{currentLang === "en" ? "Home" : "Hoyga"}</span>
               </Link>
-              <Link href="/categories" className="hover:text-[#2F4EFF] transition">
+              <Link href="/categories" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/categories") ? "bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF]" : "hover:text-[#2F4EFF]"}`}>
                 <span>{currentLang === "en" ? "Categories" : "Qaybaha"}</span>
               </Link>
-              <Link href="/shops" className="hover:text-[#2F4EFF] transition">
+              <Link href="/shops" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/shops") ? "bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF]" : "hover:text-[#2F4EFF]"}`}>
                 <span>{currentLang === "en" ? "Shops" : "Dukaamada"}</span>
               </Link>
-              <Link href="/vendors" className="hover:text-[#2F4EFF] transition">
+              <Link href="/vendors" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/vendors") ? "bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF]" : "hover:text-[#2F4EFF]"}`}>
                 <span>{currentLang === "en" ? "Vendors" : "Ganacsatada"}</span>
               </Link>
-              <Link href="/deals" className="flex items-center gap-1.5 hover:text-[#2F4EFF] transition">
+              <Link href="/deals" className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition ${isActiveRoute("/deals") ? "bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF]" : "hover:text-[#2F4EFF]"}`}>
                 <Flame className="w-4 h-4 text-[#FE974A]" />
                 <span>{currentLang === "en" ? "Deals" : "Qiimo Dhimis"}</span>
               </Link>
-              <Link href="/order-tracking" className="hover:text-[#2F4EFF] transition">
+              <Link href="/order-tracking" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/order-tracking") ? "bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF]" : "hover:text-[#2F4EFF]"}`}>
                 {currentLang === "en" ? "Tracking" : "Raadinta"}
               </Link>
-              <Link href="/dashboard" className="px-3 py-1 rounded-lg bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/30 transition font-black">
+              <Link href="/dashboard" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/dashboard") ? "bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] font-black" : "hover:text-[#2F4EFF]"}`}>
                 {currentLang === "en" ? "Dashboard" : "Warbixin"}
               </Link>
-              <Link href="/contact" className="hover:text-[#2F4EFF] transition">
+              <Link href="/contact" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/contact") ? "bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF]" : "hover:text-[#2F4EFF]"}`}>
                 {currentLang === "en" ? "Contact" : "Xiriir"}
               </Link>
             </nav>
@@ -734,4 +732,3 @@ export default function AuthHeader() {
     </header>
   );
 }
-

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getSession, signIn } from "next-auth/react";
 import { RefreshCw, AlertCircle, CheckCircle2, ShieldCheck, Mail, ArrowRight } from "lucide-react";
@@ -163,9 +164,10 @@ function LoginForm() {
           {/* Left Hero Image (Cropped 1:1 from login.jpg) */}
           <div className="w-full flex justify-center md:justify-end">
             <div className="relative w-full max-w-[480px] aspect-[470/556] rounded-[28px] overflow-hidden shadow-sm border border-[#ECECEC] dark:border-[#3D3D3D]">
-              <img
+              <Image
                 src="/login-hero.png"
                 alt="Person logging into Anzaloti store on laptop"
+                fill
                 className="w-full h-full object-cover object-center"
               />
             </div>

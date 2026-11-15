@@ -15,7 +15,6 @@ import {
   Truck,
   RefreshCw,
   Award,
-  Sparkles,
 } from "lucide-react";
 
 export default function AuthFooter() {
@@ -24,15 +23,9 @@ export default function AuthFooter() {
       {/* 1. NEWSLETTER & BRAND BANNER */}
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 mb-12">
         <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-r from-[#EFF4FF] via-[#F4F5F7] to-[#E1EAFF] dark:from-[#1E1E1E] dark:via-[#1A1A1A] dark:to-[#242424] border border-[#2F4EFF]/20 dark:border-[#3D3D3D] min-h-[320px] flex flex-col lg:flex-row items-center justify-between p-8 sm:p-12 lg:p-14 gap-8 shadow-xs">
-          {/* Subtle background decoration */}
-          <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#2F4EFF_1px,transparent_1px)] [background-size:16px_16px]" />
-
           {/* Left Text & Form */}
           <div className="relative z-10 max-w-2xl space-y-4">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#2F4EFF] text-white inline-flex items-center gap-1.5 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Anzaloti Marketplace & Delivery</span>
-            </span>
+            <span className="text-xs font-semibold text-[#2F4EFF]">Anzaloti Marketplace & Delivery</span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#171717] dark:text-white leading-tight tracking-tight">
               Duni aad wax walba ka heli karto, <br className="hidden sm:inline" />
               <span className="text-[#2F4EFF]">oo gacantaada ku jirta.</span>
@@ -101,7 +94,7 @@ export default function AuthFooter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div className="bg-[#F4F5F7] dark:bg-[#242424] hover:shadow-md transition-shadow rounded-2xl p-5 flex items-center gap-4 border border-[#CCCBD0]/50 dark:border-[#3D3D3D]">
             <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] flex items-center justify-center shrink-0">
-              <Sparkles className="w-6 h-6" />
+              <Award className="w-6 h-6" />
             </div>
             <div>
               <h4 className="font-bold text-sm text-[#171717] dark:text-white leading-snug">
@@ -186,7 +179,7 @@ export default function AuthFooter() {
               </div>
             </Link>
             <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed max-w-sm">
-              Somalia&apos;s premier next-generation multi-vendor e-commerce platform. Connect with trusted merchants across Mogadishu, Hargeisa, and Kismayo.
+              A multi-vendor e-commerce platform connecting trusted merchants across Mogadishu, Hargeisa, and Kismayo.
             </p>
             <div className="space-y-2 text-xs text-[#171717] dark:text-white">
               <div className="flex items-center gap-2">

@@ -186,7 +186,7 @@ export default function VendorRegisterPage() {
               Apply to Sell on Anzaloti
             </h1>
             <p className="text-sm text-[#7E7E7E] mt-1">
-              Join Somalia&apos;s premier multi-vendor marketplace in 4 simple steps
+              Set up your Anzaloti shop in 4 simple steps
             </p>
           </div>
 
