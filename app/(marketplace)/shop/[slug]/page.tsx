@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
@@ -28,13 +29,7 @@ export default function ShopStorefrontPage() {
   const [shop, setShop] = useState<any>(null);
   const [products, setProducts] = useState<any[]>([]);
 
-  useEffect(() => {
-    if (slug) {
-      fetchShopData();
-    }
-  }, [slug]);
-
-  async function fetchShopData() {
+  const fetchShopData = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch(`/api/marketplace/shops/${slug}`);
@@ -50,7 +45,11 @@ export default function ShopStorefrontPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [slug]);
+
+  useEffect(() => {
+    if (slug) fetchShopData();
+  }, [slug, fetchShopData]);
 
   function setupDemoShop() {
     setShop({
@@ -235,9 +234,11 @@ export default function ShopStorefrontPage() {
                 className="group bg-white rounded-2xl border border-[#CCCBD0]/70 p-4 hover:shadow-lg hover:border-[#2F4EFF]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
               >
                 <div className="w-full aspect-square bg-[#EFF4FF] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
-                  <img
+                  <Image
                     src={p.primaryImage || "/placeholder-product.png"}
                     alt={p.nameEn}
+                    width={400}
+                    height={400}
                     className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
                   />
                 </div>
