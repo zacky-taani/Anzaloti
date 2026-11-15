@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
@@ -38,13 +39,42 @@ export default function ProductDetailPage() {
   const [addedMessage, setAddedMessage] = useState("");
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  useEffect(() => {
-    if (slug) {
-      fetchProduct();
-    }
+  const setupDemoProduct = useCallback(() => {
+    const categoryProducts: Record<string, { nameEn: string; nameSo: string; image: string; price: number; shop: string }> = {
+      "wireless-headphones": { nameEn: "Wireless Headphones", nameSo: "Sameecado Wireless ah", image: "/categories/electronics.png", price: 29.99, shop: "Anzaloti Electronics" },
+      "digital-camera": { nameEn: "Digital Camera", nameSo: "Kaamiro Dijitaal ah", image: "/categories/electronics.png", price: 149.99, shop: "Anzaloti Electronics" },
+      "usb-c-fast-charger": { nameEn: "USB-C Fast Charger", nameSo: "Charger USB-C Degdeg ah", image: "/categories/electronics.png", price: 14.99, shop: "Anzaloti Electronics" },
+    };
+    const item = categoryProducts[slug];
+    const demo = {
+      id: `prod_demo_${slug}`,
+      nameEn: item?.nameEn || "Fresh Somali Bananas (Banaadir Region)",
+      nameSo: item?.nameSo || "Muus Cusub Oo Soomaali Ah (Gobolka Banaadir)",
+      descriptionEn: item ? `Quality ${item.nameEn.toLowerCase()} available from a verified Somali merchant.` : "Premium quality, naturally ripened sweet bananas sourced directly from the fertile riverbanks of the Shabelle valley.",
+      descriptionSo: item ? `${item.nameSo} tayo leh oo laga heli karo ganacsade Soomaali ah oo la xaqiijiyay.` : "Muus macaan oo heer sare ah oo laga keenay beeraha webiga Shabeelle.",
+      category: item ? { nameEn: "Electronics", nameSo: "Elektaroonig", slug: "electronics-mobile" } : { nameEn: "Fresh Fruits", nameSo: "Khudaar Cusub", slug: "fruits" },
+      variants: [
+        { id: "var_1", sku: item ? "ELEC-DEMO-0001" : "BAK-FRU-0001-01", price: item?.price || 2.5, compareAtPrice: item ? undefined : 3.0, attributes: { Weight: "1 unit" } },
+        { id: "var_2", sku: item ? "ELEC-DEMO-0002" : "BAK-FRU-0001-02", price: item ? item.price + 10 : 4.5, compareAtPrice: item ? undefined : 5.5, attributes: { Weight: item ? "2 units" : "2 kg Box" } },
+      ],
+      images: [{ fileUrl: item?.image || "/categories/cat-4.png", isPrimary: true }],
+      shop: {
+        id: "shop_demo_1",
+        name: item?.shop || "Bakaara Fresh Supermarket",
+        slug: "bakaara-fresh",
+        badges: { isVerifiedMerchant: true, isOfficialStore: true, isAnzalotiExpress: true, isTopRatedSeller: true },
+        branches: [
+          { id: "br_1", name: "Bakaara Main Branch", address: "Bakaara Market Center, Mogadishu" },
+          { id: "br_2", name: "Hodan Taleex Branch", address: "Taleex Road, Hodan, Mogadishu" },
+        ],
+      },
+    };
+    setProduct(demo);
+    setSelectedVariant(demo.variants[0]);
+    setSelectedBranch(demo.shop.branches[0]);
   }, [slug]);
 
-  async function fetchProduct() {
+  const fetchProduct = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch(`/api/marketplace/products/${slug}`);
@@ -63,46 +93,14 @@ export default function ProductDetailPage() {
       }
     } catch {
       setupDemoProduct();
-    } finally {
-      setLoading(false);
-    }
+  } finally {
+    setLoading(false);
   }
+  }, [slug, setupDemoProduct]);
 
-  function setupDemoProduct() {
-    const demo = {
-      id: "prod_demo_banana",
-      nameEn: "Fresh Somali Bananas (Banaadir Region)",
-      nameSo: "Muus Cusub Oo Soomaali Ah (Gobolka Banaadir)",
-      descriptionEn:
-        "Premium quality, naturally ripened sweet bananas sourced directly from the fertile riverbanks of the Shabelle valley. Packed with potassium and rich flavor.",
-      descriptionSo:
-        "Muus macaan oo heer sare ah, si dabiici ah u bislaaday oo toos looga keenay beeraha barwaaqada ah ee webiga Shabeelle.",
-      category: { nameEn: "Fresh Fruits", nameSo: "Khudaar Cusub", slug: "fruits" },
-      variants: [
-        { id: "var_1", sku: "BAK-FRU-0001-01", price: 2.5, compareAtPrice: 3.0, attributes: { Weight: "1 kg" } },
-        { id: "var_2", sku: "BAK-FRU-0001-02", price: 4.5, compareAtPrice: 5.5, attributes: { Weight: "2 kg Box" } },
-      ],
-      images: [{ fileUrl: "/categories/cat-4.png", isPrimary: true }],
-      shop: {
-        id: "shop_demo_1",
-        name: "Bakaara Fresh Supermarket",
-        slug: "bakaara-fresh",
-        badges: {
-          isVerifiedMerchant: true,
-          isOfficialStore: true,
-          isAnzalotiExpress: true,
-          isTopRatedSeller: true,
-        },
-        branches: [
-          { id: "br_1", name: "Bakaara Main Branch", address: "Bakaara Market Center, Mogadishu" },
-          { id: "br_2", name: "Hodan Taleex Branch", address: "Taleex Road, Hodan, Mogadishu" },
-        ],
-      },
-    };
-    setProduct(demo);
-    setSelectedVariant(demo.variants[0]);
-    setSelectedBranch(demo.shop.branches[0]);
-  }
+  useEffect(() => {
+  if (slug) fetchProduct();
+  }, [slug, fetchProduct]);
 
   async function handleAddToCart(goToCheckout = false) {
     if (!product || !selectedVariant || !selectedBranch) return;
@@ -277,9 +275,10 @@ export default function ProductDetailPage() {
           {/* Left: Product Images */}
           <div className="lg:col-span-5 flex flex-col items-center">
             <div className="w-full aspect-square bg-[#EFF4FF] rounded-2xl border border-[#CCCBD0]/40 flex items-center justify-center p-8 overflow-hidden relative">
-              <img
+              <Image
                 src={primaryImage}
                 alt={product.nameEn}
+                fill
                 className="w-full h-full object-contain hover:scale-105 transition duration-300"
               />
               {selectedVariant?.compareAtPrice && (
