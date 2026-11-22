@@ -52,6 +52,7 @@ export default function VendorRegisterPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
+  const [isCheckingSession, setIsCheckingSession] = useState(true);
 
   useEffect(() => {
     getSession()
@@ -63,6 +64,9 @@ export default function VendorRegisterPage() {
       })
       .catch((error) => {
         console.error("[Vendor Application Session Error]", error);
+      })
+      .finally(() => {
+        setIsCheckingSession(false);
       });
   }, []);
 
@@ -73,6 +77,11 @@ export default function VendorRegisterPage() {
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    if (!accountEmail) {
+      setUploadError("Fadlan marka hore gal akoonkaaga / Please sign in before uploading documents.");
+      return;
+    }
 
     setIsUploading(true);
     setUploadError(null);
@@ -99,19 +108,19 @@ export default function VendorRegisterPage() {
         {
           documentType: docType,
           fileUrl: data.fileUrl,
-          fileName: data.fileName,
-          fileSize: data.fileSize,
-          mimeType: data.mimeType,
+          fileName: data.fileName || file.name,
+          fileSize: file.size,
+          mimeType: file.type,
         },
       ]);
     } catch {
-      setUploadError("Network error while uploading file.");
+      setUploadError("Network error during file upload. Please try again.");
     } finally {
       setIsUploading(false);
     }
   };
 
-  // Final Form Submission
+  // Final Submit Handler
   const handleFinalSubmit = async () => {
     setIsSubmitting(true);
     setSubmitError(null);
@@ -119,12 +128,12 @@ export default function VendorRegisterPage() {
     try {
       const session = await getSession();
       if (!session?.user?.id || !session.user.email) {
-        setSubmitError("Please sign in or create a customer account before submitting a vendor application.");
+        setSubmitError("Please sign in or create an account before submitting a vendor application.");
         setIsSubmitting(false);
         return;
       }
       if (session.user.email.trim().toLowerCase() !== email.trim().toLowerCase()) {
-        setSubmitError("The application email must match the signed-in account.");
+        setSubmitError("The application email must match your signed-in account.");
         setIsSubmitting(false);
         return;
       }
@@ -159,57 +168,66 @@ export default function VendorRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white font-sans text-[#253D4E]">
+    <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white font-sans transition-colors duration-150">
       <AuthHeader />
 
-      <main className="flex-1 max-w-[960px] mx-auto px-4 sm:px-8 py-12 w-full">
-        {!accountEmail && (
-          <div className="mb-6 rounded-xl border border-[#CCCBD0] bg-[#EFF4FF] p-4 text-sm text-[#171717]">
-            <p className="font-bold">Sign-in required</p>
-            <p className="mt-1 text-[#6B7280]">
-              First create a customer account and verify your email, then return here to submit the shop application.
-            </p>
-            <div className="mt-3 flex gap-4 text-xs font-bold">
-              <Link href="/register" className="text-[#2F4EFF] hover:underline">Create account</Link>
-              <Link href="/login?callbackUrl=%2Fregister%2Fvendor" className="text-[#2F4EFF] hover:underline">Sign in</Link>
+      <main className="flex-1 max-w-4xl mx-auto px-4 py-12 w-full">
+        {/* Wizard Header */}
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 text-[#2F4EFF] text-xs font-bold mb-3 border border-[#E1EAFF] dark:border-[#3D3D3D]">
+            <Store className="w-3.5 h-3.5" />
+            <span>Ku Biir Ganacsatada / Merchant Onboarding</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-[#171717] dark:text-white tracking-tight">
+            Fur Dukaankaaga Anzaloti
+          </h1>
+          <p className="text-sm text-[#6B7280] dark:text-[#9A9FA5] mt-2 max-w-lg mx-auto">
+            Ku biir suuqa ugu weyn Soomaaliya. Ku maamul alaabtaada, laamahaaga, iyo bixinta degdegga ah hal meel.
+          </p>
+
+          {/* Sign In Notification if visitor is guest */}
+          {!isCheckingSession && !accountEmail && (
+            <div className="mt-6 p-4 rounded-2xl bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 border border-[#E1EAFF] dark:border-[#3D3D3D] flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+              <div className="flex items-center gap-3">
+                <AlertCircle className="w-5 h-5 text-[#2F4EFF] shrink-0" />
+                <span className="text-xs text-[#171717] dark:text-white font-semibold">
+                  Waxaad u baahan tahay inaad gasho akoonkaaga si aad u gudbiso codsiga dukaanka.
+                  <span className="block text-[11px] text-[#6B7280] dark:text-[#9A9FA5] font-normal">
+                    You must sign in with your customer account before uploading KYC documents and submitting.
+                  </span>
+                </span>
+              </div>
+              <Link
+                href="/login?callbackUrl=/register/vendor"
+                className="px-5 py-2.5 bg-[#2F4EFF] text-white text-xs font-bold rounded-xl whitespace-nowrap hover:bg-[#263FD4] transition shadow-sm"
+              >
+                Gal Hadda / Sign In
+              </Link>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Wizard Stepper Progress */}
-        <div className="mb-10">
-          <div className="text-center mb-6">
-            <span className="px-3 py-1 rounded-full bg-[#DEF9EC] text-[#3BB77E] text-xs font-bold uppercase tracking-wider">
-              Vendor Onboarding & KYC
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-black text-[#253D4E] tracking-tight mt-2">
-              Apply to Sell on Anzaloti
-            </h1>
-            <p className="text-sm text-[#7E7E7E] mt-1">
-              Set up your Anzaloti shop in 4 simple steps
-            </p>
-          </div>
-
-          <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-xl mx-auto">
+          {/* Stepper Steps */}
+          <div className="flex items-center justify-between max-w-xl mx-auto mt-8 relative">
+            <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-[#CCCBD0] dark:bg-[#3D3D3D] -translate-y-1/2 -z-0" />
             {[
               { num: 1, title: "Owner" },
               { num: 2, title: "Shop & Plan" },
-              { num: 3, title: "Documents" },
+              { num: 3, title: "KYC Docs" },
               { num: 4, title: "Review" },
             ].map((s) => (
-              <div key={s.num} className="flex flex-col items-center">
+              <div key={s.num} className="flex flex-col items-center relative z-10 bg-[#F4F5F7] dark:bg-[#171717] px-2">
                 <div
                   className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all ${
                     step === s.num
-                      ? "bg-[#3BB77E] text-white ring-4 ring-[#3BB77E]/20"
+                      ? "bg-[#2F4EFF] text-white ring-4 ring-[#2F4EFF]/20"
                       : step > s.num
-                      ? "bg-[#253D4E] text-white"
-                      : "bg-[#F4F6FA] text-[#7E7E7E] border border-[#ECECEC]"
+                      ? "bg-[#34BF87] text-white"
+                      : "bg-white dark:bg-[#242424] text-[#6B7280] dark:text-[#9A9FA5] border border-[#CCCBD0] dark:border-[#3D3D3D]"
                   }`}
                 >
                   {step > s.num ? <Check className="w-4 h-4" /> : s.num}
                 </div>
-                <span className="text-[11px] font-bold mt-1 text-[#7E7E7E] uppercase tracking-wider hidden sm:inline">
+                <span className="text-[11px] font-bold mt-1 text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider hidden sm:inline">
                   {s.title}
                 </span>
               </div>
@@ -218,31 +236,31 @@ export default function VendorRegisterPage() {
         </div>
 
         {/* Wizard Content Card */}
-        <div className="bg-white rounded-[24px] border border-[#ECECEC] p-6 sm:p-10 shadow-sm">
+        <div className="bg-white dark:bg-[#242424] rounded-[24px] border border-[#CCCBD0] dark:border-[#3D3D3D] p-6 sm:p-10 shadow-sm">
           {isSuccess ? (
             /* Success Confirmation */
             <div className="text-center py-8">
-              <div className="w-16 h-16 rounded-full bg-[#DEF9EC] text-[#3BB77E] flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-full bg-[#34BF87]/15 text-[#34BF87] flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h2 className="text-2xl font-black text-[#253D4E]">
+              <h2 className="text-2xl font-black text-[#171717] dark:text-white">
                 Codsigaagu wuu Gudbay! / Application Submitted!
               </h2>
-              <p className="text-sm text-[#7E7E7E] max-w-md mx-auto mt-2 leading-relaxed">
-                Thank you, <strong>{name}</strong>. Your shop application for <strong>{shopName}</strong> has been received and is currently under review by our compliance team (typically 24–48 hours).
+              <p className="text-sm text-[#6B7280] dark:text-[#9A9FA5] max-w-md mx-auto mt-2 leading-relaxed">
+                Mahadsanid, <strong>{name}</strong>. Codsiga dukaankaaga <strong>{shopName}</strong> waa la helay waxaana dib u eegaya kooxda maamulka (24–48 saacadood gudahood).
               </p>
               <div className="mt-8 flex items-center justify-center gap-4">
                 <Link
                   href="/login"
-                  className="bg-[#253D4E] hover:bg-[#1E2E3B] transition text-white px-8 py-3.5 rounded-[10px] font-bold text-sm"
+                  className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3.5 rounded-xl font-bold text-sm shadow-sm"
                 >
-                  Go to Login
+                  Gal Bogga / Go to Login
                 </Link>
                 <Link
                   href="/"
-                  className="bg-[#F4F6FA] hover:bg-[#EAEAEA] transition text-[#253D4E] px-8 py-3.5 rounded-[10px] font-bold text-sm border border-[#ECECEC]"
+                  className="bg-[#F4F5F7] dark:bg-[#1E1E1E] hover:bg-gray-100 dark:hover:bg-[#2D2D2D] transition text-[#171717] dark:text-white px-8 py-3.5 rounded-xl font-bold text-sm border border-[#CCCBD0] dark:border-[#3D3D3D]"
                 >
-                  Return to Home
+                  Bogga Hore / Home
                 </Link>
               </div>
             </div>
@@ -251,11 +269,11 @@ export default function VendorRegisterPage() {
               {/* Step 1: Owner Information */}
               {step === 1 && (
                 <div className="space-y-5">
-                  <h3 className="text-xl font-bold text-[#253D4E]">
+                  <h3 className="text-xl font-bold text-[#171717] dark:text-white">
                     Step 1: Owner Information & Contact
                   </h3>
                   <div>
-                    <label className="block text-xs font-bold text-[#7E7E7E] uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
                       Full Legal Name *
                     </label>
                     <input
@@ -264,12 +282,12 @@ export default function VendorRegisterPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Maxamed Cali Nuur"
-                      className="w-full h-[54px] border border-[#ECECEC] rounded-[10px] px-4 text-sm text-[#253D4E] outline-none focus:border-[#3BB77E]"
+                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#7E7E7E] uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
                       Email Address *
                     </label>
                     <input
@@ -278,12 +296,12 @@ export default function VendorRegisterPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="e.g. vendor@somaliabusiness.so"
-                      className="w-full h-[54px] border border-[#ECECEC] rounded-[10px] px-4 text-sm text-[#253D4E] outline-none focus:border-[#3BB77E]"
+                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#7E7E7E] uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
                       Somali Mobile Phone (for OTP & Orders) *
                     </label>
                     <input
@@ -292,7 +310,7 @@ export default function VendorRegisterPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="e.g. +252 61 500 0000"
-                      className="w-full h-[54px] border border-[#ECECEC] rounded-[10px] px-4 text-sm text-[#253D4E] outline-none focus:border-[#3BB77E]"
+                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
                     />
                   </div>
 
@@ -301,7 +319,7 @@ export default function VendorRegisterPage() {
                       type="button"
                       disabled={!name || !email || !phone}
                       onClick={() => setStep(2)}
-                      className="bg-[#3BB77E] hover:bg-[#34a870] transition text-white px-8 py-3.5 rounded-[10px] font-bold text-sm flex items-center gap-2 disabled:opacity-50"
+                      className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
                       <span>Continue</span>
                       <ArrowRight className="w-4 h-4" />
@@ -313,12 +331,12 @@ export default function VendorRegisterPage() {
               {/* Step 2: Shop Details & Subscription Plan */}
               {step === 2 && (
                 <div className="space-y-6">
-                  <h3 className="text-xl font-bold text-[#253D4E]">
+                  <h3 className="text-xl font-bold text-[#171717] dark:text-white">
                     Step 2: Shop Profile & Subscription Tier
                   </h3>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#7E7E7E] uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
                       Store / Business Name *
                     </label>
                     <input
@@ -327,12 +345,12 @@ export default function VendorRegisterPage() {
                       value={shopName}
                       onChange={(e) => setShopName(e.target.value)}
                       placeholder="e.g. Bakaara Fresh Supermarket"
-                      className="w-full h-[54px] border border-[#ECECEC] rounded-[10px] px-4 text-sm text-[#253D4E] outline-none focus:border-[#3BB77E]"
+                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#7E7E7E] uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
                       Business Description
                     </label>
                     <textarea
@@ -340,55 +358,55 @@ export default function VendorRegisterPage() {
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder="Describe what your store offers..."
-                      className="w-full p-4 border border-[#ECECEC] rounded-[10px] text-sm text-[#253D4E] outline-none focus:border-[#3BB77E]"
+                      className="w-full p-4 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#7E7E7E] uppercase tracking-wider mb-3">
+                    <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-3">
                       Select Plan (Branch Limits per Analysis.md §5.2)
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {/* Starter */}
                       <div
                         onClick={() => setPlan(ShopPlan.Starter)}
-                        className={`p-4 rounded-[14px] border cursor-pointer transition ${
+                        className={`p-4 rounded-xl border cursor-pointer transition ${
                           plan === ShopPlan.Starter
-                            ? "border-[#3BB77E] bg-[#DEF9EC]/30 ring-2 ring-[#3BB77E]/20"
-                            : "border-[#ECECEC] hover:border-[#3BB77E]/50"
+                            ? "border-[#2F4EFF] bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 ring-2 ring-[#2F4EFF]/20"
+                            : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#2F4EFF]/50"
                         }`}
                       >
-                        <span className="font-bold text-base text-[#253D4E] block">Starter</span>
-                        <span className="text-xs text-[#7E7E7E] block mt-1">1 Physical Branch</span>
-                        <span className="text-sm font-black text-[#3BB77E] mt-3 block">5% Commission</span>
+                        <span className="font-bold text-base text-[#171717] dark:text-white block">Starter</span>
+                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">1 Physical Branch</span>
+                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">5% Commission</span>
                       </div>
 
                       {/* Standard */}
                       <div
                         onClick={() => setPlan(ShopPlan.Standard)}
-                        className={`p-4 rounded-[14px] border cursor-pointer transition ${
+                        className={`p-4 rounded-xl border cursor-pointer transition ${
                           plan === ShopPlan.Standard
-                            ? "border-[#3BB77E] bg-[#DEF9EC]/30 ring-2 ring-[#3BB77E]/20"
-                            : "border-[#ECECEC] hover:border-[#3BB77E]/50"
+                            ? "border-[#2F4EFF] bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 ring-2 ring-[#2F4EFF]/20"
+                            : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#2F4EFF]/50"
                         }`}
                       >
-                        <span className="font-bold text-base text-[#253D4E] block">Standard</span>
-                        <span className="text-xs text-[#7E7E7E] block mt-1">Up to 3 Branches</span>
-                        <span className="text-sm font-black text-[#3BB77E] mt-3 block">4% Commission</span>
+                        <span className="font-bold text-base text-[#171717] dark:text-white block">Standard</span>
+                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">Up to 3 Branches</span>
+                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">4% Commission</span>
                       </div>
 
                       {/* Premium */}
                       <div
                         onClick={() => setPlan(ShopPlan.Premium)}
-                        className={`p-4 rounded-[14px] border cursor-pointer transition ${
+                        className={`p-4 rounded-xl border cursor-pointer transition ${
                           plan === ShopPlan.Premium
-                            ? "border-[#3BB77E] bg-[#DEF9EC]/30 ring-2 ring-[#3BB77E]/20"
-                            : "border-[#ECECEC] hover:border-[#3BB77E]/50"
+                            ? "border-[#2F4EFF] bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 ring-2 ring-[#2F4EFF]/20"
+                            : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#2F4EFF]/50"
                         }`}
                       >
-                        <span className="font-bold text-base text-[#253D4E] block">Premium</span>
-                        <span className="text-xs text-[#7E7E7E] block mt-1">Up to 10 Branches</span>
-                        <span className="text-sm font-black text-[#3BB77E] mt-3 block">3% Commission</span>
+                        <span className="font-bold text-base text-[#171717] dark:text-white block">Premium</span>
+                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">Up to 10 Branches</span>
+                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">3% Commission</span>
                       </div>
                     </div>
                   </div>
@@ -397,7 +415,7 @@ export default function VendorRegisterPage() {
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="px-6 py-3 border border-[#ECECEC] rounded-[10px] text-xs font-bold text-[#7E7E7E] hover:text-[#253D4E]"
+                      className="px-6 py-2.5 border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white"
                     >
                       Back
                     </button>
@@ -405,7 +423,7 @@ export default function VendorRegisterPage() {
                       type="button"
                       disabled={!shopName}
                       onClick={() => setStep(3)}
-                      className="bg-[#3BB77E] hover:bg-[#34a870] transition text-white px-8 py-3.5 rounded-[10px] font-bold text-sm flex items-center gap-2 disabled:opacity-50"
+                      className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
                       <span>Continue</span>
                       <ArrowRight className="w-4 h-4" />
@@ -418,16 +436,16 @@ export default function VendorRegisterPage() {
               {step === 3 && (
                 <div className="space-y-6">
                   <div>
-                    <h3 className="text-xl font-bold text-[#253D4E]">
+                    <h3 className="text-xl font-bold text-[#171717] dark:text-white">
                       Step 3: Business & Identity Verification (KYC)
                     </h3>
-                    <p className="text-xs text-[#7E7E7E] mt-1">
+                    <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-1">
                       Upload your Somali Trade License and National ID / Passport (PDF or Image, max 5MB).
                     </p>
                   </div>
 
                   {uploadError && (
-                    <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-[#FF4747] text-xs flex items-center gap-2">
+                    <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>{uploadError}</span>
                     </div>
@@ -435,11 +453,11 @@ export default function VendorRegisterPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {/* Trade License */}
-                    <div className="p-6 rounded-[16px] border border-dashed border-[#ECECEC] bg-[#F4F6FA] text-center">
-                      <FileText className="w-8 h-8 text-[#3BB77E] mx-auto mb-2" />
-                      <h4 className="font-bold text-sm text-[#253D4E]">Trade License (Liisanka Ganacsiga)</h4>
-                      <p className="text-[11px] text-[#7E7E7E] mt-1">Government business permit</p>
-                      <label className="mt-4 inline-block bg-white hover:bg-gray-50 border border-[#ECECEC] text-[#253D4E] px-4 py-2 rounded-[8px] text-xs font-bold cursor-pointer transition shadow-sm">
+                    <div className="p-6 rounded-2xl border border-dashed border-[#CCCBD0] dark:border-[#3D3D3D] bg-[#F4F5F7] dark:bg-[#1E1E1E] text-center">
+                      <FileText className="w-8 h-8 text-[#2F4EFF] mx-auto mb-2" />
+                      <h4 className="font-bold text-sm text-[#171717] dark:text-white">Trade License (Liisanka Ganacsiga)</h4>
+                      <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] mt-1">Government business permit</p>
+                      <label className="mt-4 inline-block bg-white dark:bg-[#242424] hover:bg-gray-50 dark:hover:bg-[#2D2D2D] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition shadow-sm">
                         {isUploading ? "Uploading..." : "Upload File"}
                         <input
                           type="file"
@@ -449,18 +467,18 @@ export default function VendorRegisterPage() {
                         />
                       </label>
                       {documents.find((d) => d.documentType === "TradeLicense") && (
-                        <p className="text-xs text-[#3BB77E] font-semibold mt-2 flex items-center justify-center gap-1">
+                        <p className="text-xs text-[#34BF87] font-semibold mt-2 flex items-center justify-center gap-1">
                           <Check className="w-3.5 h-3.5" /> Uploaded: {documents.find((d) => d.documentType === "TradeLicense")?.fileName}
                         </p>
                       )}
                     </div>
 
                     {/* National ID / Passport */}
-                    <div className="p-6 rounded-[16px] border border-dashed border-[#ECECEC] bg-[#F4F6FA] text-center">
-                      <ShieldCheck className="w-8 h-8 text-[#3BB77E] mx-auto mb-2" />
-                      <h4 className="font-bold text-sm text-[#253D4E]">National ID / Passport (Aqoonsi)</h4>
-                      <p className="text-[11px] text-[#7E7E7E] mt-1">Owner identity verification</p>
-                      <label className="mt-4 inline-block bg-white hover:bg-gray-50 border border-[#ECECEC] text-[#253D4E] px-4 py-2 rounded-[8px] text-xs font-bold cursor-pointer transition shadow-sm">
+                    <div className="p-6 rounded-2xl border border-dashed border-[#CCCBD0] dark:border-[#3D3D3D] bg-[#F4F5F7] dark:bg-[#1E1E1E] text-center">
+                      <ShieldCheck className="w-8 h-8 text-[#2F4EFF] mx-auto mb-2" />
+                      <h4 className="font-bold text-sm text-[#171717] dark:text-white">National ID / Passport (Aqoonsi)</h4>
+                      <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] mt-1">Owner identity verification</p>
+                      <label className="mt-4 inline-block bg-white dark:bg-[#242424] hover:bg-gray-50 dark:hover:bg-[#2D2D2D] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition shadow-sm">
                         {isUploading ? "Uploading..." : "Upload File"}
                         <input
                           type="file"
@@ -470,7 +488,7 @@ export default function VendorRegisterPage() {
                         />
                       </label>
                       {documents.find((d) => d.documentType === "NationalId") && (
-                        <p className="text-xs text-[#3BB77E] font-semibold mt-2 flex items-center justify-center gap-1">
+                        <p className="text-xs text-[#34BF87] font-semibold mt-2 flex items-center justify-center gap-1">
                           <Check className="w-3.5 h-3.5" /> Uploaded: {documents.find((d) => d.documentType === "NationalId")?.fileName}
                         </p>
                       )}
@@ -481,7 +499,7 @@ export default function VendorRegisterPage() {
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="px-6 py-3 border border-[#ECECEC] rounded-[10px] text-xs font-bold text-[#7E7E7E] hover:text-[#253D4E]"
+                      className="px-6 py-2.5 border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white"
                     >
                       Back
                     </button>
@@ -489,7 +507,7 @@ export default function VendorRegisterPage() {
                       type="button"
                       disabled={documents.length === 0}
                       onClick={() => setStep(4)}
-                      className="bg-[#3BB77E] hover:bg-[#34a870] transition text-white px-8 py-3.5 rounded-[10px] font-bold text-sm flex items-center gap-2 disabled:opacity-50"
+                      className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
                       <span>Continue to Review</span>
                       <ArrowRight className="w-4 h-4" />
@@ -501,47 +519,47 @@ export default function VendorRegisterPage() {
               {/* Step 4: Summary & Submit */}
               {step === 4 && (
                 <div className="space-y-6">
-                  <h3 className="text-xl font-bold text-[#253D4E]">
+                  <h3 className="text-xl font-bold text-[#171717] dark:text-white">
                     Step 4: Application Review & Submission
                   </h3>
 
                   {submitError && (
-                    <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-[#FF4747] text-sm flex items-start gap-2">
+                    <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-[#FF4747] text-sm flex items-start gap-2">
                       <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                       <span>{submitError}</span>
                     </div>
                   )}
 
-                  <div className="bg-[#F4F6FA] rounded-[16px] p-6 space-y-4 border border-[#ECECEC]">
+                  <div className="bg-[#F4F5F7] dark:bg-[#1E1E1E] rounded-2xl p-6 space-y-4 border border-[#CCCBD0] dark:border-[#3D3D3D]">
                     <div className="grid grid-cols-2 gap-4 text-xs">
                       <div>
-                        <span className="text-[#7E7E7E] block">Owner:</span>
-                        <strong className="text-sm text-[#253D4E]">{name}</strong>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Owner:</span>
+                        <strong className="text-sm text-[#171717] dark:text-white">{name}</strong>
                       </div>
                       <div>
-                        <span className="text-[#7E7E7E] block">Email:</span>
-                        <strong className="text-sm text-[#253D4E]">{email}</strong>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Email:</span>
+                        <strong className="text-sm text-[#171717] dark:text-white">{email}</strong>
                       </div>
                       <div>
-                        <span className="text-[#7E7E7E] block">Phone:</span>
-                        <strong className="text-sm text-[#253D4E]">{phone}</strong>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Phone:</span>
+                        <strong className="text-sm text-[#171717] dark:text-white">{phone}</strong>
                       </div>
                       <div>
-                        <span className="text-[#7E7E7E] block">Shop Name:</span>
-                        <strong className="text-sm text-[#253D4E]">{shopName}</strong>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Shop Name:</span>
+                        <strong className="text-sm text-[#171717] dark:text-white">{shopName}</strong>
                       </div>
                       <div>
-                        <span className="text-[#7E7E7E] block">Selected Plan:</span>
-                        <strong className="text-sm text-[#3BB77E]">{plan}</strong>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Selected Plan:</span>
+                        <strong className="text-sm text-[#2F4EFF]">{plan}</strong>
                       </div>
                       <div>
-                        <span className="text-[#7E7E7E] block">Verified Documents:</span>
-                        <strong className="text-sm text-[#253D4E]">{documents.length} files attached</strong>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Verified Documents:</span>
+                        <strong className="text-sm text-[#171717] dark:text-white">{documents.length} files attached</strong>
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-xs text-[#7E7E7E] leading-relaxed">
+                  <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed">
                     By submitting this application, you agree to the Anzaloti Vendor Terms of Service and certify that all uploaded documentation is authentic and legally valid.
                   </p>
 
@@ -549,7 +567,7 @@ export default function VendorRegisterPage() {
                     <button
                       type="button"
                       onClick={() => setStep(3)}
-                      className="px-6 py-3 border border-[#ECECEC] rounded-[10px] text-xs font-bold text-[#7E7E7E] hover:text-[#253D4E]"
+                      className="px-6 py-2.5 border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white"
                     >
                       Back
                     </button>
@@ -557,7 +575,7 @@ export default function VendorRegisterPage() {
                       type="button"
                       disabled={isSubmitting}
                       onClick={handleFinalSubmit}
-                      className="bg-[#3BB77E] hover:bg-[#34a870] transition text-white px-9 py-3.5 rounded-[10px] font-bold text-sm flex items-center gap-2 shadow-sm disabled:opacity-50"
+                      className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-9 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-sm disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <RefreshCw className="w-5 h-5 animate-spin" />
