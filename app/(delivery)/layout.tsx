@@ -1,18 +1,36 @@
+"use client";
+
+import ThemeToggle from "@/components/theme/ThemeToggle";
+import Link from "next/link";
+import { Truck } from "lucide-react";
+
 export default function DeliveryLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#171717]">
-      <header className="h-16 border-b border-[#CCCBD0] bg-white px-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-lg bg-[#FE974A] flex items-center justify-center font-bold text-white text-base">
-            D
-          </div>
-          <span className="font-bold text-[#171717]">Anzaloti-Delivery Ops</span>
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white transition-colors duration-150 font-sans">
+      <header className="h-16 border-b border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] px-6 flex items-center justify-between sticky top-0 z-30 transition-colors duration-150">
+        <div className="flex items-center gap-3">
+          <Link href="/delivery" className="flex items-center gap-2">
+            <div className="h-9 w-9 rounded-xl bg-[#2F4EFF] flex items-center justify-center font-bold text-white shadow-sm">
+              <Truck className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="font-black text-sm text-[#171717] dark:text-white block leading-tight">
+                Anzaloti-Delivery
+              </span>
+              <span className="text-[10px] text-[#6B7280] dark:text-[#9A9FA5] block">
+                Fleet Operations & Dispatch
+              </span>
+            </div>
+          </Link>
         </div>
-        <span className="badge-status badge-success">Online & Available</span>
+        <div className="flex items-center gap-4">
+          <ThemeToggle />
+          <span className="badge-status badge-success">Online & Available</span>
+        </div>
       </header>
       <main className="p-4 sm:p-6 max-w-4xl mx-auto">{children}</main>
     </div>

@@ -264,8 +264,8 @@ export default function AdminShopsPage() {
             <tbody className="divide-y divide-[#CCCBD0]">
               {filteredShops.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-[#6B7280]">
-                    No shops found in this category.
+                  <td colSpan={7} className="py-12 text-center text-[#6B7280] dark:text-[#9A9FA5]">
+                    No shops found matching your criteria.
                   </td>
                 </tr>
               ) : (

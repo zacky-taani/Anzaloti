@@ -36,21 +36,21 @@ export default function VendorLayout({
   ];
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#121212] text-[#171717] dark:text-[#E0E0E0] font-sans transition-colors duration-150">
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white font-sans transition-colors duration-150">
       <div className="flex">
         {/* Vendor Sidebar */}
-        <aside className="w-64 border-r border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] min-h-screen p-5 hidden md:flex flex-col justify-between shrink-0 transition-colors duration-150">
+        <aside className="w-64 border-r border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] min-h-screen p-5 hidden md:flex flex-col justify-between shrink-0 transition-colors duration-150">
           <div>
             {/* Brand Logo & Title */}
             <div className="mb-8 px-2">
               <AnzalotiLogo href="/vendor" size="md" />
-              <span className="text-[11px] text-[#6B7280] dark:text-[#A0A0A0] font-medium block mt-1">
+              <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] font-medium block mt-1">
                 Vendor Hub & Operations
               </span>
             </div>
 
             {/* Navigation Menu */}
-            <div className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider mb-2 px-3">
+            <div className="text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2 px-3">
               Store Operations
             </div>
             <nav className="space-y-1">

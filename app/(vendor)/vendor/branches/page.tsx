@@ -210,10 +210,10 @@ export default function VendorBranchesPage() {
       {/* Page Title & Top Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#171717] dark:text-white tracking-tight">
             Branch Management & Logistics Hubs
           </h1>
-          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#9A9FA5] mt-1">
             Setup multi-location stores, manage GPS pins for Anzaloti-Delivery, and control branch status.
           </p>
         </div>
@@ -221,7 +221,7 @@ export default function VendorBranchesPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={fetchBranches}
-            className="p-2.5 rounded-xl bg-white border border-[#CCCBD0] text-[#6B7280] hover:text-[#171717] transition shadow-xs"
+            className="p-2.5 rounded-xl bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white transition shadow-xs"
             title="Refresh"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
@@ -232,7 +232,7 @@ export default function VendorBranchesPage() {
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs shadow-sm transition ${
               canAddMore
                 ? "bg-[#2F4EFF] text-white hover:bg-[#263FD4]"
-                : "bg-gray-200 text-gray-500 cursor-not-allowed"
+                : "bg-gray-200 dark:bg-gray-800 text-gray-500 dark:text-gray-400 cursor-not-allowed"
             }`}
           >
             <Plus className="w-4 h-4" />
@@ -242,21 +242,21 @@ export default function VendorBranchesPage() {
       </div>
 
       {/* Plan Usage Metric Banner */}
-      <div className="p-5 bg-white border border-[#CCCBD0] rounded-2xl shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-2xl shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] flex items-center justify-center text-[#2F4EFF]">
+          <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 flex items-center justify-center text-[#2F4EFF] dark:text-[#7B96FF]">
             <Building2 className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-[#6B7280] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider">
                 Store Subscription Tier:
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#E1EAFF] text-[#2F4EFF] text-xs font-extrabold uppercase">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E1EAFF] dark:bg-[#2F4EFF]/30 text-[#2F4EFF] dark:text-[#7B96FF] text-xs font-extrabold uppercase">
                 {plan} Plan
               </span>
             </div>
-            <div className="text-lg font-black text-[#171717] mt-1">
+            <div className="text-lg font-black text-[#171717] dark:text-white mt-1">
               {currentCount} of {limit} Branches Activated
             </div>
           </div>
@@ -264,11 +264,11 @@ export default function VendorBranchesPage() {
 
         {/* Progress bar */}
         <div className="flex-1 max-w-xs">
-          <div className="flex justify-between text-xs font-bold text-[#6B7280] mb-1.5">
+          <div className="flex justify-between text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] mb-1.5">
             <span>Quota Used</span>
             <span>{Math.round((currentCount / limit) * 100)}%</span>
           </div>
-          <div className="w-full bg-[#F4F5F7] h-2.5 rounded-full overflow-hidden border border-[#CCCBD0]">
+          <div className="w-full bg-[#F4F5F7] dark:bg-[#1E1E1E] h-2.5 rounded-full overflow-hidden border border-[#CCCBD0] dark:border-[#3D3D3D]">
             <div
               className={`h-full transition-all duration-500 ${
                 currentCount >= limit ? "bg-[#FF4747]" : "bg-[#2F4EFF]"
@@ -282,10 +282,10 @@ export default function VendorBranchesPage() {
       {/* Branch List */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {branches.length === 0 ? (
-          <div className="col-span-full py-16 text-center bg-white border border-[#CCCBD0] rounded-2xl">
-            <Building2 className="w-12 h-12 text-[#6B7280] mx-auto mb-3 opacity-40" />
-            <h3 className="text-base font-bold text-[#171717]">No Branches Configured Yet</h3>
-            <p className="text-xs text-[#6B7280] mt-1 max-w-sm mx-auto">
+          <div className="col-span-full py-16 text-center bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-2xl">
+            <Building2 className="w-12 h-12 text-[#6B7280] dark:text-[#9A9FA5] mx-auto mb-3 opacity-40" />
+            <h3 className="text-base font-bold text-[#171717] dark:text-white">No Branches Configured Yet</h3>
+            <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-1 max-w-sm mx-auto">
               Create your primary branch with GPS coordinates to unlock catalog stock allocation and customer dispatch.
             </p>
             <button
@@ -299,8 +299,8 @@ export default function VendorBranchesPage() {
           branches.map((b) => (
             <div
               key={b.id}
-              className={`p-5 bg-white border rounded-2xl shadow-xs transition flex flex-col justify-between ${
-                b.isActive ? "border-[#CCCBD0]" : "border-gray-200 opacity-75 bg-gray-50/50"
+              className={`p-5 bg-white dark:bg-[#242424] border rounded-2xl shadow-xs transition flex flex-col justify-between ${
+                b.isActive ? "border-[#CCCBD0] dark:border-[#3D3D3D]" : "border-gray-200 dark:border-gray-800 opacity-75 bg-gray-50/50 dark:bg-gray-900/50"
               }`}
             >
               <div>
@@ -308,15 +308,15 @@ export default function VendorBranchesPage() {
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-extrabold text-base text-[#171717]">{b.name}</h3>
+                      <h3 className="font-extrabold text-base text-[#171717] dark:text-white">{b.name}</h3>
                       {b.isMain && (
-                        <span className="px-2 py-0.5 rounded-md bg-[#EFF4FF] text-[#2F4EFF] text-[10px] font-extrabold border border-[#E1EAFF] flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-md bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] text-[10px] font-extrabold border border-[#E1EAFF] dark:border-[#2F4EFF]/30 flex items-center gap-1">
                           <Star className="w-2.5 h-2.5 fill-[#2F4EFF]" />
                           Main
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] font-mono font-bold text-[#6B7280]">
+                    <span className="text-[11px] font-mono font-bold text-[#6B7280] dark:text-[#9A9FA5]">
                       {b.branchCode}
                     </span>
                   </div>
@@ -324,8 +324,8 @@ export default function VendorBranchesPage() {
                   <span
                     className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
                       b.isActive
-                        ? "bg-emerald-50 text-[#34BF87]"
-                        : "bg-gray-100 text-gray-500"
+                        ? "bg-emerald-50 dark:bg-emerald-950/40 text-[#34BF87]"
+                        : "bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400"
                     }`}
                   >
                     {b.isActive ? "Active / Furan" : "Deactivated / Xiran"}
@@ -333,22 +333,22 @@ export default function VendorBranchesPage() {
                 </div>
 
                 {/* Details */}
-                <div className="space-y-2 text-xs text-[#6B7280] my-3">
+                <div className="space-y-2 text-xs text-[#6B7280] dark:text-[#9A9FA5] my-3">
                   <div className="flex items-center gap-2">
                     <MapPin className="w-3.5 h-3.5 text-[#2F4EFF] shrink-0" />
                     <span className="truncate">{b.address}, {b.city || "Mogadishu"}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-[#6B7280] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#6B7280] dark:text-[#9A9FA5] shrink-0" />
                     <span>{b.phone}</span>
                   </div>
                   {b.openingHours && (
                     <div className="flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-[#6B7280] shrink-0" />
+                      <Clock className="w-3.5 h-3.5 text-[#6B7280] dark:text-[#9A9FA5] shrink-0" />
                       <span>{b.openingHours}</span>
                     </div>
                   )}
-                  <div className="p-2.5 rounded-xl bg-[#F4F5F7] text-[11px] font-mono flex items-center justify-between">
+                  <div className="p-2.5 rounded-xl bg-[#F4F5F7] dark:bg-[#1E1E1E] text-[11px] font-mono flex items-center justify-between text-[#171717] dark:text-white">
                     <span>GPS: {b.gpsLat.toFixed(4)}, {b.gpsLng.toFixed(4)}</span>
                     <a
                       href={`https://www.google.com/maps?q=${b.gpsLat},${b.gpsLng}`}
@@ -363,10 +363,10 @@ export default function VendorBranchesPage() {
               </div>
 
               {/* Actions Footer */}
-              <div className="pt-3 border-t border-[#CCCBD0] flex items-center justify-between mt-2">
+              <div className="pt-3 border-t border-[#CCCBD0] dark:border-[#3D3D3D] flex items-center justify-between mt-2">
                 <button
                   onClick={() => handleOpenEditModal(b)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CCCBD0] text-xs font-bold text-[#6B7280] hover:text-[#171717] hover:bg-gray-50 transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   <span>Edit</span>
@@ -376,8 +376,8 @@ export default function VendorBranchesPage() {
                   onClick={() => handleToggleActive(b)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                     b.isActive
-                      ? "text-[#FF4747] hover:bg-red-50 border border-red-200"
-                      : "text-[#34BF87] hover:bg-emerald-50 border border-emerald-200"
+                      ? "text-[#FF4747] hover:bg-red-50 dark:hover:bg-red-950/40 border border-red-200 dark:border-red-900"
+                      : "text-[#34BF87] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900"
                   }`}
                   title={b.isActive ? "Deactivate branch checkouts" : "Reactivate branch"}
                 >
@@ -392,24 +392,24 @@ export default function VendorBranchesPage() {
 
       {/* Add / Edit Branch Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0] max-h-[90vh] overflow-y-auto">
-            <h3 className="text-xl font-black text-[#171717]">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#242424] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0] dark:border-[#3D3D3D] max-h-[90vh] overflow-y-auto">
+            <h3 className="text-xl font-black text-[#171717] dark:text-white">
               {editingBranch ? `Edit Branch: ${editingBranch.name}` : "Create New Branch / Laan Cusub"}
             </h3>
-            <p className="text-xs text-[#6B7280] mt-1">
+            <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-1">
               Accurate GPS coordinates are required for Anzaloti-Delivery pickup calculations.
             </p>
 
             {formError && (
-              <div className="p-3 my-3 rounded-xl bg-red-50 text-[#FF4747] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{formError}</span>
               </div>
             )}
 
             {formSuccess && (
-              <div className="p-3 my-3 rounded-xl bg-emerald-50 text-[#34BF87] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-xs flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{formSuccess}</span>
               </div>
@@ -417,7 +417,7 @@ export default function VendorBranchesPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4 mt-4">
               <div>
-                <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                   Branch Name / Magaca Laanta *
                 </label>
                 <input
@@ -426,13 +426,13 @@ export default function VendorBranchesPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Bakaara Central Store"
-                  className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                  <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                     City / Magaalada *
                   </label>
                   <input
@@ -441,11 +441,11 @@ export default function VendorBranchesPage() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Mogadishu"
-                    className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                  <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                     District / Degmada
                   </label>
                   <input
@@ -453,13 +453,13 @@ export default function VendorBranchesPage() {
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                     placeholder="Hodan"
-                    className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                   Street Address & Landmarks / Cinwaanka *
                 </label>
                 <input
@@ -468,13 +468,13 @@ export default function VendorBranchesPage() {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="e.g. Wadada Wadnaha, Kasoo horjeedka Masjidka"
-                  className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                  <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                     Branch Phone / Telefoonka *
                   </label>
                   <input
@@ -483,11 +483,11 @@ export default function VendorBranchesPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+252 61 500 1122"
-                    className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                  <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                     Custom Code (Optional)
                   </label>
                   <input
@@ -495,15 +495,15 @@ export default function VendorBranchesPage() {
                     value={branchCode}
                     onChange={(e) => setBranchCode(e.target.value)}
                     placeholder="e.g. BKR-01"
-                    className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                   />
                 </div>
               </div>
 
               {/* GPS Presets & Coordinates */}
-              <div className="p-4 bg-[#F4F5F7] border border-[#CCCBD0] rounded-xl space-y-3">
+              <div className="p-4 bg-[#F4F5F7] dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold text-[#171717] uppercase flex items-center gap-1.5">
+                  <span className="text-xs font-extrabold text-[#171717] dark:text-white uppercase flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-[#2F4EFF]" />
                     Mandatory GPS Coordinates
                   </span>
@@ -517,7 +517,7 @@ export default function VendorBranchesPage() {
                       key={idx}
                       type="button"
                       onClick={() => applyPreset(preset)}
-                      className="text-[10px] px-2 py-1 rounded-md bg-white border border-[#CCCBD0] text-[#171717] font-semibold hover:border-[#2F4EFF] hover:text-[#2F4EFF] transition"
+                      className="text-[10px] px-2 py-1 rounded-md bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white font-semibold hover:border-[#2F4EFF] hover:text-[#2F4EFF] transition"
                     >
                       {preset.name.split(" ")[0]}
                     </button>
@@ -526,7 +526,7 @@ export default function VendorBranchesPage() {
 
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#6B7280] mb-1">
+                    <label className="block text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] mb-1">
                       Latitude (°N) *
                     </label>
                     <input
@@ -535,11 +535,11 @@ export default function VendorBranchesPage() {
                       required
                       value={gpsLat}
                       onChange={(e) => setGpsLat(parseFloat(e.target.value) || 0)}
-                      className="w-full h-9 px-3 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none font-mono"
+                      className="w-full h-9 px-3 text-xs bg-white dark:bg-[#242424] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-lg outline-none font-mono"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-[#6B7280] mb-1">
+                    <label className="block text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] mb-1">
                       Longitude (°E) *
                     </label>
                     <input
@@ -548,14 +548,14 @@ export default function VendorBranchesPage() {
                       required
                       value={gpsLng}
                       onChange={(e) => setGpsLng(parseFloat(e.target.value) || 0)}
-                      className="w-full h-9 px-3 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none font-mono"
+                      className="w-full h-9 px-3 text-xs bg-white dark:bg-[#242424] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-lg outline-none font-mono"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                   Opening Hours / Saacadaha Shaqada
                 </label>
                 <input
@@ -563,7 +563,7 @@ export default function VendorBranchesPage() {
                   value={openingHours}
                   onChange={(e) => setOpeningHours(e.target.value)}
                   placeholder="Sat - Thu: 08:00 - 21:00"
-                  className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                 />
               </div>
 
@@ -575,17 +575,17 @@ export default function VendorBranchesPage() {
                   onChange={(e) => setIsMain(e.target.checked)}
                   className="w-4 h-4 rounded text-[#2F4EFF] focus:ring-[#2F4EFF]"
                 />
-                <label htmlFor="isMainCheck" className="text-xs font-semibold text-[#171717]">
+                <label htmlFor="isMainCheck" className="text-xs font-semibold text-[#171717] dark:text-white">
                   Designate as primary/main branch (Laanta Koowaad)
                 </label>
               </div>
 
               {/* Form Buttons */}
-              <div className="flex justify-end gap-3 pt-4 border-t border-[#CCCBD0]">
+              <div className="flex justify-end gap-3 pt-4 border-t border-[#CCCBD0] dark:border-[#3D3D3D]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-[#CCCBD0] text-xs font-bold text-[#6B7280] hover:text-[#171717]"
+                  className="px-5 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white"
                 >
                   Cancel
                 </button>

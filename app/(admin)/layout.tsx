@@ -8,16 +8,16 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#121212] text-[#171717] dark:text-[#E0E0E0] flex font-sans transition-colors duration-150">
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white flex font-sans transition-colors duration-150">
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top Header matching anzaloti-light-full-sidebar.jpg */}
-        <header className="h-16 border-b border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 transition-colors duration-150">
+        {/* Top Header matching brand.md §3.3 */}
+        <header className="h-16 border-b border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 transition-colors duration-150">
           <div className="flex items-center gap-3">
-            <h2 className="text-sm font-bold text-[#6B7280] dark:text-[#A0A0A0]">
+            <h2 className="text-sm font-bold text-[#6B7280] dark:text-[#9A9FA5]">
               Platform Operations & Admin
             </h2>
           </div>

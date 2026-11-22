@@ -175,27 +175,27 @@ export default function CourierDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#171717] font-sans p-4 sm:p-8 space-y-8">
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white font-sans p-4 sm:p-8 space-y-8 transition-colors duration-150">
       {/* Top Banner & Online Toggle */}
-      <div className="bg-white rounded-3xl border border-[#CCCBD0]/70 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div className="bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-2xl bg-[#2F4EFF] text-white flex items-center justify-center font-black shadow-md shadow-[#2F4EFF]/20">
             <Truck className="w-8 h-8" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-black text-[#171717] tracking-tight">
+              <h1 className="text-2xl font-black text-[#171717] dark:text-white tracking-tight">
                 Anzaloti-Delivery
               </h1>
               <span
                 className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                  isOnline ? "bg-[#ECFFEC] text-[#34BF87]" : "bg-gray-100 text-gray-500"
+                  isOnline ? "bg-[#34BF87]/15 text-[#34BF87]" : "bg-gray-100 dark:bg-[#3D3D3D] text-gray-500 dark:text-gray-400"
                 }`}
               >
                 {!profileLoaded ? "Loading" : isApproved ? (isOnline ? "Online (Active)" : "Offline") : `KYC ${kycStatus}`}
               </span>
             </div>
-            <p className="text-xs text-[#6B7280] mt-0.5">
+            <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-0.5">
               Mogadishu Fleet Dispatch • Doorstep OTP Delivery Console
             </p>
           </div>
@@ -203,11 +203,11 @@ export default function CourierDashboardPage() {
 
         <div className="flex items-center gap-3">
           {/* Language Switch */}
-          <div className="flex items-center gap-1 bg-[#F4F5F7] px-2.5 py-1 rounded-full border border-[#CCCBD0] font-semibold text-xs">
+          <div className="flex items-center gap-1 bg-[#F4F5F7] dark:bg-[#1E1E1E] px-2.5 py-1 rounded-full border border-[#CCCBD0] dark:border-[#3D3D3D] font-semibold text-xs">
             <button
               onClick={() => setLang("en")}
               className={`px-2 py-0.5 rounded-full transition ${
-                lang === "en" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+                lang === "en" ? "bg-[#2F4EFF] text-white" : "text-[#171717] dark:text-white"
               }`}
             >
               EN
@@ -215,7 +215,7 @@ export default function CourierDashboardPage() {
             <button
               onClick={() => setLang("so")}
               className={`px-2 py-0.5 rounded-full transition ${
-                lang === "so" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+                lang === "so" ? "bg-[#2F4EFF] text-white" : "text-[#171717] dark:text-white"
               }`}
             >
               SO
@@ -229,7 +229,7 @@ export default function CourierDashboardPage() {
             className={`px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition shadow-xs ${
               isOnline
                 ? "bg-[#34BF87] text-white hover:bg-[#2fa373]"
-                : "bg-gray-200 text-[#171717] hover:bg-gray-300"
+                : "bg-gray-200 dark:bg-[#3D3D3D] text-[#171717] dark:text-white hover:bg-gray-300 dark:hover:bg-[#4D4D4D]"
             }`}
           >
             <Power className="w-4 h-4" />
@@ -237,9 +237,9 @@ export default function CourierDashboardPage() {
           </button>
         </div>
       </div>
-      {errorMsg && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{errorMsg}</div>}
+      {errorMsg && <div role="alert" className="rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 p-3 text-sm text-red-800 dark:text-red-400">{errorMsg}</div>}
       {profileLoaded && !isApproved && (
-        <div role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div role="status" className="rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-400">
           Your courier application is {kycStatus.toLowerCase()}. You cannot go online or receive dispatches until Platform Logistics completes your document, mobile-money, and safety review.
         </div>
       )}
@@ -247,55 +247,55 @@ export default function CourierDashboardPage() {
       {/* Courier Stats 4-Card Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {/* Wallet Balance */}
-        <div className="bg-white rounded-2xl border border-[#CCCBD0]/70 p-5 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#6B7280]">Wallet Balance</span>
-            <div className="w-8 h-8 rounded-lg bg-[#EFF4FF] text-[#2F4EFF] flex items-center justify-center">
+            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">Wallet Balance</span>
+            <div className="w-8 h-8 rounded-lg bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 text-[#2F4EFF] flex items-center justify-center">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-black text-[#2F4EFF] mb-2">${walletBalance.toFixed(2)}</div>
           <button
             onClick={() => setShowCashoutModal(true)}
-            className="w-full py-2 bg-[#F4F5F7] hover:bg-[#E1EAFF] text-[#2F4EFF] font-bold rounded-lg text-xs transition"
+            className="w-full py-2 bg-[#F4F5F7] dark:bg-[#1E1E1E] hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/20 text-[#2F4EFF] font-bold rounded-lg text-xs transition"
           >
             Request Cashout ($10 min)
           </button>
         </div>
 
         {/* Courier Tier */}
-        <div className="bg-white rounded-2xl border border-[#CCCBD0]/70 p-5 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#6B7280]">Courier Tier</span>
-            <div className="w-8 h-8 rounded-lg bg-[#FFF8EB] text-[#FE974A] flex items-center justify-center">
+            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">Courier Tier</span>
+            <div className="w-8 h-8 rounded-lg bg-[#FFF8EB] dark:bg-[#FE974A]/15 text-[#FE974A] flex items-center justify-center">
               <Award className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-xl font-black text-[#171717]">{tier}</div>
+          <div className="text-xl font-black text-[#171717] dark:text-white">{tier}</div>
           <span className="text-[11px] text-[#34BF87] font-semibold mt-2">
             Top Priority Dispatch Route
           </span>
         </div>
 
         {/* Rating */}
-        <div className="bg-white rounded-2xl border border-[#CCCBD0]/70 p-5 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#6B7280]">Customer Rating</span>
-            <div className="w-8 h-8 rounded-lg bg-[#ECFFEC] text-[#34BF87] flex items-center justify-center">
+            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">Customer Rating</span>
+            <div className="w-8 h-8 rounded-lg bg-[#34BF87]/15 text-[#34BF87] flex items-center justify-center">
               <Star className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black text-[#171717]">★ {rating}</div>
-          <span className="text-[11px] text-[#6B7280] font-medium mt-2">
+          <div className="text-2xl font-black text-[#171717] dark:text-white">★ {rating}</div>
+          <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] font-medium mt-2">
             Based on {totalDeliveries} ratings
           </span>
         </div>
 
         {/* Total Deliveries */}
-        <div className="bg-white rounded-2xl border border-[#CCCBD0]/70 p-5 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#6B7280]">Completed Trips</span>
-            <div className="w-8 h-8 rounded-lg bg-[#EFF4FF] text-[#2F4EFF] flex items-center justify-center">
+            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">Completed Trips</span>
+            <div className="w-8 h-8 rounded-lg bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 text-[#2F4EFF] flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>

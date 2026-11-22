@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect, useCallback } from "react";
 import {
@@ -406,15 +406,15 @@ export default function AdminCategoriesPage() {
 
                 {/* Parent */}
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Parent Category (optional)</label>
+                  <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">Parent Category (optional)</label>
                   <select
                     value={form.parentId}
                     onChange={(e) => setForm({ ...form, parentId: e.target.value })}
-                    className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none"
+                    className="w-full h-10 px-3 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                   >
                     <option value="">— Top-level category —</option>
                     {topLevel.filter((c) => c.id !== editingId).map((c) => (
-                      <option key={c.id} value={c.id}>{c.nameEn}</option>
+                      <option key={c.id} value={c.id}>{c.nameEn} / {c.nameSo}</option>
                     ))}
                   </select>
                 </div>

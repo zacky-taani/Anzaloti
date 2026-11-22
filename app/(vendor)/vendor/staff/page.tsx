@@ -275,10 +275,10 @@ export default function VendorStaffPage() {
       {/* Title & Action Buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#171717] dark:text-white tracking-tight">
             Staff & Custom Roles (2-Tier RBAC)
           </h1>
-          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#9A9FA5] mt-1">
             Assign store employees to specific branches with granular permissions (Order Pickers, Branch Managers).
           </p>
         </div>
@@ -286,14 +286,14 @@ export default function VendorStaffPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={loadData}
-            className="p-2.5 rounded-xl bg-white border border-[#CCCBD0] text-[#6B7280] hover:text-[#171717] transition shadow-xs"
+            className="p-2.5 rounded-xl bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white transition shadow-xs"
             title="Refresh"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
           </button>
           <button
             onClick={handleOpenRoleModal}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-white border border-[#CCCBD0] text-[#171717] hover:bg-gray-50 transition shadow-xs"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition shadow-xs"
           >
             <Shield className="w-4 h-4 text-[#2F4EFF]" />
             <span>Create Role</span>
@@ -310,15 +310,15 @@ export default function VendorStaffPage() {
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {roles.map((role) => (
-          <article key={role.id} className="rounded-2xl border border-[#CCCBD0] bg-white p-4">
+          <article key={role.id} className="rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="font-bold text-[#171717]">{role.name}</h2>
-                <p className="mt-1 text-xs text-[#6B7280]">{role.permissions.length} permissions</p>
+                <h2 className="font-bold text-[#171717] dark:text-white">{role.name}</h2>
+                <p className="mt-1 text-xs text-[#6B7280] dark:text-[#9A9FA5]">{role.permissions.length} permissions</p>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => handleEditRole(role)} className="rounded-lg border border-[#CCCBD0] px-3 py-1.5 text-xs font-bold">Edit</button>
-                <button onClick={() => void handleDeleteRole(role)} className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-bold text-red-600">Delete</button>
+                <button onClick={() => handleEditRole(role)} className="rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] px-3 py-1.5 text-xs font-bold text-[#171717] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800">Edit</button>
+                <button onClick={() => void handleDeleteRole(role)} className="rounded-lg border border-red-200 dark:border-red-900 px-3 py-1.5 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">Delete</button>
               </div>
             </div>
           </article>
@@ -326,23 +326,23 @@ export default function VendorStaffPage() {
       </section>
 
       {/* Staff Members Table */}
-      <div className="bg-white rounded-2xl border border-[#CCCBD0] overflow-hidden shadow-xs">
-        <div className="p-5 border-b border-[#CCCBD0] flex items-center justify-between">
+      <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] overflow-hidden shadow-xs">
+        <div className="p-5 border-b border-[#CCCBD0] dark:border-[#3D3D3D] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Users className="w-5 h-5 text-[#2F4EFF]" />
-            <h3 className="font-extrabold text-sm text-[#171717]">Assigned Store Staff</h3>
-            <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] text-[#2F4EFF] text-[11px] font-bold">
+            <h3 className="font-extrabold text-sm text-[#171717] dark:text-white">Assigned Store Staff</h3>
+            <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] text-[11px] font-bold">
               {staffList.length}
             </span>
           </div>
-          <span className="text-xs text-[#6B7280]">
+          <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">
             Branch Scoping Enforced Server-Side
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#F4F5F7] text-[#6B7280] font-bold uppercase tracking-wider border-b border-[#CCCBD0]">
+            <thead className="bg-[#F4F5F7] dark:bg-[#1E1E1E] text-[#6B7280] dark:text-[#9A9FA5] font-bold uppercase tracking-wider border-b border-[#CCCBD0] dark:border-[#3D3D3D]">
               <tr>
                 <th className="py-3.5 px-4">Staff Member</th>
                 <th className="py-3.5 px-4">Role / Permissions</th>
@@ -351,21 +351,21 @@ export default function VendorStaffPage() {
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#CCCBD0]">
+            <tbody className="divide-y divide-[#CCCBD0] dark:divide-[#3D3D3D]">
               {staffList.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-[#6B7280]">
+                  <td colSpan={5} className="py-12 text-center text-[#6B7280] dark:text-[#9A9FA5]">
                     No staff members assigned yet. Use the &quot;Assign Staff&quot; button to invite employees.
                   </td>
                 </tr>
               ) : (
                 staffList.map((member) => (
-                  <tr key={member.id} className="hover:bg-[#F9FAFB] transition">
+                  <tr key={member.id} className="hover:bg-[#F9FAFB] dark:hover:bg-[#1E1E1E]/50 transition">
                     <td className="py-4 px-4">
-                      <div className="font-bold text-sm text-[#171717]">
+                      <div className="font-bold text-sm text-[#171717] dark:text-white">
                         {member.user.name || "Unnamed Staff"}
                       </div>
-                      <div className="flex items-center gap-2 text-[11px] text-[#6B7280] mt-0.5">
+                      <div className="flex items-center gap-2 text-[11px] text-[#6B7280] dark:text-[#9A9FA5] mt-0.5">
                         <Mail className="w-3 h-3" />
                         <span>{member.user.email}</span>
                         {member.user.phone && (
@@ -379,11 +379,11 @@ export default function VendorStaffPage() {
                     </td>
 
                     <td className="py-4 px-4">
-                      <span className="px-2.5 py-1 rounded-md bg-[#EFF4FF] text-[#2F4EFF] font-bold border border-[#E1EAFF]">
+                      <span className="px-2.5 py-1 rounded-md bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] font-bold border border-[#E1EAFF] dark:border-[#2F4EFF]/30">
                         {member.customRole?.name || "Standard Staff"}
                       </span>
                       {member.customRole && (
-                        <div className="text-[10px] text-[#6B7280] mt-1">
+                        <div className="text-[10px] text-[#6B7280] dark:text-[#9A9FA5] mt-1">
                           {member.customRole.permissions.length} permissions active
                         </div>
                       )}
@@ -395,7 +395,7 @@ export default function VendorStaffPage() {
                           member.assignedBranches.map((br) => (
                             <span
                               key={br.id}
-                              className="px-2 py-0.5 rounded bg-gray-100 text-[#171717] font-semibold text-[10px] border border-[#CCCBD0]"
+                              className="px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-[#171717] dark:text-white font-semibold text-[10px] border border-[#CCCBD0] dark:border-[#3D3D3D]"
                             >
                               {br.name} ({br.branchCode})
                             </span>
@@ -410,8 +410,8 @@ export default function VendorStaffPage() {
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
                           member.isActive
-                            ? "bg-emerald-50 text-[#34BF87]"
-                            : "bg-red-50 text-[#FF4747]"
+                            ? "bg-emerald-50 dark:bg-emerald-950/40 text-[#34BF87]"
+                            : "bg-red-50 dark:bg-red-950/40 text-[#FF4747]"
                         }`}
                       >
                         {member.isActive ? "Active" : "Revoked"}
@@ -422,7 +422,7 @@ export default function VendorStaffPage() {
                       {member.isActive && (
                         <button
                           onClick={() => handleRevoke(member.id)}
-                          className="px-2.5 py-1.5 rounded-lg border border-red-200 text-[#FF4747] font-bold hover:bg-red-50 transition"
+                          className="px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900 text-[#FF4747] font-bold hover:bg-red-50 dark:hover:bg-red-950/40 transition"
                           title="Revoke staff access"
                         >
                           Revoke Access
@@ -439,22 +439,22 @@ export default function VendorStaffPage() {
 
       {/* Assign Staff Modal */}
       {isAssignModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0]">
-            <h3 className="text-xl font-black text-[#171717]">Assign Staff Member</h3>
-            <p className="text-xs text-[#6B7280] mt-1">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#242424] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0] dark:border-[#3D3D3D]">
+            <h3 className="text-xl font-black text-[#171717] dark:text-white">Assign Staff Member</h3>
+            <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-1">
               Invite an employee and configure their branch boundaries and permissions.
             </p>
 
             {assignError && (
-              <div className="p-3 my-3 rounded-xl bg-red-50 text-[#FF4747] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{assignError}</span>
               </div>
             )}
 
             {assignSuccess && (
-              <div className="p-3 my-3 rounded-xl bg-emerald-50 text-[#34BF87] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-xs flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{assignSuccess}</span>
               </div>
@@ -462,7 +462,7 @@ export default function VendorStaffPage() {
 
             <form onSubmit={handleAssignSubmit} className="space-y-4 mt-4">
               <div>
-                <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                   Full Name / Magaca *
                 </label>
                 <input
@@ -471,13 +471,13 @@ export default function VendorStaffPage() {
                   value={staffName}
                   onChange={(e) => setStaffName(e.target.value)}
                   placeholder="e.g. Hassan Nur"
-                  className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                  <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                     Email Address *
                   </label>
                   <input
@@ -486,11 +486,11 @@ export default function VendorStaffPage() {
                     value={staffEmail}
                     onChange={(e) => setStaffEmail(e.target.value)}
                     placeholder="staff@example.com"
-                    className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                  <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                     Phone (Optional)
                   </label>
                   <input
@@ -498,19 +498,19 @@ export default function VendorStaffPage() {
                     value={staffPhone}
                     onChange={(e) => setStaffPhone(e.target.value)}
                     placeholder="+252 61 500 0000"
-                    className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                   Custom Role / Doorka Shaqada
                 </label>
                 <select
                   value={selectedRoleId}
                   onChange={(e) => setSelectedRoleId(e.target.value)}
-                  className="w-full h-10 px-3 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                 >
                   <option value="">Default Staff (Standard)</option>
                   {roles.map((r) => (
@@ -523,17 +523,17 @@ export default function VendorStaffPage() {
 
               {/* Multi-Branch Selector */}
               <div>
-                <label className="block text-xs font-bold text-[#171717] uppercase mb-1.5">
+                <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1.5">
                   Scoped Branches (At least 1 required) *
                 </label>
-                <div className="p-3 bg-[#F4F5F7] border border-[#CCCBD0] rounded-xl space-y-2 max-h-40 overflow-y-auto">
+                <div className="p-3 bg-[#F4F5F7] dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl space-y-2 max-h-40 overflow-y-auto">
                   {branches.length === 0 ? (
-                    <p className="text-xs text-[#6B7280]">No branches found. Please create a branch first.</p>
+                    <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">No branches found. Please create a branch first.</p>
                   ) : (
                     branches.map((b) => (
                       <label
                         key={b.id}
-                        className="flex items-center gap-2.5 text-xs font-semibold text-[#171717] cursor-pointer"
+                        className="flex items-center gap-2.5 text-xs font-semibold text-[#171717] dark:text-white cursor-pointer"
                       >
                         <input
                           type="checkbox"
@@ -548,11 +548,11 @@ export default function VendorStaffPage() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-[#CCCBD0]">
+              <div className="flex justify-end gap-3 pt-4 border-t border-[#CCCBD0] dark:border-[#3D3D3D]">
                 <button
                   type="button"
                   onClick={() => setIsAssignModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-[#CCCBD0] text-xs font-bold text-[#6B7280] hover:text-[#171717]"
+                  className="px-5 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white"
                 >
                   Cancel
                 </button>
@@ -571,22 +571,22 @@ export default function VendorStaffPage() {
 
       {/* Create Custom Role Modal */}
       {isRoleModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0] max-h-[90vh] overflow-y-auto">
-            <h3 className="text-xl font-black text-[#171717]">{editingRoleId ? "Edit Custom Shop Role" : "Create Custom Shop Role"}</h3>
-            <p className="text-xs text-[#6B7280] mt-1">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#242424] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0] dark:border-[#3D3D3D] max-h-[90vh] overflow-y-auto">
+            <h3 className="text-xl font-black text-[#171717] dark:text-white">{editingRoleId ? "Edit Custom Shop Role" : "Create Custom Shop Role"}</h3>
+            <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-1">
               Select permissions for your team members or choose from popular templates.
             </p>
 
             {roleError && (
-              <div className="p-3 my-3 rounded-xl bg-red-50 text-[#FF4747] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{roleError}</span>
               </div>
             )}
 
             {roleSuccess && (
-              <div className="p-3 my-3 rounded-xl bg-emerald-50 text-[#34BF87] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-xs flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{roleSuccess}</span>
               </div>
@@ -594,7 +594,7 @@ export default function VendorStaffPage() {
 
             {/* Quick Templates */}
             <div className="my-3">
-              <span className="text-[11px] font-bold text-[#6B7280] uppercase block mb-1.5">
+              <span className="text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase block mb-1.5">
                 Quick Role Templates
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -603,7 +603,7 @@ export default function VendorStaffPage() {
                     key={idx}
                     type="button"
                     onClick={() => applyTemplate(tpl)}
-                    className="text-xs px-3 py-1.5 rounded-lg bg-[#EFF4FF] text-[#2F4EFF] font-bold border border-[#E1EAFF] hover:bg-[#E1EAFF] transition"
+                    className="text-xs px-3 py-1.5 rounded-lg bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] font-bold border border-[#E1EAFF] dark:border-[#2F4EFF]/30 hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/30 transition"
                   >
                     + {tpl.name}
                   </button>
@@ -613,7 +613,7 @@ export default function VendorStaffPage() {
 
             <form onSubmit={handleRoleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#171717] uppercase mb-1">
+                <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
                   Role Title / Magaca Doorka *
                 </label>
                 <input
@@ -622,20 +622,20 @@ export default function VendorStaffPage() {
                   value={roleName}
                   onChange={(e) => setRoleName(e.target.value)}
                   placeholder="e.g. Warehouse Shift Lead"
-                  className="w-full h-10 px-3.5 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                 />
               </div>
 
               {/* Permissions List */}
               <div>
-                <label className="block text-xs font-bold text-[#171717] uppercase mb-1.5">
+                <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1.5">
                   Permissions Matrix ({selectedPermissions.length} selected) *
                 </label>
-                <div className="p-3 bg-[#F4F5F7] border border-[#CCCBD0] rounded-xl space-y-2 max-h-52 overflow-y-auto">
+                <div className="p-3 bg-[#F4F5F7] dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl space-y-2 max-h-52 overflow-y-auto">
                   {availablePermissions.map((perm) => (
                     <label
                       key={perm.key}
-                      className="flex items-center gap-2.5 text-xs font-semibold text-[#171717] cursor-pointer"
+                      className="flex items-center gap-2.5 text-xs font-semibold text-[#171717] dark:text-white cursor-pointer"
                     >
                       <input
                         type="checkbox"
@@ -645,18 +645,18 @@ export default function VendorStaffPage() {
                       />
                       <span>
                         <strong>{perm.label}</strong>{" "}
-                        <span className="text-[10px] text-[#6B7280]">({perm.key})</span>
+                        <span className="text-[10px] text-[#6B7280] dark:text-[#9A9FA5]">({perm.key})</span>
                       </span>
                     </label>
                   ))}
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-[#CCCBD0]">
+              <div className="flex justify-end gap-3 pt-4 border-t border-[#CCCBD0] dark:border-[#3D3D3D]">
                 <button
                   type="button"
                   onClick={() => setIsRoleModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-[#CCCBD0] text-xs font-bold text-[#6B7280] hover:text-[#171717]"
+                  className="px-5 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white"
                 >
                   Cancel
                 </button>
