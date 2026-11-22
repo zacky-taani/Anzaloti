@@ -171,14 +171,6 @@ export default function HomePage() {
 
           {/* Left Text & Actions */}
           <div className="relative z-10 max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 dark:bg-[#202532] border border-[#2F4EFF]/25 dark:border-[#384257] shadow-xs text-xs font-bold text-[#2F4EFF] dark:text-[#7A98FF]">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34BF87] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#34BF87]"></span>
-              </span>
-              <span>Somalia&apos;s #1 Multi-Vendor Commerce & Logistics Network</span>
-            </div>
-
             <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0F172A] dark:text-white leading-[1.12] tracking-tight">
               Duni aad wax walba <br className="hidden sm:inline" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2F4EFF] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF]">
