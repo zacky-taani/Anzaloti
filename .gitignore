@@ -33,6 +33,10 @@ next-env.d.ts
 # temp assets
 temp-img/
 /temp-img
+
+# local MongoDB database data
+.mongo-data/
+
 # public assets
 /public-assets/
 category-assets/
