@@ -170,13 +170,14 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-[radial-gradient(#2F4EFF_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.035] dark:opacity-[0.06] pointer-events-none" />
 
           {/* Left Text & Actions */}
-          <div className="relative z-10 max-w-2xl space-y-4">
-            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0F172A] dark:text-white leading-[1.12] tracking-tight">
-              Duni aad wax walba <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2F4EFF] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF]">
+          <div className="relative z-10 max-w-2xl space-y-5 sm:space-y-6">
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[#0F172A] dark:text-white leading-[1.3] sm:leading-[1.28] tracking-tight">
+              <span>Duni aad wax walba</span>{" "}
+              <br className="hidden sm:inline" />
+              <span className="inline-block py-0.5 text-transparent bg-clip-text bg-gradient-to-r from-[#2F4EFF] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF]">
                 ka heli karto,
               </span>{" "}
-              oo gacantaada ku jirta.
+              <span className="inline sm:inline-block">oo gacantaada ku jirta.</span>
             </h1>
 
             <p className="text-sm sm:text-base text-[#475569] dark:text-[#94A3B8] font-normal leading-relaxed max-w-xl">
