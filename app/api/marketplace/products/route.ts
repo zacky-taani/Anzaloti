@@ -12,29 +12,39 @@ export async function GET(request: Request) {
     const sort = searchParams.get("sort") || "latest"; // "latest" | "price_asc" | "price_desc"
     const limit = Math.min(Number(searchParams.get("limit")) || 24, 100);
 
-    const where: any = {
-      OR: [
-        { status: "Approved" },
-        { status: "PendingApproval", approvedVersion: { not: null } },
-      ],
-      shop: { status: "Approved" },
-    };
+    const andConditions: any[] = [
+      {
+        OR: [
+          { status: "Approved" },
+          { status: "PendingApproval", approvedVersion: { not: null } },
+        ],
+      },
+      { shop: { status: "Approved" } },
+    ];
 
     if (search) {
-      where.OR = [
-        { nameEn: { contains: search, mode: "insensitive" } },
-        { nameSo: { contains: search, mode: "insensitive" } },
-        { descriptionEn: { contains: search, mode: "insensitive" } },
-        { descriptionSo: { contains: search, mode: "insensitive" } },
-      ];
+      andConditions.push({
+        OR: [
+          { nameEn: { contains: search, mode: "insensitive" } },
+          { nameSo: { contains: search, mode: "insensitive" } },
+          { descriptionEn: { contains: search, mode: "insensitive" } },
+          { descriptionSo: { contains: search, mode: "insensitive" } },
+        ],
+      });
     }
 
-    if (categorySlug) {
-      const category = await prisma.category.findUnique({
-        where: { slug: categorySlug },
+    if (categorySlug && categorySlug !== "all" && categorySlug !== "All Categories") {
+      const category = await prisma.category.findFirst({
+        where: {
+          OR: [
+            { slug: categorySlug },
+            ...(categorySlug.length === 24 ? [{ id: categorySlug }] : []),
+            { nameEn: { equals: categorySlug, mode: "insensitive" } },
+          ],
+        },
       });
       if (category) {
-        where.categoryId = category.id;
+        andConditions.push({ categoryId: category.id });
       } else {
         return NextResponse.json({
           success: true,
@@ -49,9 +59,11 @@ export async function GET(request: Request) {
         where: { slug: shopSlug },
       });
       if (shop) {
-        where.shopId = shop.id;
+        andConditions.push({ shopId: shop.id });
       }
     }
+
+    const where = { AND: andConditions };
 
     let orderBy: any = { createdAt: "desc" };
     if (sort === "oldest") orderBy = { createdAt: "asc" };
