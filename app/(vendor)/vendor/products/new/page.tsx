@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import CategorySelect from "@/components/ui/CategorySelect";
 import {
   Package, Tag, ChevronRight, ChevronLeft, Plus, X, RefreshCw, Check, AlertTriangle
 } from "lucide-react";
@@ -226,14 +227,13 @@ export default function NewProductPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Category *</label>
-            <select value={form.categoryId} onChange={(e) => handleCategoryChange(e.target.value)}
-              className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none">
-              <option value="">— Select a category —</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>{c.nameEn} / {c.nameSo}</option>
-              ))}
-            </select>
+            <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">Category *</label>
+            <CategorySelect
+              value={form.categoryId}
+              onChange={(val) => handleCategoryChange(val)}
+              placeholder="— Select a category / Dooro qaybta —"
+              required
+            />
           </div>
 
           <div>

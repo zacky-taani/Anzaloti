@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import CategorySelect from "@/components/ui/CategorySelect";
 import {
   Package, Plus, RefreshCw, Search, CheckCircle2, Clock, XCircle,
   Tag, DollarSign, Edit2, Eye
@@ -40,6 +41,7 @@ export default function VendorProductsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
+  const [categoryFilter, setCategoryFilter] = useState("");
   const [shopId, setShopId] = useState("");
 
   const fetchProducts = useCallback(async () => {
@@ -57,10 +59,11 @@ export default function VendorProductsPage() {
 
   const filtered = products.filter((p) => {
     const matchStatus = statusFilter === "ALL" || p.status === statusFilter;
+    const matchCategory = !categoryFilter || (p as any).categoryId === categoryFilter || (p as any).category?.id === categoryFilter;
     const q = searchQuery.toLowerCase();
     const matchSearch = !q || p.nameEn.toLowerCase().includes(q) || p.nameSo.toLowerCase().includes(q) ||
       p.variants.some((v) => v.sku.toLowerCase().includes(q));
-    return matchStatus && matchSearch;
+    return matchStatus && matchCategory && matchSearch;
   });
 
   const counts = {
@@ -128,10 +131,19 @@ export default function VendorProductsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by product name or SKU..."
-            className="w-full h-11 pl-10 pr-4 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+            className="w-full h-11 pl-10 pr-4 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
           />
         </div>
-        <div className="flex items-center gap-1.5 p-1 bg-white border border-[#CCCBD0] rounded-xl overflow-x-auto text-xs font-bold">
+        <div className="w-full md:w-56">
+          <CategorySelect
+            allowAll
+            allLabel="All Categories / Dhammaan"
+            value={categoryFilter}
+            onChange={(val) => setCategoryFilter(val)}
+            className="h-11"
+          />
+        </div>
+        <div className="flex items-center gap-1.5 p-1 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl overflow-x-auto text-xs font-bold">
           {["ALL", "PendingApproval", "Approved", "Rejected"].map((s) => (
             <button
               key={s}

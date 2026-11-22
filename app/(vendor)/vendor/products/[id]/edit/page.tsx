@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
+import CategorySelect from "@/components/ui/CategorySelect";
 import { RefreshCw, Check, AlertTriangle, ChevronLeft, Info } from "lucide-react";
 
 type VariantDraft = {
@@ -201,14 +202,17 @@ export default function EditProductPage() {
           </div>
         </div>
 
-        <label className="block text-xs font-bold text-[#171717] uppercase">
-          Category
-          <select value={form.categoryId} onChange={(event) => setForm({ ...form, categoryId: event.target.value })}
-            className="mt-1 w-full h-10 px-3 text-xs font-normal border border-[#CCCBD0] rounded-xl bg-white">
-            {categories.length === 0 && <option value={form.categoryId}>{product.category?.nameEn || "Current category"}</option>}
-            {categories.map((category) => <option key={category.id} value={category.id}>{category.nameEn} / {category.nameSo}</option>)}
-          </select>
-        </label>
+        <div>
+          <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
+            Category
+          </label>
+          <CategorySelect
+            value={form.categoryId}
+            onChange={(val) => setForm({ ...form, categoryId: val })}
+            placeholder={product?.category ? `${product.category.nameEn} / ${product.category.nameSo}` : "— Select a category —"}
+            required
+          />
+        </div>
 
         <div>
           <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Description (EN)</label>
