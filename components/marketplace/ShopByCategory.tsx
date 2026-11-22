@@ -73,8 +73,37 @@ export default function ShopByCategory() {
     fetch("/api/categories")
       .then((res) => res.json())
       .then((data) => {
-        if (data.success && Array.isArray(data.categories)) {
-          setCategories(SIX_CATEGORIES);
+        if (data.success && Array.isArray(data.categories) && data.categories.length > 0) {
+          const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+            "electronics-mobile": Camera,
+            "home-living": Home,
+            "fashion-clothing": Shirt,
+            "beauty-fragrance": Sparkles,
+            "industrial": Wrench,
+            "office-products": Armchair,
+            "groceries-produce": Sparkles,
+          };
+          const imageMap: Record<string, string> = {
+            "electronics-mobile": "/categories/ref-cat-1.jpg",
+            "home-living": "/categories/ref-cat-2.jpg",
+            "fashion-clothing": "/categories/ref-cat-3.jpg",
+            "beauty-fragrance": "/categories/ref-cat-4.jpg",
+            "industrial": "/categories/ref-cat-5.jpg",
+            "office-products": "/categories/ref-cat-6.jpg",
+            "groceries-produce": "/categories/ref-cat-groceries.jpg",
+          };
+
+          const topLevel = data.categories.filter((c: any) => !c.parentId);
+          if (topLevel.length > 0) {
+            const mapped: CategoryItem[] = topLevel.slice(0, 6).map((c: any, index: number) => ({
+              id: c.id,
+              name: c.nameEn,
+              slug: c.slug,
+              image: imageMap[c.slug] || `/categories/ref-cat-${(index % 6) + 1}.jpg`,
+              icon: iconMap[c.slug] || Camera,
+            }));
+            setCategories(mapped);
+          }
         }
       })
       .catch(() => {});

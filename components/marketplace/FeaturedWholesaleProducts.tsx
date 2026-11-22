@@ -120,26 +120,33 @@ export default function FeaturedWholesaleProducts() {
     // Visual feedback
     setAddedItems((prev) => ({ ...prev, [productId]: true }));
 
-    // Real cart storage interaction
+    // Real cart storage interaction matching AuthHeader & checkout
     try {
-      const existingCart = JSON.parse(localStorage.getItem("anzaloti_cart_items") || "[]");
-      const found = existingCart.find((item: any) => item.id === productId);
-      if (found) {
-        found.quantity = (found.quantity || 1) + 1;
-      } else {
-        const prod = WHOLESALE_PRODUCTS.find((p) => p.id === productId);
-        if (prod) {
-          existingCart.push({
-            id: prod.id,
-            name: prod.name,
-            price: prod.price,
-            image: prod.image,
-            quantity: 1,
-          });
-        }
+      const stored = localStorage.getItem("anzaloti_checkout_items");
+      let list = stored ? JSON.parse(stored) : [];
+      const prod = WHOLESALE_PRODUCTS.find((p) => p.id === productId);
+      const existing = list.find((i: any) => i.productVariantId === productId);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else if (prod) {
+        list.push({
+          productVariantId: prod.id,
+          shopId: "shop_wholesale",
+          shopName: "Verified Wholesale Hub",
+          branchId: "branch_main",
+          branchName: "Main Logistics Hub",
+          productName: prod.name,
+          productImage: prod.image,
+          sku: `SKU-${prod.id.toUpperCase()}`,
+          quantity: 1,
+          unitPrice: prod.price,
+          deliveryMethod: "Anzaloti-Delivery",
+        });
       }
-      localStorage.setItem("anzaloti_cart_items", JSON.stringify(existingCart));
-      window.dispatchEvent(new Event("cart_updated"));
+
+      localStorage.setItem("anzaloti_checkout_items", JSON.stringify(list));
+      window.dispatchEvent(new Event("anzaloti-cart-updated"));
     } catch (_) {}
 
     setTimeout(() => {
