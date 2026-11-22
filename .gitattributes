@@ -1,0 +1,8 @@
+# Linguist overrides to reflect actual technology stack (Next.js, React, Tailwind CSS, TypeScript)
+*.html linguist-detectable=false
+*.htm linguist-detectable=false
+*.css linguist-detectable=false
+scratch/** linguist-vendored=true
+scratch/** linguist-generated=true
+img/** linguist-vendored=true
+public/** linguist-vendored=true

@@ -42,3 +42,7 @@ temp-img/
 /public-assets/
 category-assets/
 /private_uploads/
+
+# scratch and reference files
+scratch/
+

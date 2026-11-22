@@ -163,51 +163,54 @@ export default function HomePage() {
 
       <main className="flex-1 max-w-[1360px] mx-auto px-4 sm:px-6 py-6 w-full space-y-8">
         {/* 2. HERO SHOWCASE (Aligned to brand.md §1.3 & §3.1) */}
-        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#F5F8FF] via-[#FFFFFF] to-[#EFF4FF] dark:from-[#1E2026] dark:via-[#171717] dark:to-[#1B1D24] border border-[#2F4EFF]/15 dark:border-[#3D3D3D] min-h-[380px] flex flex-col lg:flex-row items-center justify-between p-6 sm:p-8 lg:p-10 gap-8 shadow-sm dark:shadow-2xl transition-colors duration-200">
+        <section className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-gradient-to-br from-[#EEF4FF] via-[#F8FAFF] to-[#E3EBFF] dark:from-[#15171F] dark:via-[#191D27] dark:to-[#12141A] border border-[#2F4EFF]/20 dark:border-[#2C3242] min-h-[420px] flex flex-col lg:flex-row items-center justify-between p-6 sm:p-10 lg:p-12 gap-10 shadow-xl shadow-[#2F4EFF]/5 dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-all duration-300">
           {/* Brand decorative background radial glows */}
-          <div className="absolute -top-32 -left-24 w-[480px] h-[480px] bg-[#2F4EFF]/10 dark:bg-[#2F4EFF]/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-32 -right-24 w-[420px] h-[420px] bg-[#34BF87]/10 dark:bg-[#2F4EFF]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(#2F4EFF_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.03] dark:opacity-[0.05] pointer-events-none" />
+          <div className="absolute -top-24 -left-20 w-[460px] h-[460px] bg-[#2F4EFF]/15 dark:bg-[#2F4EFF]/20 rounded-full blur-[90px] pointer-events-none" />
+          <div className="absolute -bottom-24 -right-20 w-[400px] h-[400px] bg-[#34BF87]/15 dark:bg-[#34BF87]/15 rounded-full blur-[90px] pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(#2F4EFF_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.035] dark:opacity-[0.06] pointer-events-none" />
 
           {/* Left Text & Actions */}
           <div className="relative z-10 max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-[#242424] border border-[#2F4EFF]/20 dark:border-[#3D3D3D] shadow-xs text-xs font-bold text-[#2F4EFF] dark:text-[#7B96FF]">
-              <span className="flex h-2 w-2 rounded-full bg-[#34BF87] animate-pulse" />
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 dark:bg-[#202532] border border-[#2F4EFF]/25 dark:border-[#384257] shadow-xs text-xs font-bold text-[#2F4EFF] dark:text-[#7A98FF]">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34BF87] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#34BF87]"></span>
+              </span>
               <span>Somalia&apos;s #1 Multi-Vendor Commerce & Logistics Network</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#171717] dark:text-white leading-[1.12] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0F172A] dark:text-white leading-[1.12] tracking-tight">
               Duni aad wax walba <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2F4EFF] to-[#4F75FF] dark:from-[#5E7EFF] dark:to-[#8EA6FF]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2F4EFF] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF]">
                 ka heli karto,
               </span>{" "}
               oo gacantaada ku jirta.
             </h1>
 
-            <p className="text-sm sm:text-base text-[#4B5563] dark:text-[#9A9FA5] font-normal leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-[#475569] dark:text-[#94A3B8] font-normal leading-relaxed max-w-xl">
               A world of everything, right in your hands. Shop authentic Somali fresh farm produce, groceries, electronics, and daily essentials with rapid doorstep delivery by{" "}
-              <strong className="text-[#171717] dark:text-white font-semibold">Anzaloti-Delivery</strong>.
+              <strong className="text-[#0F172A] dark:text-white font-bold">Anzaloti-Delivery</strong>.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 href="/search"
-                className="px-6 py-3.5 bg-[#2F4EFF] hover:bg-[#2640D6] active:scale-[0.98] text-white font-bold rounded-xl text-sm transition-all shadow-lg shadow-[#2F4EFF]/25 flex items-center gap-2 group"
+                className="px-6 py-3.5 bg-[#2F4EFF] hover:bg-[#233EC5] active:scale-[0.98] text-white font-extrabold rounded-xl text-sm transition-all shadow-lg shadow-[#2F4EFF]/30 flex items-center gap-2 group"
               >
                 <span>Shop Marketplace</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 href="/order-tracking"
-                className="px-5 py-3.5 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] hover:bg-gray-50 dark:hover:bg-[#2A2A2A] text-[#171717] dark:text-white font-bold rounded-xl text-sm transition shadow-xs flex items-center gap-2"
+                className="px-5 py-3.5 bg-white dark:bg-[#202532] border border-[#CBD5E1] dark:border-[#384257] hover:bg-gray-50 dark:hover:bg-[#262C3B] text-[#0F172A] dark:text-white font-bold rounded-xl text-sm transition-all shadow-xs flex items-center gap-2"
               >
-                <Truck className="w-4 h-4 text-[#2F4EFF]" />
+                <Truck className="w-4 h-4 text-[#2F4EFF] dark:text-[#7A98FF]" />
                 <span>Track Delivery</span>
               </Link>
               <Link
                 href="/register/vendor"
-                className="px-5 py-3.5 bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/25 text-[#2F4EFF] dark:text-[#7B96FF] border border-[#2F4EFF]/20 dark:border-[#2F4EFF]/30 font-bold rounded-xl text-sm transition flex items-center gap-2"
+                className="px-5 py-3.5 bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/25 text-[#2F4EFF] dark:text-[#7A98FF] border border-[#2F4EFF]/25 dark:border-[#2F4EFF]/35 font-bold rounded-xl text-sm transition-all flex items-center gap-2"
               >
                 <Store className="w-4 h-4" />
                 <span>Become a Merchant</span>
@@ -215,105 +218,117 @@ export default function HomePage() {
             </div>
 
             {/* Quick Trust Badges */}
-            <div className="pt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#6B7280] dark:text-[#9A9FA5]">
-              <div className="flex items-center gap-1.5">
+            <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
+              <div className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-[#FE974A]" />
                 <span>Same-Day Doorstep Dispatch</span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#34BF87]" />
                 <span>100% Escrow Protection</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#2F4EFF]" />
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#2F4EFF] dark:text-[#7A98FF]" />
                 <span>EVC Plus • ZAAD • SAHAL</span>
               </div>
             </div>
           </div>
 
           {/* Right Feature Info Card */}
-          <div className="relative z-10 w-full lg:w-[440px] shrink-0 bg-white dark:bg-[#22242B] rounded-2xl sm:rounded-3xl border border-[#E5E7EB] dark:border-[#333640] p-5 sm:p-6 shadow-xl dark:shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#ECECEC] dark:border-[#333640]">
+          <div className="relative z-10 w-full lg:w-[450px] shrink-0 bg-white/95 dark:bg-[#1C202C]/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-[#CBD5E1]/80 dark:border-[#2F374A] p-5 sm:p-6 shadow-xl dark:shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[#E2E8F0] dark:border-[#2A3142]">
               <div>
-                <h3 className="font-black text-base sm:text-lg text-[#171717] dark:text-white tracking-tight">
-                  Why Shop on Anzaloti
-                </h3>
-                <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-0.5">
-                  Verified Somali Commerce & Guaranteed Logistics
+                <div className="flex items-center gap-2">
+                  <h3 className="font-black text-base sm:text-lg text-[#0F172A] dark:text-white tracking-tight">
+                    Why Shop on Anzaloti
+                  </h3>
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-[#ECFFEC] dark:bg-[#34BF87]/20 text-[#1E8A5B] dark:text-[#34BF87] border border-[#34BF87]/30">
+                    Official
+                  </span>
+                </div>
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                  Guaranteed Somali Commerce & Rapid Doorstep Logistics
                 </p>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] text-[11px] font-extrabold uppercase tracking-wide">
-                Verified
-              </span>
             </div>
 
             {/* 3 Interactive Feature Tiles */}
             <div className="space-y-3">
               {/* 1. Fleet */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-xl sm:rounded-2xl bg-[#F8FAFF] dark:bg-[#1A1C22] border border-[#2F4EFF]/15 dark:border-[#30333D] transition hover:border-[#2F4EFF]/40 hover:shadow-xs">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2F4EFF] to-[#1E38C4] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#2F4EFF]/20">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-xl sm:rounded-2xl bg-[#F8FAFF] dark:bg-[#141720] border border-[#2F4EFF]/15 dark:border-[#293040] hover:border-[#2F4EFF]/40 dark:hover:border-[#2F4EFF]/50 transition-all shadow-xs group">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2F4EFF] to-[#1E38C4] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#2F4EFF]/25 group-hover:scale-105 transition-transform">
                   <Truck className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <h4 className="font-extrabold text-xs sm:text-sm text-[#171717] dark:text-white">
+                  <div className="flex items-center justify-between gap-1">
+                    <h4 className="font-extrabold text-xs sm:text-sm text-[#0F172A] dark:text-white group-hover:text-[#2F4EFF] dark:group-hover:text-[#7A98FF] transition-colors">
                       Anzaloti-Delivery Fleet
                     </h4>
-                    <span className="text-[10px] font-bold text-[#2F4EFF] dark:text-[#7B96FF]">Live GPS</span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[10px] font-extrabold text-[#2F4EFF] dark:text-[#7A98FF]">
+                      Live GPS
+                    </span>
                   </div>
-                  <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed mt-0.5">
-                    Real-time GPS tracking across cars, bajaj & motorcycles with digital OTP verification.
+                  <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed mt-1">
+                    Live GPS tracking across motorbikes, cars & bajaj with 4-digit doorstep security OTP handover.
                   </p>
                 </div>
               </div>
 
               {/* 2. Escrow */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-xl sm:rounded-2xl bg-[#F6FBF8] dark:bg-[#1A1C22] border border-[#34BF87]/20 dark:border-[#30333D] transition hover:border-[#34BF87]/40 hover:shadow-xs">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#34BF87] to-[#1E8A5B] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#34BF87]/20">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-xl sm:rounded-2xl bg-[#F6FBF8] dark:bg-[#141720] border border-[#34BF87]/20 dark:border-[#293040] hover:border-[#34BF87]/40 dark:hover:border-[#34BF87]/50 transition-all shadow-xs group">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#34BF87] to-[#199E66] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#34BF87]/25 group-hover:scale-105 transition-transform">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <h4 className="font-extrabold text-xs sm:text-sm text-[#171717] dark:text-white">
+                  <div className="flex items-center justify-between gap-1">
+                    <h4 className="font-extrabold text-xs sm:text-sm text-[#0F172A] dark:text-white group-hover:text-[#34BF87] transition-colors">
                       100% Escrow Protection
                     </h4>
-                    <span className="text-[10px] font-bold text-[#34BF87]">Instant Refund</span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#ECFFEC] dark:bg-[#34BF87]/20 text-[10px] font-extrabold text-[#1E8A5B] dark:text-[#34BF87]">
+                      Instant Refund
+                    </span>
                   </div>
-                  <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed mt-0.5">
-                    Pay with EVC Plus, ZAAD, or SAHAL. Merchant receives funds only after your inspection.
+                  <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed mt-1">
+                    Pay via EVC Plus, ZAAD, or SAHAL. Merchant receives funds only after your in-person inspection.
                   </p>
                 </div>
               </div>
 
-              {/* 3. Verified Merchants */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-xl sm:rounded-2xl bg-[#FFFBF5] dark:bg-[#1A1C22] border border-[#FE974A]/20 dark:border-[#30333D] transition hover:border-[#FE974A]/40 hover:shadow-xs">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FE974A] to-[#D97706] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#FE974A]/20">
+              {/* 3. Verified Somali Merchants */}
+              <div className="flex items-start gap-3.5 p-3.5 rounded-xl sm:rounded-2xl bg-[#FFFBF5] dark:bg-[#141720] border border-[#FE974A]/20 dark:border-[#293040] hover:border-[#FE974A]/40 dark:hover:border-[#FE974A]/50 transition-all shadow-xs group">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#FE974A] to-[#D97706] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#FE974A]/25 group-hover:scale-105 transition-transform">
                   <Award className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <h4 className="font-extrabold text-xs sm:text-sm text-[#171717] dark:text-white">
+                  <div className="flex items-center justify-between gap-1">
+                    <h4 className="font-extrabold text-xs sm:text-sm text-[#0F172A] dark:text-white group-hover:text-[#FE974A] transition-colors">
                       Verified Somali Merchants
                     </h4>
-                    <span className="text-[10px] font-bold text-[#FE974A]">KYC Audited</span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFF8EB] dark:bg-[#FE974A]/20 text-[10px] font-extrabold text-[#B45309] dark:text-[#FE974A]">
+                      KYC Audited
+                    </span>
                   </div>
-                  <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed mt-0.5">
-                    KYC verified stores, direct Somali farm cooperatives, and authentic local brands.
+                  <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed mt-1">
+                    Direct from certified Mogadishu & Hargeisa retailers, farmer cooperatives, and brand stores.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Card Footer Guarantees */}
-            <div className="pt-3 border-t border-[#ECECEC] dark:border-[#333640] flex items-center justify-between text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5]">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#34BF87]" />
-                <span>2,400+ Products Listed</span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#2F4EFF]" />
-                <span>48h Buyer Protection</span>
-              </span>
+            {/* Card Bottom Trust Stats Strip */}
+            <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#2A3142] grid grid-cols-3 gap-2 text-center">
+              <div className="p-2 rounded-xl bg-[#F8FAFC] dark:bg-[#141720] border border-[#E2E8F0]/70 dark:border-[#252C3B]">
+                <div className="text-xs font-black text-[#2F4EFF] dark:text-[#7A98FF]">2 Hours</div>
+                <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-medium">Avg. Delivery</div>
+              </div>
+              <div className="p-2 rounded-xl bg-[#F8FAFC] dark:bg-[#141720] border border-[#E2E8F0]/70 dark:border-[#252C3B]">
+                <div className="text-xs font-black text-[#34BF87]">500+</div>
+                <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-medium">Verified Stores</div>
+              </div>
+              <div className="p-2 rounded-xl bg-[#F8FAFC] dark:bg-[#141720] border border-[#E2E8F0]/70 dark:border-[#252C3B]">
+                <div className="text-xs font-black text-[#FE974A]">4.9 ★</div>
+                <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-medium">Customer Trust</div>
+              </div>
             </div>
           </div>
         </section>
