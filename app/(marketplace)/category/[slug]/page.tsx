@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
+import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
@@ -19,7 +20,8 @@ export default function CategoryProductsPage() {
   const params = useParams();
   const slug = params?.slug as string;
 
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
+  const setLang = useLanguageStore((state) => state.setLang);
   const [loading, setLoading] = useState(true);
   const [products, setProducts] = useState<any[]>([]);
   const [categoryName, setCategoryName] = useState({ en: "Category", so: "Qaybta" });
@@ -27,16 +29,28 @@ export default function CategoryProductsPage() {
   const [maxPrice, setMaxPrice] = useState<number>(100);
 
   const formatSlugName = useCallback(() => {
-    const names: Record<string, string> = {
-      "electronics-mobile": "Electronics",
-      "home-living": "Home & Kitchen",
-      "fashion-clothing": "Fashion",
-      "beauty-fragrance": "Skin Care",
-      industrial: "Industrial",
-      "office-products": "Office Products",
+    const names: Record<string, { en: string; so: string }> = {
+      "electronics-mobile": { en: "Electronics & Mobile Phones", so: "Elektarooniga & Taleefannada" },
+      "home-living": { en: "Home, Kitchen & Living", so: "Guryaha & Jikada" },
+      "fashion-clothing": { en: "Fashion & Somali Wear", so: "Dharka & Hidaha Soomaaliyeed" },
+      "beauty-fragrance": { en: "Health, Beauty & Fragrance", so: "Caafimaadka & Quruxda" },
+      industrial: { en: "Industrial & Hardware", so: "Qalabka Warshadaha & Farsamada" },
+      "office-products": { en: "Office Products & Furniture", so: "Qalabka Xafiisyada" },
+      "groceries-produce": { en: "Fresh Groceries & Produce", so: "Khudaarta & Raashinka Cusub" },
+      fruits: { en: "Fresh Fruits & Bananas", so: "Miraha & Muuska" },
+      vegetables: { en: "Fresh Produce & Groceries", so: "Khudaarta Beeraha" },
+      dairy: { en: "Camel Milk & Dairy", so: "Caano Geel & Caano" },
+      meat: { en: "Meat & Poultry", so: "Hilibka & Digaagga" },
+      "coffee-tea": { en: "Coffee, Tea & Spices", so: "Bunka, Shaaha & Xawaashka" },
+      "cake-milk": { en: "Bakery, Cakes & Snacks", so: "Keega, Rootiga & Cunto Fudud" },
     };
-    const title = names[slug] || slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-    setCategoryName({ en: title, so: title });
+    const match = names[slug];
+    if (match) {
+      setCategoryName(match);
+    } else {
+      const title = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      setCategoryName({ en: title, so: title });
+    }
   }, [slug]);
 
   const setupDemoCategory = useCallback(() => {
@@ -233,7 +247,9 @@ export default function CategoryProductsPage() {
                         <span className="text-base font-black text-[#2F4EFF]">
                           ${p.minPrice ? p.minPrice.toFixed(2) : "0.00"}
                         </span>
-                        <span className="text-[11px] font-bold text-[#6B7280]">View</span>
+                        <span className="text-[11px] font-bold text-[#6B7280]">
+                          {lang === "en" ? "View" : "Eeg"}
+                        </span>
                       </div>
                     </div>
                   </Link>

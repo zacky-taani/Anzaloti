@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
+import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
@@ -29,7 +30,8 @@ export default function ProductDetailPage() {
   const router = useRouter();
   const slug = params?.slug as string;
 
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
+  const setLang = useLanguageStore((state) => state.setLang);
   const [loading, setLoading] = useState(true);
   const [product, setProduct] = useState<any>(null);
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
@@ -477,25 +479,25 @@ export default function ProductDetailPage() {
                 {badges?.isVerifiedMerchant && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF4FF] text-[#2F4EFF] border border-[#2F4EFF]/20">
                     <CheckCircle2 className="w-3 h-3" />
-                    Verified Merchant
+                    {lang === "en" ? "Verified Merchant" : "Ganacsade La Xaqiijiyay"}
                   </span>
                 )}
                 {badges?.isOfficialStore && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EB] text-[#FE974A] border border-[#FE974A]/20">
                     <Award className="w-3 h-3" />
-                    Official Store
+                    {lang === "en" ? "Official Store" : "Dukaan Rasmi ah"}
                   </span>
                 )}
                 {badges?.isAnzalotiExpress && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF3EB] text-[#FE974A] border border-[#FE974A]/20">
                     <Zap className="w-3 h-3" />
-                    Anzaloti Express
+                    {lang === "en" ? "Anzaloti Express" : "Gaarsiin Degdeg ah"}
                   </span>
                 )}
                 {badges?.isTopRatedSeller && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#ECFFEC] text-[#34BF87] border border-[#34BF87]/20">
                     <Star className="w-3 h-3" />
-                    Top Rated Seller
+                    {lang === "en" ? "Top Rated Seller" : "Ganacsade Heersare ah"}
                   </span>
                 )}
               </div>

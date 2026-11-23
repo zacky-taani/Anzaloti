@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   Heart,
   ShoppingBag,
@@ -25,19 +26,13 @@ interface WishlistItem {
 }
 
 export default function WishlistPage() {
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
   const [items, setItems] = useState<WishlistItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [toastMessage, setToastMessage] = useState("");
 
   useEffect(() => {
-    // 1. Read language
-    try {
-      const savedLang = localStorage.getItem("anzaloti_lang");
-      if (savedLang === "so" || savedLang === "en") setLang(savedLang);
-    } catch {}
-
-    // 2. Read wishlist
+    // 1. Read wishlist
     loadWishlist();
 
     function onSync() {

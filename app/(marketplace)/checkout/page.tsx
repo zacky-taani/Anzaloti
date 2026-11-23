@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
@@ -48,7 +49,8 @@ function isCartItemInput(value: unknown): value is CartItemInput {
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
+  const setLang = useLanguageStore((state) => state.setLang);
   const [items, setItems] = useState<CartItemInput[]>([]);
   const [calc, setCalc] = useState<CartCalculationResult | null>(null);
 

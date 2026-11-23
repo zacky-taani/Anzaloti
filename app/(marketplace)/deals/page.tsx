@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   Flame,
   Clock,
@@ -118,17 +119,12 @@ const DEALS: DealItem[] = [
 ];
 
 export default function DealsPage() {
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
   const [activeCategory, setActiveCategory] = useState("All");
   const [addedId, setAddedId] = useState<string | null>(null);
   const [deals, setDeals] = useState<DealItem[]>(DEALS);
 
   useEffect(() => {
-    try {
-      const savedLang = localStorage.getItem("anzaloti_lang");
-      if (savedLang === "so" || savedLang === "en") setLang(savedLang);
-    } catch {}
-
     fetch("/api/marketplace/products?limit=20")
       .then((res) => res.json())
       .then((data) => {
@@ -223,19 +219,31 @@ export default function DealsPage() {
 
         {/* Category Filters */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shadow-xs ${
-                activeCategory === cat
-                  ? "bg-[#2F4EFF] text-white shadow-md shadow-[#2F4EFF]/20"
-                  : "bg-white text-[#6B7280] border border-[#CCCBD0] hover:text-[#171717]"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const displayLabel =
+              cat === "All"
+                ? lang === "en" ? "All" : "Dhammaan"
+                : cat === "Fresh Fruits"
+                ? lang === "en" ? "Fresh Fruits" : "Khudaar Cusub"
+                : cat === "Camel Milk & Dairy"
+                ? lang === "en" ? "Camel Milk & Dairy" : "Caano Geel & Caano"
+                : cat === "Coffee & Tea"
+                ? lang === "en" ? "Coffee & Tea" : "Bun & Shaah"
+                : cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shadow-xs ${
+                  activeCategory === cat
+                    ? "bg-[#2F4EFF] text-white shadow-md shadow-[#2F4EFF]/20"
+                    : "bg-white text-[#6B7280] border border-[#CCCBD0] hover:text-[#171717]"
+                }`}
+              >
+                {displayLabel}
+              </button>
+            );
+          })}
         </div>
 
         {/* Deals Grid */}

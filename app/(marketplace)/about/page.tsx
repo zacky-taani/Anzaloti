@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   ShieldCheck,
   Truck,
@@ -16,14 +17,7 @@ import {
 } from "lucide-react";
 
 export default function AboutPage() {
-  const [lang, setLang] = useState<"en" | "so">("en");
-
-  useEffect(() => {
-    try {
-      const savedLang = localStorage.getItem("anzaloti_lang");
-      if (savedLang === "so" || savedLang === "en") setLang(savedLang);
-    } catch {}
-  }, []);
+  const lang = useLanguageStore((state) => state.lang);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#171717] font-sans">

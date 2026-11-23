@@ -4,9 +4,13 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, Check } from "lucide-react";
+import { useLanguageStore } from "@/lib/i18n";
 
 export type WholesaleProduct = {
   id: string;
+  variantId: string;
+  shopId: string;
+  branchId: string;
   name: string;
   nameSo?: string;
   slug: string;
@@ -17,32 +21,44 @@ export type WholesaleProduct = {
   hasQuickView?: boolean;
 };
 
-// 12 authentic products in the exact order of reference image
+// 12 authentic products with real MongoDB ObjectIds and variants
 const WHOLESALE_PRODUCTS: WholesaleProduct[] = [
   // Row 1
   {
-    id: "ws-1",
+    id: "6af07f6358db691d37edc9b3",
+    variantId: "6af07f6358db691d37edc9b4",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Cotton Hoodie",
     slug: "cotton-hoodie",
     price: 289.0,
     image: "/products/wholesale/24.jpg",
   },
   {
-    id: "ws-2",
+    id: "6af07f6358db691d37edc9b6",
+    variantId: "6af07f6358db691d37edc9b7",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Hair Care Collection",
     slug: "hair-care-collection",
     price: 459.0,
     image: "/products/wholesale/22.jpg",
   },
   {
-    id: "ws-3",
+    id: "6af07f6358db691d37edc9b9",
+    variantId: "6af07f6358db691d37edc9ba",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Body Lotion Set",
     slug: "body-lotion-set",
     price: 599.0,
     image: "/products/wholesale/20.jpg",
   },
   {
-    id: "ws-4",
+    id: "6af07f6358db691d37edc9bc",
+    variantId: "6af07f6358db691d37edc9bd",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Hand Bag",
     slug: "hand-bag",
     price: 369.0,
@@ -50,14 +66,20 @@ const WHOLESALE_PRODUCTS: WholesaleProduct[] = [
     hasQuickView: true,
   },
   {
-    id: "ws-5",
+    id: "6af07f6358db691d37edc9bf",
+    variantId: "6af07f6358db691d37edc9c0",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Office Chair",
     slug: "office-chair",
     price: 299.0,
     image: "/products/wholesale/16.jpg",
   },
   {
-    id: "ws-6",
+    id: "6af07f6458db691d37edc9c2",
+    variantId: "6af07f6458db691d37edc9c3",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Steel Dish Rack",
     slug: "steel-dish-rack",
     price: 225.0,
@@ -65,14 +87,20 @@ const WHOLESALE_PRODUCTS: WholesaleProduct[] = [
   },
   // Row 2
   {
-    id: "ws-7",
+    id: "6af07f6458db691d37edc9c5",
+    variantId: "6af07f6458db691d37edc9c6",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Crew Neck T-Shirt",
     slug: "crew-neck-t-shirt",
     price: 298.0,
     image: "/products/wholesale/23.jpg",
   },
   {
-    id: "ws-8",
+    id: "6af07f6558db691d37edc9c8",
+    variantId: "6af07f6558db691d37edc9c9",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Cooker Set",
     slug: "cooker-set",
     price: 640.0,
@@ -81,28 +109,40 @@ const WHOLESALE_PRODUCTS: WholesaleProduct[] = [
     isSale: true,
   },
   {
-    id: "ws-9",
+    id: "6af07f6558db691d37edc9cb",
+    variantId: "6af07f6558db691d37edc9cc",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Accessory Bag",
     slug: "accessory-bag",
     price: 350.0,
     image: "/products/wholesale/19.jpg",
   },
   {
-    id: "ws-10",
+    id: "6af07f6558db691d37edc9ce",
+    variantId: "6af07f6558db691d37edc9cf",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Wooden Chair",
     slug: "wooden-chair",
     price: 589.0,
     image: "/products/wholesale/17.jpg",
   },
   {
-    id: "ws-11",
+    id: "6af0785b412cc6513200f989",
+    variantId: "6af0785b412cc6513200f98a",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Cordless Power Drill",
     slug: "cordless-power-drill-ws",
     price: 489.0,
     image: "/products/wholesale/15.jpg",
   },
   {
-    id: "ws-12",
+    id: "6af07f6558db691d37edc9d1",
+    variantId: "6af07f6558db691d37edc9d2",
+    shopId: "6af07859412cc6513200f975",
+    branchId: "6af0785a412cc6513200f976",
     name: "Cooker",
     slug: "pressure-cooker",
     price: 349.0,
@@ -111,6 +151,7 @@ const WHOLESALE_PRODUCTS: WholesaleProduct[] = [
 ];
 
 export default function FeaturedWholesaleProducts() {
+  const lang = useLanguageStore((state) => state.lang);
   const [addedItems, setAddedItems] = useState<Record<string, boolean>>({});
 
   const handleAddToCart = (e: React.MouseEvent, productId: string) => {
@@ -125,20 +166,22 @@ export default function FeaturedWholesaleProducts() {
       const stored = localStorage.getItem("anzaloti_checkout_items");
       let list = stored ? JSON.parse(stored) : [];
       const prod = WHOLESALE_PRODUCTS.find((p) => p.id === productId);
-      const existing = list.find((i: any) => i.productVariantId === productId);
+      if (!prod) return;
+
+      const existing = list.find((i: any) => i.productVariantId === prod.variantId);
 
       if (existing) {
         existing.quantity += 1;
-      } else if (prod) {
+      } else {
         list.push({
-          productVariantId: prod.id,
-          shopId: "shop_wholesale",
-          shopName: "Verified Wholesale Hub",
-          branchId: "branch_main",
-          branchName: "Main Logistics Hub",
+          productVariantId: prod.variantId,
+          shopId: prod.shopId,
+          shopName: "Bakaara Fresh Supermarket",
+          branchId: prod.branchId,
+          branchName: "Main Branch",
           productName: prod.name,
           productImage: prod.image,
-          sku: `SKU-${prod.id.toUpperCase()}`,
+          sku: `SKU-${prod.id.slice(-6).toUpperCase()}`,
           quantity: 1,
           unitPrice: prod.price,
           deliveryMethod: "Anzaloti-Delivery",
@@ -162,13 +205,13 @@ export default function FeaturedWholesaleProducts() {
           id="featured-wholesale-heading"
           className="text-xl sm:text-2xl font-black text-[#171717] dark:text-white tracking-tight"
         >
-          Featured Wholesale Products
+          {lang === "en" ? "Featured Wholesale Products" : "Badeecooyinka Jumladaha ee Caanka Ah"}
         </h2>
         <Link
           href="/search"
           className="text-xs sm:text-sm font-bold text-[#2F4EFF] hover:underline"
         >
-          View All Products
+          {lang === "en" ? "View All Products" : "Eeg Dhammaan"}
         </Link>
       </div>
 
@@ -185,7 +228,7 @@ export default function FeaturedWholesaleProducts() {
               {/* Sale Badge in Warm Coral (#FE974A) from brand.md §3.1 */}
               {product.isSale && (
                 <span className="absolute top-2.5 left-2.5 z-10 bg-[#FE974A] text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
-                  Sale
+                  {lang === "en" ? "Sale" : "Dhimis"}
                 </span>
               )}
 
@@ -213,7 +256,7 @@ export default function FeaturedWholesaleProducts() {
 
                 {/* Product Title in Near Black (#171717) / White in Dark Mode */}
                 <h3 className="w-full text-xs sm:text-[13px] font-semibold text-[#171717] dark:text-white line-clamp-1 group-hover:text-[#2F4EFF] transition-colors">
-                  {product.name}
+                  {lang === "so" && product.nameSo ? product.nameSo : product.name}
                 </h3>
 
                 {/* Price Display */}
@@ -240,10 +283,10 @@ export default function FeaturedWholesaleProducts() {
                 {isAdded ? (
                   <>
                     <Check className="w-3 h-3" />
-                    <span>Added</span>
+                    <span>{lang === "en" ? "Added" : "Waa Lagu Daray"}</span>
                   </>
                 ) : (
-                  <span>Add to cart</span>
+                  <span>{lang === "en" ? "Add to cart" : "Ku dar"}</span>
                 )}
               </button>
             </div>

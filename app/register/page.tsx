@@ -7,9 +7,11 @@ import { RefreshCw, AlertCircle, CheckCircle2, User, Store } from "lucide-react"
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import { UserRole } from "@/types";
+import { useLanguageStore } from "@/lib/i18n";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const lang = useLanguageStore((state) => state.lang);
 
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -31,12 +33,20 @@ export default function RegisterPage() {
     }
 
     if (!username || !email) {
-      setError("Please fill in your username and email address.");
+      setError(
+        lang === "en"
+          ? "Please fill in your username and email address."
+          : "Fadlan buuxi magacaaga iyo cinwaankaaga iimaylka."
+      );
       return;
     }
 
     if (!agreeTerms) {
-      setError("You must agree to the Terms & Policy to register.");
+      setError(
+        lang === "en"
+          ? "You must agree to the Terms & Policy to register."
+          : "Waa inaad aqbashaa Shuruudaha & Shuruucda si aad isu diiwaangeliso."
+      );
       return;
     }
 
@@ -58,7 +68,12 @@ export default function RegisterPage() {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        setError(data.error || "Registration failed. Please check your information.");
+        setError(
+          data.error ||
+            (lang === "en"
+              ? "Registration failed. Please check your information."
+              : "Diiwaangelintu way fashilantay. Fadlan hubi xogtaada.")
+        );
         setIsLoading(false);
         return;
       }
@@ -75,7 +90,11 @@ export default function RegisterPage() {
       // 3. Immediate instant transition to login
       router.push(`/login?registered=true&email=${encodeURIComponent(email.trim())}`);
     } catch {
-      setError("Network error. Please try again.");
+      setError(
+        lang === "en"
+          ? "Network error. Please try again."
+          : "Khalad xagga xiriirka ah. Fadlan mar kale isku day."
+      );
       setIsLoading(false);
     }
   };
@@ -90,12 +109,12 @@ export default function RegisterPage() {
           {/* Header titles matching register.jpg */}
           <div className="text-center mb-8">
             <h1 className="text-4xl sm:text-[42px] font-black text-[#253D4E] dark:text-white tracking-tight leading-tight mb-2">
-              Create an Account
+              {lang === "en" ? "Create an Account" : "Sameyso Koonto"}
             </h1>
             <p className="text-[14px] text-[#7E7E7E] dark:text-[#9A9FA5] font-medium">
-              Already have an account?{" "}
+              {lang === "en" ? "Already have an account?" : "Horay ma u lahayd koonto?"}{" "}
               <Link href="/login" className="text-[#3BB77E] font-semibold hover:underline">
-                Log in
+                {lang === "en" ? "Log in" : "Gal halkan"}
               </Link>
             </p>
           </div>
@@ -112,7 +131,9 @@ export default function RegisterPage() {
             <div className="mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-sm flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
               <span>
-                Account created successfully! Dispatching your login security code...
+                {lang === "en"
+                  ? "Account created successfully! Dispatching your login security code..."
+                  : "Koontada si guul leh ayaa loo sameeyay! Waxaa laguu soo dirayaa lambarka sirta ah ee gelitaanka..."}
               </span>
             </div>
           )}
@@ -131,7 +152,7 @@ export default function RegisterPage() {
                 }`}
               >
                 <User className="w-3.5 h-3.5 text-[#3BB77E]" />
-                <span>Customer</span>
+                <span>{lang === "en" ? "Customer" : "Macmiil"}</span>
               </button>
               <button
                 type="button"
@@ -143,7 +164,7 @@ export default function RegisterPage() {
                 }`}
               >
                 <Store className="w-3.5 h-3.5 text-[#3BB77E]" />
-                <span>Vendor / Shop</span>
+                <span>{lang === "en" ? "Vendor / Shop" : "Ganacsade / Dukaan"}</span>
               </button>
             </div>
 
@@ -154,7 +175,7 @@ export default function RegisterPage() {
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="Username"
+                placeholder={lang === "en" ? "Username" : "Magaca isticmaalaha"}
                 className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
               />
             </div>
@@ -166,7 +187,7 @@ export default function RegisterPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email"
+                placeholder={lang === "en" ? "Email" : "Iimaylkaaga"}
                 className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
               />
             </div>
@@ -178,7 +199,7 @@ export default function RegisterPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password"
+                placeholder={lang === "en" ? "Password" : "Furaha sirta ah"}
                 className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
               />
             </div>
@@ -190,7 +211,7 @@ export default function RegisterPage() {
                   type="text"
                   value={shopName}
                   onChange={(e) => setShopName(e.target.value)}
-                  placeholder="Shop / Business Name"
+                  placeholder={lang === "en" ? "Shop / Business Name" : "Magaca Dukaanka / Ganacsiga"}
                   className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
                 />
               </div>
@@ -206,7 +227,15 @@ export default function RegisterPage() {
                 className="w-4 h-4 rounded text-[#3BB77E] accent-[#3BB77E] border-gray-300 dark:border-gray-600"
               />
               <label htmlFor="terms-checkbox" className="text-[13px] text-[#7E7E7E] dark:text-[#9A9FA5] cursor-pointer select-none">
-                I agree to <Link href="/terms" className="text-[#3BB77E] hover:underline">terms & Policy</Link>.
+                {lang === "en" ? (
+                  <>
+                    I agree to <Link href="/terms" className="text-[#3BB77E] hover:underline">terms & Policy</Link>.
+                  </>
+                ) : (
+                  <>
+                    Waan aqbalay <Link href="/terms" className="text-[#3BB77E] hover:underline">shuruudaha & shuruucda</Link>.
+                  </>
+                )}
               </label>
             </div>
 
@@ -219,7 +248,7 @@ export default function RegisterPage() {
               {isLoading ? (
                 <RefreshCw className="w-5 h-5 animate-spin" />
               ) : (
-                <span>Submit & Register</span>
+                <span>{lang === "en" ? "Submit & Register" : "Diiwaangeli oo Dir"}</span>
               )}
             </button>
           </form>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   Repeat,
   ShoppingBag,
@@ -69,14 +70,11 @@ const DEMO_COMPARE: CompareProduct[] = [
 ];
 
 export default function ComparePage() {
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
   const [products, setProducts] = useState<CompareProduct[]>(DEMO_COMPARE);
 
   useEffect(() => {
     try {
-      const savedLang = localStorage.getItem("anzaloti_lang");
-      if (savedLang === "so" || savedLang === "en") setLang(savedLang);
-
       const storedCompare = localStorage.getItem("anzaloti_compare");
       if (storedCompare) {
         const parsed = JSON.parse(storedCompare);

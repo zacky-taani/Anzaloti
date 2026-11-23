@@ -9,10 +9,12 @@ import { RefreshCw, AlertCircle, CheckCircle2, ShieldCheck, Mail, ArrowRight } f
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import { getRoleRedirectUrl } from "@/lib/rbac";
+import { useLanguageStore } from "@/lib/i18n";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const lang = useLanguageStore((state) => state.lang);
   const callbackUrl = searchParams.get("callbackUrl") || "/";
 
   // Login mode: 'standard' (Username/Email + Password/OTP) or 'otp-step' (6-digit input)
@@ -47,7 +49,11 @@ function LoginForm() {
   const handleStandardSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!usernameOrEmail) {
-      setError("Please enter your Username or Email address.");
+      setError(
+        lang === "en"
+          ? "Please enter your Username or Email address."
+          : "Fadlan geli Magacaaga ama cinwaankaaga Iimaylka."
+      );
       return;
     }
 
@@ -73,19 +79,36 @@ function LoginForm() {
 
       if (!res.ok || !data.success) {
         if (data.notFound) {
-          setError("Account not found for this email. Please create an account first.");
+          setError(
+            lang === "en"
+              ? "Account not found for this email. Please create an account first."
+              : "Lagama helin koonto iimaylkan. Fadlan marka hore sameyso koonto."
+          );
         } else {
-          setError(data.error || "Failed to authenticate. Please check your credentials.");
+          setError(
+            data.error ||
+              (lang === "en"
+                ? "Failed to authenticate. Please check your credentials."
+                : "Xaqiijintu way fashilantay. Fadlan hubi xogtaada.")
+          );
         }
         setIsLoading(false);
         return;
       }
 
-      setSuccessMsg("Security OTP sent to your email. Enter code to continue.");
+      setSuccessMsg(
+        lang === "en"
+          ? "Security OTP sent to your email. Enter code to continue."
+          : "Koodhka xaqiijinta waxaa loo diray iimaylkaaga. Geli koodhka si aad u sii wadato."
+      );
       setAuthMode("otp-verify");
       setTimer(600);
     } catch {
-      setError("Network error. Please try again.");
+      setError(
+        lang === "en"
+          ? "Network error. Please try again."
+          : "Khalad xagga xiriirka ah. Fadlan mar kale isku day."
+      );
     } finally {
       setIsLoading(false);
     }
@@ -112,7 +135,11 @@ function LoginForm() {
 
       const session = await getSession();
       if (!session?.user?.role) {
-        setError("Login succeeded but your session could not be loaded. Please try again.");
+        setError(
+          lang === "en"
+            ? "Login succeeded but your session could not be loaded. Please try again."
+            : "Gelitaanku wuu guulaystay laakiin fadhigaaga lama soo shubi karin. Fadlan mar kale isku day."
+        );
         setIsLoading(false);
         return;
       }
@@ -127,7 +154,11 @@ function LoginForm() {
       router.push(targetDestination);
       router.refresh();
     } catch {
-      setError("Login error. Please try again.");
+      setError(
+        lang === "en"
+          ? "Login error. Please try again."
+          : "Khalad ayaa ka dhacay gelitaanka. Fadlan mar kale isku day."
+      );
       setIsLoading(false);
     }
   };
@@ -176,12 +207,12 @@ function LoginForm() {
           {/* Right Form Container (login.jpg layout) */}
           <div className="w-full max-w-[480px] mx-auto md:mx-0 flex flex-col justify-center">
             <h1 className="text-4xl sm:text-[42px] font-black text-[#253D4E] dark:text-white tracking-tight leading-tight mb-2">
-              Login
+              {lang === "en" ? "Login" : "Gal Koontada"}
             </h1>
             <p className="text-[14px] text-[#7E7E7E] dark:text-[#9A9FA5] mb-7 font-medium">
-              Don&apos;t have an account?{" "}
+              {lang === "en" ? "Don't have an account?" : "Miyaanad koonto lahayn?"}{" "}
               <Link href="/register" className="text-[#3BB77E] font-semibold hover:underline">
-                Create here
+                {lang === "en" ? "Create here" : "Ka sameyso halkan"}
               </Link>
             </p>
 
@@ -209,7 +240,7 @@ function LoginForm() {
                     required
                     value={usernameOrEmail}
                     onChange={(e) => setUsernameOrEmail(e.target.value)}
-                    placeholder="Username or Email *"
+                    placeholder={lang === "en" ? "Username or Email *" : "Magaca isticmaalaha ama Iimaylka *"}
                     className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
                   />
                 </div>
@@ -219,7 +250,7 @@ function LoginForm() {
                     type="password"
                     value={passwordOrOtp}
                     onChange={(e) => setPasswordOrOtp(e.target.value)}
-                    placeholder="Your password *"
+                    placeholder={lang === "en" ? "Your password *" : "Furahaaga sirta ah *"}
                     className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
                   />
                 </div>
@@ -231,20 +262,24 @@ function LoginForm() {
                       defaultChecked
                       className="w-4 h-4 rounded text-[#3BB77E] accent-[#3BB77E] border-gray-300 dark:border-gray-600"
                     />
-                    <span>Remember me</span>
+                    <span>{lang === "en" ? "Remember me" : "I xasuuso"}</span>
                   </label>
                   <button
                     type="button"
                     onClick={() => {
                       if (!usernameOrEmail) {
-                        setError("Enter your email first to receive a login OTP.");
+                        setError(
+                          lang === "en"
+                            ? "Enter your email first to receive a login OTP."
+                            : "Geli iimaylkaaga marka hore si lagugu soo diro lambarka sirta ah."
+                        );
                         return;
                       }
                       handleStandardSubmit(new Event("submit") as unknown as React.FormEvent);
                     }}
                     className="hover:text-[#3BB77E] transition"
                   >
-                    Forgot your password?
+                    {lang === "en" ? "Forgot your password?" : "Ma ilowday furahaaga?"}
                   </button>
                 </div>
 
@@ -257,7 +292,7 @@ function LoginForm() {
                   {isLoading ? (
                     <RefreshCw className="w-5 h-5 animate-spin" />
                   ) : (
-                    <span>Log in</span>
+                    <span>{lang === "en" ? "Log in" : "Gal"}</span>
                   )}
                 </button>
               </form>
@@ -271,11 +306,13 @@ function LoginForm() {
                 className="space-y-6"
               >
                 <p className="mb-4 text-sm text-gray-600 dark:text-gray-400">
-                  System Admin and System Staff must also enter an authenticator-app code or a one-time recovery code.
+                  {lang === "en"
+                    ? "System Admin and System Staff must also enter an authenticator-app code or a one-time recovery code."
+                    : "Maamulayaasha iyo shaqaalaha nidaamka waa inay sidoo kale geliyaan koodhka Authenticator-ka ama koodhka soo kabashada."}
                 </p>
                 <div>
                   <label className="block text-xs font-bold text-[#7E7E7E] dark:text-[#9A9FA5] uppercase tracking-wider mb-3">
-                    Enter 6-Digit Verification Code
+                    {lang === "en" ? "Enter 6-Digit Verification Code" : "Geli 6-da Lambar ee Xaqiijinta"}
                   </label>
                   <div className="grid grid-cols-6 gap-2 sm:gap-3">
                     {otp.map((digit, idx) => (
@@ -295,7 +332,9 @@ function LoginForm() {
 
                   <div className="mt-4">
                     <label htmlFor="authenticator-code" className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#7E7E7E] dark:text-[#9A9FA5]">
-                      Authenticator or recovery code (platform staff)
+                      {lang === "en"
+                        ? "Authenticator or recovery code (platform staff)"
+                        : "Koodhka Authenticator-ka ama soo-kabashada (Shaqaalaha Nidaamka)"}
                     </label>
                     <input
                       id="authenticator-code"
@@ -305,20 +344,27 @@ function LoginForm() {
                       maxLength={20}
                       value={authenticatorCode}
                       onChange={(event) => setAuthenticatorCode(event.target.value.toUpperCase().replace(/[^A-F0-9]/g, "").slice(0, 20))}
-                      placeholder="6-digit code or 20-character recovery code"
+                      placeholder={
+                        lang === "en"
+                          ? "6-digit code or 20-character recovery code"
+                          : "Koodhka 6-lambar ah ama koodhka soo kabashada 20-xaraf ah"
+                      }
                       className="h-12 w-full rounded-[10px] border border-[#ECECEC] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#253D4E] dark:text-white px-4 font-mono outline-none focus:border-[#3BB77E]"
                     />
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between text-xs text-[#7E7E7E] dark:text-[#9A9FA5]">
-                  <span>Expires in: <strong className="text-[#253D4E] dark:text-white">{formatTimer(timer)}</strong></span>
+                  <span>
+                    {lang === "en" ? "Expires in: " : "Wuxuu dhacayaa: "}
+                    <strong className="text-[#253D4E] dark:text-white">{formatTimer(timer)}</strong>
+                  </span>
                   <button
                     type="button"
                     onClick={() => handleStandardSubmit(new Event("submit") as unknown as React.FormEvent)}
                     className="text-[#3BB77E] font-semibold hover:underline"
                   >
-                    Resend Code
+                    {lang === "en" ? "Resend Code" : "Dib U Dir Koodhka"}
                   </button>
                 </div>
 
@@ -328,14 +374,18 @@ function LoginForm() {
                     disabled={isLoading || otp.join("").length !== 6}
                     className="bg-[#3BB77E] hover:bg-[#34a870] transition text-white px-8 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex-1 flex items-center justify-center gap-2 disabled:opacity-50"
                   >
-                    {isLoading ? <RefreshCw className="w-5 h-5 animate-spin" /> : <span>Verify & Log In</span>}
+                    {isLoading ? (
+                      <RefreshCw className="w-5 h-5 animate-spin" />
+                    ) : (
+                      <span>{lang === "en" ? "Verify & Log In" : "Xaqiiji oo Gal"}</span>
+                    )}
                   </button>
                   <button
                     type="button"
                     onClick={() => setAuthMode("standard")}
                     className="px-4 py-3.5 border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] text-xs font-semibold text-[#7E7E7E] dark:text-[#9A9FA5] hover:text-[#253D4E] dark:hover:text-white"
                   >
-                    Back
+                    {lang === "en" ? "Back" : "Dib u noqo"}
                   </button>
                 </div>
               </form>

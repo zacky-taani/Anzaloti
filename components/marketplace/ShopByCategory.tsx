@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   Camera,
   Home,
@@ -15,6 +16,7 @@ import {
 export type CategoryItem = {
   id: string;
   name: string;
+  nameSo?: string;
   slug: string;
   image: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -25,6 +27,7 @@ const SIX_CATEGORIES: CategoryItem[] = [
   {
     id: "cat-electronics",
     name: "Electronics",
+    nameSo: "Elektarooniga",
     slug: "electronics-mobile",
     image: "/categories/ref-cat-1.jpg",
     icon: Camera,
@@ -32,6 +35,7 @@ const SIX_CATEGORIES: CategoryItem[] = [
   {
     id: "cat-home",
     name: "Home & Kitchen",
+    nameSo: "Guryaha & Jikada",
     slug: "home-living",
     image: "/categories/ref-cat-2.jpg",
     icon: Home,
@@ -39,6 +43,7 @@ const SIX_CATEGORIES: CategoryItem[] = [
   {
     id: "cat-fashion",
     name: "Fashion",
+    nameSo: "Dharka & Moodada",
     slug: "fashion-clothing",
     image: "/categories/ref-cat-3.jpg",
     icon: Shirt,
@@ -46,6 +51,7 @@ const SIX_CATEGORIES: CategoryItem[] = [
   {
     id: "cat-skincare",
     name: "Skin Care",
+    nameSo: "Daryeelka Maqaarka",
     slug: "beauty-fragrance",
     image: "/categories/ref-cat-4.jpg",
     icon: Sparkles,
@@ -53,6 +59,7 @@ const SIX_CATEGORIES: CategoryItem[] = [
   {
     id: "cat-industrial",
     name: "Industrial",
+    nameSo: "Qalabka Warshadaha",
     slug: "industrial",
     image: "/categories/ref-cat-5.jpg",
     icon: Wrench,
@@ -60,6 +67,7 @@ const SIX_CATEGORIES: CategoryItem[] = [
   {
     id: "cat-office",
     name: "Office Products",
+    nameSo: "Qalabka Xafiisyada",
     slug: "office-products",
     image: "/categories/ref-cat-6.jpg",
     icon: Armchair,
@@ -67,6 +75,7 @@ const SIX_CATEGORIES: CategoryItem[] = [
 ];
 
 export default function ShopByCategory() {
+  const lang = useLanguageStore((state) => state.lang);
   const [categories, setCategories] = useState<CategoryItem[]>(SIX_CATEGORIES);
 
   useEffect(() => {
@@ -98,6 +107,7 @@ export default function ShopByCategory() {
             const mapped: CategoryItem[] = topLevel.slice(0, 6).map((c: any, index: number) => ({
               id: c.id,
               name: c.nameEn,
+              nameSo: c.nameSo,
               slug: c.slug,
               image: imageMap[c.slug] || `/categories/ref-cat-${(index % 6) + 1}.jpg`,
               icon: iconMap[c.slug] || Camera,
@@ -117,13 +127,13 @@ export default function ShopByCategory() {
           id="shop-by-category-heading"
           className="text-xl sm:text-2xl font-black text-[#171717] dark:text-white tracking-tight"
         >
-          Shop By Category
+          {lang === "en" ? "Shop By Category" : "Ku Iibso Qaybaha"}
         </h2>
         <Link
           href="/categories"
           className="text-xs sm:text-sm font-bold text-[#2F4EFF] hover:underline"
         >
-          View All
+          {lang === "en" ? "View All" : "Eeg Dhammaan"}
         </Link>
       </div>
 
@@ -159,7 +169,7 @@ export default function ShopByCategory() {
 
                 {/* Category Title in Near Black (#171717) / White in Dark Mode */}
                 <span className="font-bold text-xs sm:text-[13px] text-[#171717] dark:text-white group-hover:text-[#2F4EFF] transition-colors leading-tight truncate">
-                  {cat.name}
+                  {lang === "so" && cat.nameSo ? cat.nameSo : cat.name}
                 </span>
               </div>
             </Link>

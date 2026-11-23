@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   Home,
   ChevronRight,
@@ -18,7 +19,7 @@ import {
 } from "lucide-react";
 
 export default function ContactPage() {
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -31,13 +32,6 @@ export default function ContactPage() {
     type: "success" | "error";
     text: string;
   } | null>(null);
-
-  useEffect(() => {
-    try {
-      const savedLang = localStorage.getItem("anzaloti_lang");
-      if (savedLang === "so" || savedLang === "en") setLang(savedLang);
-    } catch {}
-  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -329,13 +323,15 @@ export default function ContactPage() {
         <section className="bg-white dark:bg-[#1A1A1A] border border-[#ECECEC] dark:border-[#2C2C2E] rounded-3xl p-6 sm:p-10 shadow-xs">
           <div className="max-w-2xl mb-8">
             <span className="text-xs font-bold text-[#34BF87] uppercase tracking-wider block mb-1">
-              Contact form
+              {lang === "en" ? "Contact form" : "Foomka Xiriirka"}
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[#171717] dark:text-white tracking-tight">
-              Drop Us a Line
+              {lang === "en" ? "Drop Us a Line" : "Noo Soo Dir Fariin"}
             </h2>
             <p className="text-xs text-[#6B7280] dark:text-[#A0A0A0] mt-1">
-              Your email address will not be published. Required fields are marked *
+              {lang === "en"
+                ? "Your email address will not be published. Required fields are marked *"
+                : "Cinwaankaaga iimaylka lama daabici doono. Meelaha loo baahan yahay waxaa ku calaamadsan *"}
             </p>
           </div>
 
@@ -362,7 +358,7 @@ export default function ContactPage() {
             <div className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-[#171717] dark:text-white mb-1.5">
-                  First Name *
+                  {lang === "en" ? "Full Name *" : "Magacaaga Buuxa *"}
                 </label>
                 <input
                   type="text"
@@ -370,14 +366,14 @@ export default function ContactPage() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  placeholder="Enter your name"
+                  placeholder={lang === "en" ? "Enter your name" : "Geli magacaaga"}
                   className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#2F4EFF] transition"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-[#171717] dark:text-white mb-1.5">
-                  Your Email *
+                  {lang === "en" ? "Your Email *" : "Iimaylkaaga *"}
                 </label>
                 <input
                   type="email"
@@ -385,14 +381,14 @@ export default function ContactPage() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  placeholder="Enter your email"
+                  placeholder={lang === "en" ? "Enter your email" : "Geli iimaylkaaga"}
                   className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#2F4EFF] transition"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-[#171717] dark:text-white mb-1.5">
-                  Your Phone
+                  {lang === "en" ? "Your Phone" : "Teleefankaaga"}
                 </label>
                 <input
                   type="tel"
@@ -406,14 +402,14 @@ export default function ContactPage() {
 
               <div>
                 <label className="block text-xs font-bold text-[#171717] dark:text-white mb-1.5">
-                  Subject
+                  {lang === "en" ? "Subject" : "Mowduuca"}
                 </label>
                 <input
                   type="text"
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
-                  placeholder="How can we help?"
+                  placeholder={lang === "en" ? "How can we help?" : "Sideen kuu caawin karnaa?"}
                   className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#2F4EFF] transition"
                 />
               </div>
@@ -423,7 +419,7 @@ export default function ContactPage() {
             <div className="flex flex-col justify-between space-y-4">
               <div>
                 <label className="block text-xs font-bold text-[#171717] dark:text-white mb-1.5">
-                  Message *
+                  {lang === "en" ? "Message *" : "Fariinta *" }
                 </label>
                 <textarea
                   name="message"
@@ -431,7 +427,11 @@ export default function ContactPage() {
                   onChange={handleChange}
                   required
                   rows={8}
-                  placeholder="Write your detailed inquiry or feedback here..."
+                  placeholder={
+                    lang === "en"
+                      ? "Write your detailed inquiry or feedback here..."
+                      : "Ku qor faahfaahinta fariintaada ama taladaada halkan..."
+                  }
                   className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#2F4EFF] transition resize-none"
                 />
               </div>

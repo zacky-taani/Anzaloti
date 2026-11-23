@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   Store,
   ShieldCheck,
@@ -91,17 +92,12 @@ const VENDORS: VendorProfile[] = [
 ];
 
 export default function VendorsDirectoryPage() {
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
   const [search, setSearch] = useState("");
   const [vendors, setVendors] = useState<VendorProfile[]>(VENDORS);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    try {
-      const savedLang = localStorage.getItem("anzaloti_lang");
-      if (savedLang === "so" || savedLang === "en") setLang(savedLang);
-    } catch {}
-
     fetchShops();
   }, []);
 
@@ -211,12 +207,12 @@ export default function VendorsDirectoryPage() {
                 <div className="flex flex-wrap gap-2">
                   {vendor.isOfficialStore && (
                     <span className="bg-[#EFF4FF] text-[#2F4EFF] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                      Official Store
+                      {lang === "en" ? "Official Store" : "Dukaan Rasmi ah"}
                     </span>
                   )}
                   {vendor.isAnzalotiExpress && (
                     <span className="bg-emerald-50 text-[#34BF87] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                      Anzaloti Express
+                      {lang === "en" ? "Anzaloti Express" : "Anzaloti Degdeg ah"}
                     </span>
                   )}
                   <span className="bg-gray-100 text-[#6B7280] text-[10px] font-bold px-2.5 py-0.5 rounded-full">

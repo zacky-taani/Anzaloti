@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   ArrowRight,
   Send,
@@ -107,6 +108,7 @@ const DEFAULT_SHOPS = [
 ];
 
 export default function HomePage() {
+  const lang = useLanguageStore((state) => state.lang);
   const [products, setProducts] = useState(DEFAULT_PRODUCTS);
   const [shops, setShops] = useState(DEFAULT_SHOPS);
   const [email, setEmail] = useState("");
@@ -171,18 +173,38 @@ export default function HomePage() {
 
           {/* Left Text & Actions */}
           <div className="relative z-10 max-w-2xl space-y-5 sm:space-y-6">
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[#0F172A] dark:text-white leading-[1.3] sm:leading-[1.28] tracking-tight">
-              <span>Duni aad wax walba</span>{" "}
-              <br className="hidden sm:inline" />
-              <span className="inline-block py-0.5 text-transparent bg-clip-text bg-gradient-to-r from-[#2F4EFF] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF]">
-                ka heli karto,
-              </span>{" "}
-              <span className="inline sm:inline-block">oo gacantaada ku jirta.</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-[#0F172A] dark:text-white tracking-tight flex flex-col gap-1 sm:gap-2 leading-tight">
+              {lang === "en" ? (
+                <>
+                  <span>A world where you find</span>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2F4EFF] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF] pb-1">
+                    everything you need,
+                  </span>
+                  <span>right in your hands.</span>
+                </>
+              ) : (
+                <>
+                  <span>Duni aad wax walba</span>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2F4EFF] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF] pb-1">
+                    ka heli karto,
+                  </span>
+                  <span>oo gacantaada ku jirta.</span>
+                </>
+              )}
             </h1>
 
             <p className="text-sm sm:text-base text-[#475569] dark:text-[#94A3B8] font-normal leading-relaxed max-w-xl">
-              A world of everything, right in your hands. Shop authentic Somali fresh farm produce, groceries, electronics, and daily essentials with rapid doorstep delivery by{" "}
-              <strong className="text-[#0F172A] dark:text-white font-bold">Anzaloti-Delivery</strong>.
+              {lang === "en" ? (
+                <>
+                  A world of everything, right in your hands. Shop authentic Somali fresh farm produce, groceries, electronics, and daily essentials with rapid doorstep delivery by{" "}
+                  <strong className="text-[#0F172A] dark:text-white font-bold">Anzaloti-Delivery</strong>.
+                </>
+              ) : (
+                <>
+                  Dunida oo dhan, gacantaada ku jirta. Ka iibso khudaarta beeraha Soomaaliyeed, raashin cusub, elektaroonig iyo waxyaabaha maalinlaha ah adoo ku helaya gaarsiin degdeg ah oo{" "}
+                  <strong className="text-[#0F172A] dark:text-white font-bold">Anzaloti-Delivery</strong> ah.
+                </>
+              )}
             </p>
 
             {/* CTA Buttons */}
@@ -191,7 +213,7 @@ export default function HomePage() {
                 href="/search"
                 className="px-6 py-3.5 bg-[#2F4EFF] hover:bg-[#233EC5] active:scale-[0.98] text-white font-extrabold rounded-xl text-sm transition-all shadow-lg shadow-[#2F4EFF]/30 flex items-center gap-2 group"
               >
-                <span>Shop Marketplace</span>
+                <span>{lang === "en" ? "Shop Marketplace" : "Adeegso Suuqa"}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
@@ -199,14 +221,14 @@ export default function HomePage() {
                 className="px-5 py-3.5 bg-white dark:bg-[#202532] border border-[#CBD5E1] dark:border-[#384257] hover:bg-gray-50 dark:hover:bg-[#262C3B] text-[#0F172A] dark:text-white font-bold rounded-xl text-sm transition-all shadow-xs flex items-center gap-2"
               >
                 <Truck className="w-4 h-4 text-[#2F4EFF] dark:text-[#7A98FF]" />
-                <span>Track Delivery</span>
+                <span>{lang === "en" ? "Track Delivery" : "Raac Gaarsiinta"}</span>
               </Link>
               <Link
                 href="/register/vendor"
                 className="px-5 py-3.5 bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/25 text-[#2F4EFF] dark:text-[#7A98FF] border border-[#2F4EFF]/25 dark:border-[#2F4EFF]/35 font-bold rounded-xl text-sm transition-all flex items-center gap-2"
               >
                 <Store className="w-4 h-4" />
-                <span>Become a Merchant</span>
+                <span>{lang === "en" ? "Become a Merchant" : "Noqo Ganacsade"}</span>
               </Link>
             </div>
 
@@ -214,11 +236,11 @@ export default function HomePage() {
             <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
               <div className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-[#FE974A]" />
-                <span>Same-Day Doorstep Dispatch</span>
+                <span>{lang === "en" ? "Same-Day Doorstep Dispatch" : "Gaarsiin Maalinta Gudaheeda ah"}</span>
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#34BF87]" />
-                <span>100% Escrow Protection</span>
+                <span>{lang === "en" ? "100% Escrow Protection" : "100% Lacag Bixin Aamin ah"}</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#2F4EFF] dark:text-[#7A98FF]" />
@@ -233,14 +255,16 @@ export default function HomePage() {
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-black text-base sm:text-lg text-[#0F172A] dark:text-white tracking-tight">
-                    Why Shop on Anzaloti
+                    {lang === "en" ? "Why Shop on Anzaloti" : "Maxaad U Dooranaysaa Anzaloti"}
                   </h3>
                   <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-[#ECFFEC] dark:bg-[#34BF87]/20 text-[#1E8A5B] dark:text-[#34BF87] border border-[#34BF87]/30">
-                    Official
+                    {lang === "en" ? "Official" : "Rasmi"}
                   </span>
                 </div>
-                <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                  Guaranteed Somali Commerce & Rapid Doorstep Logistics
+                <p className="text-xs text-[#64748B] dark:text-[#9A9FA5] mt-0.5">
+                  {lang === "en"
+                    ? "Guaranteed Somali Commerce & Rapid Doorstep Logistics"
+                    : "Ganacsi La Hubo & Gaarsiin Degdeg ah oo Albaabkaaga Timaada"}
                 </p>
               </div>
             </div>
@@ -262,7 +286,9 @@ export default function HomePage() {
                     </span>
                   </div>
                   <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed mt-1">
-                    Live GPS tracking across motorbikes, cars & bajaj with 4-digit doorstep security OTP handover.
+                    {lang === "en"
+                      ? "Live GPS tracking across motorbikes, cars & bajaj with 4-digit doorstep security OTP handover."
+                      : "Raacitaanka tooska ah ee mootooyinka, baabuurta iyo bajaajta oo wata lambarka sirta ah ee OTP albaabka."}
                   </p>
                 </div>
               </div>
@@ -275,14 +301,16 @@ export default function HomePage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <h4 className="font-extrabold text-xs sm:text-sm text-[#0F172A] dark:text-white group-hover:text-[#34BF87] transition-colors">
-                      100% Escrow Protection
+                      {lang === "en" ? "100% Escrow Protection" : "100% Ilaalinta Lacagta"}
                     </h4>
                     <span className="px-2 py-0.5 rounded-full bg-[#ECFFEC] dark:bg-[#34BF87]/20 text-[10px] font-extrabold text-[#1E8A5B] dark:text-[#34BF87]">
-                      Instant Refund
+                      {lang === "en" ? "Instant Refund" : "Lacag Celin"}
                     </span>
                   </div>
                   <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed mt-1">
-                    Pay via EVC Plus, ZAAD, or SAHAL. Merchant receives funds only after your in-person inspection.
+                    {lang === "en"
+                      ? "Pay via EVC Plus, ZAAD, or SAHAL. Merchant receives funds only after your in-person inspection."
+                      : "Ku bixi EVC Plus, ZAAD, ama SAHAL. Ganacsaduhu wuxuu lacagta helayaa markaad badeecadaada gacanta ku hubiso."}
                   </p>
                 </div>
               </div>
@@ -295,14 +323,16 @@ export default function HomePage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <h4 className="font-extrabold text-xs sm:text-sm text-[#0F172A] dark:text-white group-hover:text-[#FE974A] transition-colors">
-                      Verified Somali Merchants
+                      {lang === "en" ? "Verified Somali Merchants" : "Ganacsato Soomaaliyeed oo La Hubiyay"}
                     </h4>
                     <span className="px-2 py-0.5 rounded-full bg-[#FFF8EB] dark:bg-[#FE974A]/20 text-[10px] font-extrabold text-[#B45309] dark:text-[#FE974A]">
-                      KYC Audited
+                      {lang === "en" ? "KYC Audited" : "La Xaqiijiyay"}
                     </span>
                   </div>
                   <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed mt-1">
-                    Direct from certified Mogadishu & Hargeisa retailers, farmer cooperatives, and brand stores.
+                    {lang === "en"
+                      ? "Direct from certified Mogadishu & Hargeisa retailers, farmer cooperatives, and brand stores."
+                      : "Toos uga soo iibso dukaamada Muqdisho & Hargeysa, iskaashatooyinka beeraha iyo xarumaha sumadaha leh."}
                   </p>
                 </div>
               </div>
@@ -311,16 +341,24 @@ export default function HomePage() {
             {/* Card Bottom Trust Stats Strip */}
             <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#2A3142] grid grid-cols-3 gap-2 text-center">
               <div className="p-2 rounded-xl bg-[#F8FAFC] dark:bg-[#141720] border border-[#E2E8F0]/70 dark:border-[#252C3B]">
-                <div className="text-xs font-black text-[#2F4EFF] dark:text-[#7A98FF]">2 Hours</div>
-                <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-medium">Avg. Delivery</div>
+                <div className="text-xs font-black text-[#2F4EFF] dark:text-[#7A98FF]">
+                  {lang === "en" ? "2 Hours" : "2 Saac"}
+                </div>
+                <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-medium">
+                  {lang === "en" ? "Avg. Delivery" : "Celcelis Gaarsiin"}
+                </div>
               </div>
               <div className="p-2 rounded-xl bg-[#F8FAFC] dark:bg-[#141720] border border-[#E2E8F0]/70 dark:border-[#252C3B]">
                 <div className="text-xs font-black text-[#34BF87]">500+</div>
-                <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-medium">Verified Stores</div>
+                <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-medium">
+                  {lang === "en" ? "Verified Stores" : "Dukaamo La Hubo"}
+                </div>
               </div>
               <div className="p-2 rounded-xl bg-[#F8FAFC] dark:bg-[#141720] border border-[#E2E8F0]/70 dark:border-[#252C3B]">
                 <div className="text-xs font-black text-[#FE974A]">4.9 ★</div>
-                <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-medium">Customer Trust</div>
+                <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-medium">
+                  {lang === "en" ? "Customer Trust" : "Kalsoonida"}
+                </div>
               </div>
             </div>
           </div>
@@ -340,17 +378,19 @@ export default function HomePage() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-2xl sm:text-3xl font-black text-[#171717] dark:text-white tracking-tight">
-                Trending Marketplace Items
+                {lang === "en" ? "Trending Marketplace Items" : "Badeecooyinka Ugu Caansan Suuqa"}
               </h2>
               <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#9A9FA5] mt-1">
-                Authentic Somali farm produce, camel milk, and daily essentials delivered to your door
+                {lang === "en"
+                  ? "Authentic Somali farm produce, camel milk, and daily essentials delivered to your door"
+                  : "Khudaarta beeraha Soomaaliyeed, caano geel, iyo waxyaabaha maalinlaha ah oo albaabkaaga lagugu keenayo"}
               </p>
             </div>
             <Link
               href="/search"
               className="text-xs sm:text-sm font-bold text-[#2F4EFF] dark:text-[#7B96FF] hover:underline flex items-center gap-1"
             >
-              <span>Explore All Products</span>
+              <span>{lang === "en" ? "Explore All Products" : "Sahmi Dhammaan"}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -413,7 +453,7 @@ export default function HomePage() {
                     href={`/product/${p.slug}`}
                     className="font-bold text-sm text-[#171717] dark:text-white group-hover:text-[#2F4EFF] dark:group-hover:text-[#7B96FF] transition line-clamp-2 leading-snug mt-0.5 block"
                   >
-                    {p.name}
+                    {lang === "so" && p.nameSo ? p.nameSo : p.name}
                   </Link>
 
                   <div className="mt-3 flex items-baseline justify-between pt-2 border-t border-[#CCCBD0]/40 dark:border-[#3D3D3D]">
@@ -460,7 +500,7 @@ export default function HomePage() {
                     }}
                     className="mt-3 w-full py-2.5 bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 hover:bg-[#2F4EFF] dark:hover:bg-[#2F4EFF] text-[#2F4EFF] dark:text-[#7B96FF] hover:text-white dark:hover:text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5"
                   >
-                    <span>+ Add to Cart</span>
+                    <span>{lang === "en" ? "+ Add to Cart" : "+ Ku Dar Gaadhiga"}</span>
                   </button>
                 </div>
               </div>
@@ -473,17 +513,19 @@ export default function HomePage() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-2xl sm:text-3xl font-black text-[#171717] dark:text-white tracking-tight">
-                Verified Somali Stores
+                {lang === "en" ? "Verified Somali Stores" : "Dukaamada Soomaaliyeed ee La Hubiyay"}
               </h2>
               <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#9A9FA5] mt-1">
-                Top rated certified retailers with multi-branch coverage and express dispatch
+                {lang === "en"
+                  ? "Top rated certified retailers with multi-branch coverage and express dispatch"
+                  : "Dukaamada ugu qiimeynta sarreeya ee leh laamo badan iyo gaarsiin degdeg ah"}
               </p>
             </div>
             <Link
               href="/shops"
               className="text-xs sm:text-sm font-bold text-[#2F4EFF] dark:text-[#7B96FF] hover:underline flex items-center gap-1"
             >
-              <span>Explore All Shops</span>
+              <span>{lang === "en" ? "Explore All Shops" : "Sahmi Dhammaan"}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -516,14 +558,16 @@ export default function HomePage() {
                         key={b}
                         className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F4F5F7] dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D]"
                       >
-                        ✓ {b}
+                        ✓ {lang === "so"
+                            ? (b === "Official Store" ? "Dukaan Rasmi ah" : b === "Anzaloti Express" ? "Gaarsiin Degdeg ah" : "Ganacsade La Hubiyay")
+                            : b}
                       </span>
                     ))}
                   </div>
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-[#CCCBD0]/40 dark:border-[#3D3D3D] flex items-center justify-between text-xs font-bold text-[#2F4EFF] dark:text-[#7B96FF]">
-                  <span>Visit Shop Storefront</span>
+                  <span>{lang === "en" ? "Visit Shop Storefront" : "Booqo Dukaanka"}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition transform" />
                 </div>
               </Link>

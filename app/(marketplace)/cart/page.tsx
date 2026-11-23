@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
@@ -21,7 +22,8 @@ import { CartCalculationResult, CartItemInput, DEFAULT_DELIVERY_FEE } from "@/li
 
 export default function CartPage() {
   const router = useRouter();
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
+  const setLang = useLanguageStore((state) => state.setLang);
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<CartItemInput[]>([]);
   const [calculation, setCalculation] = useState<CartCalculationResult | null>(null);
@@ -196,7 +198,7 @@ export default function CartPage() {
 
         {loading ? (
           <div className="mt-10 rounded-3xl border border-[#CCCBD0]/60 bg-white p-12 text-center text-sm text-[#6B7280]">
-            Loading your cart...
+            {lang === "en" ? "Loading your cart..." : "Fadlan sug, soo dejinaya gaadhigaaga..."}
           </div>
         ) : items.length === 0 ? (
           <div className="bg-white rounded-3xl p-16 text-center border border-[#CCCBD0]/60 mt-10 shadow-sm max-w-xl mx-auto">
@@ -252,7 +254,7 @@ export default function CartPage() {
                         }`}
                       >
                         <Truck className="w-3.5 h-3.5" />
-                        <span>Delivery ($2.50)</span>
+                        <span>{lang === "en" ? "Delivery ($2.50)" : "Gaarsiin ($2.50)"}</span>
                       </button>
                       <button
                         type="button"
@@ -264,7 +266,7 @@ export default function CartPage() {
                         }`}
                       >
                         <Store className="w-3.5 h-3.5" />
-                        <span>Pickup ($0)</span>
+                        <span>{lang === "en" ? "Pickup ($0)" : "Iska Qaadasho ($0)"}</span>
                       </button>
                     </div>
                   </div>
@@ -285,7 +287,7 @@ export default function CartPage() {
                               {item.productName}
                             </h4>
                             <p className="text-xs text-[#6B7280] mt-0.5">
-                              ${item.unitPrice.toFixed(2)} each
+                              ${item.unitPrice.toFixed(2)} {lang === "en" ? "each" : "xabbadiiba"}
                             </p>
                           </div>
                         </div>

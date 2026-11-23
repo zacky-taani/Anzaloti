@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useLanguageStore } from "@/lib/i18n";
 import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import {
@@ -52,7 +53,8 @@ export default function AuthHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [currencyDropdownOpen, setCurrencyDropdownOpen] = useState(false);
-  const [currentLang, setCurrentLang] = useState<"en" | "so">("en");
+  const currentLang = useLanguageStore((state) => state.lang);
+  const setCurrentLang = useLanguageStore((state) => state.setLang);
   const [currentCurrency, setCurrentCurrency] = useState("USD");
 
   // Dynamic Badges
@@ -325,7 +327,9 @@ export default function AuthHeader() {
                 onClick={() => setCategoryDropdownOpen(!categoryDropdownOpen)}
                 className="flex items-center gap-2 px-3 text-[14px] font-bold text-[#171717] dark:text-white cursor-pointer border-r border-[#ECECEC] dark:border-[#3D3D3D] hover:text-[#2F4EFF] transition"
               >
-                <span className="max-w-[120px] truncate">{selectedCategory}</span>
+                <span className="max-w-[120px] truncate">
+                  {selectedCategory === "All Categories" ? (currentLang === "so" ? "Dhammaan Qaybaha" : "All Categories") : selectedCategory}
+                </span>
                 <ChevronDown className="w-4 h-4 text-[#6B7280] dark:text-[#9A9FA5]" />
               </button>
 
@@ -346,7 +350,7 @@ export default function AuthHeader() {
                     >
                       <span className="flex items-center gap-2">
                         {cat.icon && <span>{cat.icon}</span>}
-                        {cat.name}
+                        {currentLang === "so" && (cat as any).nameSo ? (cat as any).nameSo : (cat.name === "All Categories" && currentLang === "so" ? "Dhammaan Qaybaha" : cat.name)}
                       </span>
                       {selectedCategory === cat.name && <Check className="w-4 h-4 text-[#2F4EFF]" />}
                     </button>
@@ -479,9 +483,11 @@ export default function AuthHeader() {
                       >
                         <span className="flex items-center gap-3">
                           <span className="text-base">{c.icon}</span>
-                          <span>{c.name}</span>
+                          <span>{currentLang === "so" && (c as any).nameSo ? (c as any).nameSo : c.name}</span>
                         </span>
-                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">Browse</span>
+                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">
+                          {currentLang === "en" ? "Browse" : "Baadh"}
+                        </span>
                       </Link>
                     ))}
                   </div>
@@ -681,7 +687,7 @@ export default function AuthHeader() {
                     className="flex items-center gap-2 py-1.5 px-2 hover:text-[#2F4EFF] transition"
                   >
                     <span>{c.icon}</span>
-                    <span>{c.name}</span>
+                    <span>{currentLang === "so" && (c as any).nameSo ? (c as any).nameSo : c.name}</span>
                   </Link>
                 ))}
               </div>

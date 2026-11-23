@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import CategorySelect from "@/components/ui/CategorySelect";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   Search,
   ShoppingBag,
@@ -21,7 +22,8 @@ function SearchContent() {
   const queryParam = searchParams.get("q") || "";
   const categoryParam = searchParams.get("category") || "";
 
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
+  const setLang = useLanguageStore((state) => state.setLang);
   const [query, setQuery] = useState(queryParam);
   const [selectedCategory, setSelectedCategory] = useState(categoryParam);
   const [loading, setLoading] = useState(false);
@@ -161,7 +163,9 @@ function SearchContent() {
         {loading ? (
           <div className="p-16 text-center">
             <div className="w-10 h-10 border-4 border-[#2F4EFF] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">Searching marketplace...</span>
+            <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">
+              {lang === "en" ? "Searching marketplace..." : "Waxaa la baarayaa suuqa..."}
+            </span>
           </div>
         ) : filtered.length === 0 ? (
           <div className="bg-white dark:bg-[#242424] rounded-3xl p-16 text-center border border-[#CCCBD0]/60 dark:border-[#3D3D3D]">

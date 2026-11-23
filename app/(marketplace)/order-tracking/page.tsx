@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
@@ -20,7 +21,8 @@ import {
 
 export default function OrderTrackingLookupPage() {
   const router = useRouter();
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
+  const setLang = useLanguageStore((state) => state.setLang);
   const [orderQuery, setOrderQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");

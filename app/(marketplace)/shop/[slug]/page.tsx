@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useParams } from "next/navigation";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   Store,
   MapPin,
@@ -24,7 +25,8 @@ export default function ShopStorefrontPage() {
   const params = useParams();
   const slug = params?.slug as string;
 
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
+  const setLang = useLanguageStore((state) => state.setLang);
   const [loading, setLoading] = useState(true);
   const [shop, setShop] = useState<any>(null);
   const [products, setProducts] = useState<any[]>([]);
@@ -128,7 +130,7 @@ export default function ShopStorefrontPage() {
                     {shop.name}
                   </h1>
                   <span className="bg-[#EFF4FF] text-[#2F4EFF] text-xs font-bold px-2.5 py-0.5 rounded-full">
-                    {shop.plan} Partner
+                    {shop.plan} {lang === "en" ? "Partner" : "Bahwadaag"}
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#6B7280] max-w-2xl leading-relaxed">
@@ -163,25 +165,25 @@ export default function ShopStorefrontPage() {
             {badges?.isVerifiedMerchant && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF4FF] text-[#2F4EFF] border border-[#2F4EFF]/20">
                 <CheckCircle2 className="w-4 h-4" />
-                Verified Merchant (KYC Approved)
+                {lang === "en" ? "Verified Merchant (KYC Approved)" : "Ganacsade La Xaqiijiyay (KYC)"}
               </span>
             )}
             {badges?.isOfficialStore && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF8EB] text-[#FE974A] border border-[#FE974A]/20">
                 <Award className="w-4 h-4" />
-                Official Store Flagship
+                {lang === "en" ? "Official Store Flagship" : "Dukaan Rasmi ah oo Weyn"}
               </span>
             )}
             {badges?.isAnzalotiExpress && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF3EB] text-[#FE974A] border border-[#FE974A]/20">
                 <Zap className="w-4 h-4" />
-                Anzaloti Express (Same-Day)
+                {lang === "en" ? "Anzaloti Express (Same-Day)" : "Anzaloti Degdeg ah (Maalinta Gudaheeda)"}
               </span>
             )}
             {badges?.isTopRatedSeller && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECFFEC] text-[#34BF87] border border-[#34BF87]/20">
                 <Star className="w-4 h-4" />
-                Top Rated Seller (99% Positive)
+                {lang === "en" ? "Top Rated Seller (99% Positive)" : "Ganacsadaha Loogu Jecelyahay (99% Qiimayn)"}
               </span>
             )}
           </div>
@@ -250,7 +252,9 @@ export default function ShopStorefrontPage() {
                     <span className="text-base font-black text-[#2F4EFF]">
                       ${p.minPrice ? p.minPrice.toFixed(2) : "0.00"}
                     </span>
-                    <span className="text-[11px] font-bold text-[#6B7280]">View</span>
+                    <span className="text-[11px] font-bold text-[#6B7280]">
+                      {lang === "en" ? "View" : "Fiiri"}
+                    </span>
                   </div>
                 </div>
               </Link>

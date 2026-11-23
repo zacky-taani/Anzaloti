@@ -2,36 +2,48 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Boxes, PackageCheck, Truck, ArrowRight, ShieldCheck } from "lucide-react";
+import { Boxes, PackageCheck, Truck, ArrowRight } from "lucide-react";
+import { useLanguageStore } from "@/lib/i18n";
 
 export default function WholesaleBanner() {
+  const lang = useLanguageStore((state) => state.lang);
+
   const benefits = [
     {
       icon: Boxes,
       iconColor: "text-[#FE974A]",
       bgColor: "bg-[#FE974A]/15",
       borderColor: "border-[#FE974A]/25",
-      title: "Bulk Savings",
-      subtitle: "Better Prices",
-      description: "Tiered volume discounts directly from verified Somali suppliers.",
+      title: lang === "en" ? "Bulk Savings" : "Kaydka Iibsiga Badan",
+      subtitle: lang === "en" ? "Better Prices" : "Qiimo Wanaagsan",
+      description:
+        lang === "en"
+          ? "Tiered volume discounts directly from verified Somali suppliers."
+          : "Qiimo dhimis heer-heer ah oo toos uga timid ganacsatada Soomaaliyeed.",
     },
     {
       icon: PackageCheck,
       iconColor: "text-[#34BF87]",
       bgColor: "bg-[#34BF87]/15",
       borderColor: "border-[#34BF87]/25",
-      title: "Flexible MOQ",
-      subtitle: "Order Your Way",
-      description: "From small merchant trial cartons to full sack & container orders.",
+      title: lang === "en" ? "Flexible MOQ" : "Tirada Ugu Yar oo Dabacsan",
+      subtitle: lang === "en" ? "Order Your Way" : "Dalbo Sidaada",
+      description:
+        lang === "en"
+          ? "From small merchant trial cartons to full sack & container orders."
+          : "Laga bilaabo kartoonno tijaabo ah ilaa jawaanno iyo kunteenarro buuxa.",
     },
     {
       icon: Truck,
       iconColor: "text-[#2F4EFF]",
       bgColor: "bg-[#2F4EFF]/15",
       borderColor: "border-[#2F4EFF]/25",
-      title: "Fleet Fulfillment",
-      subtitle: "Dedicated Logistics",
-      description: "Anzaloti-Delivery dedicated trucks & vans for guaranteed freight dispatch.",
+      title: lang === "en" ? "Fleet Fulfillment" : "Gaarsiinta Gaarka Ah",
+      subtitle: lang === "en" ? "Dedicated Logistics" : "Gaadiid Gaar ah",
+      description:
+        lang === "en"
+          ? "Anzaloti-Delivery dedicated trucks & vans for guaranteed freight dispatch."
+          : "Gaadiidka xamuulka ee Anzaloti-Delivery oo dammaanad qaadaya xamuulkaaga.",
     },
   ];
 
@@ -47,21 +59,19 @@ export default function WholesaleBanner() {
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left Column: Heading & Subtitle */}
         <div className="lg:col-span-4 space-y-3.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2F4EFF]/10 text-[#2F4EFF] dark:bg-white/10 dark:text-[#FE974A] border border-[#2F4EFF]/20 dark:border-white/10 text-xs font-bold tracking-wide uppercase">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>B2B Wholesale Hub</span>
-          </div>
-
           <h2
             id="wholesale-pricing-heading"
             className="text-2xl sm:text-3xl lg:text-[32px] font-black tracking-tight leading-tight text-[#171717] dark:text-white"
           >
-            Wholesale Pricing <br className="hidden sm:inline" />
-            <span className="text-[#2F4EFF]">Made Simple</span>
+            {lang === "en" ? "Wholesale Pricing " : "Qiimaha Jumladaha "}
+            <br className="hidden sm:inline" />
+            <span className="text-[#2F4EFF]">{lang === "en" ? "Made Simple" : "oo Fudud"}</span>
           </h2>
 
           <p className="text-sm sm:text-base text-[#6B7280] dark:text-[#A0AEC0] leading-relaxed max-w-sm">
-            Unlock better volume pricing, simplified sourcing, and freight solutions for retail shops and commercial buyers.
+            {lang === "en"
+              ? "Unlock better volume pricing, simplified sourcing, and freight solutions for retail shops and commercial buyers."
+              : "Ka hel qiimo dhimis weyn, soo iibsi fudud iyo adeeg gaadiid oo loogu talagalay dukaamada tafaariiqda iyo shirkadaha."}
           </p>
         </div>
 
@@ -102,7 +112,7 @@ export default function WholesaleBanner() {
           <div className="relative w-36 h-36 sm:w-44 sm:h-44 shrink-0 transition-transform duration-500 hover:scale-105">
             <Image
               src="/wholesale-boxes.png"
-              alt="Wholesale Logistics & Bulk Packaging"
+              alt={lang === "en" ? "Wholesale Logistics & Bulk Packaging" : "Xamuulka Jumladaha & Baakadaha"}
               fill
               sizes="(max-width: 640px) 144px, 176px"
               className="object-contain drop-shadow-xl"
@@ -115,7 +125,7 @@ export default function WholesaleBanner() {
             href="/search"
             className="w-full sm:w-auto px-7 py-3.5 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-xl text-sm transition-all duration-300 shadow-lg shadow-[#2F4EFF]/30 flex items-center justify-center gap-2 group hover:scale-[1.02] active:scale-[0.98]"
           >
-            <span>Start Sourcing</span>
+            <span>{lang === "en" ? "Start Sourcing" : "Bilow Soo Iibsiga"}</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
