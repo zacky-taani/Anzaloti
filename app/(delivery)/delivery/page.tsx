@@ -17,6 +17,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { CourierTier, DELIVERY_FEES } from "@/lib/delivery";
+import { useLanguageStore } from "@/lib/i18n";
 
 type CourierRoute = {
   id: string;
@@ -35,7 +36,8 @@ type CourierRoute = {
 };
 
 export default function CourierDashboardPage() {
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
+  const setLang = useLanguageStore((state) => state.setLang);
   const [isOnline, setIsOnline] = useState(false);
   const [loading, setLoading] = useState(false);
   const [profileLoaded, setProfileLoaded] = useState(false);
@@ -249,7 +251,9 @@ export default function CourierDashboardPage() {
         {/* Wallet Balance */}
         <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">Wallet Balance</span>
+            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">
+              {lang === "en" ? "Wallet Balance" : "Haraaga Jeebka"}
+            </span>
             <div className="w-8 h-8 rounded-lg bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 text-[#2F4EFF] flex items-center justify-center">
               <DollarSign className="w-4 h-4" />
             </div>
@@ -259,48 +263,56 @@ export default function CourierDashboardPage() {
             onClick={() => setShowCashoutModal(true)}
             className="w-full py-2 bg-[#F4F5F7] dark:bg-[#1E1E1E] hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/20 text-[#2F4EFF] font-bold rounded-lg text-xs transition"
           >
-            Request Cashout ($10 min)
+            {lang === "en" ? "Request Cashout ($10 min)" : "Codso Lacag-bixin (Ugu yaraan $10)"}
           </button>
         </div>
 
         {/* Courier Tier */}
         <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">Courier Tier</span>
+            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">
+              {lang === "en" ? "Courier Tier" : "Heerka Darawalka"}
+            </span>
             <div className="w-8 h-8 rounded-lg bg-[#FFF8EB] dark:bg-[#FE974A]/15 text-[#FE974A] flex items-center justify-center">
               <Award className="w-4 h-4" />
             </div>
           </div>
           <div className="text-xl font-black text-[#171717] dark:text-white">{tier}</div>
           <span className="text-[11px] text-[#34BF87] font-semibold mt-2">
-            Top Priority Dispatch Route
+            {lang === "en" ? "Top Priority Dispatch Route" : "Mudnaanta Koowaad ee Gaarsiinta"}
           </span>
         </div>
 
         {/* Rating */}
         <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">Customer Rating</span>
+            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">
+              {lang === "en" ? "Customer Rating" : "Qiimaynta Macaamiisha"}
+            </span>
             <div className="w-8 h-8 rounded-lg bg-[#34BF87]/15 text-[#34BF87] flex items-center justify-center">
               <Star className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-black text-[#171717] dark:text-white">★ {rating}</div>
           <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] font-medium mt-2">
-            Based on {totalDeliveries} ratings
+            {lang === "en" ? `Based on ${totalDeliveries} ratings` : `Laga keenay ${totalDeliveries} qiimayn`}
           </span>
         </div>
 
         {/* Total Deliveries */}
         <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">Completed Trips</span>
+            <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">
+              {lang === "en" ? "Completed Trips" : "Dalabaadka La Geeyay"}
+            </span>
             <div className="w-8 h-8 rounded-lg bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 text-[#2F4EFF] flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-black text-[#171717]">{totalDeliveries}</div>
-          <span className="text-[11px] text-[#6B7280] font-medium mt-2">Doorstep OTP Verified</span>
+          <span className="text-[11px] text-[#6B7280] font-medium mt-2">
+            {lang === "en" ? "Doorstep OTP Verified" : "Lagu Xaqiijiyay OTP-ga Albaabka"}
+          </span>
         </div>
       </div>
 

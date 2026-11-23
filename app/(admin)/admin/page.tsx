@@ -21,6 +21,7 @@ import {
   Eye,
   ArrowUpRight,
 } from "lucide-react";
+import { useLanguageStore } from "@/lib/i18n";
 
 interface DashboardData {
   metrics: {
@@ -52,6 +53,7 @@ const money = (value: number) =>
   `$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export default function AdminDashboardPage() {
+  const lang = useLanguageStore((state) => state.lang);
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -158,14 +160,16 @@ export default function AdminDashboardPage() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#171717] dark:text-white">
-              Dashboard
+              {lang === "en" ? "Dashboard" : "Dulmar Guud"}
             </h1>
             <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] border border-[#2F4EFF]/20">
-              Live Operations
+              {lang === "en" ? "Live Operations" : "Howlgalka Tooska ah"}
             </span>
           </div>
           <p className="mt-1 text-xs sm:text-sm text-[#6B7280] dark:text-[#A0A0A0]">
-            Overview of marketplace transactions, dispatch performance, and merchant activity
+            {lang === "en"
+              ? "Overview of marketplace transactions, dispatch performance, and merchant activity"
+              : "Dulmar guud ee macaamilada suuqa, xawaaraha gaarsiinta, iyo howsha ganacsatada"}
           </p>
         </div>
 
@@ -181,7 +185,7 @@ export default function AdminDashboardPage() {
                   : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
               }`}
             >
-              All Orders
+              {lang === "en" ? "All Orders" : "Dhammaan Dalabaadka"}
             </button>
             <button
               onClick={() => setActiveTab("products")}
@@ -191,7 +195,7 @@ export default function AdminDashboardPage() {
                   : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
               }`}
             >
-              All Products
+              {lang === "en" ? "All Products" : "Dhammaan Alaabta"}
             </button>
             <button
               onClick={() => setActiveTab("earnings")}
@@ -201,7 +205,7 @@ export default function AdminDashboardPage() {
                   : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
               }`}
             >
-              Earnings
+              {lang === "en" ? "Earnings" : "Dakhliga"}
             </button>
             <button
               onClick={() => setActiveTab("promotions")}
@@ -211,7 +215,7 @@ export default function AdminDashboardPage() {
                   : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
               }`}
             >
-              Promotion
+              {lang === "en" ? "Promotion" : "Xayeysiinta"}
             </button>
           </div>
 
@@ -223,7 +227,7 @@ export default function AdminDashboardPage() {
             className="flex items-center gap-1.5 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-3.5 py-2 text-xs font-bold text-[#171717] dark:text-white shadow-xs hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5 text-[#6B7280]" />
-            <span>Export</span>
+            <span>{lang === "en" ? "Export" : "Dhoofi"}</span>
           </button>
 
           <Link
@@ -231,7 +235,7 @@ export default function AdminDashboardPage() {
             className="flex items-center gap-1.5 rounded-xl bg-[#2F4EFF] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#2F4EFF]/20 hover:bg-[#253ecb] transition"
           >
             <Plus className="h-4 w-4" />
-            <span>+ Create Order</span>
+            <span>{lang === "en" ? "+ Create Order" : "+ Samee Dalab"}</span>
           </Link>
 
           <button
@@ -253,7 +257,9 @@ export default function AdminDashboardPage() {
         >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
           <div>
-            <p className="font-bold">Dashboard data could not be loaded</p>
+            <p className="font-bold">
+              {lang === "en" ? "Dashboard data could not be loaded" : "Xogta dulmarka lama soo shubi karin"}
+            </p>
             <p className="mt-1">{error}</p>
           </div>
         </div>
@@ -262,34 +268,34 @@ export default function AdminDashboardPage() {
       {/* 2. FOUR PRIMARY METRIC CARDS matching anzaloti-full-sidebar-dashboard.jpg */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
         <ReferenceKpiCard
-          label="Total Items trends"
+          label={lang === "en" ? "Total Items trends" : "Dalabaadka Guud"}
           value={metrics ? metrics.totalOrders.toLocaleString() : "—"}
           badge="+10%"
-          trendText="from last month"
+          trendText={lang === "en" ? "from last month" : "bishii hore"}
           icon={<TrendingUp className="w-5 h-5" />}
           accentColor="#2F4EFF"
         />
         <ReferenceKpiCard
-          label="Total Amount"
+          label={lang === "en" ? "Total Amount" : "Wadarta Iibka (GMV)"}
           value={metrics ? money(metrics.gmv) : "—"}
           badge="+10%"
-          trendText="confirmed sales"
+          trendText={lang === "en" ? "confirmed sales" : "iibka la xaqiijiyay"}
           icon={<DollarSign className="w-5 h-5" />}
           accentColor="#34BF87"
         />
         <ReferenceKpiCard
-          label="Average rent Metrics"
+          label={lang === "en" ? "Average rent Metrics" : "Komishanka Nidaamka"}
           value={metrics ? money(metrics.totalCommissions) : "—"}
           badge="+10%"
-          trendText="commission balance"
+          trendText={lang === "en" ? "commission balance" : "dakhliga nidaamka"}
           icon={<CreditCard className="w-5 h-5" />}
           accentColor="#FE974A"
         />
         <ReferenceKpiCard
-          label="Total Price Amount"
-          value={metrics ? `${metrics.activeVendors} Active` : "—"}
+          label={lang === "en" ? "Total Price Amount" : "Ganacsatada Shaqaynaysa"}
+          value={metrics ? `${metrics.activeVendors} ${lang === "en" ? "Active" : "Furan"}` : "—"}
           badge="+10%"
-          trendText="verified merchants"
+          trendText={lang === "en" ? "verified merchants" : "ganacsatada la hubiyay"}
           icon={<Store className="w-5 h-5" />}
           accentColor="#2F4EFF"
         />
@@ -303,10 +309,10 @@ export default function AdminDashboardPage() {
         >
           <div>
             <span className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider block">
-              Payment Reviews
+              {lang === "en" ? "Payment Reviews" : "Dib U Eegista Bixinta"}
             </span>
             <span className="text-xl font-black text-[#171717] dark:text-white mt-1 block">
-              {metrics?.pendingPayments ?? 0} Pending
+              {metrics?.pendingPayments ?? 0} {lang === "en" ? "Pending" : "La Sugayo"}
             </span>
           </div>
           <span className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#2F4EFF] flex items-center justify-center">
@@ -320,10 +326,10 @@ export default function AdminDashboardPage() {
         >
           <div>
             <span className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider block">
-              KYC Verification
+              {lang === "en" ? "KYC Verification" : "Xaqiijinta KYC"}
             </span>
             <span className="text-xl font-black text-[#171717] dark:text-white mt-1 block">
-              {metrics?.pendingShops ?? 0} In Queue
+              {metrics?.pendingShops ?? 0} {lang === "en" ? "In Queue" : "Saf ku jira"}
             </span>
           </div>
           <span className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[#34BF87] flex items-center justify-center">
@@ -337,10 +343,10 @@ export default function AdminDashboardPage() {
         >
           <div>
             <span className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider block">
-              Active Disputes
+              {lang === "en" ? "Active Disputes" : "Dacwadaha Furan"}
             </span>
             <span className="text-xl font-black text-[#171717] dark:text-white mt-1 block">
-              {metrics?.activeDisputes ?? 0} Cases
+              {metrics?.activeDisputes ?? 0} {lang === "en" ? "Cases" : "Kays"}
             </span>
           </div>
           <span className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#FF4747] flex items-center justify-center">
@@ -354,10 +360,10 @@ export default function AdminDashboardPage() {
         >
           <div>
             <span className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider block">
-              Fleet & Couriers
+              {lang === "en" ? "Fleet & Couriers" : "Gaadiidka & Darawallada"}
             </span>
             <span className="text-xl font-black text-[#171717] dark:text-white mt-1 block">
-              {metrics?.activeCouriers ?? 0} Online
+              {metrics?.activeCouriers ?? 0} {lang === "en" ? "Online" : "Shaqaynaya"}
             </span>
           </div>
           <span className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#FE974A] flex items-center justify-center">
@@ -464,9 +470,13 @@ export default function AdminDashboardPage() {
       <section className="rounded-3xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-5 sm:p-7 shadow-xs">
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-lg font-black text-[#171717] dark:text-white">Recent Customer Orders</h2>
+            <h2 className="text-lg font-black text-[#171717] dark:text-white">
+              {lang === "en" ? "Recent Customer Orders" : "Dalabaadka Macaamiisha ee Dhowaan"}
+            </h2>
             <p className="mt-1 text-xs text-[#6B7280] dark:text-[#A0A0A0]">
-              Interactive order management and status verification
+              {lang === "en"
+                ? "Interactive order management and status verification"
+                : "Maamulka dalabaadka iyo xaqiijinta xaaladda"}
             </p>
           </div>
 
@@ -477,7 +487,7 @@ export default function AdminDashboardPage() {
               type="text"
               value={orderSearch}
               onChange={(e) => setOrderSearch(e.target.value)}
-              placeholder="Search order, customer, shop..."
+              placeholder={lang === "en" ? "Search order, customer, shop..." : "Raadi dalab, macmiil, dukaan..."}
               className="w-full pl-9 pr-4 py-2 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-[#F4F5F7] dark:bg-[#121212] text-xs text-[#171717] dark:text-white focus:outline-none focus:border-[#2F4EFF] transition"
             />
           </div>
@@ -501,14 +511,14 @@ export default function AdminDashboardPage() {
                     )}
                   </button>
                 </th>
-                <th className="p-3.5">Order ID</th>
-                <th className="p-3.5">Customer</th>
-                <th className="p-3.5">Shop</th>
-                <th className="p-3.5">Total Amount</th>
-                <th className="p-3.5">Payment</th>
-                <th className="p-3.5">Fulfillment</th>
-                <th className="p-3.5">Date</th>
-                <th className="p-3.5 text-right">Action</th>
+                <th className="p-3.5">{lang === "en" ? "Order ID" : "Lambarka"}</th>
+                <th className="p-3.5">{lang === "en" ? "Customer" : "Macmiilka"}</th>
+                <th className="p-3.5">{lang === "en" ? "Shop" : "Dukaanka"}</th>
+                <th className="p-3.5">{lang === "en" ? "Total Amount" : "Wadarta"}</th>
+                <th className="p-3.5">{lang === "en" ? "Payment" : "Lacagta"}</th>
+                <th className="p-3.5">{lang === "en" ? "Fulfillment" : "Gaarsiinta"}</th>
+                <th className="p-3.5">{lang === "en" ? "Date" : "Taariikhda"}</th>
+                <th className="p-3.5 text-right">{lang === "en" ? "Action" : "Tallaabada"}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-[#2C2C2E]">

@@ -17,6 +17,7 @@ import {
   Star,
   ExternalLink,
 } from "lucide-react";
+import { useLanguageStore } from "@/lib/i18n";
 
 interface Branch {
   id: string;
@@ -45,6 +46,7 @@ const SOMALI_PRESET_LOCATIONS = [
 ];
 
 export default function VendorBranchesPage() {
+  const lang = useLanguageStore((state) => state.lang);
   const [branches, setBranches] = useState<Branch[]>([]);
   const [plan, setPlan] = useState<string>("Standard");
   const [limit, setLimit] = useState<number>(3);
@@ -211,10 +213,12 @@ export default function VendorBranchesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-black text-[#171717] dark:text-white tracking-tight">
-            Branch Management & Logistics Hubs
+            {lang === "so" ? "Maamulka Laamaha & Xarumaha Gaarsiinta" : "Branch Management & Logistics Hubs"}
           </h1>
           <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#9A9FA5] mt-1">
-            Setup multi-location stores, manage GPS pins for Anzaloti-Delivery, and control branch status.
+            {lang === "so"
+              ? "Habeey laamo badan oo dukaanka ah, maamul calaamadaha GPS ee gaarsiinta, lana soco xaaladda laan kasta."
+              : "Setup multi-location stores, manage GPS pins for Anzaloti-Delivery, and control branch status."}
           </p>
         </div>
 
@@ -222,7 +226,7 @@ export default function VendorBranchesPage() {
           <button
             onClick={fetchBranches}
             className="p-2.5 rounded-xl bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white transition shadow-xs"
-            title="Refresh"
+            title={lang === "so" ? "Cusbooneysii" : "Refresh"}
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
           </button>
@@ -236,7 +240,7 @@ export default function VendorBranchesPage() {
             }`}
           >
             <Plus className="w-4 h-4" />
-            <span>Add New Branch / Kudar Laan</span>
+            <span>{lang === "so" ? "Ku Dar Laan Cusub" : "Add New Branch"}</span>
           </button>
         </div>
       </div>
@@ -250,14 +254,16 @@ export default function VendorBranchesPage() {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider">
-                Store Subscription Tier:
+                {lang === "so" ? "Qorshaha Dukaanka:" : "Store Subscription Tier:"}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-[#E1EAFF] dark:bg-[#2F4EFF]/30 text-[#2F4EFF] dark:text-[#7B96FF] text-xs font-extrabold uppercase">
-                {plan} Plan
+                {plan} {lang === "so" ? "Qorshaha" : "Plan"}
               </span>
             </div>
             <div className="text-lg font-black text-[#171717] dark:text-white mt-1">
-              {currentCount} of {limit} Branches Activated
+              {lang === "so"
+                ? `${currentCount} ka mid ah ${limit} Laamood ayaa Shaqaynaya`
+                : `${currentCount} of ${limit} Branches Activated`}
             </div>
           </div>
         </div>
@@ -265,7 +271,7 @@ export default function VendorBranchesPage() {
         {/* Progress bar */}
         <div className="flex-1 max-w-xs">
           <div className="flex justify-between text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] mb-1.5">
-            <span>Quota Used</span>
+            <span>{lang === "so" ? "Xaddiga La Isticmaalay" : "Quota Used"}</span>
             <span>{Math.round((currentCount / limit) * 100)}%</span>
           </div>
           <div className="w-full bg-[#F4F5F7] dark:bg-[#1E1E1E] h-2.5 rounded-full overflow-hidden border border-[#CCCBD0] dark:border-[#3D3D3D]">
@@ -284,15 +290,19 @@ export default function VendorBranchesPage() {
         {branches.length === 0 ? (
           <div className="col-span-full py-16 text-center bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-2xl">
             <Building2 className="w-12 h-12 text-[#6B7280] dark:text-[#9A9FA5] mx-auto mb-3 opacity-40" />
-            <h3 className="text-base font-bold text-[#171717] dark:text-white">No Branches Configured Yet</h3>
+            <h3 className="text-base font-bold text-[#171717] dark:text-white">
+              {lang === "so" ? "Weli Ma Jirto Laan La Sameeyey" : "No Branches Configured Yet"}
+            </h3>
             <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-1 max-w-sm mx-auto">
-              Create your primary branch with GPS coordinates to unlock catalog stock allocation and customer dispatch.
+              {lang === "so"
+                ? "Samee laantaada koowaad adoo gelinaya GPS-ka saxda ah si aad awood ugu yeelato qaybinta alaabta iyo gaarsiinta."
+                : "Create your primary branch with GPS coordinates to unlock catalog stock allocation and customer dispatch."}
             </p>
             <button
               onClick={handleOpenAddModal}
               className="mt-4 px-5 py-2.5 bg-[#2F4EFF] text-white rounded-xl text-xs font-bold shadow-xs hover:bg-[#263FD4] transition"
             >
-              Add First Branch
+              {lang === "so" ? "Ku Dar Laanta Koowaad" : "Add First Branch"}
             </button>
           </div>
         ) : (
@@ -312,7 +322,7 @@ export default function VendorBranchesPage() {
                       {b.isMain && (
                         <span className="px-2 py-0.5 rounded-md bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] text-[10px] font-extrabold border border-[#E1EAFF] dark:border-[#2F4EFF]/30 flex items-center gap-1">
                           <Star className="w-2.5 h-2.5 fill-[#2F4EFF]" />
-                          Main
+                          {lang === "so" ? "Ugu Weyn" : "Main"}
                         </span>
                       )}
                     </div>
@@ -328,7 +338,9 @@ export default function VendorBranchesPage() {
                         : "bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400"
                     }`}
                   >
-                    {b.isActive ? "Active / Furan" : "Deactivated / Xiran"}
+                    {b.isActive
+                      ? (lang === "so" ? "Furan" : "Active")
+                      : (lang === "so" ? "Xiran" : "Deactivated")}
                   </span>
                 </div>
 
@@ -356,7 +368,7 @@ export default function VendorBranchesPage() {
                       rel="noreferrer"
                       className="text-[#2F4EFF] font-bold flex items-center gap-0.5 hover:underline"
                     >
-                      Map <ExternalLink className="w-2.5 h-2.5" />
+                      {lang === "so" ? "Khariidada" : "Map"} <ExternalLink className="w-2.5 h-2.5" />
                     </a>
                   </div>
                 </div>
@@ -369,7 +381,7 @@ export default function VendorBranchesPage() {
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
-                  <span>Edit</span>
+                  <span>{lang === "so" ? "Wax Ka Beddel" : "Edit"}</span>
                 </button>
 
                 <button
@@ -379,10 +391,14 @@ export default function VendorBranchesPage() {
                       ? "text-[#FF4747] hover:bg-red-50 dark:hover:bg-red-950/40 border border-red-200 dark:border-red-900"
                       : "text-[#34BF87] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900"
                   }`}
-                  title={b.isActive ? "Deactivate branch checkouts" : "Reactivate branch"}
+                  title={b.isActive ? (lang === "so" ? "Xir laantan" : "Deactivate branch checkouts") : (lang === "so" ? "Fur laantan" : "Reactivate branch")}
                 >
                   <Power className="w-3.5 h-3.5" />
-                  <span>{b.isActive ? "Deactivate" : "Reactivate"}</span>
+                  <span>
+                    {b.isActive
+                      ? (lang === "so" ? "Xir Laanta" : "Deactivate")
+                      : (lang === "so" ? "Dib u Fur" : "Reactivate")}
+                  </span>
                 </button>
               </div>
             </div>
@@ -395,10 +411,14 @@ export default function VendorBranchesPage() {
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#242424] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0] dark:border-[#3D3D3D] max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-black text-[#171717] dark:text-white">
-              {editingBranch ? `Edit Branch: ${editingBranch.name}` : "Create New Branch / Laan Cusub"}
+              {editingBranch
+                ? (lang === "so" ? `Wax Ka Beddel Laanta: ${editingBranch.name}` : `Edit Branch: ${editingBranch.name}`)
+                : (lang === "so" ? "Samee Laan Cusub" : "Create New Branch")}
             </h3>
             <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-1">
-              Accurate GPS coordinates are required for Anzaloti-Delivery pickup calculations.
+              {lang === "so"
+                ? "Barta GPS-ka ee saxda ah ayaa muhiim u ah xisaabinta gaarsiinta Anzaloti-Delivery."
+                : "Accurate GPS coordinates are required for Anzaloti-Delivery pickup calculations."}
             </p>
 
             {formError && (
@@ -418,14 +438,14 @@ export default function VendorBranchesPage() {
             <form onSubmit={handleSubmit} className="space-y-4 mt-4">
               <div>
                 <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
-                  Branch Name / Magaca Laanta *
+                  {lang === "so" ? "Magaca Laanta *" : "Branch Name *"}
                 </label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Bakaara Central Store"
+                  placeholder={lang === "so" ? "Tusaale: Bakhaar Weyne Bakaaro" : "e.g. Bakaara Central Store"}
                   className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                 />
               </div>
@@ -433,7 +453,7 @@ export default function VendorBranchesPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
-                    City / Magaalada *
+                    {lang === "so" ? "Magaalada *" : "City *"}
                   </label>
                   <input
                     type="text"
@@ -446,7 +466,7 @@ export default function VendorBranchesPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
-                    District / Degmada
+                    {lang === "so" ? "Degmada" : "District"}
                   </label>
                   <input
                     type="text"
@@ -460,14 +480,14 @@ export default function VendorBranchesPage() {
 
               <div>
                 <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
-                  Street Address & Landmarks / Cinwaanka *
+                  {lang === "so" ? "Cinwaanka & Goobta Caan Ka ah *" : "Street Address & Landmarks *"}
                 </label>
                 <input
                   type="text"
                   required
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="e.g. Wadada Wadnaha, Kasoo horjeedka Masjidka"
+                  placeholder={lang === "so" ? "Tusaale: Wadada Wadnaha, Kasoo horjeedka Masjidka" : "e.g. Wadada Wadnaha, Kasoo horjeedka Masjidka"}
                   className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
                 />
               </div>
@@ -475,7 +495,7 @@ export default function VendorBranchesPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
-                    Branch Phone / Telefoonka *
+                    {lang === "so" ? "Taleefanka Laanta *" : "Branch Phone *"}
                   </label>
                   <input
                     type="text"
@@ -488,7 +508,7 @@ export default function VendorBranchesPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
-                    Custom Code (Optional)
+                    {lang === "so" ? "Koodhka Gaarka ah (Ikhtiyaari)" : "Custom Code (Optional)"}
                   </label>
                   <input
                     type="text"
@@ -505,9 +525,11 @@ export default function VendorBranchesPage() {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-[#171717] dark:text-white uppercase flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-[#2F4EFF]" />
-                    Mandatory GPS Coordinates
+                    {lang === "so" ? "Barta GPS-ka (Qasab ah)" : "Mandatory GPS Coordinates"}
                   </span>
-                  <span className="text-[10px] font-bold text-[#2F4EFF]">Quick Pin Presets</span>
+                  <span className="text-[10px] font-bold text-[#2F4EFF]">
+                    {lang === "so" ? "Goobaha Diyaarka ah" : "Quick Pin Presets"}
+                  </span>
                 </div>
 
                 {/* Quick Presets */}
@@ -527,7 +549,7 @@ export default function VendorBranchesPage() {
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <div>
                     <label className="block text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] mb-1">
-                      Latitude (°N) *
+                      {lang === "so" ? "Loolka Latitude (°N) *" : "Latitude (°N) *"}
                     </label>
                     <input
                       type="number"
@@ -540,7 +562,7 @@ export default function VendorBranchesPage() {
                   </div>
                   <div>
                     <label className="block text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] mb-1">
-                      Longitude (°E) *
+                      {lang === "so" ? "Dhiggaha Longitude (°E) *" : "Longitude (°E) *"}
                     </label>
                     <input
                       type="number"
@@ -556,7 +578,7 @@ export default function VendorBranchesPage() {
 
               <div>
                 <label className="block text-xs font-bold text-[#171717] dark:text-white uppercase mb-1">
-                  Opening Hours / Saacadaha Shaqada
+                  {lang === "so" ? "Saacadaha Shaqada" : "Opening Hours"}
                 </label>
                 <input
                   type="text"
@@ -576,7 +598,7 @@ export default function VendorBranchesPage() {
                   className="w-4 h-4 rounded text-[#2F4EFF] focus:ring-[#2F4EFF]"
                 />
                 <label htmlFor="isMainCheck" className="text-xs font-semibold text-[#171717] dark:text-white">
-                  Designate as primary/main branch (Laanta Koowaad)
+                  {lang === "so" ? "U qoondee laanta koowaad (Xarunta Weyn)" : "Designate as primary/main branch"}
                 </label>
               </div>
 
@@ -587,7 +609,7 @@ export default function VendorBranchesPage() {
                   onClick={() => setIsModalOpen(false)}
                   className="px-5 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white"
                 >
-                  Cancel
+                  {lang === "so" ? "Jooji" : "Cancel"}
                 </button>
                 <button
                   type="submit"
@@ -597,7 +619,11 @@ export default function VendorBranchesPage() {
                   {isSubmitting ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
                   ) : (
-                    <span>{editingBranch ? "Save Changes" : "Create Branch"}</span>
+                    <span>
+                      {editingBranch
+                        ? (lang === "so" ? "Keydi Isbeddelka" : "Save Changes")
+                        : (lang === "so" ? "Samee Laanta" : "Create Branch")}
+                    </span>
                   )}
                 </button>
               </div>

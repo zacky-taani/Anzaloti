@@ -1,12 +1,17 @@
+"use client";
+
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import ThemeToggle from "@/components/theme/ThemeToggle";
-import { Bell, Calendar, Search } from "lucide-react";
+import { Bell, Calendar } from "lucide-react";
+import { useLanguageStore } from "@/lib/i18n";
 
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const lang = useLanguageStore((state) => state.lang);
+
   return (
     <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white flex font-sans transition-colors duration-150">
       {/* Sidebar */}
@@ -18,7 +23,7 @@ export default function AdminLayout({
         <header className="h-16 border-b border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 transition-colors duration-150">
           <div className="flex items-center gap-3">
             <h2 className="text-sm font-bold text-[#6B7280] dark:text-[#9A9FA5]">
-              Platform Operations & Admin
+              {lang === "so" ? "Maamulka & Hawlaha Madasha" : "Platform Operations & Admin"}
             </h2>
           </div>
 
@@ -46,7 +51,9 @@ export default function AdminLayout({
                 SA
               </div>
               <div className="hidden sm:flex flex-col">
-                <span className="text-xs font-bold text-[#171717] dark:text-white">System Admin</span>
+                <span className="text-xs font-bold text-[#171717] dark:text-white">
+                  {lang === "so" ? "Maamulaha Guud" : "System Admin"}
+                </span>
                 <span className="text-[10px] text-[#6B7280] dark:text-[#A0A0A0]">admin@anzaloti.com</span>
               </div>
             </div>

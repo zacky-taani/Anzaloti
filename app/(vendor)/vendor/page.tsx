@@ -2,6 +2,7 @@
 
 import { Fragment, useCallback, useState, useEffect } from "react";
 import Link from "next/link";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   Store,
   DollarSign,
@@ -17,7 +18,8 @@ import {
 } from "lucide-react";
 
 export default function VendorHubDashboardPage() {
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
+  const setLang = useLanguageStore((state) => state.setLang);
   const [loading, setLoading] = useState(true);
   const [withdrawing, setWithdrawing] = useState(false);
   const [withdrawSuccess, setWithdrawSuccess] = useState("");
@@ -220,14 +222,18 @@ export default function VendorHubDashboardPage() {
           <div className="text-2xl sm:text-3xl font-black text-[#34BF87]">
             ${shop.availablePayout.toFixed(2)}
           </div>
-          <label className="mt-3 text-[11px] font-semibold text-[#6B7280]" htmlFor="payout-method">Mobile-money provider</label>
+          <label className="mt-3 text-[11px] font-semibold text-[#6B7280]" htmlFor="payout-method">
+            {lang === "en" ? "Mobile-money provider" : "Adeegga Lacagta Teleefanka"}
+          </label>
           <select id="payout-method" value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)}
             className="mt-1 w-full rounded-lg border border-[#CCCBD0] bg-white px-2 py-2 text-xs">
             <option value="EVC_PLUS">EVC Plus</option>
             <option value="ZAAD">ZAAD</option>
             <option value="SAHAL">SAHAL</option>
           </select>
-          <label className="mt-2 text-[11px] font-semibold text-[#6B7280]" htmlFor="payout-account">Mobile-money account</label>
+          <label className="mt-2 text-[11px] font-semibold text-[#6B7280]" htmlFor="payout-account">
+            {lang === "en" ? "Mobile-money account" : "Xisaabta Teleefanka"}
+          </label>
           <input id="payout-account" value={paymentAccount} onChange={(event) => setPaymentAccount(event.target.value)}
             autoComplete="tel" maxLength={30} placeholder="+252..." className="mt-1 w-full rounded-lg border border-[#CCCBD0] px-2 py-2 text-xs" />
           <button
@@ -235,9 +241,15 @@ export default function VendorHubDashboardPage() {
             disabled={withdrawing || shop.availablePayout < 50 || !paymentAccount.trim()}
             className="w-full mt-3 py-2 bg-[#2F4EFF] hover:bg-[#253ecb] disabled:opacity-50 text-white font-bold rounded-xl text-xs transition shadow-xs"
           >
-            {withdrawing ? "Submitting..." : "Request payout (Min $50)"}
+            {withdrawing
+              ? (lang === "en" ? "Submitting..." : "Waa la dirayaa...")
+              : (lang === "en" ? "Request payout (Min $50)" : "Codso Lacag-bixin (Ugu yaraan $50)")}
           </button>
-          <span className="mt-2 text-[10px] text-[#6B7280]">Request requires approval; this does not transfer funds.</span>
+          <span className="mt-2 text-[10px] text-[#6B7280]">
+            {lang === "en"
+              ? "Request requires approval; this does not transfer funds."
+              : "Codsigu wuxuu u baahan yahay oggolaansho; lacagta toos looma wareejinayo."}
+          </span>
         </div>}
 
         {/* Held Balance */}
@@ -254,7 +266,9 @@ export default function VendorHubDashboardPage() {
             ${shop.heldPayout.toFixed(2)}
           </div>
           <span className="text-[11px] text-[#6B7280] mt-3 block">
-            Releases automatically after dispute window
+            {lang === "en"
+              ? "Releases automatically after dispute window"
+              : "Si toos ah ayaa loo fasaxayaa ka dib muddada cabashada"}
           </span>
         </div>}
 

@@ -12,9 +12,10 @@ import {
   Filter,
   RefreshCw,
 } from "lucide-react";
+import { useLanguageStore } from "@/lib/i18n";
 
 export default function VendorOrdersPage() {
-  const [lang, setLang] = useState<"en" | "so">("en");
+  const lang = useLanguageStore((state) => state.lang);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [canViewOrders, setCanViewOrders] = useState(false);
@@ -51,7 +52,7 @@ export default function VendorOrdersPage() {
       }
       const response = await fetch(`/api/vendor/dashboard?${params.toString()}`, { cache: "no-store" });
       const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.error || "Unable to load vendor orders.");
+      if (!response.ok || !data.success) throw new Error(data.error || (lang === "so" ? "Lama soo shubi karo dalabyada ganacsadaha." : "Unable to load vendor orders."));
       setCanViewOrders(data.canViewOrders);
       setCanProcessOrders(data.canProcessOrders);
       setCanReviewCancellations(data.canReviewCancellations);
@@ -59,17 +60,13 @@ export default function VendorOrdersPage() {
       setBranches(data.branches);
       setPageCount(data.pageCount);
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : "Unable to load vendor orders.");
+      setErrorMessage(error instanceof Error ? error.message : (lang === "so" ? "Lama soo shubi karo dalabyada ganacsadaha." : "Unable to load vendor orders."));
     } finally {
       setLoading(false);
     }
-  }, [orderFilters, page]);
+  }, [orderFilters, page, lang]);
 
   useEffect(() => {
-    try {
-      const savedLang = localStorage.getItem("anzaloti_lang");
-      if (savedLang === "so" || savedLang === "en") setLang(savedLang);
-    } catch {}
     void loadOrders();
   }, [loadOrders]);
 
@@ -128,13 +125,13 @@ export default function VendorOrdersPage() {
             className="flex items-center gap-2 px-4 py-2 bg-white border border-[#CCCBD0] text-xs font-bold text-[#171717] rounded-xl hover:bg-gray-50 transition"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-            <span>Refresh</span>
+            <span>{lang === "so" ? "Cusbooneysii" : "Refresh"}</span>
           </button>
           <Link
             href="/vendor"
             className="px-4 py-2 bg-[#2F4EFF] text-white text-xs font-bold rounded-xl hover:bg-[#253ecb] transition"
           >
-            Back to Dashboard
+            {lang === "so" ? "Ku noqo Warbixinta" : "Back to Dashboard"}
           </Link>
         </div>
       </div>
@@ -157,7 +154,7 @@ export default function VendorOrdersPage() {
             }}
             className="rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm outline-none focus:border-[#2F4EFF]"
           >
-            <option value="">All statuses</option>
+            <option value="">{lang === "so" ? "Dhammaan xaaladaha" : "All statuses"}</option>
             {[
               "PendingPayment",
               "Paid",
@@ -184,7 +181,7 @@ export default function VendorOrdersPage() {
             }}
             className="rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm outline-none focus:border-[#2F4EFF]"
           >
-            <option value="">All branches</option>
+            <option value="">{lang === "so" ? "Dhammaan laamaha" : "All branches"}</option>
             {branches.map((branch) => (
               <option key={branch.id} value={branch.id}>
                 {branch.name}
@@ -217,20 +214,20 @@ export default function VendorOrdersPage() {
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-[#F4F5F7] border-b border-[#CCCBD0]/60 text-[#6B7280] uppercase tracking-wider font-bold">
-                <th className="p-3.5">Order Number</th>
-                <th className="p-3.5">Customer & Branch</th>
-                <th className="p-3.5">Items</th>
-                <th className="p-3.5">Total (Net)</th>
-                <th className="p-3.5">Status</th>
-                <th className="p-3.5">Method</th>
-                <th className="p-3.5 text-right">Fulfillment Action</th>
+                <th className="p-3.5">{lang === "so" ? "Lambarka Dalabka" : "Order Number"}</th>
+                <th className="p-3.5">{lang === "so" ? "Macaamiilka & Laanta" : "Customer & Branch"}</th>
+                <th className="p-3.5">{lang === "so" ? "Badeecadaha" : "Items"}</th>
+                <th className="p-3.5">{lang === "so" ? "Wadarta (Saafi)" : "Total (Net)"}</th>
+                <th className="p-3.5">{lang === "so" ? "Xaaladda" : "Status"}</th>
+                <th className="p-3.5">{lang === "so" ? "Habka" : "Method"}</th>
+                <th className="p-3.5 text-right">{lang === "so" ? "Ficilka Fulinta" : "Fulfillment Action"}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 font-medium">
               {canViewOrders && orders.length === 0 && (
                 <tr>
                   <td colSpan={7} className="p-8 text-center text-sm text-[#6B7280]">
-                    No orders match these filters.
+                    {lang === "so" ? "Ma jiraan dalabyo waafaqsan shaandhayntan." : "No orders match these filters."}
                   </td>
                 </tr>
               )}
@@ -239,13 +236,13 @@ export default function VendorOrdersPage() {
                   <tr className="hover:bg-gray-50/70 transition">
                     <td className="p-3.5 font-mono font-bold text-[#171717]">{ord.orderNumber}</td>
                     <td className="p-3.5">
-                      <span className="font-bold text-[#171717] block">{ord.customerName || "Customer"}</span>
+                      <span className="font-bold text-[#171717] block">{ord.customerName || (lang === "so" ? "Macaamiil" : "Customer")}</span>
                       <span className="text-[11px] text-[#6B7280]">{ord.branchName}</span>
                     </td>
                     <td className="p-3.5 text-[#171717]">{ord.itemsLabel}</td>
                     <td className="p-3.5 font-bold">
                       <span className="text-[#171717]">${ord.total.toFixed(2)}</span>{" "}
-                      <span className="text-[#34BF87] text-[11px]">(${ord.vendorNet.toFixed(2)} net)</span>
+                      <span className="text-[#34BF87] text-[11px]">(${ord.vendorNet.toFixed(2)} {lang === "so" ? "saafi" : "net"})</span>
                     </td>
                     <td className="p-3.5">
                       <span
@@ -261,7 +258,7 @@ export default function VendorOrdersPage() {
                       </span>
                       {ord.cancellationRequestedAt && (
                         <span className="mt-1 block text-[10px] font-bold text-amber-700">
-                          Cancellation requested
+                          {lang === "so" ? "Baaqasho la codsaday" : "Cancellation requested"}
                         </span>
                       )}
                     </td>
@@ -273,13 +270,13 @@ export default function VendorOrdersPage() {
                             onClick={() => void handleCancellationReview(ord.id, "approve")}
                             className="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition"
                           >
-                            Approve cancel
+                            {lang === "so" ? "Oggolow" : "Approve cancel"}
                           </button>
                           <button
                             onClick={() => void handleCancellationReview(ord.id, "reject")}
                             className="rounded-lg border border-[#CCCBD0] px-2.5 py-1.5 text-xs font-bold hover:bg-gray-50 transition"
                           >
-                            Reject
+                            {lang === "so" ? "Diid" : "Reject"}
                           </button>
                         </>
                       )}
@@ -291,14 +288,14 @@ export default function VendorOrdersPage() {
                         }
                         className="rounded-lg border border-[#CCCBD0] px-3 py-1.5 text-xs font-bold text-[#2F4EFF] hover:bg-blue-50 transition"
                       >
-                        Timeline
+                        {lang === "so" ? "Diiwaanka" : "Timeline"}
                       </button>
                       {canProcessOrders && ord.status === "Paid" ? (
                         <button
                           onClick={() => handleAdvanceOrderStatus(ord.id, "Processing")}
                           className="px-3 py-1.5 bg-[#FE974A] hover:bg-[#e07f35] text-white font-bold rounded-lg text-xs transition"
                         >
-                          Start Packing
+                          {lang === "so" ? "Bilow Xiridda" : "Start Packing"}
                         </button>
                       ) : canProcessOrders && ord.status === "Processing" ? (
                         <button
@@ -310,17 +307,21 @@ export default function VendorOrdersPage() {
                           }
                           className="px-3 py-1.5 bg-[#34BF87] hover:bg-[#2fa373] text-white font-bold rounded-lg text-xs transition"
                         >
-                          Mark Ready for Courier
+                          {lang === "so" ? "Diyaar u ah Gaarsiiyaha" : "Mark Ready for Courier"}
                         </button>
                       ) : (
-                        <span className="text-xs text-[#6B7280] font-bold">Awaiting Pickup</span>
+                        <span className="text-xs text-[#6B7280] font-bold">
+                          {lang === "so" ? "Sugaya Qaadista" : "Awaiting Pickup"}
+                        </span>
                       )}
                     </td>
                   </tr>
                   {expandedOrderId === ord.id && (
                     <tr>
                       <td colSpan={7} className="bg-[#F9FAFB] p-4">
-                        <p className="mb-2 text-xs font-bold text-[#171717]">Order timeline</p>
+                        <p className="mb-2 text-xs font-bold text-[#171717]">
+                          {lang === "so" ? "Diiwaanka socodka dalabka" : "Order timeline"}
+                        </p>
                         <ol className="space-y-2">
                           {ord.statusHistory.map((entry, index) => (
                             <li
@@ -329,11 +330,13 @@ export default function VendorOrdersPage() {
                             >
                               <span className="font-bold text-[#171717]">{entry.status}</span> ·{" "}
                               {new Date(entry.createdAt).toLocaleString()} ·{" "}
-                              {entry.note || "Status updated"}
+                              {entry.note || (lang === "so" ? "Xaaladda waa la beddelay" : "Status updated")}
                             </li>
                           ))}
                           {ord.statusHistory.length === 0 && (
-                            <li className="text-xs text-[#6B7280]">No status history is available.</li>
+                            <li className="text-xs text-[#6B7280]">
+                              {lang === "so" ? "Taariikh xaaladeed lama hayo." : "No status history is available."}
+                            </li>
                           )}
                         </ol>
                       </td>
@@ -348,7 +351,7 @@ export default function VendorOrdersPage() {
         {canViewOrders && pageCount > 1 && (
           <div className="flex items-center justify-between text-sm pt-4 border-t border-[#CCCBD0]/40">
             <span className="text-[#6B7280]">
-              Page {page} of {pageCount}
+              {lang === "so" ? `Bogga ${page} ee ${pageCount}` : `Page ${page} of ${pageCount}`}
             </span>
             <div className="flex gap-2">
               <button
@@ -356,14 +359,14 @@ export default function VendorOrdersPage() {
                 onClick={() => setPage((current) => Math.max(1, current - 1))}
                 className="rounded-lg border border-[#CCCBD0] px-3 py-1.5 text-xs font-bold disabled:opacity-50"
               >
-                Previous
+                {lang === "so" ? "Hore" : "Previous"}
               </button>
               <button
                 disabled={page >= pageCount}
                 onClick={() => setPage((current) => Math.min(pageCount, current + 1))}
                 className="rounded-lg border border-[#CCCBD0] px-3 py-1.5 text-xs font-bold disabled:opacity-50"
               >
-                Next
+                {lang === "so" ? "Xiga" : "Next"}
               </button>
             </div>
           </div>

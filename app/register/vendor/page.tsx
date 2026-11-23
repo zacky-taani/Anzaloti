@@ -20,6 +20,7 @@ import {
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import { ShopPlan } from "@/types";
+import { useLanguageStore } from "@/lib/i18n";
 
 interface UploadedDoc {
   documentType: string;
@@ -31,6 +32,7 @@ interface UploadedDoc {
 
 export default function VendorRegisterPage() {
   const router = useRouter();
+  const lang = useLanguageStore((state) => state.lang);
 
   // Wizard Step: 1 = Owner Info, 2 = Shop & Plan, 3 = KYC Docs, 4 = Review & Submit
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
@@ -79,7 +81,11 @@ export default function VendorRegisterPage() {
     if (!file) return;
 
     if (!accountEmail) {
-      setUploadError("Fadlan marka hore gal akoonkaaga / Please sign in before uploading documents.");
+      setUploadError(
+        lang === "en"
+          ? "Please sign in before uploading documents."
+          : "Fadlan marka hore gal koontadaada ka hor inta aadan soo gelin dukumentiyada."
+      );
       return;
     }
 
@@ -98,7 +104,10 @@ export default function VendorRegisterPage() {
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setUploadError(data.error || "Failed to upload file");
+        setUploadError(
+          data.error ||
+            (lang === "en" ? "Failed to upload file" : "Soo gelinta faylka way fashilantay")
+        );
         setIsUploading(false);
         return;
       }
@@ -114,7 +123,11 @@ export default function VendorRegisterPage() {
         },
       ]);
     } catch {
-      setUploadError("Network error during file upload. Please try again.");
+      setUploadError(
+        lang === "en"
+          ? "Network error during file upload. Please try again."
+          : "Khalad xagga xiriirka ah intii faylka la soo gelinayay. Fadlan mar kale isku day."
+      );
     } finally {
       setIsUploading(false);
     }
@@ -128,12 +141,20 @@ export default function VendorRegisterPage() {
     try {
       const session = await getSession();
       if (!session?.user?.id || !session.user.email) {
-        setSubmitError("Please sign in or create an account before submitting a vendor application.");
+        setSubmitError(
+          lang === "en"
+            ? "Please sign in or create an account before submitting a vendor application."
+            : "Fadlan gal ama sameyso koonto ka hor inta aadan gudbin codsiga ganacsadaha."
+        );
         setIsSubmitting(false);
         return;
       }
       if (session.user.email.trim().toLowerCase() !== email.trim().toLowerCase()) {
-        setSubmitError("The application email must match your signed-in account.");
+        setSubmitError(
+          lang === "en"
+            ? "The application email must match your signed-in account."
+            : "Iimaylka codsiga waa inuu la mid yahay kan aad koontada ku gashay."
+        );
         setIsSubmitting(false);
         return;
       }
@@ -155,14 +176,21 @@ export default function VendorRegisterPage() {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        setSubmitError(data.error || "Submission failed. Please try again.");
+        setSubmitError(
+          data.error ||
+            (lang === "en" ? "Submission failed. Please try again." : "Gudbintu way fashilantay. Fadlan mar kale isku day.")
+        );
         setIsSubmitting(false);
         return;
       }
 
       setIsSuccess(true);
     } catch {
-      setSubmitError("Network error during submission. Please try again.");
+      setSubmitError(
+        lang === "en"
+          ? "Network error during submission. Please try again."
+          : "Khalad xagga xiriirka ah intii la gudbinayay. Fadlan mar kale isku day."
+      );
       setIsSubmitting(false);
     }
   };
@@ -176,13 +204,15 @@ export default function VendorRegisterPage() {
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 text-[#2F4EFF] text-xs font-bold mb-3 border border-[#E1EAFF] dark:border-[#3D3D3D]">
             <Store className="w-3.5 h-3.5" />
-            <span>Ku Biir Ganacsatada / Merchant Onboarding</span>
+            <span>{lang === "en" ? "Merchant Onboarding" : "Ku Biir Ganacsatada"}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-[#171717] dark:text-white tracking-tight">
-            Fur Dukaankaaga Anzaloti
+            {lang === "en" ? "Open Your Anzaloti Store" : "Fur Dukaankaaga Anzaloti"}
           </h1>
           <p className="text-sm text-[#6B7280] dark:text-[#9A9FA5] mt-2 max-w-lg mx-auto">
-            Ku biir suuqa ugu weyn Soomaaliya. Ku maamul alaabtaada, laamahaaga, iyo bixinta degdegga ah hal meel.
+            {lang === "en"
+              ? "Join Somalia's leading multi-vendor marketplace. Manage catalog, branches, and guaranteed fleet delivery in one place."
+              : "Ku biir suuqa ugu weyn Soomaaliya. Ku maamul alaabtaada, laamahaaga, iyo bixinta degdegga ah hal meel."}
           </p>
 
           {/* Sign In Notification if visitor is guest */}
@@ -191,17 +221,16 @@ export default function VendorRegisterPage() {
               <div className="flex items-center gap-3">
                 <AlertCircle className="w-5 h-5 text-[#2F4EFF] shrink-0" />
                 <span className="text-xs text-[#171717] dark:text-white font-semibold">
-                  Waxaad u baahan tahay inaad gasho akoonkaaga si aad u gudbiso codsiga dukaanka.
-                  <span className="block text-[11px] text-[#6B7280] dark:text-[#9A9FA5] font-normal">
-                    You must sign in with your customer account before uploading KYC documents and submitting.
-                  </span>
+                  {lang === "en"
+                    ? "You must sign in with your customer account before uploading KYC documents and submitting."
+                    : "Waxaad u baahan tahay inaad gasho akoonkaaga si aad u gudbiso codsiga dukaanka."}
                 </span>
               </div>
               <Link
                 href="/login?callbackUrl=/register/vendor"
                 className="px-5 py-2.5 bg-[#2F4EFF] text-white text-xs font-bold rounded-xl whitespace-nowrap hover:bg-[#263FD4] transition shadow-sm"
               >
-                Gal Hadda / Sign In
+                {lang === "en" ? "Sign In" : "Gal Hadda"}
               </Link>
             </div>
           )}
@@ -210,10 +239,10 @@ export default function VendorRegisterPage() {
           <div className="flex items-center justify-between max-w-xl mx-auto mt-8 relative">
             <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-[#CCCBD0] dark:bg-[#3D3D3D] -translate-y-1/2 -z-0" />
             {[
-              { num: 1, title: "Owner" },
-              { num: 2, title: "Shop & Plan" },
-              { num: 3, title: "KYC Docs" },
-              { num: 4, title: "Review" },
+              { num: 1, title: lang === "en" ? "Owner" : "Mulkiilaha" },
+              { num: 2, title: lang === "en" ? "Shop & Plan" : "Dukaanka & Qorshaha" },
+              { num: 3, title: lang === "en" ? "KYC Docs" : "Dukumentiyada" },
+              { num: 4, title: lang === "en" ? "Review" : "Dib U Eegis" },
             ].map((s) => (
               <div key={s.num} className="flex flex-col items-center relative z-10 bg-[#F4F5F7] dark:bg-[#171717] px-2">
                 <div
@@ -244,23 +273,31 @@ export default function VendorRegisterPage() {
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h2 className="text-2xl font-black text-[#171717] dark:text-white">
-                Codsigaagu wuu Gudbay! / Application Submitted!
+                {lang === "en" ? "Application Submitted!" : "Codsigaagu wuu Gudbay!"}
               </h2>
               <p className="text-sm text-[#6B7280] dark:text-[#9A9FA5] max-w-md mx-auto mt-2 leading-relaxed">
-                Mahadsanid, <strong>{name}</strong>. Codsiga dukaankaaga <strong>{shopName}</strong> waa la helay waxaana dib u eegaya kooxda maamulka (24–48 saacadood gudahood).
+                {lang === "en" ? (
+                  <>
+                    Thank you, <strong>{name}</strong>. Your shop application for <strong>{shopName}</strong> has been received and is being reviewed by the platform team (within 24–48 hours).
+                  </>
+                ) : (
+                  <>
+                    Mahadsanid, <strong>{name}</strong>. Codsiga dukaankaaga <strong>{shopName}</strong> waa la helay waxaana dib u eegaya kooxda maamulka (24–48 saacadood gudahood).
+                  </>
+                )}
               </p>
               <div className="mt-8 flex items-center justify-center gap-4">
                 <Link
                   href="/login"
                   className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3.5 rounded-xl font-bold text-sm shadow-sm"
                 >
-                  Gal Bogga / Go to Login
+                  {lang === "en" ? "Go to Login" : "Gal Bogga"}
                 </Link>
                 <Link
                   href="/"
                   className="bg-[#F4F5F7] dark:bg-[#1E1E1E] hover:bg-gray-100 dark:hover:bg-[#2D2D2D] transition text-[#171717] dark:text-white px-8 py-3.5 rounded-xl font-bold text-sm border border-[#CCCBD0] dark:border-[#3D3D3D]"
                 >
-                  Bogga Hore / Home
+                  {lang === "en" ? "Home" : "Bogga Hore"}
                 </Link>
               </div>
             </div>
@@ -270,25 +307,25 @@ export default function VendorRegisterPage() {
               {step === 1 && (
                 <div className="space-y-5">
                   <h3 className="text-xl font-bold text-[#171717] dark:text-white">
-                    Step 1: Owner Information & Contact
+                    {lang === "en" ? "Step 1: Owner Information & Contact" : "Tallaabada 1: Xogta Mulkiilaha & Xiriirka"}
                   </h3>
                   <div>
                     <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
-                      Full Legal Name *
+                      {lang === "en" ? "Full Legal Name *" : "Magacaaga Rasmiga ah ee Buuxa *"}
                     </label>
                     <input
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Maxamed Cali Nuur"
+                      placeholder={lang === "en" ? "e.g. Maxamed Cali Nuur" : "tusaale: Maxamed Cali Nuur"}
                       className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
-                      Email Address *
+                      {lang === "en" ? "Email Address *" : "Cinwaanka Iimaylka *"}
                     </label>
                     <input
                       type="email"
@@ -302,7 +339,9 @@ export default function VendorRegisterPage() {
 
                   <div>
                     <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
-                      Somali Mobile Phone (for OTP & Orders) *
+                      {lang === "en"
+                        ? "Somali Mobile Phone (for OTP & Orders) *"
+                        : "Teleefanka Gacanta ee Soomaaliya (OTP & Dalabaadka) *"}
                     </label>
                     <input
                       type="tel"
@@ -321,7 +360,7 @@ export default function VendorRegisterPage() {
                       onClick={() => setStep(2)}
                       className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
-                      <span>Continue</span>
+                      <span>{lang === "en" ? "Continue" : "Sii Wad"}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -332,39 +371,43 @@ export default function VendorRegisterPage() {
               {step === 2 && (
                 <div className="space-y-6">
                   <h3 className="text-xl font-bold text-[#171717] dark:text-white">
-                    Step 2: Shop Profile & Subscription Tier
+                    {lang === "en" ? "Step 2: Shop Profile & Subscription Tier" : "Tallaabada 2: Xogta Dukaanka & Qorshaha"}
                   </h3>
 
                   <div>
                     <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
-                      Store / Business Name *
+                      {lang === "en" ? "Store / Business Name *" : "Magaca Dukaanka / Ganacsiga *"}
                     </label>
                     <input
                       type="text"
                       required
                       value={shopName}
                       onChange={(e) => setShopName(e.target.value)}
-                      placeholder="e.g. Bakaara Fresh Supermarket"
+                      placeholder={lang === "en" ? "e.g. Bakaara Fresh Supermarket" : "tusaale: Bakaara Fresh Supermarket"}
                       className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
-                      Business Description
+                      {lang === "en" ? "Business Description" : "Sharaxaadda Ganacsiga"}
                     </label>
                     <textarea
                       rows={3}
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      placeholder="Describe what your store offers..."
+                      placeholder={
+                        lang === "en"
+                          ? "Describe what your store offers..."
+                          : "Sharax waxa uu dukaankaagu iibiyo..."
+                      }
                       className="w-full p-4 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-3">
-                      Select Plan (Branch Limits per Analysis.md §5.2)
+                      {lang === "en" ? "Select Plan (Branch Limits)" : "Dooro Qorshaha (Xadka Laamaha)"}
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {/* Starter */}
@@ -376,9 +419,15 @@ export default function VendorRegisterPage() {
                             : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#2F4EFF]/50"
                         }`}
                       >
-                        <span className="font-bold text-base text-[#171717] dark:text-white block">Starter</span>
-                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">1 Physical Branch</span>
-                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">5% Commission</span>
+                        <span className="font-bold text-base text-[#171717] dark:text-white block">
+                          {lang === "en" ? "Starter" : "Bilaaw"}
+                        </span>
+                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">
+                          {lang === "en" ? "1 Physical Branch" : "1 Laan oo Keliya"}
+                        </span>
+                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">
+                          {lang === "en" ? "5% Commission" : "5% Komishan ah"}
+                        </span>
                       </div>
 
                       {/* Standard */}
@@ -390,9 +439,15 @@ export default function VendorRegisterPage() {
                             : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#2F4EFF]/50"
                         }`}
                       >
-                        <span className="font-bold text-base text-[#171717] dark:text-white block">Standard</span>
-                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">Up to 3 Branches</span>
-                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">4% Commission</span>
+                        <span className="font-bold text-base text-[#171717] dark:text-white block">
+                          {lang === "en" ? "Standard" : "Dhexdhexaad"}
+                        </span>
+                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">
+                          {lang === "en" ? "Up to 3 Branches" : "Ilaa 3 Laamood"}
+                        </span>
+                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">
+                          {lang === "en" ? "4% Commission" : "4% Komishan ah"}
+                        </span>
                       </div>
 
                       {/* Premium */}
@@ -404,9 +459,15 @@ export default function VendorRegisterPage() {
                             : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#2F4EFF]/50"
                         }`}
                       >
-                        <span className="font-bold text-base text-[#171717] dark:text-white block">Premium</span>
-                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">Up to 10 Branches</span>
-                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">3% Commission</span>
+                        <span className="font-bold text-base text-[#171717] dark:text-white block">
+                          {lang === "en" ? "Premium" : "Sareeye"}
+                        </span>
+                        <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">
+                          {lang === "en" ? "Up to 10 Branches" : "Ilaa 10 Laamood"}
+                        </span>
+                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">
+                          {lang === "en" ? "3% Commission" : "3% Komishan ah"}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -417,7 +478,7 @@ export default function VendorRegisterPage() {
                       onClick={() => setStep(1)}
                       className="px-6 py-2.5 border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white"
                     >
-                      Back
+                      {lang === "en" ? "Back" : "Dib u noqo"}
                     </button>
                     <button
                       type="button"
@@ -425,7 +486,7 @@ export default function VendorRegisterPage() {
                       onClick={() => setStep(3)}
                       className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
-                      <span>Continue</span>
+                      <span>{lang === "en" ? "Continue" : "Sii Wad"}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -437,10 +498,14 @@ export default function VendorRegisterPage() {
                 <div className="space-y-6">
                   <div>
                     <h3 className="text-xl font-bold text-[#171717] dark:text-white">
-                      Step 3: Business & Identity Verification (KYC)
+                      {lang === "en"
+                        ? "Step 3: Business & Identity Verification (KYC)"
+                        : "Tallaabada 3: Xaqiijinta Ganacsiga & Aqoonsiga (KYC)"}
                     </h3>
                     <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-1">
-                      Upload your Somali Trade License and National ID / Passport (PDF or Image, max 5MB).
+                      {lang === "en"
+                        ? "Upload your Somali Trade License and National ID / Passport (PDF or Image, max 5MB)."
+                        : "Soo geli Liisankaaga Ganacsiga Soomaaliya iyo Kaarka Aqoonsiga Qaranka / Baasaboorka (PDF ama Sawir, ugu badnaan 5MB)."}
                     </p>
                   </div>
 
@@ -455,10 +520,14 @@ export default function VendorRegisterPage() {
                     {/* Trade License */}
                     <div className="p-6 rounded-2xl border border-dashed border-[#CCCBD0] dark:border-[#3D3D3D] bg-[#F4F5F7] dark:bg-[#1E1E1E] text-center">
                       <FileText className="w-8 h-8 text-[#2F4EFF] mx-auto mb-2" />
-                      <h4 className="font-bold text-sm text-[#171717] dark:text-white">Trade License (Liisanka Ganacsiga)</h4>
-                      <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] mt-1">Government business permit</p>
+                      <h4 className="font-bold text-sm text-[#171717] dark:text-white">
+                        {lang === "en" ? "Trade License" : "Liisanka Ganacsiga"}
+                      </h4>
+                      <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] mt-1">
+                        {lang === "en" ? "Government business permit" : "Oggolaanshaha ganacsiga dawladda"}
+                      </p>
                       <label className="mt-4 inline-block bg-white dark:bg-[#242424] hover:bg-gray-50 dark:hover:bg-[#2D2D2D] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition shadow-sm">
-                        {isUploading ? "Uploading..." : "Upload File"}
+                        {isUploading ? (lang === "en" ? "Uploading..." : "Waa la soo gelinayaa...") : (lang === "en" ? "Upload File" : "Soo Geli Faylka")}
                         <input
                           type="file"
                           accept=".pdf,.png,.jpg,.jpeg"
@@ -468,7 +537,7 @@ export default function VendorRegisterPage() {
                       </label>
                       {documents.find((d) => d.documentType === "TradeLicense") && (
                         <p className="text-xs text-[#34BF87] font-semibold mt-2 flex items-center justify-center gap-1">
-                          <Check className="w-3.5 h-3.5" /> Uploaded: {documents.find((d) => d.documentType === "TradeLicense")?.fileName}
+                          <Check className="w-3.5 h-3.5" /> {lang === "en" ? "Uploaded: " : "Waa la soo geliyay: "} {documents.find((d) => d.documentType === "TradeLicense")?.fileName}
                         </p>
                       )}
                     </div>
@@ -476,10 +545,14 @@ export default function VendorRegisterPage() {
                     {/* National ID / Passport */}
                     <div className="p-6 rounded-2xl border border-dashed border-[#CCCBD0] dark:border-[#3D3D3D] bg-[#F4F5F7] dark:bg-[#1E1E1E] text-center">
                       <ShieldCheck className="w-8 h-8 text-[#2F4EFF] mx-auto mb-2" />
-                      <h4 className="font-bold text-sm text-[#171717] dark:text-white">National ID / Passport (Aqoonsi)</h4>
-                      <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] mt-1">Owner identity verification</p>
+                      <h4 className="font-bold text-sm text-[#171717] dark:text-white">
+                        {lang === "en" ? "National ID / Passport" : "Aqoonsiga Qaranka / Baasaboor"}
+                      </h4>
+                      <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] mt-1">
+                        {lang === "en" ? "Owner identity verification" : "Xaqiijinta aqoonsiga mulkiilaha"}
+                      </p>
                       <label className="mt-4 inline-block bg-white dark:bg-[#242424] hover:bg-gray-50 dark:hover:bg-[#2D2D2D] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition shadow-sm">
-                        {isUploading ? "Uploading..." : "Upload File"}
+                        {isUploading ? (lang === "en" ? "Uploading..." : "Waa la soo gelinayaa...") : (lang === "en" ? "Upload File" : "Soo Geli Faylka")}
                         <input
                           type="file"
                           accept=".pdf,.png,.jpg,.jpeg"
@@ -489,7 +562,7 @@ export default function VendorRegisterPage() {
                       </label>
                       {documents.find((d) => d.documentType === "NationalId") && (
                         <p className="text-xs text-[#34BF87] font-semibold mt-2 flex items-center justify-center gap-1">
-                          <Check className="w-3.5 h-3.5" /> Uploaded: {documents.find((d) => d.documentType === "NationalId")?.fileName}
+                          <Check className="w-3.5 h-3.5" /> {lang === "en" ? "Uploaded: " : "Waa la soo geliyay: "} {documents.find((d) => d.documentType === "NationalId")?.fileName}
                         </p>
                       )}
                     </div>
@@ -501,7 +574,7 @@ export default function VendorRegisterPage() {
                       onClick={() => setStep(2)}
                       className="px-6 py-2.5 border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white"
                     >
-                      Back
+                      {lang === "en" ? "Back" : "Dib u noqo"}
                     </button>
                     <button
                       type="button"
@@ -509,7 +582,7 @@ export default function VendorRegisterPage() {
                       onClick={() => setStep(4)}
                       className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
-                      <span>Continue to Review</span>
+                      <span>{lang === "en" ? "Continue to Review" : "U Gudub Dib U Eegista"}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -520,7 +593,9 @@ export default function VendorRegisterPage() {
               {step === 4 && (
                 <div className="space-y-6">
                   <h3 className="text-xl font-bold text-[#171717] dark:text-white">
-                    Step 4: Application Review & Submission
+                    {lang === "en"
+                      ? "Step 4: Application Review & Submission"
+                      : "Tallaabada 4: Dib U Eegista & Gudbinta Codsiga"}
                   </h3>
 
                   {submitError && (
@@ -533,34 +608,50 @@ export default function VendorRegisterPage() {
                   <div className="bg-[#F4F5F7] dark:bg-[#1E1E1E] rounded-2xl p-6 space-y-4 border border-[#CCCBD0] dark:border-[#3D3D3D]">
                     <div className="grid grid-cols-2 gap-4 text-xs">
                       <div>
-                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Owner:</span>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">
+                          {lang === "en" ? "Owner:" : "Mulkiilaha:"}
+                        </span>
                         <strong className="text-sm text-[#171717] dark:text-white">{name}</strong>
                       </div>
                       <div>
-                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Email:</span>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">
+                          {lang === "en" ? "Email:" : "Iimaylka:"}
+                        </span>
                         <strong className="text-sm text-[#171717] dark:text-white">{email}</strong>
                       </div>
                       <div>
-                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Phone:</span>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">
+                          {lang === "en" ? "Phone:" : "Teleefanka:"}
+                        </span>
                         <strong className="text-sm text-[#171717] dark:text-white">{phone}</strong>
                       </div>
                       <div>
-                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Shop Name:</span>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">
+                          {lang === "en" ? "Shop Name:" : "Magaca Dukaanka:"}
+                        </span>
                         <strong className="text-sm text-[#171717] dark:text-white">{shopName}</strong>
                       </div>
                       <div>
-                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Selected Plan:</span>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">
+                          {lang === "en" ? "Selected Plan:" : "Qorshaha La Doortay:"}
+                        </span>
                         <strong className="text-sm text-[#2F4EFF]">{plan}</strong>
                       </div>
                       <div>
-                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">Verified Documents:</span>
-                        <strong className="text-sm text-[#171717] dark:text-white">{documents.length} files attached</strong>
+                        <span className="text-[#6B7280] dark:text-[#9A9FA5] block">
+                          {lang === "en" ? "Verified Documents:" : "Dukumentiyada La Soo Geliyay:"}
+                        </span>
+                        <strong className="text-sm text-[#171717] dark:text-white">
+                          {documents.length} {lang === "en" ? "files attached" : "fayl ayaa ku lifaaqan"}
+                        </strong>
                       </div>
                     </div>
                   </div>
 
                   <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed">
-                    By submitting this application, you agree to the Anzaloti Vendor Terms of Service and certify that all uploaded documentation is authentic and legally valid.
+                    {lang === "en"
+                      ? "By submitting this application, you agree to the Anzaloti Vendor Terms of Service and certify that all uploaded documentation is authentic and legally valid."
+                      : "Markaad gudbiso codsigan, waxaad aqbalaysaa Shuruucda Ganacsatada ee Anzaloti waxaadna caddaynaysaa in dhammaan dukumentiyada la soo geliyay ay yihiin kuwo sax ah oo sharci ah."}
                   </p>
 
                   <div className="flex items-center justify-between pt-4">
@@ -569,7 +660,7 @@ export default function VendorRegisterPage() {
                       onClick={() => setStep(3)}
                       className="px-6 py-2.5 border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white"
                     >
-                      Back
+                      {lang === "en" ? "Back" : "Dib u noqo"}
                     </button>
                     <button
                       type="button"
@@ -580,7 +671,7 @@ export default function VendorRegisterPage() {
                       {isSubmitting ? (
                         <RefreshCw className="w-5 h-5 animate-spin" />
                       ) : (
-                        <span>Submit Application</span>
+                        <span>{lang === "en" ? "Submit Application" : "Gudbi Codsiga"}</span>
                       )}
                     </button>
                   </div>

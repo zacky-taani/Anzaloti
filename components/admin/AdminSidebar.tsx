@@ -27,9 +27,11 @@ import {
   Boxes,
 } from "lucide-react";
 import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
+import { useLanguageStore } from "@/lib/i18n";
 
 export default function AdminSidebar() {
   const pathname = usePathname();
+  const lang = useLanguageStore((state) => state.lang);
   const [collapsed, setCollapsed] = useState(false);
   const [ecommerceOpen, setEcommerceOpen] = useState(true);
 
@@ -64,7 +66,7 @@ export default function AdminSidebar() {
         <div className="space-y-1">
           {!collapsed && (
             <div className="px-3 text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
-              Main
+              {lang === "en" ? "Main" : "Guud"}
             </div>
           )}
 
@@ -76,10 +78,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Dashboard"
+            title={lang === "en" ? "Dashboard" : "Dulmar"}
           >
             <LayoutDashboard className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Dashboard</span>}
+            {!collapsed && <span>{lang === "en" ? "Dashboard" : "Dulmar"}</span>}
           </Link>
 
           {/* 2. Ecommerce Accordion */}
@@ -90,11 +92,11 @@ export default function AdminSidebar() {
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-150 text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424] ${
                 collapsed ? "justify-center" : ""
               }`}
-              title="Ecommerce"
+              title={lang === "en" ? "Ecommerce" : "Ganacsiga"}
             >
               <div className="flex items-center gap-3">
                 <ShoppingBag className="w-4 h-4 shrink-0 text-[#2F4EFF]" />
-                {!collapsed && <span>Ecommerce</span>}
+                {!collapsed && <span>{lang === "en" ? "Ecommerce" : "Ganacsiga"}</span>}
               </div>
               {!collapsed && (
                 <ChevronDown
@@ -117,7 +119,7 @@ export default function AdminSidebar() {
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                  <span>All Orders</span>
+                  <span>{lang === "en" ? "All Orders" : "Dhammaan Dalabaadka"}</span>
                 </Link>
 
                 <Link
@@ -129,7 +131,7 @@ export default function AdminSidebar() {
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                  <span>All Products</span>
+                  <span>{lang === "en" ? "All Products" : "Dhammaan Alaabta"}</span>
                 </Link>
 
                 <Link
@@ -141,7 +143,7 @@ export default function AdminSidebar() {
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                  <span>Categories</span>
+                  <span>{lang === "en" ? "Categories" : "Qaybaha"}</span>
                 </Link>
 
                 <Link
@@ -153,7 +155,7 @@ export default function AdminSidebar() {
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                  <span>Inventory & Restock</span>
+                  <span>{lang === "en" ? "Inventory & Restock" : "Kaydka & Soo Celinta"}</span>
                 </Link>
               </div>
             )}
@@ -167,10 +169,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Branches"
+            title={lang === "en" ? "Branches" : "Laamaha"}
           >
             <Building2 className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Branches</span>}
+            {!collapsed && <span>{lang === "en" ? "Branches" : "Laamaha"}</span>}
           </Link>
 
           {/* 4. Anzaloti-Delivery */}
@@ -181,7 +183,7 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Anzaloti-Delivery Fleet"
+            title="Anzaloti-Delivery"
           >
             <Truck className="w-4 h-4 shrink-0 text-[#FE974A]" />
             {!collapsed && <span>Anzaloti-Delivery</span>}
@@ -195,10 +197,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Earnings & Finance"
+            title={lang === "en" ? "Earnings & Finance" : "Dakhliga & Maaliyadda"}
           >
             <CircleDollarSign className="w-4 h-4 shrink-0 text-[#34BF87]" />
-            {!collapsed && <span>Earnings</span>}
+            {!collapsed && <span>{lang === "en" ? "Earnings" : "Dakhliga"}</span>}
           </Link>
 
           {/* 6. Promotion */}
@@ -209,10 +211,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Promotions & Deals"
+            title={lang === "en" ? "Promotions & Deals" : "Qiimo Dhimisyada"}
           >
             <Tag className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Promotion</span>}
+            {!collapsed && <span>{lang === "en" ? "Promotion" : "Xayeysiinta"}</span>}
           </Link>
 
           {/* 7. Customer / Shops */}
@@ -223,10 +225,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Verified Merchants & Customers"
+            title={lang === "en" ? "Verified Merchants & Customers" : "Macaamiisha & Ganacsatada"}
           >
             <Users className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Customer & Shops</span>}
+            {!collapsed && <span>{lang === "en" ? "Customer & Shops" : "Macaamiisha & Dukaamada"}</span>}
           </Link>
 
           {/* 8. Message Center */}
@@ -237,10 +239,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Message Center"
+            title={lang === "en" ? "Message Center" : "Xarunta Fariimaha"}
           >
             <MessageSquare className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Message Center</span>}
+            {!collapsed && <span>{lang === "en" ? "Message Center" : "Fariimaha"}</span>}
           </Link>
         </div>
 
@@ -248,7 +250,7 @@ export default function AdminSidebar() {
         <div className="space-y-1">
           {!collapsed && (
             <div className="px-3 text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
-              Product & Operations
+              {lang === "en" ? "Product & Operations" : "Alaabta & Howlgallada"}
             </div>
           )}
 
@@ -260,11 +262,11 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Return Requests"
+            title={lang === "en" ? "Return Requests" : "Codsiyada Soo Celinta"}
           >
             <div className="flex items-center gap-3">
               <RotateCcw className="w-4 h-4 shrink-0 text-[#FF4747]" />
-              {!collapsed && <span>Return Requests</span>}
+              {!collapsed && <span>{lang === "en" ? "Return Requests" : "Soo Celinta"}</span>}
             </div>
             {!collapsed && (
               <span className="w-5 h-5 rounded-full bg-[#FF4747] text-white font-extrabold text-[10px] flex items-center justify-center">
@@ -281,10 +283,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Disputes Center"
+            title={lang === "en" ? "Disputes Center" : "Xallinta Dacwadaha"}
           >
             <ShieldAlert className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Disputes</span>}
+            {!collapsed && <span>{lang === "en" ? "Disputes" : "Dacwadaha"}</span>}
           </Link>
 
           {/* Reviews */}
@@ -295,10 +297,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Reviews"
+            title={lang === "en" ? "Reviews" : "Faallooyinka"}
           >
             <Star className="w-4 h-4 shrink-0 text-amber-400" />
-            {!collapsed && <span>Reviews</span>}
+            {!collapsed && <span>{lang === "en" ? "Reviews" : "Faallooyinka"}</span>}
           </Link>
         </div>
 
@@ -306,7 +308,7 @@ export default function AdminSidebar() {
         <div className="space-y-1">
           {!collapsed && (
             <div className="px-3 text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2">
-              Account
+              {lang === "en" ? "Account" : "Koontada"}
             </div>
           )}
 
@@ -318,10 +320,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Staff & Custom Roles"
+            title={lang === "en" ? "Staff & Custom Roles" : "Shaqaalaha & Xilalka"}
           >
             <UserCheck className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Staff & Custom Roles</span>}
+            {!collapsed && <span>{lang === "en" ? "Staff & Custom Roles" : "Shaqaalaha & Xilalka"}</span>}
           </Link>
 
           {/* Help & Support */}
@@ -332,10 +334,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Help & Support"
+            title={lang === "en" ? "Help & Support" : "Caawinaad & Taageero"}
           >
             <HelpCircle className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Help & Support</span>}
+            {!collapsed && <span>{lang === "en" ? "Help & Support" : "Caawinaad"}</span>}
           </Link>
 
           {/* Settings */}
@@ -346,10 +348,10 @@ export default function AdminSidebar() {
                 ? "bg-[#2F4EFF] text-white shadow-xs"
                 : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424]"
             } ${collapsed ? "justify-center" : ""}`}
-            title="Settings & Security"
+            title={lang === "en" ? "Settings & Security" : "Habaynta & Amniga"}
           >
             <Settings className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Settings</span>}
+            {!collapsed && <span>{lang === "en" ? "Settings" : "Habaynta"}</span>}
           </Link>
         </div>
       </div>

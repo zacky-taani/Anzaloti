@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+import { useLanguageStore } from "@/lib/i18n";
 import {
   LayoutDashboard,
   Building2,
@@ -22,17 +23,18 @@ export default function VendorLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const lang = useLanguageStore((state) => state.lang);
 
   const navItems = [
-    { label: "Dashboard / Warbixin", href: "/vendor", icon: LayoutDashboard },
-    { label: "Branches / Laamaha", href: "/vendor/branches", icon: Building2 },
-    { label: "Staff & Roles / Shaqaalaha", href: "/vendor/staff", icon: Users },
-    { label: "Products / Alaabta", href: "/vendor/products", icon: ShoppingBag },
-    { label: "Inventory / Bakhaarka", href: "/vendor/inventory", icon: Boxes },
-    { label: "Orders / Dalabyada", href: "/vendor/orders", icon: ClipboardList },
-    { label: "Returns & Disputes", href: "/vendor/disputes", icon: FileText },
-    { label: "KYC Documents", href: "/vendor/documents", icon: FileText },
-    { label: "Earnings / Dakhliga", href: "/vendor/earnings", icon: CircleDollarSign },
+    { label: lang === "so" ? "Hoggaanka Guud" : "Dashboard", href: "/vendor", icon: LayoutDashboard },
+    { label: lang === "so" ? "Laamaha Ganacsiga" : "Branches", href: "/vendor/branches", icon: Building2 },
+    { label: lang === "so" ? "Shaqaalaha & Xilalka" : "Staff & Roles", href: "/vendor/staff", icon: Users },
+    { label: lang === "so" ? "Alaabta Suuqa" : "Products", href: "/vendor/products", icon: ShoppingBag },
+    { label: lang === "so" ? "Bakhaarka & Kaydka" : "Inventory", href: "/vendor/inventory", icon: Boxes },
+    { label: lang === "so" ? "Dalabyada Macaamiisha" : "Orders", href: "/vendor/orders", icon: ClipboardList },
+    { label: lang === "so" ? "Celinta & Cabashooyinka" : "Returns & Disputes", href: "/vendor/disputes", icon: FileText },
+    { label: lang === "so" ? "Dukumentiyada KYC" : "KYC Documents", href: "/vendor/documents", icon: FileText },
+    { label: lang === "so" ? "Dakhliga & Lacagaha" : "Earnings", href: "/vendor/earnings", icon: CircleDollarSign },
   ];
 
   return (
@@ -45,13 +47,13 @@ export default function VendorLayout({
             <div className="mb-8 px-2">
               <AnzalotiLogo href="/vendor" size="md" />
               <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] font-medium block mt-1">
-                Vendor Hub & Operations
+                {lang === "so" ? "Xarunta & Hawlaha Ganacsatada" : "Vendor Hub & Operations"}
               </span>
             </div>
 
             {/* Navigation Menu */}
             <div className="text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2 px-3">
-              Store Operations
+              {lang === "so" ? "Hawlaha Dukaanka" : "Store Operations"}
             </div>
             <nav className="space-y-1">
               {navItems.map((item) => {
@@ -76,7 +78,9 @@ export default function VendorLayout({
 
           {/* Quick Support Badge */}
           <div className="p-3.5 bg-[#EFF4FF] dark:bg-[#2F4EFF]/10 border border-[#E1EAFF] dark:border-[#2F4EFF]/20 rounded-xl text-xs">
-            <span className="font-bold text-[#2F4EFF] dark:text-[#7B96FF] block">24/7 Merchant Support</span>
+            <span className="font-bold text-[#2F4EFF] dark:text-[#7B96FF] block">
+              {lang === "so" ? "Taageerada Ganacsatada 24/7" : "24/7 Merchant Support"}
+            </span>
             <span className="text-[11px] text-[#6B7280] dark:text-[#A0A0A0] mt-0.5 block">+252 61 500 0000</span>
           </div>
         </aside>
@@ -84,10 +88,14 @@ export default function VendorLayout({
         {/* Main Header & Content */}
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-16 border-b border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 transition-colors duration-150">
-            <h2 className="text-sm font-bold text-[#6B7280] dark:text-[#A0A0A0]">Merchant Management Portal</h2>
+            <h2 className="text-sm font-bold text-[#6B7280] dark:text-[#A0A0A0]">
+              {lang === "so" ? "Albaabka Maamulka Ganacsatada" : "Merchant Management Portal"}
+            </h2>
             <div className="flex items-center gap-3 sm:gap-4">
               <ThemeToggle />
-              <span className="badge-status badge-success">Verified Store</span>
+              <span className="badge-status badge-success">
+                {lang === "so" ? "Dukaan La Xaqiijiyey" : "Verified Store"}
+              </span>
               <button
                 aria-label="Notifications"
                 className="p-2 rounded-xl text-[#6B7280] dark:text-[#A0A0A0] hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition relative"
