@@ -97,7 +97,7 @@ export default function ShopStorefrontPage() {
       <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
         <AuthHeader />
         <div className="flex-1 flex items-center justify-center p-12">
-          <div className="w-10 h-10 border-4 border-[#2F4EFF] border-t-transparent rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin" />
         </div>
         <AuthFooter />
       </div>
@@ -116,11 +116,11 @@ export default function ShopStorefrontPage() {
         {/* Shop Storefront Header Banner */}
         <div className="bg-white rounded-3xl border border-[#CCCBD0]/70 p-6 sm:p-10 shadow-sm relative overflow-hidden">
           {/* Subtle gradient banner background */}
-          <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-r from-[#2F4EFF] to-[#FE974A] opacity-90" />
+          <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-r from-[#03045E] to-[#FE974A] opacity-90" />
 
           <div className="relative pt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-end gap-5">
-              <div className="w-24 h-24 rounded-2xl bg-white border-4 border-white shadow-md flex items-center justify-center text-[#2F4EFF] font-black text-2xl shrink-0">
+              <div className="w-24 h-24 rounded-2xl bg-white border-4 border-white shadow-md flex items-center justify-center text-[#03045E] font-black text-2xl shrink-0">
                 <Store className="w-12 h-12" />
               </div>
 
@@ -129,7 +129,7 @@ export default function ShopStorefrontPage() {
                   <h1 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
                     {shop.name}
                   </h1>
-                  <span className="bg-[#EFF4FF] text-[#2F4EFF] text-xs font-bold px-2.5 py-0.5 rounded-full">
+                  <span className="bg-[#EFF4FF] text-[#03045E] text-xs font-bold px-2.5 py-0.5 rounded-full">
                     {shop.plan} {lang === "en" ? "Partner" : "Bahwadaag"}
                   </span>
                 </div>
@@ -144,7 +144,7 @@ export default function ShopStorefrontPage() {
               <button
                 onClick={() => setLang("en")}
                 className={`px-2 py-0.5 rounded-full transition ${
-                  lang === "en" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+                  lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717]"
                 }`}
               >
                 EN
@@ -152,7 +152,7 @@ export default function ShopStorefrontPage() {
               <button
                 onClick={() => setLang("so")}
                 className={`px-2 py-0.5 rounded-full transition ${
-                  lang === "so" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+                  lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717]"
                 }`}
               >
                 SO
@@ -163,7 +163,7 @@ export default function ShopStorefrontPage() {
           {/* Trust Badges */}
           <div className="flex flex-wrap gap-2 mt-6 pt-6 border-t border-[#CCCBD0]/40 text-xs font-bold">
             {badges?.isVerifiedMerchant && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF4FF] text-[#2F4EFF] border border-[#2F4EFF]/20">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF4FF] text-[#03045E] border border-[#03045E]/20">
                 <CheckCircle2 className="w-4 h-4" />
                 {lang === "en" ? "Verified Merchant (KYC Approved)" : "Ganacsade La Xaqiijiyay (KYC)"}
               </span>
@@ -200,12 +200,12 @@ export default function ShopStorefrontPage() {
                     key={b.id}
                     className="p-3 bg-[#F4F5F7] rounded-xl border border-[#CCCBD0]/50 text-xs flex items-start gap-2.5"
                   >
-                    <MapPin className="w-4 h-4 text-[#2F4EFF] shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-[#03045E] shrink-0 mt-0.5" />
                     <div>
                       <span className="font-bold text-[#171717] block">{b.name}</span>
                       <span className="text-[#6B7280] block text-[11px]">{b.address}</span>
                       {b.gpsLat && b.gpsLng && (
-                        <span className="text-[10px] text-[#2F4EFF] font-mono mt-0.5 block">
+                        <span className="text-[10px] text-[#03045E] font-mono mt-0.5 block">
                           GPS: {b.gpsLat.toFixed(4)}, {b.gpsLng.toFixed(4)}
                         </span>
                       )}
@@ -233,7 +233,7 @@ export default function ShopStorefrontPage() {
               <Link
                 key={p.id}
                 href={`/product/${p.slug || p.id}`}
-                className="group bg-white rounded-2xl border border-[#CCCBD0]/70 p-4 hover:shadow-lg hover:border-[#2F4EFF]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
+                className="group bg-white rounded-2xl border border-[#CCCBD0]/70 p-4 hover:shadow-lg hover:border-[#03045E]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
               >
                 <div className="w-full aspect-square bg-[#EFF4FF] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
                   <Image
@@ -245,11 +245,11 @@ export default function ShopStorefrontPage() {
                   />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-[#171717] group-hover:text-[#2F4EFF] transition line-clamp-2 leading-snug">
+                  <h3 className="font-bold text-sm text-[#171717] group-hover:text-[#03045E] transition line-clamp-2 leading-snug">
                     {lang === "en" ? p.nameEn : p.nameSo || p.nameEn}
                   </h3>
                   <div className="mt-2 flex items-baseline justify-between">
-                    <span className="text-base font-black text-[#2F4EFF]">
+                    <span className="text-base font-black text-[#03045E]">
                       ${p.minPrice ? p.minPrice.toFixed(2) : "0.00"}
                     </span>
                     <span className="text-[11px] font-bold text-[#6B7280]">

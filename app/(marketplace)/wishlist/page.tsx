@@ -145,7 +145,7 @@ export default function WishlistPage() {
           <div className="p-4 bg-emerald-50 border border-emerald-200 text-[#34BF87] text-sm font-bold rounded-2xl flex items-center gap-3 shadow-xs">
             <CheckCircle2 className="w-5 h-5 shrink-0" />
             <span>{toastMessage}</span>
-            <Link href="/cart" className="ml-auto underline text-[#2F4EFF]">
+            <Link href="/cart" className="ml-auto underline text-[#03045E]">
               {lang === "en" ? "View Cart" : "Eeg Gaadhiga"}
             </Link>
           </div>
@@ -154,7 +154,7 @@ export default function WishlistPage() {
         {/* Wishlist Items Grid */}
         {loading ? (
           <div className="flex justify-center py-20">
-            <div className="w-10 h-10 border-4 border-[#2F4EFF] border-t-transparent rounded-full animate-spin" />
+            <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin" />
           </div>
         ) : items.length === 0 ? (
           <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-12 text-center max-w-md mx-auto space-y-4 shadow-sm">
@@ -171,7 +171,7 @@ export default function WishlistPage() {
             </p>
             <Link
               href="/search"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#2F4EFF] text-white font-bold rounded-xl text-sm shadow-md shadow-[#2F4EFF]/20 hover:bg-[#253ecb] transition"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#03045E] text-white font-bold rounded-xl text-sm shadow-md shadow-[#03045E]/20 hover:bg-[#020344] transition"
             >
               <span>{lang === "en" ? "Browse Marketplace" : "Sahmi Dukaanka"}</span>
               <ArrowRight className="w-4 h-4" />
@@ -206,18 +206,18 @@ export default function WishlistPage() {
                 <div className="p-5 flex flex-col flex-1 justify-between space-y-4">
                   <div>
                     <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#6B7280] mb-1">
-                      <Store className="w-3.5 h-3.5 text-[#2F4EFF]" />
+                      <Store className="w-3.5 h-3.5 text-[#03045E]" />
                       <span className="truncate">{item.shopName}</span>
                     </div>
 
                     <Link
                       href={`/product/${item.slug}`}
-                      className="font-bold text-sm text-[#171717] hover:text-[#2F4EFF] transition line-clamp-2"
+                      className="font-bold text-sm text-[#171717] hover:text-[#03045E] transition line-clamp-2"
                     >
                       {lang === "en" ? item.nameEn : item.nameSo}
                     </Link>
 
-                    <div className="mt-2 text-xl font-black text-[#2F4EFF]">
+                    <div className="mt-2 text-xl font-black text-[#03045E]">
                       ${item.price.toFixed(2)}
                     </div>
                   </div>
@@ -232,7 +232,7 @@ export default function WishlistPage() {
                     </button>
                     <Link
                       href={`/product/${item.slug}`}
-                      className="p-2.5 border border-[#CCCBD0] hover:border-[#2F4EFF] text-[#2F4EFF] rounded-xl transition"
+                      className="p-2.5 border border-[#CCCBD0] hover:border-[#03045E] text-[#03045E] rounded-xl transition"
                     >
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>

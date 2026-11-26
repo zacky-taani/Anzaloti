@@ -90,7 +90,7 @@ export default function ContactPage() {
         <div className="max-w-[1400px] mx-auto flex items-center gap-2 text-xs text-[#6B7280] dark:text-[#A0A0A0]">
           <Link
             href="/"
-            className="flex items-center gap-1.5 hover:text-[#2F4EFF] transition text-[#171717] dark:text-white font-medium"
+            className="flex items-center gap-1.5 hover:text-[#03045E] transition text-[#171717] dark:text-white font-medium"
           >
             <Home className="w-3.5 h-3.5 text-[#34BF87]" />
             <span>{lang === "en" ? "Home" : "Hoyga"}</span>
@@ -134,8 +134,8 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="p-6 bg-white dark:bg-[#1A1A1A] border border-[#ECECEC] dark:border-[#2C2C2E] rounded-2xl shadow-xs hover:border-[#2F4EFF] transition group">
-              <span className="text-sm font-bold text-[#2F4EFF] block mb-2">02. {lang === "en" ? "Employer Services" : "Ganacsatada & Shaqaalaha"}</span>
+            <div className="p-6 bg-white dark:bg-[#1A1A1A] border border-[#ECECEC] dark:border-[#2C2C2E] rounded-2xl shadow-xs hover:border-[#03045E] transition group">
+              <span className="text-sm font-bold text-[#03045E] block mb-2">02. {lang === "en" ? "Employer Services" : "Ganacsatada & Shaqaalaha"}</span>
               <p className="text-xs text-[#6B7280] dark:text-[#A0A0A0] leading-relaxed">
                 {lang === "en"
                   ? "Vendor onboarding, multi-branch merchant partnerships, and courier logistics integrations across Somalia."
@@ -167,7 +167,7 @@ export default function ContactPage() {
         <section className="bg-white dark:bg-[#1A1A1A] border border-[#ECECEC] dark:border-[#2C2C2E] rounded-3xl p-6 sm:p-8 shadow-xs overflow-hidden relative">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
             <div>
-              <span className="text-xs font-bold text-[#2F4EFF] uppercase tracking-wider block">
+              <span className="text-xs font-bold text-[#03045E] uppercase tracking-wider block">
                 {lang === "en" ? "Dispatch & Hub Coverage" : "Xarumaha & Degaamada"}
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-[#171717] dark:text-white mt-1">
@@ -184,7 +184,7 @@ export default function ContactPage() {
           <div className="w-full h-64 sm:h-80 rounded-2xl bg-gradient-to-br from-[#EFF4FF] via-white to-[#E1EAFF] dark:from-[#1E2333] dark:via-[#161820] dark:to-[#1a223a] border border-[#E1EAFF] dark:border-[#2C2C2E] relative flex items-center justify-center p-4 overflow-hidden">
             {/* Hub 1: Central Operations */}
             <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
-              <div className="w-10 h-10 rounded-full bg-[#2F4EFF] text-white flex items-center justify-center shadow-lg shadow-[#2F4EFF]/30 ring-4 ring-white dark:ring-[#161820] transition-transform group-hover:scale-110">
+              <div className="w-10 h-10 rounded-full bg-[#03045E] text-white flex items-center justify-center shadow-lg shadow-[#03045E]/30 ring-4 ring-white dark:ring-[#161820] transition-transform group-hover:scale-110">
                 <MapPin className="w-5 h-5" />
               </div>
               <div className="mt-2 bg-white dark:bg-[#1A1A1A] border border-[#ECECEC] dark:border-[#2C2C2E] rounded-lg px-2.5 py-1 shadow-md text-center">
@@ -229,22 +229,22 @@ export default function ContactPage() {
             </h3>
             <div className="text-xs text-[#6B7280] dark:text-[#A0A0A0] space-y-2 leading-relaxed">
               <p className="flex items-start gap-2">
-                <Clock className="w-4 h-4 text-[#2F4EFF] shrink-0 mt-0.5" />
+                <Clock className="w-4 h-4 text-[#03045E] shrink-0 mt-0.5" />
                 <span>24/7 Doorstep Order Assistance & Live Tracking</span>
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#2F4EFF] shrink-0" />
+                <Phone className="w-4 h-4 text-[#03045E] shrink-0" />
                 <span>+ 1800 900 (Toll Free Hotline)</span>
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#2F4EFF] shrink-0" />
+                <Mail className="w-4 h-4 text-[#03045E] shrink-0" />
                 <span>support@anzaloti.com</span>
               </p>
             </div>
             <div className="pt-2">
               <a
                 href="mailto:support@anzaloti.com"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold hover:bg-[#253ecb] transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>{lang === "en" ? "Contact Support" : "La Xiriir"}</span>
@@ -254,7 +254,7 @@ export default function ContactPage() {
 
           {/* Card 2: Studio */}
           <div className="bg-white dark:bg-[#1A1A1A] border border-[#ECECEC] dark:border-[#2C2C2E] rounded-3xl p-7 space-y-4 shadow-xs">
-            <span className="text-xs font-black text-[#2F4EFF] uppercase tracking-wider block">
+            <span className="text-xs font-black text-[#03045E] uppercase tracking-wider block">
               Studio
             </span>
             <h3 className="text-lg font-black text-[#171717] dark:text-white">
@@ -367,7 +367,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   required
                   placeholder={lang === "en" ? "Enter your name" : "Geli magacaaga"}
-                  className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#2F4EFF] transition"
+                  className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#03045E] transition"
                 />
               </div>
 
@@ -382,7 +382,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   required
                   placeholder={lang === "en" ? "Enter your email" : "Geli iimaylkaaga"}
-                  className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#2F4EFF] transition"
+                  className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#03045E] transition"
                 />
               </div>
 
@@ -396,7 +396,7 @@ export default function ContactPage() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="+252 61 500 0000"
-                  className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#2F4EFF] transition"
+                  className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#03045E] transition"
                 />
               </div>
 
@@ -410,7 +410,7 @@ export default function ContactPage() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder={lang === "en" ? "How can we help?" : "Sideen kuu caawin karnaa?"}
-                  className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#2F4EFF] transition"
+                  className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#03045E] transition"
                 />
               </div>
             </div>
@@ -432,14 +432,14 @@ export default function ContactPage() {
                       ? "Write your detailed inquiry or feedback here..."
                       : "Ku qor faahfaahinta fariintaada ama taladaada halkan..."
                   }
-                  className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#2F4EFF] transition resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#121212] text-[#171717] dark:text-white text-sm focus:outline-none focus:border-[#03045E] transition resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto self-start px-8 py-3.5 rounded-xl bg-[#2F4EFF] text-white font-bold text-sm shadow-md shadow-[#2F4EFF]/20 hover:bg-[#253ecb] transition flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full sm:w-auto self-start px-8 py-3.5 rounded-xl bg-[#03045E] text-white font-bold text-sm shadow-md shadow-[#03045E]/20 hover:bg-[#020344] transition flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? (
                   <>

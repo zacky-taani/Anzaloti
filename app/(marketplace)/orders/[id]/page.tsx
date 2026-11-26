@@ -137,7 +137,7 @@ export default function OrderTrackingPage() {
       <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
         <AuthHeader />
         <div className="flex-1 flex items-center justify-center p-12">
-          <div className="w-10 h-10 border-4 border-[#2F4EFF] border-t-transparent rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin" />
         </div>
         <AuthFooter />
       </div>
@@ -150,7 +150,7 @@ export default function OrderTrackingPage() {
         <AuthHeader />
         <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
           <p role="alert" className="text-sm text-red-700">{orderError || "Order data is unavailable."}</p>
-          <button onClick={() => void fetchOrder()} className="rounded-xl bg-[#2F4EFF] px-4 py-2 text-sm font-bold text-white">Retry</button>
+          <button onClick={() => void fetchOrder()} className="rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white">Retry</button>
         </main>
         <AuthFooter />
       </div>
@@ -201,7 +201,7 @@ export default function OrderTrackingPage() {
                     ? "bg-[#ECFFEC] text-[#34BF87]"
                     : order.status === "Cancelled" || order.status === "Expired"
                     ? "bg-red-50 text-[#FF4747]"
-                    : "bg-[#EFF4FF] text-[#2F4EFF]"
+                    : "bg-[#EFF4FF] text-[#03045E]"
                 }`}
               >
                 {order.status}
@@ -218,7 +218,7 @@ export default function OrderTrackingPage() {
             <button
               onClick={() => setLang("en")}
               className={`px-2 py-0.5 rounded-full transition ${
-                lang === "en" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+                lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717]"
               }`}
             >
               EN
@@ -226,7 +226,7 @@ export default function OrderTrackingPage() {
             <button
               onClick={() => setLang("so")}
               className={`px-2 py-0.5 rounded-full transition ${
-                lang === "so" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+                lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717]"
               }`}
             >
               SO
@@ -257,7 +257,7 @@ export default function OrderTrackingPage() {
                     key={st.key}
                     className={`p-4 rounded-2xl border text-center transition ${
                       isCurrent
-                        ? "bg-[#EFF4FF] border-[#2F4EFF] text-[#2F4EFF] font-bold shadow-xs"
+                        ? "bg-[#EFF4FF] border-[#03045E] text-[#03045E] font-bold shadow-xs"
                         : isPastOrCurrent
                         ? "bg-[#ECFFEC] border-[#34BF87]/50 text-[#34BF87]"
                         : "bg-gray-50 border-gray-200 text-gray-400"
@@ -279,7 +279,7 @@ export default function OrderTrackingPage() {
         {/* Special Handover OTP Banner (for InTransit orders) */}
         {order.status === "InTransit" && (
           order.deliveryOtp ? (
-            <div className="bg-gradient-to-r from-[#2F4EFF] to-[#171717] rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="bg-gradient-to-r from-[#03045E] to-[#171717] rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
                 <div className="flex items-center gap-2 mb-2 text-[#FE974A] text-xs font-black uppercase tracking-wider">
                   <KeyRound className="w-4 h-4" />
@@ -381,7 +381,7 @@ export default function OrderTrackingPage() {
                 </div>
                 <div className="flex justify-between items-baseline pt-2 border-t text-sm font-black text-[#171717]">
                   <span>{lang === "en" ? "Total Paid / Due" : "Wadarta Guud"}</span>
-                  <span className="text-xl text-[#2F4EFF]">${order.total?.toFixed(2)}</span>
+                  <span className="text-xl text-[#03045E]">${order.total?.toFixed(2)}</span>
                 </div>
               </div>
             </div>
@@ -395,7 +395,7 @@ export default function OrderTrackingPage() {
               <div className="space-y-4 pt-4">
                 {order.statusHistory?.map((h: any, idx: number) => (
                   <div key={h.id || idx} className="flex items-start gap-3 text-xs">
-                    <div className="w-6 h-6 rounded-full bg-[#EFF4FF] text-[#2F4EFF] flex items-center justify-center font-bold shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-full bg-[#EFF4FF] text-[#03045E] flex items-center justify-center font-bold shrink-0 mt-0.5">
                       ✓
                     </div>
                     <div className="flex-1">
@@ -438,7 +438,7 @@ export default function OrderTrackingPage() {
 
                 <div>
                   <span className="text-[#6B7280] block font-medium">Delivery Method:</span>
-                  <span className="font-bold text-[#2F4EFF]">{order.deliveryMethod}</span>
+                  <span className="font-bold text-[#03045E]">{order.deliveryMethod}</span>
                 </div>
               </div>
             </div>
@@ -452,7 +452,7 @@ export default function OrderTrackingPage() {
               {order.status === "PendingPayment" && (
                 <Link
                   href="/checkout"
-                  className="w-full py-3 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition"
+                  className="w-full py-3 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition"
                 >
                   <span>{lang === "en" ? "Pay Now" : "Bixi Hadda"}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -521,7 +521,7 @@ export default function OrderTrackingPage() {
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
                     placeholder="e.g. Changed my mind / Ordered by mistake"
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] text-xs outline-none focus:border-[#2F4EFF]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] text-xs outline-none focus:border-[#03045E]"
                   />
                 </div>
 
@@ -573,7 +573,7 @@ export default function OrderTrackingPage() {
                   <select
                     value={disputeReason}
                     onChange={(e) => setDisputeReason(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] text-xs outline-none focus:border-[#2F4EFF] bg-white"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] text-xs outline-none focus:border-[#03045E] bg-white"
                   >
                     <option value="damaged">Damaged or spoiled item (Alaab waxyeelo gaadhay)</option>
                     <option value="incorrect">Incorrect item sent (Alaab khaldan oo la keenay)</option>
@@ -593,7 +593,7 @@ export default function OrderTrackingPage() {
                     value={disputeDesc}
                     onChange={(e) => setDisputeDesc(e.target.value)}
                     placeholder="Describe what went wrong in detail..."
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] text-xs outline-none focus:border-[#2F4EFF]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] text-xs outline-none focus:border-[#03045E]"
                   />
                 </div>
 

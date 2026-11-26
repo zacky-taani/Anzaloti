@@ -159,7 +159,7 @@ export default function CartPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-8 border-b border-[#CCCBD0]/60 gap-4">
           <div>
             <h1 className="text-3xl font-black tracking-tight text-[#171717] flex items-center gap-3">
-              <ShoppingBag className="w-8 h-8 text-[#2F4EFF]" />
+              <ShoppingBag className="w-8 h-8 text-[#03045E]" />
               {lang === "en" ? "Shopping Cart" : "Gaadhiga Iibsiga"}
             </h1>
             <p className="text-sm text-[#6B7280] mt-1">
@@ -174,7 +174,7 @@ export default function CartPage() {
             <button
               onClick={() => setLang("en")}
               className={`px-2.5 py-1 rounded-full transition ${
-                lang === "en" ? "bg-[#2F4EFF] text-white" : "text-[#171717] hover:bg-gray-100"
+                lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-gray-100"
               }`}
             >
               EN
@@ -182,7 +182,7 @@ export default function CartPage() {
             <button
               onClick={() => setLang("so")}
               className={`px-2.5 py-1 rounded-full transition ${
-                lang === "so" ? "bg-[#2F4EFF] text-white" : "text-[#171717] hover:bg-gray-100"
+                lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-gray-100"
               }`}
             >
               SO
@@ -202,7 +202,7 @@ export default function CartPage() {
           </div>
         ) : items.length === 0 ? (
           <div className="bg-white rounded-3xl p-16 text-center border border-[#CCCBD0]/60 mt-10 shadow-sm max-w-xl mx-auto">
-            <div className="w-20 h-20 rounded-full bg-[#EFF4FF] text-[#2F4EFF] flex items-center justify-center mx-auto mb-6">
+            <div className="w-20 h-20 rounded-full bg-[#EFF4FF] text-[#03045E] flex items-center justify-center mx-auto mb-6">
               <ShoppingBag className="w-10 h-10" />
             </div>
             <h2 className="text-2xl font-bold text-[#171717] mb-2">
@@ -215,7 +215,7 @@ export default function CartPage() {
             </p>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-xl transition shadow-md shadow-[#2F4EFF]/20"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl transition shadow-md shadow-[#03045E]/20"
             >
               {lang === "en" ? "Explore Marketplace" : "Baadh Suuqa"}
               <ArrowRight className="w-4 h-4" />
@@ -233,7 +233,7 @@ export default function CartPage() {
                   {/* Shop Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#CCCBD0]/40 gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#EFF4FF] text-[#2F4EFF] flex items-center justify-center font-black text-sm">
+                      <div className="w-10 h-10 rounded-xl bg-[#EFF4FF] text-[#03045E] flex items-center justify-center font-black text-sm">
                         <Store className="w-5 h-5" />
                       </div>
                       <div>
@@ -249,7 +249,7 @@ export default function CartPage() {
                         onClick={() => toggleDeliveryMethod(group.shopId, "Anzaloti-Delivery")}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
                           group.deliveryMethod === "Anzaloti-Delivery"
-                            ? "bg-white text-[#2F4EFF] shadow-xs font-bold"
+                            ? "bg-white text-[#03045E] shadow-xs font-bold"
                             : "text-[#6B7280] hover:text-[#171717]"
                         }`}
                       >
@@ -261,7 +261,7 @@ export default function CartPage() {
                         onClick={() => toggleDeliveryMethod(group.shopId, "Pickup")}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition ${
                           group.deliveryMethod === "Pickup"
-                            ? "bg-white text-[#2F4EFF] shadow-xs font-bold"
+                            ? "bg-white text-[#03045E] shadow-xs font-bold"
                             : "text-[#6B7280] hover:text-[#171717]"
                         }`}
                       >
@@ -338,7 +338,7 @@ export default function CartPage() {
                       {lang === "en" ? "Delivery:" : "Gaadiid:"}{" "}
                       <strong className="text-[#171717]">${group.deliveryFee.toFixed(2)}</strong>
                     </span>
-                    <span className="font-black text-sm text-[#2F4EFF]">
+                    <span className="font-black text-sm text-[#03045E]">
                       {lang === "en" ? "Shop Total:" : "Wadarta Dukaanka:"} ${group.shopTotal.toFixed(2)}
                     </span>
                   </div>
@@ -372,7 +372,7 @@ export default function CartPage() {
                     <span className="font-black text-[#171717]">
                       {lang === "en" ? "Grand Total" : "Wadarta Guud"}
                     </span>
-                    <span className="text-2xl font-black text-[#2F4EFF]">
+                    <span className="text-2xl font-black text-[#03045E]">
                       ${calculation?.grandTotal.toFixed(2)}
                     </span>
                   </div>
@@ -380,7 +380,7 @@ export default function CartPage() {
 
                 <button
                   onClick={proceedToCheckout}
-                  className="w-full mt-6 py-4 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-black rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#2F4EFF]/25 transition transform active:scale-[0.99]"
+                  className="w-full mt-6 py-4 bg-[#03045E] hover:bg-[#020344] text-white font-black rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#03045E]/25 transition transform active:scale-[0.99]"
                 >
                   <span>{lang === "en" ? "Proceed to Checkout" : "U Gudub Bixinta"}</span>
                   <ArrowRight className="w-5 h-5" />
@@ -396,7 +396,7 @@ export default function CartPage() {
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-[#2F4EFF] shrink-0" />
+                    <CreditCard className="w-4 h-4 text-[#03045E] shrink-0" />
                     <span>
                       {lang === "en"
                         ? "Manual Mobile Pay: EVC Plus, ZAAD, SAHAL"

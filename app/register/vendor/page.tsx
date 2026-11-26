@@ -202,7 +202,7 @@ export default function VendorRegisterPage() {
       <main className="flex-1 max-w-4xl mx-auto px-4 py-12 w-full">
         {/* Wizard Header */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 text-[#2F4EFF] text-xs font-bold mb-3 border border-[#E1EAFF] dark:border-[#3D3D3D]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF4FF] dark:bg-[#03045E]/15 text-[#03045E] text-xs font-bold mb-3 border border-[#E1EAFF] dark:border-[#3D3D3D]">
             <Store className="w-3.5 h-3.5" />
             <span>{lang === "en" ? "Merchant Onboarding" : "Ku Biir Ganacsatada"}</span>
           </div>
@@ -217,9 +217,9 @@ export default function VendorRegisterPage() {
 
           {/* Sign In Notification if visitor is guest */}
           {!isCheckingSession && !accountEmail && (
-            <div className="mt-6 p-4 rounded-2xl bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 border border-[#E1EAFF] dark:border-[#3D3D3D] flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+            <div className="mt-6 p-4 rounded-2xl bg-[#EFF4FF] dark:bg-[#03045E]/15 border border-[#E1EAFF] dark:border-[#3D3D3D] flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
               <div className="flex items-center gap-3">
-                <AlertCircle className="w-5 h-5 text-[#2F4EFF] shrink-0" />
+                <AlertCircle className="w-5 h-5 text-[#03045E] shrink-0" />
                 <span className="text-xs text-[#171717] dark:text-white font-semibold">
                   {lang === "en"
                     ? "You must sign in with your customer account before uploading KYC documents and submitting."
@@ -228,7 +228,7 @@ export default function VendorRegisterPage() {
               </div>
               <Link
                 href="/login?callbackUrl=/register/vendor"
-                className="px-5 py-2.5 bg-[#2F4EFF] text-white text-xs font-bold rounded-xl whitespace-nowrap hover:bg-[#263FD4] transition shadow-sm"
+                className="px-5 py-2.5 bg-[#03045E] text-white text-xs font-bold rounded-xl whitespace-nowrap hover:bg-[#020344] transition shadow-sm"
               >
                 {lang === "en" ? "Sign In" : "Gal Hadda"}
               </Link>
@@ -248,7 +248,7 @@ export default function VendorRegisterPage() {
                 <div
                   className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all ${
                     step === s.num
-                      ? "bg-[#2F4EFF] text-white ring-4 ring-[#2F4EFF]/20"
+                      ? "bg-[#03045E] text-white ring-4 ring-[#03045E]/20"
                       : step > s.num
                       ? "bg-[#34BF87] text-white"
                       : "bg-white dark:bg-[#242424] text-[#6B7280] dark:text-[#9A9FA5] border border-[#CCCBD0] dark:border-[#3D3D3D]"
@@ -289,7 +289,7 @@ export default function VendorRegisterPage() {
               <div className="mt-8 flex items-center justify-center gap-4">
                 <Link
                   href="/login"
-                  className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3.5 rounded-xl font-bold text-sm shadow-sm"
+                  className="bg-[#03045E] hover:bg-[#020344] transition text-white px-8 py-3.5 rounded-xl font-bold text-sm shadow-sm"
                 >
                   {lang === "en" ? "Go to Login" : "Gal Bogga"}
                 </Link>
@@ -319,7 +319,7 @@ export default function VendorRegisterPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={lang === "en" ? "e.g. Maxamed Cali Nuur" : "tusaale: Maxamed Cali Nuur"}
-                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
+                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#03045E]"
                     />
                   </div>
 
@@ -333,7 +333,7 @@ export default function VendorRegisterPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="e.g. vendor@somaliabusiness.so"
-                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
+                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#03045E]"
                     />
                   </div>
 
@@ -349,7 +349,7 @@ export default function VendorRegisterPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="e.g. +252 61 500 0000"
-                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
+                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#03045E]"
                     />
                   </div>
 
@@ -358,7 +358,7 @@ export default function VendorRegisterPage() {
                       type="button"
                       disabled={!name || !email || !phone}
                       onClick={() => setStep(2)}
-                      className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
+                      className="bg-[#03045E] hover:bg-[#020344] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
                       <span>{lang === "en" ? "Continue" : "Sii Wad"}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -384,7 +384,7 @@ export default function VendorRegisterPage() {
                       value={shopName}
                       onChange={(e) => setShopName(e.target.value)}
                       placeholder={lang === "en" ? "e.g. Bakaara Fresh Supermarket" : "tusaale: Bakaara Fresh Supermarket"}
-                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
+                      className="w-full h-12 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl px-4 text-sm text-[#171717] dark:text-white outline-none focus:border-[#03045E]"
                     />
                   </div>
 
@@ -401,7 +401,7 @@ export default function VendorRegisterPage() {
                           ? "Describe what your store offers..."
                           : "Sharax waxa uu dukaankaagu iibiyo..."
                       }
-                      className="w-full p-4 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-sm text-[#171717] dark:text-white outline-none focus:border-[#2F4EFF]"
+                      className="w-full p-4 bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-sm text-[#171717] dark:text-white outline-none focus:border-[#03045E]"
                     />
                   </div>
 
@@ -415,8 +415,8 @@ export default function VendorRegisterPage() {
                         onClick={() => setPlan(ShopPlan.Starter)}
                         className={`p-4 rounded-xl border cursor-pointer transition ${
                           plan === ShopPlan.Starter
-                            ? "border-[#2F4EFF] bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 ring-2 ring-[#2F4EFF]/20"
-                            : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#2F4EFF]/50"
+                            ? "border-[#03045E] bg-[#EFF4FF] dark:bg-[#03045E]/15 ring-2 ring-[#03045E]/20"
+                            : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#03045E]/50"
                         }`}
                       >
                         <span className="font-bold text-base text-[#171717] dark:text-white block">
@@ -425,7 +425,7 @@ export default function VendorRegisterPage() {
                         <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">
                           {lang === "en" ? "1 Physical Branch" : "1 Laan oo Keliya"}
                         </span>
-                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">
+                        <span className="text-sm font-black text-[#03045E] mt-3 block">
                           {lang === "en" ? "5% Commission" : "5% Komishan ah"}
                         </span>
                       </div>
@@ -435,8 +435,8 @@ export default function VendorRegisterPage() {
                         onClick={() => setPlan(ShopPlan.Standard)}
                         className={`p-4 rounded-xl border cursor-pointer transition ${
                           plan === ShopPlan.Standard
-                            ? "border-[#2F4EFF] bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 ring-2 ring-[#2F4EFF]/20"
-                            : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#2F4EFF]/50"
+                            ? "border-[#03045E] bg-[#EFF4FF] dark:bg-[#03045E]/15 ring-2 ring-[#03045E]/20"
+                            : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#03045E]/50"
                         }`}
                       >
                         <span className="font-bold text-base text-[#171717] dark:text-white block">
@@ -445,7 +445,7 @@ export default function VendorRegisterPage() {
                         <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">
                           {lang === "en" ? "Up to 3 Branches" : "Ilaa 3 Laamood"}
                         </span>
-                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">
+                        <span className="text-sm font-black text-[#03045E] mt-3 block">
                           {lang === "en" ? "4% Commission" : "4% Komishan ah"}
                         </span>
                       </div>
@@ -455,8 +455,8 @@ export default function VendorRegisterPage() {
                         onClick={() => setPlan(ShopPlan.Premium)}
                         className={`p-4 rounded-xl border cursor-pointer transition ${
                           plan === ShopPlan.Premium
-                            ? "border-[#2F4EFF] bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 ring-2 ring-[#2F4EFF]/20"
-                            : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#2F4EFF]/50"
+                            ? "border-[#03045E] bg-[#EFF4FF] dark:bg-[#03045E]/15 ring-2 ring-[#03045E]/20"
+                            : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#03045E]/50"
                         }`}
                       >
                         <span className="font-bold text-base text-[#171717] dark:text-white block">
@@ -465,7 +465,7 @@ export default function VendorRegisterPage() {
                         <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block mt-1">
                           {lang === "en" ? "Up to 10 Branches" : "Ilaa 10 Laamood"}
                         </span>
-                        <span className="text-sm font-black text-[#2F4EFF] mt-3 block">
+                        <span className="text-sm font-black text-[#03045E] mt-3 block">
                           {lang === "en" ? "3% Commission" : "3% Komishan ah"}
                         </span>
                       </div>
@@ -484,7 +484,7 @@ export default function VendorRegisterPage() {
                       type="button"
                       disabled={!shopName}
                       onClick={() => setStep(3)}
-                      className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
+                      className="bg-[#03045E] hover:bg-[#020344] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
                       <span>{lang === "en" ? "Continue" : "Sii Wad"}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -519,7 +519,7 @@ export default function VendorRegisterPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {/* Trade License */}
                     <div className="p-6 rounded-2xl border border-dashed border-[#CCCBD0] dark:border-[#3D3D3D] bg-[#F4F5F7] dark:bg-[#1E1E1E] text-center">
-                      <FileText className="w-8 h-8 text-[#2F4EFF] mx-auto mb-2" />
+                      <FileText className="w-8 h-8 text-[#03045E] mx-auto mb-2" />
                       <h4 className="font-bold text-sm text-[#171717] dark:text-white">
                         {lang === "en" ? "Trade License" : "Liisanka Ganacsiga"}
                       </h4>
@@ -544,7 +544,7 @@ export default function VendorRegisterPage() {
 
                     {/* National ID / Passport */}
                     <div className="p-6 rounded-2xl border border-dashed border-[#CCCBD0] dark:border-[#3D3D3D] bg-[#F4F5F7] dark:bg-[#1E1E1E] text-center">
-                      <ShieldCheck className="w-8 h-8 text-[#2F4EFF] mx-auto mb-2" />
+                      <ShieldCheck className="w-8 h-8 text-[#03045E] mx-auto mb-2" />
                       <h4 className="font-bold text-sm text-[#171717] dark:text-white">
                         {lang === "en" ? "National ID / Passport" : "Aqoonsiga Qaranka / Baasaboor"}
                       </h4>
@@ -580,7 +580,7 @@ export default function VendorRegisterPage() {
                       type="button"
                       disabled={documents.length === 0}
                       onClick={() => setStep(4)}
-                      className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
+                      className="bg-[#03045E] hover:bg-[#020344] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
                       <span>{lang === "en" ? "Continue to Review" : "U Gudub Dib U Eegista"}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -635,7 +635,7 @@ export default function VendorRegisterPage() {
                         <span className="text-[#6B7280] dark:text-[#9A9FA5] block">
                           {lang === "en" ? "Selected Plan:" : "Qorshaha La Doortay:"}
                         </span>
-                        <strong className="text-sm text-[#2F4EFF]">{plan}</strong>
+                        <strong className="text-sm text-[#03045E]">{plan}</strong>
                       </div>
                       <div>
                         <span className="text-[#6B7280] dark:text-[#9A9FA5] block">
@@ -666,7 +666,7 @@ export default function VendorRegisterPage() {
                       type="button"
                       disabled={isSubmitting}
                       onClick={handleFinalSubmit}
-                      className="bg-[#2F4EFF] hover:bg-[#263FD4] transition text-white px-9 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-sm disabled:opacity-50"
+                      className="bg-[#03045E] hover:bg-[#020344] transition text-white px-9 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-sm disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <RefreshCw className="w-5 h-5 animate-spin" />

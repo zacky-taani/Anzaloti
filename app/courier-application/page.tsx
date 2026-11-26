@@ -114,7 +114,7 @@ export default function CourierApplicationPage() {
   return (
     <main className="min-h-screen bg-[#F4F5F7] px-4 py-10 text-[#171717]">
       <section className="mx-auto max-w-2xl rounded-3xl border border-[#CCCBD0] bg-white p-6 shadow-sm sm:p-9">
-        <Link href="/" className="text-sm font-bold text-[#2F4EFF]">
+        <Link href="/" className="text-sm font-bold text-[#03045E]">
           {lang === "en" ? "← Back to Anzaloti" : "← Ku noqo Anzaloti"}
         </Link>
         <h1 className="mt-5 text-2xl font-black">
@@ -235,7 +235,7 @@ export default function CourierApplicationPage() {
                     onChange={(event) =>
                       setFiles((current) => ({ ...current, [document.key]: event.target.files?.[0] || null }))
                     }
-                    className="mt-1 block w-full rounded-xl border border-[#CCCBD0] px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#EFF4FF] file:px-3 file:py-2 file:font-bold file:text-[#2F4EFF]"
+                    className="mt-1 block w-full rounded-xl border border-[#CCCBD0] px-3 py-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#EFF4FF] file:px-3 file:py-2 file:font-bold file:text-[#03045E]"
                   />
                   <span className="mt-1 block text-xs font-normal text-[#6B7280]">
                     {lang === "en" ? "PDF or image, max 5 MB." : "PDF ama sawir, ugu badnaan 5 MB."}
@@ -246,7 +246,7 @@ export default function CourierApplicationPage() {
             {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
             <button
               disabled={busy}
-              className="w-full rounded-xl bg-[#2F4EFF] px-5 py-3 font-bold text-white disabled:opacity-50"
+              className="w-full rounded-xl bg-[#03045E] px-5 py-3 font-bold text-white disabled:opacity-50"
             >
               {busy
                 ? lang === "en"

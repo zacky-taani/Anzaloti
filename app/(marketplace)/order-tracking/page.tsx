@@ -80,7 +80,7 @@ export default function OrderTrackingLookupPage() {
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full space-y-12">
         {/* Hero Section */}
         <div className="text-center space-y-4 max-w-2xl mx-auto">
-          <div className="w-16 h-16 rounded-2xl bg-[#EFF4FF] text-[#2F4EFF] flex items-center justify-center mx-auto shadow-xs">
+          <div className="w-16 h-16 rounded-2xl bg-[#EFF4FF] text-[#03045E] flex items-center justify-center mx-auto shadow-xs">
             <Package className="w-8 h-8" />
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-[#171717] tracking-tight">
@@ -100,7 +100,7 @@ export default function OrderTrackingLookupPage() {
               <label className="block text-xs font-bold uppercase tracking-wider text-[#171717] mb-2">
                 {lang === "en" ? "Order Reference Code / Order ID" : "Lambarka Dalabka / Aqoonsiga"}
               </label>
-              <div className="flex items-center gap-3 bg-[#F4F5F7] px-4 py-3.5 rounded-2xl border border-[#CCCBD0] focus-within:border-[#2F4EFF] transition">
+              <div className="flex items-center gap-3 bg-[#F4F5F7] px-4 py-3.5 rounded-2xl border border-[#CCCBD0] focus-within:border-[#03045E] transition">
                 <Search className="w-5 h-5 text-[#6B7280] shrink-0" />
                 <input
                   type="text"
@@ -125,7 +125,7 @@ export default function OrderTrackingLookupPage() {
             <button
               type="submit"
               disabled={searching}
-              className="w-full py-4 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-2xl transition flex items-center justify-center gap-2 text-sm shadow-md shadow-[#2F4EFF]/20"
+              className="w-full py-4 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-2xl transition flex items-center justify-center gap-2 text-sm shadow-md shadow-[#03045E]/20"
             >
               {searching ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -140,7 +140,7 @@ export default function OrderTrackingLookupPage() {
 
           <div className="pt-4 border-t border-[#CCCBD0]/40 flex items-center justify-between text-xs text-[#6B7280]">
             <span>{lang === "en" ? "Need help with an existing order?" : "Caawinaad ma u baahan tahay?"}</span>
-            <Link href="/contact" className="text-[#2F4EFF] font-bold hover:underline">
+            <Link href="/contact" className="text-[#03045E] font-bold hover:underline">
               {lang === "en" ? "Contact Support" : "La Xiriir Taageerada"}
             </Link>
           </div>
@@ -149,7 +149,7 @@ export default function OrderTrackingLookupPage() {
         {/* 3 Step Delivery Process Guide */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
           <div className="bg-white rounded-2xl border border-[#CCCBD0]/60 p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#2F4EFF] flex items-center justify-center font-black">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#03045E] flex items-center justify-center font-black">
               1
             </div>
             <h3 className="font-bold text-base text-[#171717]">

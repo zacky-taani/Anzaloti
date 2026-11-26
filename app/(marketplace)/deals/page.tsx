@@ -197,7 +197,7 @@ export default function DealsPage() {
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-10">
         {/* Hero Header */}
-        <div className="bg-gradient-to-r from-[#2F4EFF] to-[#34BF87] rounded-3xl p-8 sm:p-12 text-white shadow-lg relative overflow-hidden">
+        <div className="bg-gradient-to-r from-[#03045E] to-[#34BF87] rounded-3xl p-8 sm:p-12 text-white shadow-lg relative overflow-hidden">
           <div className="relative z-10 max-w-2xl space-y-4">
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
               <Award className="w-4 h-4 text-amber-300" />
@@ -236,7 +236,7 @@ export default function DealsPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shadow-xs ${
                   activeCategory === cat
-                    ? "bg-[#2F4EFF] text-white shadow-md shadow-[#2F4EFF]/20"
+                    ? "bg-[#03045E] text-white shadow-md shadow-[#03045E]/20"
                     : "bg-white text-[#6B7280] border border-[#CCCBD0] hover:text-[#171717]"
                 }`}
               >
@@ -278,20 +278,20 @@ export default function DealsPage() {
               {/* Content */}
               <div className="space-y-3">
                 <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
-                  <Store className="w-3.5 h-3.5 text-[#2F4EFF]" />
+                  <Store className="w-3.5 h-3.5 text-[#03045E]" />
                   <span className="font-semibold truncate">{deal.shopName}</span>
                 </div>
 
                 <Link
                   href={`/product/${deal.slug}`}
-                  className="font-bold text-base text-[#171717] hover:text-[#2F4EFF] transition line-clamp-1 block"
+                  className="font-bold text-base text-[#171717] hover:text-[#03045E] transition line-clamp-1 block"
                 >
                   {lang === "en" ? deal.nameEn : deal.nameSo}
                 </Link>
 
                 {/* Price */}
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-black text-[#2F4EFF]">
+                  <span className="text-2xl font-black text-[#03045E]">
                     ${deal.dealPrice.toFixed(2)}
                   </span>
                   <span className="text-sm line-through text-[#6B7280]">
@@ -315,7 +315,7 @@ export default function DealsPage() {
                   className={`w-full py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition shadow-xs ${
                     addedId === deal.id
                       ? "bg-emerald-600 text-white"
-                      : "bg-[#2F4EFF] hover:bg-[#253ecb] text-white shadow-md shadow-[#2F4EFF]/20"
+                      : "bg-[#03045E] hover:bg-[#020344] text-white shadow-md shadow-[#03045E]/20"
                   }`}
                 >
                   {addedId === deal.id ? (

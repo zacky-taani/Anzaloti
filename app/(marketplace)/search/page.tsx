@@ -111,7 +111,7 @@ function SearchContent() {
             </div>
             <button
               type="submit"
-              className="px-8 py-3.5 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-2xl text-sm transition shadow-md shadow-[#2F4EFF]/20"
+              className="px-8 py-3.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-2xl text-sm transition shadow-md shadow-[#03045E]/20"
             >
               {lang === "en" ? "Search" : "Raadi"}
             </button>
@@ -143,7 +143,7 @@ function SearchContent() {
             <button
               onClick={() => setLang("en")}
               className={`px-2 py-0.5 rounded-full transition ${
-                lang === "en" ? "bg-[#2F4EFF] text-white" : "text-[#171717] dark:text-white"
+                lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717] dark:text-white"
               }`}
             >
               EN
@@ -151,7 +151,7 @@ function SearchContent() {
             <button
               onClick={() => setLang("so")}
               className={`px-2 py-0.5 rounded-full transition ${
-                lang === "so" ? "bg-[#2F4EFF] text-white" : "text-[#171717] dark:text-white"
+                lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717] dark:text-white"
               }`}
             >
               SO
@@ -162,7 +162,7 @@ function SearchContent() {
         {/* Product Grid */}
         {loading ? (
           <div className="p-16 text-center">
-            <div className="w-10 h-10 border-4 border-[#2F4EFF] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+            <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
             <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">
               {lang === "en" ? "Searching marketplace..." : "Waxaa la baarayaa suuqa..."}
             </span>
@@ -185,7 +185,7 @@ function SearchContent() {
               <Link
                 key={p.id}
                 href={`/product/${p.slug || p.id}`}
-                className="group bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-4 hover:shadow-lg hover:border-[#2F4EFF]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
+                className="group bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-4 hover:shadow-lg hover:border-[#03045E]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
               >
                 <div className="w-full aspect-square bg-[#EFF4FF] dark:bg-[#1E1E1E] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
                   <Image
@@ -198,15 +198,15 @@ function SearchContent() {
                 </div>
                 <div>
                   <span className="text-[10px] text-[#6B7280] dark:text-[#9A9FA5] block truncate">{p.shop?.name}</span>
-                  <h3 className="font-bold text-xs sm:text-sm text-[#171717] dark:text-white group-hover:text-[#2F4EFF] transition line-clamp-2 leading-snug mt-0.5">
+                  <h3 className="font-bold text-xs sm:text-sm text-[#171717] dark:text-white group-hover:text-[#03045E] transition line-clamp-2 leading-snug mt-0.5">
                     {lang === "en" ? p.nameEn : p.nameSo || p.nameEn}
                   </h3>
                   <div className="mt-3 flex items-baseline justify-between">
-                    <span className="text-base font-black text-[#2F4EFF]">
+                    <span className="text-base font-black text-[#03045E]">
                       ${p.minPrice ? p.minPrice.toFixed(2) : "0.00"}
                     </span>
                     <span className="text-[10px] text-[#6B7280] dark:text-[#9A9FA5] flex items-center gap-1">
-                      <Store className="w-3 h-3 text-[#2F4EFF]" />
+                      <Store className="w-3 h-3 text-[#03045E]" />
                       <span className="truncate max-w-[80px]">{p.shop?.name}</span>
                     </span>
                   </div>
@@ -229,7 +229,7 @@ export default function SearchResultsPage() {
         <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-[#171717]">
           <AuthHeader />
           <div className="flex-1 flex items-center justify-center p-12">
-            <div className="w-8 h-8 border-4 border-[#2F4EFF] border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin" />
           </div>
           <AuthFooter />
         </div>

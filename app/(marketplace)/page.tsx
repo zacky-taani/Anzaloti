@@ -165,11 +165,11 @@ export default function HomePage() {
 
       <main className="flex-1 max-w-[1360px] mx-auto px-4 sm:px-6 py-6 w-full space-y-8">
         {/* 2. HERO SHOWCASE (Aligned to brand.md §1.3 & §3.1) */}
-        <section className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-gradient-to-br from-[#EEF4FF] via-[#F8FAFF] to-[#E3EBFF] dark:from-[#15171F] dark:via-[#191D27] dark:to-[#12141A] border border-[#2F4EFF]/20 dark:border-[#2C3242] min-h-[420px] flex flex-col lg:flex-row items-center justify-between p-6 sm:p-10 lg:p-12 gap-10 shadow-xl shadow-[#2F4EFF]/5 dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-all duration-300">
+        <section className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-gradient-to-br from-[#EEF4FF] via-[#F8FAFF] to-[#E3EBFF] dark:from-[#15171F] dark:via-[#191D27] dark:to-[#12141A] border border-[#03045E]/20 dark:border-[#2C3242] min-h-[420px] flex flex-col lg:flex-row items-center justify-between p-6 sm:p-10 lg:p-12 gap-10 shadow-xl shadow-[#03045E]/5 dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-all duration-300">
           {/* Brand decorative background radial glows */}
-          <div className="absolute -top-24 -left-20 w-[460px] h-[460px] bg-[#2F4EFF]/15 dark:bg-[#2F4EFF]/20 rounded-full blur-[90px] pointer-events-none" />
+          <div className="absolute -top-24 -left-20 w-[460px] h-[460px] bg-[#03045E]/15 dark:bg-[#03045E]/20 rounded-full blur-[90px] pointer-events-none" />
           <div className="absolute -bottom-24 -right-20 w-[400px] h-[400px] bg-[#34BF87]/15 dark:bg-[#34BF87]/15 rounded-full blur-[90px] pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(#2F4EFF_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.035] dark:opacity-[0.06] pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(#03045E_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.035] dark:opacity-[0.06] pointer-events-none" />
 
           {/* Left Text & Actions */}
           <div className="relative z-10 max-w-2xl space-y-5 sm:space-y-6">
@@ -177,7 +177,7 @@ export default function HomePage() {
               {lang === "en" ? (
                 <>
                   <span>A world where you find</span>
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2F4EFF] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF] pb-1">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#03045E] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF] pb-1">
                     everything you need,
                   </span>
                   <span>right in your hands.</span>
@@ -185,7 +185,7 @@ export default function HomePage() {
               ) : (
                 <>
                   <span>Duni aad wax walba</span>
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2F4EFF] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF] pb-1">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#03045E] via-[#3B66FF] to-[#2563EB] dark:from-[#5C7CFF] dark:via-[#7B96FF] dark:to-[#4F75FF] pb-1">
                     ka heli karto,
                   </span>
                   <span>oo gacantaada ku jirta.</span>
@@ -211,7 +211,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 href="/search"
-                className="px-6 py-3.5 bg-[#2F4EFF] hover:bg-[#233EC5] active:scale-[0.98] text-white font-extrabold rounded-xl text-sm transition-all shadow-lg shadow-[#2F4EFF]/30 flex items-center gap-2 group"
+                className="px-6 py-3.5 bg-[#03045E] hover:bg-[#233EC5] active:scale-[0.98] text-white font-extrabold rounded-xl text-sm transition-all shadow-lg shadow-[#03045E]/30 flex items-center gap-2 group"
               >
                 <span>{lang === "en" ? "Shop Marketplace" : "Adeegso Suuqa"}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -220,12 +220,12 @@ export default function HomePage() {
                 href="/order-tracking"
                 className="px-5 py-3.5 bg-white dark:bg-[#202532] border border-[#CBD5E1] dark:border-[#384257] hover:bg-gray-50 dark:hover:bg-[#262C3B] text-[#0F172A] dark:text-white font-bold rounded-xl text-sm transition-all shadow-xs flex items-center gap-2"
               >
-                <Truck className="w-4 h-4 text-[#2F4EFF] dark:text-[#7A98FF]" />
+                <Truck className="w-4 h-4 text-[#03045E] dark:text-[#7A98FF]" />
                 <span>{lang === "en" ? "Track Delivery" : "Raac Gaarsiinta"}</span>
               </Link>
               <Link
                 href="/register/vendor"
-                className="px-5 py-3.5 bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/25 text-[#2F4EFF] dark:text-[#7A98FF] border border-[#2F4EFF]/25 dark:border-[#2F4EFF]/35 font-bold rounded-xl text-sm transition-all flex items-center gap-2"
+                className="px-5 py-3.5 bg-[#EFF4FF] dark:bg-[#03045E]/15 hover:bg-[#E1EAFF] dark:hover:bg-[#03045E]/25 text-[#03045E] dark:text-[#7A98FF] border border-[#03045E]/25 dark:border-[#03045E]/35 font-bold rounded-xl text-sm transition-all flex items-center gap-2"
               >
                 <Store className="w-4 h-4" />
                 <span>{lang === "en" ? "Become a Merchant" : "Noqo Ganacsade"}</span>
@@ -243,7 +243,7 @@ export default function HomePage() {
                 <span>{lang === "en" ? "100% Escrow Protection" : "100% Lacag Bixin Aamin ah"}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#2F4EFF] dark:text-[#7A98FF]" />
+                <CheckCircle2 className="w-4 h-4 text-[#03045E] dark:text-[#7A98FF]" />
                 <span>EVC Plus • ZAAD • SAHAL</span>
               </div>
             </div>
@@ -272,16 +272,16 @@ export default function HomePage() {
             {/* 3 Interactive Feature Tiles */}
             <div className="space-y-3">
               {/* 1. Fleet */}
-              <div className="flex items-start gap-3.5 p-3.5 rounded-xl sm:rounded-2xl bg-[#F8FAFF] dark:bg-[#141720] border border-[#2F4EFF]/15 dark:border-[#293040] hover:border-[#2F4EFF]/40 dark:hover:border-[#2F4EFF]/50 transition-all shadow-xs group">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2F4EFF] to-[#1E38C4] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#2F4EFF]/25 group-hover:scale-105 transition-transform">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-xl sm:rounded-2xl bg-[#F8FAFF] dark:bg-[#141720] border border-[#03045E]/15 dark:border-[#293040] hover:border-[#03045E]/40 dark:hover:border-[#03045E]/50 transition-all shadow-xs group">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#03045E] to-[#1E38C4] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#03045E]/25 group-hover:scale-105 transition-transform">
                   <Truck className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
-                    <h4 className="font-extrabold text-xs sm:text-sm text-[#0F172A] dark:text-white group-hover:text-[#2F4EFF] dark:group-hover:text-[#7A98FF] transition-colors">
+                    <h4 className="font-extrabold text-xs sm:text-sm text-[#0F172A] dark:text-white group-hover:text-[#03045E] dark:group-hover:text-[#7A98FF] transition-colors">
                       Anzaloti-Delivery Fleet
                     </h4>
-                    <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[10px] font-extrabold text-[#2F4EFF] dark:text-[#7A98FF]">
+                    <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[10px] font-extrabold text-[#03045E] dark:text-[#7A98FF]">
                       Live GPS
                     </span>
                   </div>
@@ -341,7 +341,7 @@ export default function HomePage() {
             {/* Card Bottom Trust Stats Strip */}
             <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#2A3142] grid grid-cols-3 gap-2 text-center">
               <div className="p-2 rounded-xl bg-[#F8FAFC] dark:bg-[#141720] border border-[#E2E8F0]/70 dark:border-[#252C3B]">
-                <div className="text-xs font-black text-[#2F4EFF] dark:text-[#7A98FF]">
+                <div className="text-xs font-black text-[#03045E] dark:text-[#7A98FF]">
                   {lang === "en" ? "2 Hours" : "2 Saac"}
                 </div>
                 <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-medium">
@@ -388,7 +388,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/search"
-              className="text-xs sm:text-sm font-bold text-[#2F4EFF] dark:text-[#7B96FF] hover:underline flex items-center gap-1"
+              className="text-xs sm:text-sm font-bold text-[#03045E] dark:text-[#7B96FF] hover:underline flex items-center gap-1"
             >
               <span>{lang === "en" ? "Explore All Products" : "Sahmi Dhammaan"}</span>
               <ArrowRight className="w-4 h-4" />
@@ -399,7 +399,7 @@ export default function HomePage() {
             {products.map((p) => (
               <div
                 key={p.id}
-                className="group bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] p-4 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all flex flex-col justify-between"
+                className="group bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] p-4 hover:shadow-xl hover:border-[#03045E]/40 transition-all flex flex-col justify-between"
               >
                 <div className="relative w-full aspect-square bg-[#F4F5F7] dark:bg-[#1E1E1E] rounded-2xl mb-3 flex items-center justify-center overflow-hidden p-4">
                   <Link href={`/product/${p.slug}`} className="w-full h-full flex items-center justify-center">
@@ -412,7 +412,7 @@ export default function HomePage() {
                     />
                   </Link>
                   {p.badge && (
-                    <span className="absolute top-2.5 left-2.5 bg-[#2F4EFF] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                    <span className="absolute top-2.5 left-2.5 bg-[#03045E] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
                       {p.badge}
                     </span>
                   )}
@@ -451,14 +451,14 @@ export default function HomePage() {
                   <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] block truncate font-medium">{p.shop}</span>
                   <Link
                     href={`/product/${p.slug}`}
-                    className="font-bold text-sm text-[#171717] dark:text-white group-hover:text-[#2F4EFF] dark:group-hover:text-[#7B96FF] transition line-clamp-2 leading-snug mt-0.5 block"
+                    className="font-bold text-sm text-[#171717] dark:text-white group-hover:text-[#03045E] dark:group-hover:text-[#7B96FF] transition line-clamp-2 leading-snug mt-0.5 block"
                   >
                     {lang === "so" && p.nameSo ? p.nameSo : p.name}
                   </Link>
 
                   <div className="mt-3 flex items-baseline justify-between pt-2 border-t border-[#CCCBD0]/40 dark:border-[#3D3D3D]">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-base font-black text-[#2F4EFF] dark:text-[#5E7EFF]">
+                      <span className="text-base font-black text-[#03045E] dark:text-[#5E7EFF]">
                         ${p.price.toFixed(2)}
                       </span>
                       {p.oldPrice && (
@@ -498,7 +498,7 @@ export default function HomePage() {
                         window.dispatchEvent(new Event("anzaloti-cart-updated"));
                       } catch {}
                     }}
-                    className="mt-3 w-full py-2.5 bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 hover:bg-[#2F4EFF] dark:hover:bg-[#2F4EFF] text-[#2F4EFF] dark:text-[#7B96FF] hover:text-white dark:hover:text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5"
+                    className="mt-3 w-full py-2.5 bg-[#EFF4FF] dark:bg-[#03045E]/20 hover:bg-[#03045E] dark:hover:bg-[#03045E] text-[#03045E] dark:text-[#7B96FF] hover:text-white dark:hover:text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5"
                   >
                     <span>{lang === "en" ? "+ Add to Cart" : "+ Ku Dar Gaadhiga"}</span>
                   </button>
@@ -523,7 +523,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/shops"
-              className="text-xs sm:text-sm font-bold text-[#2F4EFF] dark:text-[#7B96FF] hover:underline flex items-center gap-1"
+              className="text-xs sm:text-sm font-bold text-[#03045E] dark:text-[#7B96FF] hover:underline flex items-center gap-1"
             >
               <span>{lang === "en" ? "Explore All Shops" : "Sahmi Dhammaan"}</span>
               <ArrowRight className="w-4 h-4" />
@@ -535,17 +535,17 @@ export default function HomePage() {
               <Link
                 key={shop.id}
                 href={`/shop/${shop.slug}`}
-                className="group bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] p-6 hover:shadow-xl hover:border-[#2F4EFF]/40 transition-all flex flex-col justify-between"
+                className="group bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] p-6 hover:shadow-xl hover:border-[#03045E]/40 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-[#2F4EFF] dark:text-[#7B96FF] bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-bold text-[#03045E] dark:text-[#7B96FF] bg-[#EFF4FF] dark:bg-[#03045E]/20 px-2.5 py-0.5 rounded-full">
                       {shop.plan}
                     </span>
                     <span className="text-xs font-bold text-[#34BF87]">★ {shop.rating}</span>
                   </div>
 
-                  <h3 className="text-lg font-black text-[#171717] dark:text-white group-hover:text-[#2F4EFF] dark:group-hover:text-[#7B96FF] transition mb-1.5">
+                  <h3 className="text-lg font-black text-[#171717] dark:text-white group-hover:text-[#03045E] dark:group-hover:text-[#7B96FF] transition mb-1.5">
                     {shop.name}
                   </h3>
                   <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed line-clamp-2 mb-4">
@@ -566,7 +566,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#CCCBD0]/40 dark:border-[#3D3D3D] flex items-center justify-between text-xs font-bold text-[#2F4EFF] dark:text-[#7B96FF]">
+                <div className="mt-5 pt-4 border-t border-[#CCCBD0]/40 dark:border-[#3D3D3D] flex items-center justify-between text-xs font-bold text-[#03045E] dark:text-[#7B96FF]">
                   <span>{lang === "en" ? "Visit Shop Storefront" : "Booqo Dukaanka"}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition transform" />
                 </div>

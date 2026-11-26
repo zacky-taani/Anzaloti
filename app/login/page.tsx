@@ -287,7 +287,7 @@ function LoginForm() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="bg-[#253D4E] dark:bg-[#2F4EFF] hover:bg-[#1E2E3B] dark:hover:bg-[#253ecb] transition text-white px-10 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="bg-[#253D4E] dark:bg-[#03045E] hover:bg-[#1E2E3B] dark:hover:bg-[#020344] transition text-white px-10 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {isLoading ? (
                     <RefreshCw className="w-5 h-5 animate-spin" />
@@ -404,7 +404,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-white">
-          <RefreshCw className="w-6 h-6 animate-spin text-[#2F4EFF]" />
+          <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
         </div>
       }
     >

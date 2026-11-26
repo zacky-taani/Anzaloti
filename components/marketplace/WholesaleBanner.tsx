@@ -35,9 +35,9 @@ export default function WholesaleBanner() {
     },
     {
       icon: Truck,
-      iconColor: "text-[#2F4EFF]",
-      bgColor: "bg-[#2F4EFF]/15",
-      borderColor: "border-[#2F4EFF]/25",
+      iconColor: "text-[#03045E]",
+      bgColor: "bg-[#03045E]/15",
+      borderColor: "border-[#03045E]/25",
       title: lang === "en" ? "Fleet Fulfillment" : "Gaarsiinta Gaarka Ah",
       subtitle: lang === "en" ? "Dedicated Logistics" : "Gaadiid Gaar ah",
       description:
@@ -49,11 +49,11 @@ export default function WholesaleBanner() {
 
   return (
     <section
-      className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#EFF4FF] via-[#F6F8FE] to-[#E1EAFF] dark:from-[#1A1D24] dark:via-[#171717] dark:to-[#1E2028] border border-[#2F4EFF]/25 dark:border-[#3D3D3D] shadow-lg shadow-[#2F4EFF]/5 dark:shadow-2xl p-6 sm:p-8 lg:p-10 transition-colors duration-200"
+      className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#EFF4FF] via-[#F6F8FE] to-[#E1EAFF] dark:from-[#1A1D24] dark:via-[#171717] dark:to-[#1E2028] border border-[#03045E]/25 dark:border-[#3D3D3D] shadow-lg shadow-[#03045E]/5 dark:shadow-2xl p-6 sm:p-8 lg:p-10 transition-colors duration-200"
       aria-labelledby="wholesale-pricing-heading"
     >
       {/* Brand decorative background radial glows */}
-      <div className="absolute top-0 right-0 w-[420px] h-[420px] bg-[#2F4EFF]/10 dark:bg-[#2F4EFF]/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[420px] h-[420px] bg-[#03045E]/10 dark:bg-[#03045E]/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/3 w-[300px] h-[300px] bg-[#FE974A]/10 dark:bg-[#FE974A]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -65,7 +65,7 @@ export default function WholesaleBanner() {
           >
             {lang === "en" ? "Wholesale Pricing " : "Qiimaha Jumladaha "}
             <br className="hidden sm:inline" />
-            <span className="text-[#2F4EFF]">{lang === "en" ? "Made Simple" : "oo Fudud"}</span>
+            <span className="text-[#03045E]">{lang === "en" ? "Made Simple" : "oo Fudud"}</span>
           </h2>
 
           <p className="text-sm sm:text-base text-[#6B7280] dark:text-[#A0AEC0] leading-relaxed max-w-sm">
@@ -90,7 +90,7 @@ export default function WholesaleBanner() {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
-                    <h3 className="font-bold text-base text-[#171717] dark:text-white group-hover:text-[#2F4EFF] transition-colors">
+                    <h3 className="font-bold text-base text-[#171717] dark:text-white group-hover:text-[#03045E] transition-colors">
                       {item.title}
                     </h3>
                     <span className={`text-xs font-semibold ${item.iconColor} hidden sm:inline`}>
@@ -120,10 +120,10 @@ export default function WholesaleBanner() {
             />
           </div>
 
-          {/* Action CTA Button in Brand Blue (#2F4EFF) */}
+          {/* Action CTA Button in Brand Blue (#03045E) */}
           <Link
             href="/search"
-            className="w-full sm:w-auto px-7 py-3.5 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-xl text-sm transition-all duration-300 shadow-lg shadow-[#2F4EFF]/30 flex items-center justify-center gap-2 group hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full sm:w-auto px-7 py-3.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl text-sm transition-all duration-300 shadow-lg shadow-[#03045E]/30 flex items-center justify-center gap-2 group hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>{lang === "en" ? "Start Sourcing" : "Bilow Soo Iibsiga"}</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

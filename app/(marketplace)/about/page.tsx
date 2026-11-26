@@ -26,7 +26,7 @@ export default function AboutPage() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full space-y-16">
         {/* Hero Section */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-[#EFF4FF] text-[#2F4EFF] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 bg-[#EFF4FF] text-[#03045E] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4 text-[#FE974A]" />
             <span>{lang === "en" ? "About Anzaloti Marketplace" : "Nagu Saabsan Anzaloti"}</span>
           </div>
@@ -45,7 +45,7 @@ export default function AboutPage() {
         {/* 4 Pillars Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 space-y-4 shadow-xs">
-            <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#2F4EFF] flex items-center justify-center">
+            <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#03045E] flex items-center justify-center">
               <ShieldCheck className="w-7 h-7" />
             </div>
             <h2 className="text-lg font-bold text-[#171717]">
@@ -160,7 +160,7 @@ export default function AboutPage() {
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 href="/register/vendor"
-                className="px-5 py-3 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-xl text-xs text-center transition shadow-xs"
+                className="px-5 py-3 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl text-xs text-center transition shadow-xs"
               >
                 {lang === "en" ? "Become a Vendor" : "Fur Dukaan"}
               </Link>

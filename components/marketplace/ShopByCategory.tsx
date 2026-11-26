@@ -131,7 +131,7 @@ export default function ShopByCategory() {
         </h2>
         <Link
           href="/categories"
-          className="text-xs sm:text-sm font-bold text-[#2F4EFF] hover:underline"
+          className="text-xs sm:text-sm font-bold text-[#03045E] hover:underline"
         >
           {lang === "en" ? "View All" : "Eeg Dhammaan"}
         </Link>
@@ -146,7 +146,7 @@ export default function ShopByCategory() {
             <Link
               key={cat.id || cat.slug}
               href={`/category/${cat.slug}`}
-              className="group flex flex-col justify-between overflow-hidden rounded-[14px] bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] shadow-xs hover:-translate-y-1 hover:border-[#2F4EFF] hover:shadow-lg transition-all duration-300"
+              className="group flex flex-col justify-between overflow-hidden rounded-[14px] bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] shadow-xs hover:-translate-y-1 hover:border-[#03045E] hover:shadow-lg transition-all duration-300"
             >
               {/* Crisp, natural product photography with ZERO blur colors */}
               <div className="relative w-full h-36 sm:h-40 bg-white dark:bg-[#1E1E1E] flex items-center justify-center p-2.5 overflow-hidden">
@@ -160,15 +160,15 @@ export default function ShopByCategory() {
                 />
               </div>
 
-              {/* Clean bottom bar using exact brand.md tokens (Pale Blue #EFF4FF, Primary Blue #2F4EFF, Near Black #171717) */}
+              {/* Clean bottom bar using exact brand.md tokens (Pale Blue #EFF4FF, Primary Blue #03045E, Near Black #171717) */}
               <div className="p-2.5 sm:p-3 bg-[#F4F5F7] dark:bg-[#202020] border-t border-[#CCCBD0]/60 dark:border-[#3D3D3D] flex items-center gap-2">
-                {/* Circular Icon badge in Anzaloti Pale Blue (#EFF4FF) with Primary Blue (#2F4EFF) */}
-                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EFF4FF] dark:bg-[#171717] text-[#2F4EFF] border border-[#2F4EFF]/25 flex items-center justify-center shrink-0 shadow-xs group-hover:bg-[#2F4EFF] group-hover:text-white transition-colors duration-200">
+                {/* Circular Icon badge in Anzaloti Pale Blue (#EFF4FF) with Primary Blue (#03045E) */}
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EFF4FF] dark:bg-[#171717] text-[#03045E] border border-[#03045E]/25 flex items-center justify-center shrink-0 shadow-xs group-hover:bg-[#03045E] group-hover:text-white transition-colors duration-200">
                   <IconComponent className="w-3.5 h-3.5" />
                 </div>
 
                 {/* Category Title in Near Black (#171717) / White in Dark Mode */}
-                <span className="font-bold text-xs sm:text-[13px] text-[#171717] dark:text-white group-hover:text-[#2F4EFF] transition-colors leading-tight truncate">
+                <span className="font-bold text-xs sm:text-[13px] text-[#171717] dark:text-white group-hover:text-[#03045E] transition-colors leading-tight truncate">
                   {lang === "so" && cat.nameSo ? cat.nameSo : cat.name}
                 </span>
               </div>

@@ -75,7 +75,7 @@ export default function CategoriesPage() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-10">
         {/* Header */}
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <div className="w-14 h-14 rounded-2xl bg-[#EFF4FF] text-[#2F4EFF] flex items-center justify-center mx-auto shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-[#EFF4FF] text-[#03045E] flex items-center justify-center mx-auto shadow-xs">
             <Layers className="w-7 h-7" />
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-[#171717] tracking-tight">
@@ -95,7 +95,7 @@ export default function CategoriesPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={lang === "en" ? "Search categories..." : "Raadi qaybaha..."}
-              className="w-full pl-12 pr-4 py-3 bg-white border border-[#CCCBD0] rounded-2xl text-sm outline-none focus:border-[#2F4EFF] shadow-xs"
+              className="w-full pl-12 pr-4 py-3 bg-white border border-[#CCCBD0] rounded-2xl text-sm outline-none focus:border-[#03045E] shadow-xs"
             />
           </div>
         </div>
@@ -106,13 +106,13 @@ export default function CategoriesPage() {
             <Link
               key={cat.id}
               href={`/category/${cat.slug}`}
-              className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-6 shadow-xs hover:shadow-md hover:border-[#2F4EFF]/50 transition group flex flex-col justify-between"
+              className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-6 shadow-xs hover:shadow-md hover:border-[#03045E]/50 transition group flex flex-col justify-between"
             >
               <div>
                 <div className="w-14 h-14 rounded-2xl bg-[#EFF4FF] flex items-center justify-center text-3xl mb-4 group-hover:scale-105 transition">
                   {cat.icon}
                 </div>
-                <h3 className="text-base font-black text-[#171717] group-hover:text-[#2F4EFF] transition">
+                <h3 className="text-base font-black text-[#171717] group-hover:text-[#03045E] transition">
                   {lang === "so" && cat.nameSo ? cat.nameSo : cat.name}
                 </h3>
                 {cat.nameSo && lang === "en" && (
@@ -127,7 +127,7 @@ export default function CategoriesPage() {
                 <span className="text-xs font-bold text-[#6B7280]">
                   {cat.productCount} {lang === "en" ? "products" : "alaab"}
                 </span>
-                <span className="text-xs font-bold text-[#2F4EFF] flex items-center gap-1 group-hover:translate-x-1 transition">
+                <span className="text-xs font-bold text-[#03045E] flex items-center gap-1 group-hover:translate-x-1 transition">
                   <span>Browse</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>

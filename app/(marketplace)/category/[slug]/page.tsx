@@ -123,7 +123,7 @@ export default function CategoryProductsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#CCCBD0]/60 gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs text-[#6B7280] mb-1">
-              <Link href="/" className="hover:text-[#2F4EFF] transition">
+              <Link href="/" className="hover:text-[#03045E] transition">
                 {lang === "en" ? "Marketplace" : "Suuqa"}
               </Link>
               <span>/</span>
@@ -141,7 +141,7 @@ export default function CategoryProductsPage() {
             <button
               onClick={() => setLang("en")}
               className={`px-2.5 py-1 rounded-full transition ${
-                lang === "en" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+                lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717]"
               }`}
             >
               EN
@@ -149,7 +149,7 @@ export default function CategoryProductsPage() {
             <button
               onClick={() => setLang("so")}
               className={`px-2.5 py-1 rounded-full transition ${
-                lang === "so" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+                lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717]"
               }`}
             >
               SO
@@ -163,7 +163,7 @@ export default function CategoryProductsPage() {
           <div className="lg:col-span-3 space-y-6">
             <div className="bg-white rounded-3xl border border-[#CCCBD0]/70 p-6 shadow-sm space-y-6">
               <h3 className="font-black text-base text-[#171717] flex items-center gap-2 pb-3 border-b border-[#CCCBD0]/40">
-                <SlidersHorizontal className="w-4 h-4 text-[#2F4EFF]" />
+                <SlidersHorizontal className="w-4 h-4 text-[#03045E]" />
                 {lang === "en" ? "Filters" : "Kala Shaandhee"}
               </h3>
 
@@ -171,7 +171,7 @@ export default function CategoryProductsPage() {
               <div>
                 <div className="flex justify-between items-center text-xs font-bold text-[#171717] mb-2">
                   <span>{lang === "en" ? "Max Price:" : "Kharashka Ugu Sareeya:"}</span>
-                  <span className="text-[#2F4EFF] font-black">${maxPrice}</span>
+                  <span className="text-[#03045E] font-black">${maxPrice}</span>
                 </div>
                 <input
                   type="range"
@@ -179,7 +179,7 @@ export default function CategoryProductsPage() {
                   max="200"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(Number(e.target.value))}
-                  className="w-full accent-[#2F4EFF] cursor-pointer"
+                  className="w-full accent-[#03045E] cursor-pointer"
                 />
               </div>
 
@@ -191,7 +191,7 @@ export default function CategoryProductsPage() {
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#CCCBD0] text-xs font-medium outline-none focus:border-[#2F4EFF] bg-white"
+                  className="w-full px-3 py-2 rounded-xl border border-[#CCCBD0] text-xs font-medium outline-none focus:border-[#03045E] bg-white"
                 >
                   <option value="latest">Latest Arrivals (Ugu Cusub)</option>
                   <option value="oldest">Featured First (Kala Horreysii)</option>
@@ -204,7 +204,7 @@ export default function CategoryProductsPage() {
           <div className="lg:col-span-9 space-y-6">
             {loading ? (
               <div className="p-16 text-center">
-                <div className="w-10 h-10 border-4 border-[#2F4EFF] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+                <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
                 <span className="text-xs text-[#6B7280]">Loading products...</span>
               </div>
             ) : filteredProducts.length === 0 ? (
@@ -225,7 +225,7 @@ export default function CategoryProductsPage() {
                   <Link
                     key={p.id}
                     href={`/product/${p.slug || p.id}`}
-                    className="group bg-white rounded-2xl border border-[#CCCBD0]/70 p-4 hover:shadow-lg hover:border-[#2F4EFF]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
+                    className="group bg-white rounded-2xl border border-[#CCCBD0]/70 p-4 hover:shadow-lg hover:border-[#03045E]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
                   >
                     <div className="w-full aspect-square bg-[#EFF4FF] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
                       <Image
@@ -240,11 +240,11 @@ export default function CategoryProductsPage() {
                       <span className="text-[10px] text-[#6B7280] block truncate">
                         {p.shop?.name}
                       </span>
-                      <h3 className="font-bold text-xs sm:text-sm text-[#171717] group-hover:text-[#2F4EFF] transition line-clamp-2 leading-snug mt-0.5">
+                      <h3 className="font-bold text-xs sm:text-sm text-[#171717] group-hover:text-[#03045E] transition line-clamp-2 leading-snug mt-0.5">
                         {lang === "en" ? p.nameEn : p.nameSo || p.nameEn}
                       </h3>
                       <div className="mt-3 flex items-baseline justify-between">
-                        <span className="text-base font-black text-[#2F4EFF]">
+                        <span className="text-base font-black text-[#03045E]">
                           ${p.minPrice ? p.minPrice.toFixed(2) : "0.00"}
                         </span>
                         <span className="text-[11px] font-bold text-[#6B7280]">

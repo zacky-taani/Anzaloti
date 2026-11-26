@@ -130,7 +130,7 @@ export default function VendorsDirectoryPage() {
         {/* Page Banner */}
         <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 sm:p-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-2 bg-[#EFF4FF] text-[#2F4EFF] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 bg-[#EFF4FF] text-[#03045E] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
               <ShieldCheck className="w-4 h-4" />
               <span>{lang === "en" ? "100% KYC Verified Merchants" : "Ganacsato La Xaqiijiyay"}</span>
             </div>
@@ -156,7 +156,7 @@ export default function VendorsDirectoryPage() {
         </div>
 
         {/* Search Bar */}
-        <div className="flex items-center gap-3 bg-white px-5 py-3.5 rounded-2xl border border-[#CCCBD0] max-w-md shadow-xs focus-within:border-[#2F4EFF] transition">
+        <div className="flex items-center gap-3 bg-white px-5 py-3.5 rounded-2xl border border-[#CCCBD0] max-w-md shadow-xs focus-within:border-[#03045E] transition">
           <Search className="w-5 h-5 text-[#6B7280] shrink-0" />
           <input
             type="text"
@@ -182,11 +182,11 @@ export default function VendorsDirectoryPage() {
                 {/* Header row with logo, name, badges */}
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-14 h-14 rounded-2xl bg-[#EFF4FF] border border-[#CCCBD0]/50 flex items-center justify-center text-[#2F4EFF] font-black text-xl shadow-xs group-hover:scale-105 transition">
+                    <div className="w-14 h-14 rounded-2xl bg-[#EFF4FF] border border-[#CCCBD0]/50 flex items-center justify-center text-[#03045E] font-black text-xl shadow-xs group-hover:scale-105 transition">
                       <Store className="w-7 h-7" />
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-[#171717] group-hover:text-[#2F4EFF] transition flex items-center gap-2">
+                      <h2 className="text-lg font-bold text-[#171717] group-hover:text-[#03045E] transition flex items-center gap-2">
                         <span>{vendor.name}</span>
                         {vendor.isVerified && (
                           <ShieldCheck className="w-4 h-4 text-[#34BF87] shrink-0" />
@@ -206,7 +206,7 @@ export default function VendorsDirectoryPage() {
                 {/* Badges strip */}
                 <div className="flex flex-wrap gap-2">
                   {vendor.isOfficialStore && (
-                    <span className="bg-[#EFF4FF] text-[#2F4EFF] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                    <span className="bg-[#EFF4FF] text-[#03045E] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
                       {lang === "en" ? "Official Store" : "Dukaan Rasmi ah"}
                     </span>
                   )}
@@ -225,7 +225,7 @@ export default function VendorsDirectoryPage() {
 
                 {/* Location */}
                 <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
-                  <MapPin className="w-3.5 h-3.5 text-[#2F4EFF] shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-[#03045E] shrink-0" />
                   <span className="truncate">{vendor.location}</span>
                 </div>
               </div>
@@ -237,7 +237,7 @@ export default function VendorsDirectoryPage() {
                 </span>
                 <Link
                   href={`/shop/${vendor.slug}`}
-                  className="px-5 py-2.5 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-xl text-xs flex items-center gap-2 transition shadow-sm"
+                  className="px-5 py-2.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl text-xs flex items-center gap-2 transition shadow-sm"
                 >
                   <span>{lang === "en" ? "Visit Store" : "Booqo Dukaanka"}</span>
                   <ArrowRight className="w-3.5 h-3.5" />

@@ -208,7 +208,7 @@ export default function CheckoutPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-8 border-b border-[#CCCBD0]/60 gap-4">
           <div>
             <h1 className="text-3xl font-black tracking-tight text-[#171717] flex items-center gap-3">
-              <CreditCard className="w-8 h-8 text-[#2F4EFF]" />
+              <CreditCard className="w-8 h-8 text-[#03045E]" />
               {createdOrders
                 ? lang === "en"
                   ? "Complete Mobile Money Payment"
@@ -233,7 +233,7 @@ export default function CheckoutPage() {
             <button
               onClick={() => setLang("en")}
               className={`px-2.5 py-1 rounded-full transition ${
-                lang === "en" ? "bg-[#2F4EFF] text-white" : "text-[#171717] hover:bg-gray-100"
+                lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-gray-100"
               }`}
             >
               EN
@@ -241,7 +241,7 @@ export default function CheckoutPage() {
             <button
               onClick={() => setLang("so")}
               className={`px-2.5 py-1 rounded-full transition ${
-                lang === "so" ? "bg-[#2F4EFF] text-white" : "text-[#171717] hover:bg-gray-100"
+                lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-gray-100"
               }`}
             >
               SO
@@ -271,7 +271,7 @@ export default function CheckoutPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-[#6B7280]">Payment Method:</span>
-                <span className="font-bold text-[#2F4EFF]">{selectedMethod}</span>
+                <span className="font-bold text-[#03045E]">{selectedMethod}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#6B7280]">Transaction Reference:</span>
@@ -282,7 +282,7 @@ export default function CheckoutPage() {
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 href="/"
-                className="flex-1 py-3.5 bg-[#2F4EFF] hover:bg-[#253ecb] text-white font-bold rounded-xl transition text-center shadow-md shadow-[#2F4EFF]/20 text-sm"
+                className="flex-1 py-3.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl transition text-center shadow-md shadow-[#03045E]/20 text-sm"
               >
                 {lang === "en" ? "Return to Marketplace" : "Ku Laabo Suuqa"}
               </Link>
@@ -310,7 +310,7 @@ export default function CheckoutPage() {
                         onClick={() => setSelectedMethod(m)}
                         className={`p-4 rounded-2xl border-2 text-left transition transform active:scale-95 ${
                           isSelected
-                            ? "border-[#2F4EFF] bg-[#EFF4FF] shadow-sm"
+                            ? "border-[#03045E] bg-[#EFF4FF] shadow-sm"
                             : "border-[#CCCBD0]/60 bg-white hover:border-gray-400"
                         }`}
                       >
@@ -335,7 +335,7 @@ export default function CheckoutPage() {
                     <span className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
                       {lang === "en" ? "Payment Instructions" : "Tilmaamaha Bixinta"}
                     </span>
-                    <span className="text-xs font-bold text-[#2F4EFF]">{activeProvider.name}</span>
+                    <span className="text-xs font-bold text-[#03045E]">{activeProvider.name}</span>
                   </div>
 
                   <p className="text-sm font-medium text-[#171717] leading-relaxed">
@@ -363,7 +363,7 @@ export default function CheckoutPage() {
                     <div className="bg-white p-3 rounded-xl border border-[#CCCBD0]/60 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] text-[#6B7280] uppercase block">Exact Amount</span>
-                        <span className="font-mono font-black text-base text-[#2F4EFF]">
+                        <span className="font-mono font-black text-base text-[#03045E]">
                           ${grandTotal.toFixed(2)}
                         </span>
                       </div>
@@ -414,7 +414,7 @@ export default function CheckoutPage() {
                       value={senderPhone}
                       onChange={(e) => setSenderPhone(e.target.value)}
                       placeholder="+252 61 XXX XXXX"
-                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#2F4EFF] focus:ring-2 focus:ring-[#2F4EFF]/15 bg-white font-mono"
+                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#03045E] focus:ring-2 focus:ring-[#03045E]/15 bg-white font-mono"
                     />
                   </div>
 
@@ -428,7 +428,7 @@ export default function CheckoutPage() {
                       value={referenceCode}
                       onChange={(e) => setReferenceCode(e.target.value)}
                       placeholder="e.g. TXN-884920 or SMS receipt ID"
-                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#2F4EFF] focus:ring-2 focus:ring-[#2F4EFF]/15 bg-white font-mono"
+                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#03045E] focus:ring-2 focus:ring-[#03045E]/15 bg-white font-mono"
                     />
                   </div>
 
@@ -441,14 +441,14 @@ export default function CheckoutPage() {
                       value={screenshotUrl}
                       onChange={(e) => setScreenshotUrl(e.target.value)}
                       placeholder="https://... or upload path"
-                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#2F4EFF] focus:ring-2 focus:ring-[#2F4EFF]/15 bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#03045E] focus:ring-2 focus:ring-[#03045E]/15 bg-white"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submittingPayment}
-                    className="w-full py-4 mt-6 bg-[#2F4EFF] hover:bg-[#253ecb] disabled:opacity-60 text-white font-black rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#2F4EFF]/25 transition"
+                    className="w-full py-4 mt-6 bg-[#03045E] hover:bg-[#020344] disabled:opacity-60 text-white font-black rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#03045E]/25 transition"
                   >
                     {submittingPayment ? (
                       <span>{lang === "en" ? "Verifying..." : "Hubinayaa..."}</span>
@@ -457,7 +457,7 @@ export default function CheckoutPage() {
                         <p className="font-bold text-[#171717]">
                           {checkoutLoadError || "Your cart is empty. Add products before checkout."}
                         </p>
-                        <Link href="/cart" className="mt-5 inline-flex rounded-xl bg-[#2F4EFF] px-5 py-3 text-sm font-bold text-white">
+                        <Link href="/cart" className="mt-5 inline-flex rounded-xl bg-[#03045E] px-5 py-3 text-sm font-bold text-white">
                           Return to cart
                         </Link>
                       </div>
@@ -479,7 +479,7 @@ export default function CheckoutPage() {
             <div className="lg:col-span-7 space-y-6">
               <form onSubmit={handlePlaceOrder} className="bg-white rounded-3xl border border-[#CCCBD0]/70 p-6 sm:p-8 shadow-sm space-y-6">
                 <h3 className="text-xl font-black text-[#171717] pb-4 border-b border-[#CCCBD0]/40 flex items-center gap-2">
-                  <User className="w-5 h-5 text-[#2F4EFF]" />
+                  <User className="w-5 h-5 text-[#03045E]" />
                   {lang === "en" ? "Delivery & Contact Information" : "Macluumaadka Gaarsiinta & Xidhiidhka"}
                 </h3>
 
@@ -501,7 +501,7 @@ export default function CheckoutPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Ahmed Omar Hassan"
-                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#2F4EFF] focus:ring-2 focus:ring-[#2F4EFF]/15 bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#03045E] focus:ring-2 focus:ring-[#03045E]/15 bg-white"
                     />
                   </div>
 
@@ -515,7 +515,7 @@ export default function CheckoutPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+252 61 511 2233"
-                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#2F4EFF] focus:ring-2 focus:ring-[#2F4EFF]/15 bg-white font-mono"
+                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#03045E] focus:ring-2 focus:ring-[#03045E]/15 bg-white font-mono"
                     />
                     <span className="text-[11px] text-[#6B7280] mt-1 block">
                       {lang === "en"
@@ -534,7 +534,7 @@ export default function CheckoutPage() {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="City, District, Street / Neighborhood, Landmark (e.g. Mogadishu, Hodan, Near Taleex)"
-                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#2F4EFF] focus:ring-2 focus:ring-[#2F4EFF]/15 bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#03045E] focus:ring-2 focus:ring-[#03045E]/15 bg-white"
                     />
                   </div>
 
@@ -547,7 +547,7 @@ export default function CheckoutPage() {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="e.g. Call before arrival"
-                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#2F4EFF] focus:ring-2 focus:ring-[#2F4EFF]/15 bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-[#CCCBD0] text-sm outline-none focus:border-[#03045E] focus:ring-2 focus:ring-[#03045E]/15 bg-white"
                     />
                   </div>
                 </div>
@@ -555,7 +555,7 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={placingOrder}
-                  className="w-full py-4 bg-[#2F4EFF] hover:bg-[#253ecb] disabled:opacity-60 text-white font-black rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#2F4EFF]/25 transition transform active:scale-[0.99]"
+                  className="w-full py-4 bg-[#03045E] hover:bg-[#020344] disabled:opacity-60 text-white font-black rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#03045E]/25 transition transform active:scale-[0.99]"
                 >
                   {placingOrder ? (
                     <span>{lang === "en" ? "Reserving Stock & Placing Order..." : "Diyaarinayaa Dalabka..."}</span>
@@ -607,7 +607,7 @@ export default function CheckoutPage() {
                     <span className="font-black text-[#171717]">
                       {lang === "en" ? "Total Due" : "Wadarta Guud"}
                     </span>
-                    <span className="text-2xl font-black text-[#2F4EFF]">
+                    <span className="text-2xl font-black text-[#03045E]">
                       ${calc?.grandTotal.toFixed(2)}
                     </span>
                   </div>

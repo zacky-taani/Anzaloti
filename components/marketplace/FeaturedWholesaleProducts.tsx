@@ -209,7 +209,7 @@ export default function FeaturedWholesaleProducts() {
         </h2>
         <Link
           href="/search"
-          className="text-xs sm:text-sm font-bold text-[#2F4EFF] hover:underline"
+          className="text-xs sm:text-sm font-bold text-[#03045E] hover:underline"
         >
           {lang === "en" ? "View All Products" : "Eeg Dhammaan"}
         </Link>
@@ -223,7 +223,7 @@ export default function FeaturedWholesaleProducts() {
           return (
             <div
               key={product.id}
-              className="group relative flex flex-col justify-between items-center text-center rounded-xl bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] p-3 sm:p-3.5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-[#2F4EFF]"
+              className="group relative flex flex-col justify-between items-center text-center rounded-xl bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] p-3 sm:p-3.5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-[#03045E]"
             >
               {/* Sale Badge in Warm Coral (#FE974A) from brand.md §3.1 */}
               {product.isSale && (
@@ -232,9 +232,9 @@ export default function FeaturedWholesaleProducts() {
                 </span>
               )}
 
-              {/* Quick View Eye Badge in Primary Blue (#2F4EFF) from brand.md */}
+              {/* Quick View Eye Badge in Primary Blue (#03045E) from brand.md */}
               {product.hasQuickView && (
-                <div className="absolute top-2.5 right-2.5 z-10 w-6 h-6 rounded-full bg-[#2F4EFF] text-white flex items-center justify-center shadow-xs">
+                <div className="absolute top-2.5 right-2.5 z-10 w-6 h-6 rounded-full bg-[#03045E] text-white flex items-center justify-center shadow-xs">
                   <Eye className="w-3.5 h-3.5" />
                 </div>
               )}
@@ -255,7 +255,7 @@ export default function FeaturedWholesaleProducts() {
                 </div>
 
                 {/* Product Title in Near Black (#171717) / White in Dark Mode */}
-                <h3 className="w-full text-xs sm:text-[13px] font-semibold text-[#171717] dark:text-white line-clamp-1 group-hover:text-[#2F4EFF] transition-colors">
+                <h3 className="w-full text-xs sm:text-[13px] font-semibold text-[#171717] dark:text-white line-clamp-1 group-hover:text-[#03045E] transition-colors">
                   {lang === "so" && product.nameSo ? product.nameSo : product.name}
                 </h3>
 
@@ -277,7 +277,7 @@ export default function FeaturedWholesaleProducts() {
                 className={`mt-2.5 px-3 py-1 sm:px-4 sm:py-1.5 border rounded-md text-[11px] sm:text-xs font-medium transition-all duration-200 cursor-pointer flex items-center justify-center gap-1 w-full max-w-[110px] ${
                   isAdded
                     ? "bg-[#34BF87] text-white border-[#34BF87]"
-                    : "border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white hover:bg-[#2F4EFF] hover:text-white hover:border-[#2F4EFF]"
+                    : "border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white hover:bg-[#03045E] hover:text-white hover:border-[#03045E]"
                 }`}
               >
                 {isAdded ? (
