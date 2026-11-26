@@ -75,7 +75,7 @@ The Anzaloti visual system is directly informed by modern, high-contrast, premiu
 ### 3.1 Core Color Tokens (Official Approved Palette)
 
 ```text
-[ #2F4EFF ]          [ #171717 ]          [ #EFF4FF ]          [ #3D3D3D ]
+[ #03045E ]          [ #171717 ]          [ #EFF4FF ]          [ #3D3D3D ]
 Blue (Primary)       Near Black           Pale Blue            Dark Gray
 
 [ #E1EAFF ]          [ #6B7280 ]          [ #CCCBD0 ]
@@ -90,7 +90,7 @@ Warm Coral (Pending / Warning) Fresh Mint (Success / Active)  Danger Red (Cancel
 
 | Token | Hex Code | Semantic Role & UI Application |
 |---|---|---|
-| `--color-primary` / `Blue` | `#2F4EFF` | Primary brand color, primary action buttons (*"Print Label"*, *"Buy Now"*, *"Save"*), active brand accents, links |
+| `--color-primary` / `Blue` | `#03045E` | Primary brand color, primary action buttons (*"Print Label"*, *"Buy Now"*, *"Save"*), active brand accents, links |
 | `--color-near-black` / `Near Black` | `#171717` | High-contrast dark typography in light mode, primary dark surface canvas in dark mode |
 | `--color-pale-blue` / `Pale Blue` | `#EFF4FF` | Light tinted card background, subtle hover fills, light pill background |
 | `--color-dark-gray` / `Dark Gray` | `#3D3D3D` | Dark mode container borders, elevated card backgrounds, dark hover states |
@@ -114,7 +114,7 @@ Warm Coral (Pending / Warning) Fresh Mint (Success / Active)  Danger Red (Cancel
 - **Primary Text:** `#171717` (Near Black — deep, crisp contrast for titles and metrics)
 - **Secondary / Muted Text:** `#6B7280` (Muted Gray for timestamps, SKUs, and labels)
 - **Borders & Dividers:** `#CCCBD0` (Hairline Gray)
-- **Active Navigation Pill:** Soft Blue wash (`#E1EAFF` / `#EFF4FF`) with `#2F4EFF` text and icon
+- **Active Navigation Pill:** Soft Blue wash (`#E1EAFF` / `#EFF4FF`) with `#03045E` text and icon
 - **Status Pills:**
   - *Pending:* Background `rgba(254, 151, 74, 0.12)`, Text `#FE974A`
   - *Processing / Completed:* Background `rgba(52, 191, 135, 0.12)`, Text `#34BF87`
@@ -135,7 +135,7 @@ Warm Coral (Pending / Warning) Fresh Mint (Success / Active)  Danger Red (Cancel
 - **Primary Text:** `#FFFFFF` (Pure white for maximum readability)
 - **Secondary / Muted Text:** `#6B7280` / `#9A9FA5` (Muted Gray for secondary metadata)
 - **Status Pills & Action Buttons:**
-  - *Primary Button ("Print Label", "Export"):* Solid `#2F4EFF` with white text `#FFFFFF`
+  - *Primary Button ("Print Label", "Export"):* Solid `#03045E` with white text `#FFFFFF`
   - *Pending Badge:* Dark orange pill `#2A2219` with `#FE974A` text
   - *Processing Badge:* Dark green pill `#152A20` with `#34BF87` text
   - *Not Paid / Canceled Badge:* Solid or bordered `#FF4747` pill
@@ -202,7 +202,7 @@ The **Anzaloti** logo combines two symbolic motifs:
 ### 5.2 Logo Variations
 - **Primary Logo:** Full-color mark + wordmark (Near Black `#171717` & Electric Coral `#FE974A` on White background).
 - **Inverted Logo:** White mark + wordmark on Near Black (`#171717`) background.
-- **App Icon (Square / Favicon):** Brand Blue (`#2F4EFF`) rounded container with clean white monogram.
+- **App Icon (Square / Favicon):** Brand Blue (`#03045E`) rounded container with clean white monogram.
 
 ### 5.3 Clear Space & Minimum Sizing
 - **Clear Space:** Equal to 50% of the height of the "A" mark around the perimeter. No text or graphic elements may encroach on this zone.
@@ -262,7 +262,7 @@ To help customers instantly gauge shop trustworthiness and delivery speed, Anzal
 
 | Badge | Visual Appearance | Meaning / Qualification |
 |---|---|---|
-| **Verified Merchant** | Blue Checkmark Shield (`#2F4EFF`) | Full business KYC approved, tax registration verified by Anzaloti Trust & Safety. |
+| **Verified Merchant** | Blue Checkmark Shield (`#03045E`) | Full business KYC approved, tax registration verified by Anzaloti Trust & Safety. |
 | **Official Store** | Gold Crown Ribbon (`#FE974A`) | Authorized brand distributor or manufacturer flagship store. |
 | **Anzaloti Express** | Orange Lightning Bolt (`#FE974A`) | Items stocked in central warehouse or ready for immediate same-day courier dispatch. |
 | **Top Rated Seller** | Emerald Star (`#34BF87`) | Store rating $\ge 4.8 / 5.0$ with over 100 completed orders and $< 1\%$ dispute rate. |

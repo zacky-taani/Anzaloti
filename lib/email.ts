@@ -23,14 +23,14 @@ export async function sendOtpEmail(toEmail: string, otpCode: string): Promise<bo
         <style>
           body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #F4F5F7; margin: 0; padding: 24px; }
           .container { max-width: 540px; margin: 0 auto; background: #ffffff; border-radius: 14px; border: 1px solid #CCCBD0; overflow: hidden; }
-          .header { background: #2F4EFF; padding: 28px; text-align: center; }
+          .header { background: #03045E; padding: 28px; text-align: center; }
           .logo { font-size: 26px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; }
           .tagline { color: rgba(255, 255, 255, 0.85); font-size: 13px; margin-top: 4px; }
           .body { padding: 32px 28px; text-align: center; }
           .title { font-size: 20px; font-weight: 700; color: #171717; margin-bottom: 12px; }
           .desc { font-size: 14px; line-height: 1.6; color: #6B7280; margin-bottom: 24px; }
-          .code-box { background: #EFF4FF; border: 2px dashed #2F4EFF; border-radius: 12px; padding: 18px 24px; display: inline-block; margin-bottom: 24px; }
-          .code { font-family: 'Courier New', Courier, monospace; font-size: 34px; font-weight: 800; color: #2F4EFF; letter-spacing: 6px; }
+          .code-box { background: #EFF4FF; border: 2px dashed #03045E; border-radius: 12px; padding: 18px 24px; display: inline-block; margin-bottom: 24px; }
+          .code { font-family: 'Courier New', Courier, monospace; font-size: 34px; font-weight: 800; color: #03045E; letter-spacing: 6px; }
           .warning { font-size: 12px; color: #FF4747; background: rgba(255, 71, 71, 0.08); padding: 10px 16px; border-radius: 8px; margin-top: 20px; }
           .footer { background: #F4F5F7; padding: 16px; text-align: center; font-size: 12px; color: #6B7280; border-top: 1px solid #CCCBD0; }
         </style>
@@ -142,7 +142,7 @@ export async function sendManualPaymentStatusEmail(
     : `Your payment could not be verified. ${reason ? `Reason: ${reason}` : "Please contact support if you believe this is an error."}`;
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:24px;color:#171717">
-      <h1 style="color:#2F4EFF">Anzaloti</h1>
+      <h1 style="color:#03045E">Anzaloti</h1>
       <h2>Payment ${confirmed ? "confirmed" : "not verified"}</h2>
       <p>Order: <strong>${escapeHtml(orderNumber)}</strong></p>
       <p>${escapeHtml(statusMessage)}</p>
@@ -213,18 +213,18 @@ export async function sendExtraDocumentRequestEmail(
         <style>
           body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #F4F5F7; margin: 0; padding: 24px; }
           .container { max-width: 540px; margin: 0 auto; background: #ffffff; border-radius: 14px; border: 1px solid #CCCBD0; overflow: hidden; }
-          .header { background: #2F4EFF; padding: 28px; text-align: center; }
+          .header { background: #03045E; padding: 28px; text-align: center; }
           .logo { font-size: 26px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; }
           .tagline { color: rgba(255, 255, 255, 0.85); font-size: 13px; margin-top: 4px; }
           .body { padding: 32px 28px; text-align: left; }
           .title { font-size: 20px; font-weight: 700; color: #171717; margin-bottom: 12px; }
           .desc { font-size: 14px; line-height: 1.6; color: #6B7280; margin-bottom: 20px; }
-          .info-card { background: #EFF4FF; border-left: 4px solid #2F4EFF; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; }
-          .info-label { font-size: 12px; font-weight: 700; color: #2F4EFF; text-transform: uppercase; margin-bottom: 4px; }
+          .info-card { background: #EFF4FF; border-left: 4px solid #03045E; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; }
+          .info-label { font-size: 12px; font-weight: 700; color: #03045E; text-transform: uppercase; margin-bottom: 4px; }
           .info-val { font-size: 14px; color: #171717; font-weight: 600; line-height: 1.5; }
           .deadline-box { background: rgba(254, 151, 74, 0.12); border: 1px solid #FE974A; border-radius: 8px; padding: 12px 18px; margin-bottom: 24px; font-size: 13px; color: #171717; }
           .btn-container { text-align: center; margin: 28px 0; }
-          .btn { background-color: #2F4EFF; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 14px; display: inline-block; }
+          .btn { background-color: #03045E; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 14px; display: inline-block; }
           .footer { background: #F4F5F7; padding: 16px; text-align: center; font-size: 12px; color: #6B7280; border-top: 1px solid #CCCBD0; }
         </style>
       </head>
@@ -331,14 +331,14 @@ export async function sendOrderConfirmationEmail(
 
   const html = `
     <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; background: #fff; padding: 24px; border: 1px solid #CCCBD0; border-radius: 12px;">
-      <h2 style="color: #2F4EFF; margin-top: 0;">Anzaloti Marketplace</h2>
+      <h2 style="color: #03045E; margin-top: 0;">Anzaloti Marketplace</h2>
       <h3 style="color: #171717;">Dalabkaaga #${orderNumber} Waa La Diwaangeliyay / Order Confirmed</h3>
       <p style="color: #6B7280; font-size: 14px;">
         Gacaliye/Gacaliso <strong>${customerName}</strong>, dalabkaaga oo dhan <strong>$${total.toFixed(2)}</strong> si guul leh ayaa loo abuuray.
         Fadlan ku dhammaystir lacag-bixinta taleefankaaga gacanta si alaabtaada loogu soo dhiibo gaadhiga.
       </p>
       <div style="background: #EFF4FF; padding: 16px; border-radius: 8px; margin: 20px 0;">
-        <span style="font-size: 12px; color: #2F4EFF; font-weight: bold; display: block;">ORDER NUMBER</span>
+        <span style="font-size: 12px; color: #03045E; font-weight: bold; display: block;">ORDER NUMBER</span>
         <span style="font-size: 20px; font-weight: 800; font-family: monospace; color: #171717;">${orderNumber}</span>
       </div>
       <p style="font-size: 12px; color: #6B7280;">Mahadsanid inaad dooratay suuqa Anzaloti.</p>
@@ -375,7 +375,7 @@ export async function sendDispatchHandoverOtpEmail(
 
   const html = `
     <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; background: #fff; padding: 24px; border: 1px solid #CCCBD0; border-radius: 12px;">
-      <h2 style="color: #2F4EFF; margin-top: 0;">Anzaloti-Delivery</h2>
+      <h2 style="color: #03045E; margin-top: 0;">Anzaloti-Delivery</h2>
       <h3 style="color: #171717;">Dalabkaaga #${orderNumber} Wadada Buu Ku Jiraa / Out for Delivery</h3>
       <p style="color: #6B7280; font-size: 14px;">
         Dirawalka gaadiidka Anzaloti ayaa kuugu soo wada xirmadaada. Marka uu gurigaaga yimaado, fadlan u sheeg koodhkan 4-ta god ah:
@@ -421,7 +421,7 @@ export async function sendVendorPayoutNotificationEmail(
 
   const html = `
     <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; background: #fff; padding: 24px; border: 1px solid #CCCBD0; border-radius: 12px;">
-      <h2 style="color: #2F4EFF; margin-top: 0;">Anzaloti Finance</h2>
+      <h2 style="color: #03045E; margin-top: 0;">Anzaloti Finance</h2>
       <h3 style="color: #171717;">Lacag-Bixinta Dukaanka ${shopName} Waa La Diray / Payout Completed</h3>
       <p style="color: #6B7280; font-size: 14px;">
         Waxaa si guul leh lagugu soo shubay lacagtaada dhan <strong>$${netAmount.toFixed(2)}</strong> (Xirmo: ${batchNumber}).
@@ -477,7 +477,7 @@ export async function sendLowStockAlertEmail(
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 580px; margin: 0 auto; background: #ffffff; padding: 24px; border: 1px solid #CCCBD0; border-radius: 12px;">
-      <div style="background: #2F4EFF; padding: 18px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
+      <div style="background: #03045E; padding: 18px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
         <h2 style="color: #ffffff; margin: 0; font-size: 22px;">Anzaloti Inventory</h2>
       </div>
       <h3 style="color: #171717; margin-top: 0;">Digniin: Alaabooyin Kaydkoodu Hooseeyo / Low Stock Alert</h3>

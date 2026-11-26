@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #2F4EFF;
-  --color-primary-hover: #263FD4;
+  --color-primary: #03045E;
+  --color-primary-hover: #020344;
   --color-near-black: #171717;
   --color-pale-blue: #EFF4FF;
   --color-dark-gray: #3D3D3D;
@@ -23,7 +23,7 @@
   --text-primary: #171717;
   --text-muted: #6B7280;
   --nav-active-bg: #E1EAFF;
-  --nav-active-text: #2F4EFF;
+  --nav-active-text: #03045E;
   --status-pending-bg: rgba(254, 151, 74, 0.12);
   --status-pending-text: #FE974A;
   --status-success-bg: rgba(52, 191, 135, 0.12);
@@ -109,7 +109,7 @@ html.dark {
   }
 
   .fleet-map-marker {
-    @apply block h-4 w-4 rounded-full border-[3px] border-white bg-[#2F4EFF];
+    @apply block h-4 w-4 rounded-full border-[3px] border-white bg-[#03045E];
     box-shadow: 0 1px 6px rgba(23, 23, 23, 0.45);
   }
 }
@@ -123,11 +123,28 @@ html.dark {
     color: #FFFFFF !important;
   }
 
-  html.dark header,
-  html.dark aside,
-  html.dark nav {
+  html.dark header:not([data-theme-ignore]),
+  html.dark aside:not([data-theme-ignore]):not(.admin-sidebar),
+  html.dark nav:not([data-theme-ignore]) {
     background-color: #171717 !important;
     border-color: #3D3D3D !important;
+  }
+
+  html.dark aside.admin-sidebar {
+    background-color: #111317 !important;
+    border-color: #23252B !important;
+    color: #E0E0E0 !important;
+  }
+
+  html.dark .admin-sidebar .sidebar-active-pill {
+    background-color: #17285E !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(46, 74, 158, 0.45) !important;
+    box-shadow: 0 2px 10px rgba(23, 40, 94, 0.4) !important;
+  }
+
+  html.dark .admin-sidebar .sidebar-active-pill * {
+    color: #FFFFFF !important;
   }
 
   html.dark .bg-white,
@@ -211,12 +228,12 @@ html.dark {
     background-color: #2D2D2D !important;
   }
 
-  html.dark .bg-\[\#2F4EFF\] {
-    background-color: #2F4EFF !important;
+  html.dark .bg-\[\#03045E\] {
+    background-color: #03045E !important;
     color: #FFFFFF !important;
   }
 
-  html.dark .text-\[\#2F4EFF\] {
+  html.dark .text-\[\#03045E\] {
     color: #7B96FF !important;
   }
 

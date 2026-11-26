@@ -84,7 +84,7 @@ This document is the single authoritative implementation plan for the Anzaloti p
 
 Based on `brand.md §3`, configure all color tokens in `globals.css`:
 
-- [x] `--color-primary: #2F4EFF` (Blue - Primary Brand)
+- [x] `--color-primary: #03045E` (Blue - Primary Brand)
 - [x] `--color-near-black: #171717` (Near Black - Dark Surface & Typography)
 - [x] `--color-pale-blue: #EFF4FF` (Pale Blue - Light Card Tint & Subtle BG)
 - [x] `--color-dark-gray: #3D3D3D` (Dark Gray - Dark Card Surface & Border)

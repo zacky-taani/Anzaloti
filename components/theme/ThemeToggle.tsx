@@ -65,7 +65,7 @@ export default function ThemeToggle({
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className={`h-9 px-2.5 rounded-xl flex items-center justify-center gap-2 border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] text-[#171717] dark:text-white hover:border-[#2F4EFF] dark:hover:border-[#2F4EFF] transition-all duration-150 active:scale-90 shadow-xs select-none ${className}`}
+      className={`h-9 px-2.5 rounded-xl flex items-center justify-center gap-2 border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] text-[#171717] dark:text-white hover:border-[#03045E] dark:hover:border-[#03045E] transition-all duration-150 active:scale-90 shadow-xs select-none ${className}`}
     >
       {theme === "dark" ? (
         <>
@@ -74,7 +74,7 @@ export default function ThemeToggle({
         </>
       ) : (
         <>
-          <Moon className="w-4 h-4 text-[#2F4EFF] transition-transform duration-200" />
+          <Moon className="w-4 h-4 text-[#03045E] transition-transform duration-200" />
           {showLabel && <span className="text-xs font-bold">Dark</span>}
         </>
       )}

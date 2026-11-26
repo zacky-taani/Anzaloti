@@ -7,6 +7,7 @@ interface AnzalotiLogoProps {
   size?: "sm" | "md" | "lg";
   collapsed?: boolean;
   className?: string;
+  inverted?: boolean;
 }
 
 export default function AnzalotiLogo({
@@ -14,6 +15,7 @@ export default function AnzalotiLogo({
   size = "md",
   collapsed = false,
   className = "",
+  inverted = false,
 }: AnzalotiLogoProps) {
   const iconSizeClasses = {
     sm: "w-8 h-8 rounded-lg text-base",
@@ -29,9 +31,11 @@ export default function AnzalotiLogo({
 
   const content = (
     <div className={`flex items-center gap-3 select-none ${className}`}>
-      {/* Brand Icon Badge - Blue square with white stylized 'A' */}
+      {/* Brand Icon Badge - Blue square with white stylized 'A' (or inverted white square with blue 'A') */}
       <div
-        className={`${iconSizeClasses[size]} bg-[#2F4EFF] text-white font-black flex items-center justify-center shrink-0 shadow-sm relative overflow-hidden transition-transform duration-150 active:scale-95`}
+        className={`${iconSizeClasses[size]} ${
+          inverted ? "bg-white text-[#03045E]" : "bg-[#03045E] text-white"
+        } font-black flex items-center justify-center shrink-0 shadow-sm relative overflow-hidden transition-transform duration-150 active:scale-95`}
       >
         <span className="relative z-10 tracking-tighter">A</span>
         {/* Subtle geometric light accent */}
@@ -42,7 +46,9 @@ export default function AnzalotiLogo({
       {!collapsed && (
         <div className="flex flex-col leading-none">
           <span
-            className={`${textSizeClasses[size]} font-black tracking-tight text-[#171717] dark:text-white transition-colors duration-150`}
+            className={`${textSizeClasses[size]} font-black tracking-tight ${
+              inverted ? "text-white" : "text-[#171717] dark:text-white"
+            } transition-colors duration-150`}
           >
             Anzaloti
           </span>
@@ -53,7 +59,7 @@ export default function AnzalotiLogo({
 
   if (href) {
     return (
-      <Link href={href} className="inline-flex focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F4EFF] rounded-xl">
+      <Link href={href} className="inline-flex focus:outline-none focus-visible:ring-2 focus-visible:ring-[#03045E] rounded-xl">
         {content}
       </Link>
     );

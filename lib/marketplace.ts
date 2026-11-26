@@ -266,7 +266,7 @@ export const PAYMENT_PROVIDERS: Record<ManualPaymentMethod, PaymentProviderConfi
       "Dial *712*615998877*AMOUNT# on your Hormuud phone. Enter your PIN to complete the transfer.",
     instructionsSo:
       "Ka garaac *712*615998877*LACAGTA# taleefankaaga Hormuud. Geli PIN-kaaga si aad u dhammaystirto bixinta.",
-    color: "#2F4EFF",
+    color: "#03045E",
   },
   ZAAD: {
     id: "ZAAD",

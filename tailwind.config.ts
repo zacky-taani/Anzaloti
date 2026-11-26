@@ -17,7 +17,7 @@ const config: Config = {
           soft: "var(--color-soft-blue)",
         },
         anzaloti: {
-          blue: "#2F4EFF",
+          blue: "#03045E",
           nearBlack: "#171717",
           paleBlue: "#EFF4FF",
           darkGray: "#3D3D3D",

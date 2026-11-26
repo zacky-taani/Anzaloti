@@ -96,7 +96,7 @@ export default function CategorySelect({
   };
 
   const baseSelectClasses =
-    "w-full h-10 px-3 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none transition focus:border-[#2F4EFF] dark:focus:border-[#2F4EFF] disabled:opacity-50 disabled:cursor-not-allowed";
+    "w-full h-10 px-3 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none transition focus:border-[#03045E] dark:focus:border-[#03045E] disabled:opacity-50 disabled:cursor-not-allowed";
 
   return (
     <div className={`relative ${showIcon ? "flex items-center" : ""}`}>
@@ -131,7 +131,7 @@ export default function CategorySelect({
           })}
       </select>
       {loading && (
-        <Loader2 className="w-3.5 h-3.5 text-[#2F4EFF] animate-spin absolute right-8 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Loader2 className="w-3.5 h-3.5 text-[#03045E] animate-spin absolute right-8 top-1/2 -translate-y-1/2 pointer-events-none" />
       )}
     </div>
   );
