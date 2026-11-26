@@ -4,6 +4,7 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 const nextConfig = {
   reactStrictMode: true,
   output: "standalone",
+  devIndicators: false,
   images: {
     remotePatterns: [
       {
