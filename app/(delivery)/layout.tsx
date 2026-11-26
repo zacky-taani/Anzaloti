@@ -17,7 +17,7 @@ export default function DeliveryLayout({
       <header className="h-16 border-b border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] px-6 flex items-center justify-between sticky top-0 z-30 transition-colors duration-150">
         <div className="flex items-center gap-3">
           <Link href="/delivery" className="flex items-center gap-2">
-            <div className="h-9 w-9 rounded-xl bg-[#2F4EFF] flex items-center justify-center font-bold text-white shadow-sm">
+            <div className="h-9 w-9 rounded-xl bg-[#03045E] flex items-center justify-center font-bold text-white shadow-sm">
               <Truck className="w-5 h-5" />
             </div>
             <div>

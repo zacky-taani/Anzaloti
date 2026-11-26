@@ -41,34 +41,36 @@ export default function VendorLayout({
     <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white font-sans transition-colors duration-150">
       <div className="flex">
         {/* Vendor Sidebar */}
-        <aside className="w-64 border-r border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] min-h-screen p-5 hidden md:flex flex-col justify-between shrink-0 transition-colors duration-150">
+        <aside
+          className="admin-sidebar w-72 bg-[#03045E] dark:bg-[#111317] border-r border-[#020344] dark:border-[#23252B] text-white min-h-screen p-5 sm:p-6 hidden md:flex flex-col justify-between shrink-0 font-sans transition-all duration-200 select-none shadow-xl"
+        >
           <div>
             {/* Brand Logo & Title */}
             <div className="mb-8 px-2">
-              <AnzalotiLogo href="/vendor" size="md" />
-              <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] font-medium block mt-1">
+              <AnzalotiLogo href="/vendor" size="md" inverted />
+              <span className="text-[11px] text-white/70 dark:text-[#5D626F] font-medium block mt-1.5">
                 {lang === "so" ? "Xarunta & Hawlaha Ganacsatada" : "Vendor Hub & Operations"}
               </span>
             </div>
 
             {/* Navigation Menu */}
-            <div className="text-[11px] font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider mb-2 px-3">
+            <div className="text-[11px] font-bold text-white/70 dark:text-[#5D626F] uppercase tracking-wider mb-2.5 px-3.5">
               {lang === "so" ? "Hawlaha Dukaanka" : "Store Operations"}
             </div>
-            <nav className="space-y-1">
+            <nav className="space-y-1.5">
               {navItems.map((item) => {
                 const isActive = pathname === item.href.split("#")[0];
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
+                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 active:scale-[0.98] ${
                       isActive
-                        ? "bg-[#E1EAFF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] shadow-xs"
-                        : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E]"
+                        ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm font-semibold dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
+                        : "text-white/80 hover:text-white hover:bg-white/10 dark:text-[#8E929C] dark:hover:text-white dark:hover:bg-[#1A1C23]"
                     }`}
                   >
-                    <item.icon className="w-4 h-4" />
+                    <item.icon className="w-4 h-4 shrink-0" />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -77,11 +79,11 @@ export default function VendorLayout({
           </div>
 
           {/* Quick Support Badge */}
-          <div className="p-3.5 bg-[#EFF4FF] dark:bg-[#2F4EFF]/10 border border-[#E1EAFF] dark:border-[#2F4EFF]/20 rounded-xl text-xs">
-            <span className="font-bold text-[#2F4EFF] dark:text-[#7B96FF] block">
+          <div className="p-4 bg-white/10 dark:bg-[#1A1C23] border border-white/20 dark:border-[#23252B] rounded-2xl text-xs backdrop-blur-xs">
+            <span className="font-bold text-white block">
               {lang === "so" ? "Taageerada Ganacsatada 24/7" : "24/7 Merchant Support"}
             </span>
-            <span className="text-[11px] text-[#6B7280] dark:text-[#A0A0A0] mt-0.5 block">+252 61 500 0000</span>
+            <span className="text-[11px] text-white/70 dark:text-[#8E929C] mt-0.5 block">+252 61 500 0000</span>
           </div>
         </aside>
 

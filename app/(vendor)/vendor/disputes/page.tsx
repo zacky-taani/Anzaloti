@@ -94,7 +94,7 @@ export default function VendorDisputesPage() {
             <div className="flex flex-wrap gap-2">
               {dispute.evidence.map((item) => (
                 <a key={item.id} href={item.fileUrl} target="_blank" rel="noreferrer"
-                  className="rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] px-3 py-2 text-xs font-semibold text-[#2F4EFF] hover:underline">
+                  className="rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] px-3 py-2 text-xs font-semibold text-[#03045E] hover:underline">
                   {lang === "so" ? "Eeg caddaynta" : "View evidence"}{item.fileType ? ` (${item.fileType})` : ""}
                 </a>
               ))}
@@ -107,11 +107,11 @@ export default function VendorDisputesPage() {
               </label>
               <textarea id={`response-${dispute.id}`} value={responses[dispute.id] || ""}
                 onChange={(event) => setResponses((current) => ({ ...current, [dispute.id]: event.target.value }))}
-                maxLength={2000} rows={3} className="w-full rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] text-[#171717] dark:text-white p-3 text-sm outline-none focus:border-[#2F4EFF]"
+                maxLength={2000} rows={3} className="w-full rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] text-[#171717] dark:text-white p-3 text-sm outline-none focus:border-[#03045E]"
                 placeholder={lang === "so" ? "Sharax jawaabta dukaanka ee ku saabsan codsiga macaamiilka." : "Explain the shop's response to the customer's request."} />
               <button onClick={() => void submitResponse(dispute.id)}
                 disabled={saving === dispute.id || (responses[dispute.id] || "").trim().length < 5}
-                className="rounded-xl bg-[#2F4EFF] px-4 py-2 text-sm font-bold text-white hover:bg-[#263FD4] transition disabled:opacity-50">
+                className="rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white hover:bg-[#020344] transition disabled:opacity-50">
                 {saving === dispute.id ? (lang === "so" ? "Waa la gudbinayaa..." : "Submitting...") : (lang === "so" ? "Gudbi Jawaabta" : "Submit response")}
               </button>
             </div>

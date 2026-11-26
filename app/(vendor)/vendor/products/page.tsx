@@ -91,7 +91,7 @@ export default function VendorProductsPage() {
           </button>
           <Link
             href="/vendor/products/new"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold hover:bg-[#263FD4] transition shadow-sm"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition shadow-sm"
           >
             <Plus className="w-4 h-4" />
             Add Product
@@ -116,8 +116,8 @@ export default function VendorProductsPage() {
 
       {/* Info Banner for approval flow */}
       <div className="p-4 bg-[#EFF4FF] border border-[#E1EAFF] rounded-[16px] flex items-start gap-3">
-        <Clock className="w-5 h-5 text-[#2F4EFF] mt-0.5 shrink-0" />
-        <div className="text-xs text-[#2F4EFF]">
+        <Clock className="w-5 h-5 text-[#03045E] mt-0.5 shrink-0" />
+        <div className="text-xs text-[#03045E]">
           <strong>Approval Flow:</strong> All new products and important edits (name, price, description, images, category, condition) require admin approval. Approved products stay live during re-review. Stock quantity updates bypass approval.
         </div>
       </div>
@@ -131,7 +131,7 @@ export default function VendorProductsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by product name or SKU..."
-            className="w-full h-11 pl-10 pr-4 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+            className="w-full h-11 pl-10 pr-4 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
           />
         </div>
         <div className="w-full md:w-56">
@@ -149,7 +149,7 @@ export default function VendorProductsPage() {
               key={s}
               onClick={() => setStatusFilter(s)}
               className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
-                statusFilter === s ? "bg-[#2F4EFF] text-white shadow-sm" : "text-[#6B7280] hover:text-[#171717]"
+                statusFilter === s ? "bg-[#03045E] text-white shadow-sm" : "text-[#6B7280] hover:text-[#171717]"
               }`}
             >
               {s === "PendingApproval" ? "Pending" : s}
@@ -161,14 +161,14 @@ export default function VendorProductsPage() {
       {/* Products List */}
       {isLoading ? (
         <div className="flex items-center justify-center h-48">
-          <RefreshCw className="w-6 h-6 animate-spin text-[#2F4EFF]" />
+          <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
         </div>
       ) : filtered.length === 0 ? (
         <div className="bg-white border border-[#CCCBD0] rounded-[18px] p-16 text-center">
           <Package className="w-12 h-12 text-[#CCCBD0] mx-auto mb-4" />
           <h3 className="font-bold text-[#171717] mb-1">No products yet</h3>
           <p className="text-sm text-[#6B7280] mb-5">Add your first product to start selling on Anzaloti</p>
-          <Link href="/vendor/products/new" className="px-5 py-2.5 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold inline-flex items-center gap-2">
+          <Link href="/vendor/products/new" className="px-5 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold inline-flex items-center gap-2">
             <Plus className="w-4 h-4" /> Add First Product
           </Link>
         </div>
@@ -189,7 +189,7 @@ export default function VendorProductsPage() {
                       <Image src={primaryImage.fileUrl} alt={product.nameEn} fill className="object-cover"
                         onError={(e) => { e.currentTarget.style.display = "none"; }} />
                     ) : (
-                      <Package className="w-6 h-6 text-[#2F4EFF]" />
+                      <Package className="w-6 h-6 text-[#03045E]" />
                     )}
                   </div>
 
@@ -232,7 +232,7 @@ export default function VendorProductsPage() {
                   {/* Actions */}
                   <Link
                     href={`/vendor/products/${product.id}/edit`}
-                    className="p-2 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#2F4EFF] hover:border-[#2F4EFF] transition shrink-0"
+                    className="p-2 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#03045E] hover:border-[#03045E] transition shrink-0"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                   </Link>
@@ -255,7 +255,7 @@ export default function VendorProductsPage() {
                 <div className="text-xs text-[#FF4747] mt-1">
                   <strong>Reason:</strong> {p.rejectionReason}
                 </div>
-                <Link href={`/vendor/products/${p.id}/edit`} className="text-xs text-[#2F4EFF] font-bold mt-2 inline-block hover:underline">
+                <Link href={`/vendor/products/${p.id}/edit`} className="text-xs text-[#03045E] font-bold mt-2 inline-block hover:underline">
                   Edit and resubmit →
                 </Link>
               </div>

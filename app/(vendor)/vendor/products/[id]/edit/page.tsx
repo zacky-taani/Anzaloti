@@ -135,7 +135,7 @@ export default function EditProductPage() {
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
-      <RefreshCw className="w-6 h-6 animate-spin text-[#2F4EFF]" />
+      <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
     </div>
   );
 
@@ -159,8 +159,8 @@ export default function EditProductPage() {
 
       {/* Approval Flow Notice */}
       <div className="p-4 bg-[#EFF4FF] border border-[#E1EAFF] rounded-[16px] flex items-start gap-3">
-        <Info className="w-5 h-5 text-[#2F4EFF] mt-0.5 shrink-0" />
-        <div className="text-xs text-[#2F4EFF]">
+        <Info className="w-5 h-5 text-[#03045E] mt-0.5 shrink-0" />
+        <div className="text-xs text-[#03045E]">
           <strong>Important edits</strong> (name, description, condition, category, variants, prices, and images) will trigger admin re-approval. Your currently approved version stays live during review. Stock quantity updates bypass approval.
         </div>
       </div>
@@ -179,12 +179,12 @@ export default function EditProductPage() {
           <div>
             <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Name (EN) *</label>
             <input type="text" value={form.nameEn} onChange={(e) => setForm({ ...form, nameEn: e.target.value })}
-              className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]" />
+              className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]" />
           </div>
           <div>
             <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Name (SO) *</label>
             <input type="text" value={form.nameSo} onChange={(e) => setForm({ ...form, nameSo: e.target.value })}
-              className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]" />
+              className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]" />
           </div>
         </div>
 
@@ -193,7 +193,7 @@ export default function EditProductPage() {
           <div className="flex gap-3">
             {["New", "Refurbished", "Used"].map((c) => (
               <label key={c} className={`flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer text-xs font-bold transition ${
-                form.condition === c ? "border-[#2F4EFF] bg-[#EFF4FF] text-[#2F4EFF]" : "border-[#CCCBD0] text-[#6B7280]"
+                form.condition === c ? "border-[#03045E] bg-[#EFF4FF] text-[#03045E]" : "border-[#CCCBD0] text-[#6B7280]"
               }`}>
                 <input type="radio" value={c} checked={form.condition === c} onChange={() => setForm({ ...form, condition: c })} className="sr-only" />
                 {c}
@@ -217,12 +217,12 @@ export default function EditProductPage() {
         <div>
           <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Description (EN)</label>
           <textarea rows={3} value={form.descriptionEn} onChange={(e) => setForm({ ...form, descriptionEn: e.target.value })}
-            className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]" />
+            className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]" />
         </div>
         <div>
           <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Description (SO)</label>
           <textarea rows={3} value={form.descriptionSo} onChange={(e) => setForm({ ...form, descriptionSo: e.target.value })}
-            className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]" />
+            className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]" />
         </div>
 
         <section className="space-y-3 border-t border-[#E5E7EB] pt-5">
@@ -230,7 +230,7 @@ export default function EditProductPage() {
             <h2 className="text-sm font-bold text-[#171717]">Variants and pricing</h2>
             <button type="button" onClick={() => setVariants((current) => [...current, {
               sku: "", barcode: "", price: "", compareAtPrice: "", attributesJson: "{}", isActive: true,
-            }])} className="text-xs font-bold text-[#2F4EFF]">Add variant</button>
+            }])} className="text-xs font-bold text-[#03045E]">Add variant</button>
           </div>
           {variants.map((variant, index) => (
             <div key={variant.id || `new-${index}`} className="space-y-3 rounded-xl border border-[#CCCBD0] p-4">
@@ -271,7 +271,7 @@ export default function EditProductPage() {
         <section className="space-y-3 border-t border-[#E5E7EB] pt-5">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-[#171717]">Product images</h2>
-            <button type="button" onClick={() => setImages((current) => [...current, ""])} className="text-xs font-bold text-[#2F4EFF]">Add image</button>
+            <button type="button" onClick={() => setImages((current) => [...current, ""])} className="text-xs font-bold text-[#03045E]">Add image</button>
           </div>
           {images.map((image, index) => (
             <div key={index} className="flex gap-2">
@@ -294,7 +294,7 @@ export default function EditProductPage() {
             Cancel
           </button>
           <button onClick={handleSave} disabled={saving}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold hover:bg-[#263FD4] transition disabled:opacity-60">
+            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition disabled:opacity-60">
             {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
             Save Changes
           </button>

@@ -53,7 +53,7 @@ function AttributeRow({
           value={attr.key}
           onChange={(e) => onChange("key", e.target.value)}
           placeholder="Key (e.g. size)"
-          className="h-8 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#2F4EFF]"
+          className="h-8 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]"
         />
         <select
           value={attr.type}
@@ -69,14 +69,14 @@ function AttributeRow({
           value={attr.labelEn}
           onChange={(e) => onChange("labelEn", e.target.value)}
           placeholder="Label EN"
-          className="h-8 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#2F4EFF]"
+          className="h-8 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]"
         />
         <input
           type="text"
           value={attr.labelSo}
           onChange={(e) => onChange("labelSo", e.target.value)}
           placeholder="Label SO (Somali)"
-          className="h-8 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#2F4EFF]"
+          className="h-8 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]"
         />
       </div>
       {attr.type === "select" && (
@@ -85,7 +85,7 @@ function AttributeRow({
           value={attr.options}
           onChange={(e) => onChange("options", e.target.value)}
           placeholder="Options (comma-separated): S, M, L, XL"
-          className="w-full h-8 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#2F4EFF]"
+          className="w-full h-8 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]"
         />
       )}
       <label className="flex items-center gap-2 text-xs text-[#6B7280]">
@@ -93,7 +93,7 @@ function AttributeRow({
           type="checkbox"
           checked={attr.required}
           onChange={(e) => onChange("required", e.target.checked)}
-          className="accent-[#2F4EFF]"
+          className="accent-[#03045E]"
         />
         Required field
       </label>
@@ -245,7 +245,7 @@ export default function AdminCategoriesPage() {
           </button>
           <button
             onClick={openCreate}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold hover:bg-[#263FD4] transition shadow-sm"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition shadow-sm"
           >
             <Plus className="w-4 h-4" />
             New Category
@@ -261,7 +261,7 @@ export default function AdminCategoriesPage() {
         </div>
         <div className="p-4 bg-white border border-[#CCCBD0] rounded-[18px] shadow-sm">
           <div className="text-xs font-bold text-[#6B7280] uppercase mb-1">Top-Level</div>
-          <div className="text-2xl font-black text-[#2F4EFF]">{topLevel.length}</div>
+          <div className="text-2xl font-black text-[#03045E]">{topLevel.length}</div>
         </div>
         <div className="p-4 bg-white border border-[#CCCBD0] rounded-[18px] shadow-sm">
           <div className="text-xs font-bold text-[#6B7280] uppercase mb-1">Subcategories</div>
@@ -277,14 +277,14 @@ export default function AdminCategoriesPage() {
       <div className="bg-white rounded-[18px] border border-[#CCCBD0] overflow-hidden shadow-sm">
         {isLoading ? (
           <div className="flex items-center justify-center h-48">
-            <RefreshCw className="w-6 h-6 animate-spin text-[#2F4EFF]" />
+            <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
           </div>
         ) : categories.length === 0 ? (
           <div className="py-16 text-center">
             <Tag className="w-12 h-12 text-[#CCCBD0] mx-auto mb-4" />
             <h3 className="font-bold text-[#171717]">No categories yet</h3>
             <p className="text-sm text-[#6B7280] mt-1">Create your first category to enable product listings</p>
-            <button onClick={openCreate} className="mt-4 px-4 py-2 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold">
+            <button onClick={openCreate} className="mt-4 px-4 py-2 rounded-xl bg-[#03045E] text-white text-xs font-bold">
               + Create Category
             </button>
           </div>
@@ -294,14 +294,14 @@ export default function AdminCategoriesPage() {
               <div key={cat.id}>
                 <div className="p-4 flex items-center gap-4 hover:bg-[#F9FAFB] transition">
                   <div className="w-9 h-9 rounded-xl bg-[#EFF4FF] flex items-center justify-center shrink-0">
-                    <Tag className="w-4 h-4 text-[#2F4EFF]" />
+                    <Tag className="w-4 h-4 text-[#03045E]" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="font-bold text-sm text-[#171717]">{cat.nameEn}</div>
                     <div className="text-xs text-[#6B7280]">{cat.nameSo} · /{cat.slug}</div>
                     <div className="flex flex-wrap gap-1.5 mt-1">
                       {cat.attributes.length > 0 && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#EFF4FF] text-[#2F4EFF] font-bold">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#EFF4FF] text-[#03045E] font-bold">
                           {cat.attributes.length} attr{cat.attributes.length !== 1 ? "s" : ""}
                         </span>
                       )}
@@ -320,7 +320,7 @@ export default function AdminCategoriesPage() {
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       onClick={() => openEdit(cat)}
-                      className="p-2 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#2F4EFF] hover:border-[#2F4EFF] transition"
+                      className="p-2 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#03045E] hover:border-[#03045E] transition"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
                     </button>
@@ -350,7 +350,7 @@ export default function AdminCategoriesPage() {
                       <div className="text-xs text-[#6B7280]">{sub.nameSo} · /{sub.slug}</div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <button onClick={() => openEdit(sub)} className="p-1.5 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#2F4EFF] hover:border-[#2F4EFF] transition">
+                      <button onClick={() => openEdit(sub)} className="p-1.5 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#03045E] hover:border-[#03045E] transition">
                         <Edit2 className="w-3 h-3" />
                       </button>
                       <button onClick={() => setDeleteId(sub.id)} className="p-1.5 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#FF4747] hover:border-[#FF4747] transition">
@@ -389,7 +389,7 @@ export default function AdminCategoriesPage() {
                       value={form.nameEn}
                       onChange={(e) => setForm({ ...form, nameEn: e.target.value })}
                       placeholder="e.g. Electronics"
-                      className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                      className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]"
                     />
                   </div>
                   <div>
@@ -399,7 +399,7 @@ export default function AdminCategoriesPage() {
                       value={form.nameSo}
                       onChange={(e) => setForm({ ...form, nameSo: e.target.value })}
                       placeholder="e.g. Elektarooniga"
-                      className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                      className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]"
                     />
                   </div>
                 </div>
@@ -410,7 +410,7 @@ export default function AdminCategoriesPage() {
                   <select
                     value={form.parentId}
                     onChange={(e) => setForm({ ...form, parentId: e.target.value })}
-                    className="w-full h-10 px-3 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                   >
                     <option value="">— Top-level category —</option>
                     {topLevel.filter((c) => c.id !== editingId).map((c) => (
@@ -425,7 +425,7 @@ export default function AdminCategoriesPage() {
                     type="checkbox"
                     checked={form.requiresBatchExpiry}
                     onChange={(e) => setForm({ ...form, requiresBatchExpiry: e.target.checked })}
-                    className="w-4 h-4 accent-[#2F4EFF]"
+                    className="w-4 h-4 accent-[#03045E]"
                   />
                   <div>
                     <div className="text-xs font-bold text-[#171717]">Requires Batch & Expiry Date Tracking</div>
@@ -439,7 +439,7 @@ export default function AdminCategoriesPage() {
                     <label className="text-xs font-bold text-[#171717] uppercase">Dynamic Attributes</label>
                     <button
                       onClick={() => setAttrs((prev) => [...prev, blankAttr()])}
-                      className="flex items-center gap-1 text-xs font-bold text-[#2F4EFF] hover:underline"
+                      className="flex items-center gap-1 text-xs font-bold text-[#03045E] hover:underline"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Attribute
                     </button>
@@ -481,7 +481,7 @@ export default function AdminCategoriesPage() {
                   <button
                     onClick={handleSave}
                     disabled={saving}
-                    className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold disabled:opacity-60 hover:bg-[#263FD4] transition"
+                    className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold disabled:opacity-60 hover:bg-[#020344] transition"
                   >
                     {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                     {editingId ? "Save Changes" : "Create Category"}

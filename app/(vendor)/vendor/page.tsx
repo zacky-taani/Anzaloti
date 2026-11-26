@@ -150,7 +150,7 @@ export default function VendorHubDashboardPage() {
     return (
       <main className="space-y-4 p-8">
         <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{errorMessage || "Vendor dashboard data is unavailable."}</p>
-        <button onClick={() => void loadDashboard()} className="rounded-xl bg-[#2F4EFF] px-4 py-2 text-sm font-bold text-white">Retry</button>
+        <button onClick={() => void loadDashboard()} className="rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white">Retry</button>
       </main>
     );
   }
@@ -164,7 +164,7 @@ export default function VendorHubDashboardPage() {
             <h1 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
               {shop.name}
             </h1>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-[#2F4EFF]">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#EFF4FF] text-[#03045E]">
               {shop.plan} Plan
             </span>
           </div>
@@ -180,7 +180,7 @@ export default function VendorHubDashboardPage() {
           <button
             onClick={() => setLang("en")}
             className={`px-2 py-0.5 rounded-full transition ${
-              lang === "en" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+              lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717]"
             }`}
           >
             EN
@@ -188,7 +188,7 @@ export default function VendorHubDashboardPage() {
           <button
             onClick={() => setLang("so")}
             className={`px-2 py-0.5 rounded-full transition ${
-              lang === "so" ? "bg-[#2F4EFF] text-white" : "text-[#171717]"
+              lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717]"
             }`}
           >
             SO
@@ -239,7 +239,7 @@ export default function VendorHubDashboardPage() {
           <button
             onClick={handleRequestWithdrawal}
             disabled={withdrawing || shop.availablePayout < 50 || !paymentAccount.trim()}
-            className="w-full mt-3 py-2 bg-[#2F4EFF] hover:bg-[#253ecb] disabled:opacity-50 text-white font-bold rounded-xl text-xs transition shadow-xs"
+            className="w-full mt-3 py-2 bg-[#03045E] hover:bg-[#020344] disabled:opacity-50 text-white font-bold rounded-xl text-xs transition shadow-xs"
           >
             {withdrawing
               ? (lang === "en" ? "Submitting..." : "Waa la dirayaa...")
@@ -258,7 +258,7 @@ export default function VendorHubDashboardPage() {
             <span className="text-xs font-bold text-[#6B7280]">
               {lang === "en" ? "Held Escrow (48h)" : "Lacagta Xayiran (48h)"}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-[#EFF4FF] text-[#2F4EFF] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#EFF4FF] text-[#03045E] flex items-center justify-center">
               <Clock className="w-4 h-4" />
             </div>
           </div>
@@ -285,7 +285,7 @@ export default function VendorHubDashboardPage() {
           <div className="text-2xl sm:text-3xl font-black text-[#171717]">
             {shop.branchesCount} / {shop.maxBranches}
           </div>
-          <Link href="/vendor/branches" className="text-[11px] font-bold text-[#2F4EFF] hover:underline mt-3 block">
+          <Link href="/vendor/branches" className="text-[11px] font-bold text-[#03045E] hover:underline mt-3 block">
             Manage Branches →
           </Link>
         </div>
@@ -320,7 +320,7 @@ export default function VendorHubDashboardPage() {
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-black text-amber-500">{shop.lowStockCount}</div>
-          <Link href="/vendor/inventory" className="text-[11px] font-bold text-[#2F4EFF] hover:underline mt-3 block">
+          <Link href="/vendor/inventory" className="text-[11px] font-bold text-[#03045E] hover:underline mt-3 block">
             Restock Inventory →
           </Link>
         </div>
@@ -330,9 +330,9 @@ export default function VendorHubDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Link
           href="/vendor/inventory"
-          className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#2F4EFF]/50 transition flex items-center gap-4"
+          className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#03045E]/50 transition flex items-center gap-4"
         >
-          <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] text-[#2F4EFF] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] text-[#03045E] flex items-center justify-center shrink-0">
             <Layers className="w-6 h-6" />
           </div>
           <div>
@@ -347,7 +347,7 @@ export default function VendorHubDashboardPage() {
 
         <Link
           href="/vendor/branches"
-          className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#2F4EFF]/50 transition flex items-center gap-4"
+          className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#03045E]/50 transition flex items-center gap-4"
         >
           <div className="w-12 h-12 rounded-xl bg-[#ECFFEC] text-[#34BF87] flex items-center justify-center shrink-0">
             <Store className="w-6 h-6" />
@@ -364,7 +364,7 @@ export default function VendorHubDashboardPage() {
 
         {canProcessOrders && <Link
           href="/vendor/staff"
-          className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#2F4EFF]/50 transition flex items-center gap-4"
+          className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#03045E]/50 transition flex items-center gap-4"
         >
           <div className="w-12 h-12 rounded-xl bg-[#FFF8EB] text-[#FE974A] flex items-center justify-center shrink-0">
             <Users className="w-6 h-6" />
@@ -457,7 +457,7 @@ export default function VendorHubDashboardPage() {
                         ord.status === "Paid"
                           ? "bg-[#ECFFEC] text-[#34BF87]"
                           : ord.status === "ReadyForDelivery"
-                          ? "bg-[#EFF4FF] text-[#2F4EFF]"
+                          ? "bg-[#EFF4FF] text-[#03045E]"
                           : "bg-[#FFF8EB] text-[#FE974A]"
                       }`}
                     >
@@ -481,7 +481,7 @@ export default function VendorHubDashboardPage() {
                       type="button"
                       aria-expanded={expandedOrderId === ord.id}
                       onClick={() => setExpandedOrderId((current) => current === ord.id ? null : ord.id)}
-                      className="rounded-lg border border-[#CCCBD0] px-3 py-1.5 text-xs font-bold text-[#2F4EFF]"
+                      className="rounded-lg border border-[#CCCBD0] px-3 py-1.5 text-xs font-bold text-[#03045E]"
                     >
                       Timeline
                     </button>

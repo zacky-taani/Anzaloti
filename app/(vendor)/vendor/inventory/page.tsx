@@ -410,7 +410,7 @@ export default function InventoryPage() {
               onClick={() => setActiveTab(tab.key)}
               className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
                 activeTab === tab.key
-                  ? "bg-[#2F4EFF] text-white shadow-md"
+                  ? "bg-[#03045E] text-white shadow-md"
                   : "bg-white dark:bg-[#242424] text-[#3D3D3D] dark:text-[#CCCBD0] hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] border border-[#CCCBD0] dark:border-[#3D3D3D]"
               }`}
             >
@@ -437,7 +437,7 @@ export default function InventoryPage() {
                     type="checkbox"
                     checked={lowStockOnly}
                     onChange={(e) => setLowStockOnly(e.target.checked)}
-                    className="rounded border-[#CCCBD0] text-[#2F4EFF] focus:ring-[#2F4EFF]"
+                    className="rounded border-[#CCCBD0] text-[#03045E] focus:ring-[#03045E]"
                   />
                   <span className="text-[#6B7280] dark:text-[#CCCBD0]">Low stock only ({lowStockCount})</span>
                 </label>
@@ -451,7 +451,7 @@ export default function InventoryPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by product name, SKU, or branch..."
-                    className="w-full px-4 py-2 text-sm rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-transparent text-[#171717] dark:text-white focus:outline-none focus:border-[#2F4EFF]"
+                    className="w-full px-4 py-2 text-sm rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-transparent text-[#171717] dark:text-white focus:outline-none focus:border-[#03045E]"
                   />
                   {searchQuery && (
                     <button
@@ -467,7 +467,7 @@ export default function InventoryPage() {
                   <select
                     value={selectedBranch}
                     onChange={(e) => setSelectedBranch(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:outline-none focus:border-[#2F4EFF]"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:outline-none focus:border-[#03045E]"
                   >
                     <option value="all">All Branches</option>
                     {branchesList.map((b) => (
@@ -605,7 +605,7 @@ export default function InventoryPage() {
             <div className="mb-4 flex justify-end">
               <button
                 onClick={() => setShowTransferForm(!showTransferForm)}
-                className="px-4 py-2.5 bg-[#2F4EFF] text-white rounded-xl text-sm font-medium hover:bg-[#2F4EFF]/90 transition-colors"
+                className="px-4 py-2.5 bg-[#03045E] text-white rounded-xl text-sm font-medium hover:bg-[#03045E]/90 transition-colors"
               >
                 + New Transfer Request
               </button>
@@ -628,7 +628,7 @@ export default function InventoryPage() {
                         onChange={(e) =>
                           setTransferForm({ ...transferForm, sourceBranchId: e.target.value })
                         }
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#2F4EFF] focus:border-transparent"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                         required
                       />
                     </div>
@@ -642,7 +642,7 @@ export default function InventoryPage() {
                         onChange={(e) =>
                           setTransferForm({ ...transferForm, destBranchId: e.target.value })
                         }
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#2F4EFF] focus:border-transparent"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                         required
                       />
                     </div>
@@ -708,7 +708,7 @@ export default function InventoryPage() {
                         items: [...transferForm.items, { variantId: "", quantity: 1, sku: "" }],
                       })
                     }
-                    className="text-sm text-[#2F4EFF] hover:underline"
+                    className="text-sm text-[#03045E] hover:underline"
                   >
                     + Add Item
                   </button>
@@ -730,7 +730,7 @@ export default function InventoryPage() {
                   <div className="flex gap-3">
                     <button
                       type="submit"
-                      className="px-6 py-2.5 bg-[#2F4EFF] text-white rounded-xl text-sm font-medium hover:bg-[#2F4EFF]/90"
+                      className="px-6 py-2.5 bg-[#03045E] text-white rounded-xl text-sm font-medium hover:bg-[#03045E]/90"
                     >
                       Submit Transfer Request
                     </button>
@@ -791,7 +791,7 @@ export default function InventoryPage() {
                           {t.status === "Approved" && (
                             <button
                               onClick={() => handleTransferAction(t.id, "dispatch")}
-                              className="px-3 py-1.5 bg-[#2F4EFF] text-white rounded-lg text-xs font-medium hover:bg-[#2F4EFF]/90"
+                              className="px-3 py-1.5 bg-[#03045E] text-white rounded-lg text-xs font-medium hover:bg-[#03045E]/90"
                             >
                               Mark Dispatched
                             </button>
@@ -811,7 +811,7 @@ export default function InventoryPage() {
                         <span className="font-medium">
                           {t.sourceBranch?.name || t.sourceBranchId}
                         </span>
-                        <span className="text-[#2F4EFF]">→</span>
+                        <span className="text-[#03045E]">→</span>
                         <span className="font-medium">
                           {t.destBranch?.name || t.destBranchId}
                         </span>
@@ -878,7 +878,7 @@ export default function InventoryPage() {
                           {c.status === "Approved" && (
                             <button
                               onClick={() => handleCountAction(c.id, "apply")}
-                              className="px-3 py-1.5 bg-[#2F4EFF] text-white rounded-lg text-xs font-medium"
+                              className="px-3 py-1.5 bg-[#03045E] text-white rounded-lg text-xs font-medium"
                             >
                               Apply Adjustments
                             </button>
@@ -924,7 +924,7 @@ export default function InventoryPage() {
                   onChange={(e) =>
                     setRestockForm({ ...restockForm, branchId: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#2F4EFF] focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                   required
                 />
               </div>
@@ -942,7 +942,7 @@ export default function InventoryPage() {
                       productVariantId: e.target.value,
                     })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#2F4EFF] focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                   required
                 />
               </div>
@@ -961,7 +961,7 @@ export default function InventoryPage() {
                       quantity: parseInt(e.target.value) || 1,
                     })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#2F4EFF] focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                   required
                 />
               </div>
@@ -976,7 +976,7 @@ export default function InventoryPage() {
                   onChange={(e) =>
                     setRestockForm({ ...restockForm, supplier: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#2F4EFF] focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                 />
               </div>
 
@@ -996,7 +996,7 @@ export default function InventoryPage() {
 
               <button
                 type="submit"
-                className="px-6 py-3 bg-[#2F4EFF] text-white rounded-xl text-sm font-semibold hover:bg-[#2F4EFF]/90 transition-colors"
+                className="px-6 py-3 bg-[#03045E] text-white rounded-xl text-sm font-semibold hover:bg-[#03045E]/90 transition-colors"
               >
                 Submit Restock
               </button>

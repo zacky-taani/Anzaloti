@@ -184,7 +184,7 @@ export default function AdminShopsPage() {
         <div className="p-5 bg-white border border-[#CCCBD0] rounded-[18px] shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[#6B7280] uppercase">Total Shops</span>
-            <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] text-[#2F4EFF] text-[10px] font-bold">All</span>
+            <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] text-[#03045E] text-[10px] font-bold">All</span>
           </div>
           <div className="text-3xl font-black text-[#171717] mt-3">{shops.length}</div>
         </div>
@@ -224,7 +224,7 @@ export default function AdminShopsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by shop name, email, or phone..."
-            className="w-full h-11 pl-10 pr-4 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+            className="w-full h-11 pl-10 pr-4 text-xs bg-white border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]"
           />
         </div>
 
@@ -236,7 +236,7 @@ export default function AdminShopsPage() {
               onClick={() => setStatusFilter(status)}
               className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
                 statusFilter === status
-                  ? "bg-[#2F4EFF] text-white shadow-sm"
+                  ? "bg-[#03045E] text-white shadow-sm"
                   : "text-[#6B7280] hover:text-[#171717]"
               }`}
             >
@@ -329,7 +329,7 @@ export default function AdminShopsPage() {
                               setSelectedShop(shop);
                               setActionType("view-docs");
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#EFF4FF] text-[#2F4EFF] font-bold hover:bg-blue-100 transition"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#EFF4FF] text-[#03045E] font-bold hover:bg-blue-100 transition"
                           >
                             <FileText className="w-3.5 h-3.5" />
                             <span>{docsCount} Files</span>
@@ -426,7 +426,7 @@ export default function AdminShopsPage() {
                       className="p-3 rounded-xl border border-[#CCCBD0] flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
-                        <FileText className="w-5 h-5 text-[#2F4EFF]" />
+                        <FileText className="w-5 h-5 text-[#03045E]" />
                         <div>
                           <strong className="text-xs text-[#171717] block">{doc.documentType}</strong>
                           <span className="text-[10px] text-[#6B7280]">{doc.fileName}</span>
@@ -436,7 +436,7 @@ export default function AdminShopsPage() {
                         href={doc.fileUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-xs font-bold text-[#2F4EFF] hover:underline"
+                        className="text-xs font-bold text-[#03045E] hover:underline"
                       >
                         Preview / Download
                       </a>
@@ -494,7 +494,7 @@ export default function AdminShopsPage() {
                         onChange={(e) => setActionReason(e.target.value)}
                         placeholder={actionType === "close" ? "Record the legal, fraud, or policy reason for closing this shop..." : "Specify the reason or missing documents..."}
                         required
-                        className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                        className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]"
                       />
                     </div>
                     {actionType === "request-docs" && (
@@ -507,7 +507,7 @@ export default function AdminShopsPage() {
                           value={actionDeadline}
                           onChange={(e) => setActionDeadline(e.target.value)}
                           min={new Date().toISOString().split("T")[0]}
-                          className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                          className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]"
                         />
                       </div>
                     )}
@@ -547,7 +547,7 @@ export default function AdminShopsPage() {
                         ? "bg-[#34BF87] hover:bg-[#2CA874]"
                         : actionType === "reject"
                         ? "bg-[#FF4747] hover:bg-[#E03E3E]"
-                        : "bg-[#2F4EFF] hover:bg-[#263FD4]"
+                        : "bg-[#03045E] hover:bg-[#020344]"
                     }`}
                   >
                     {actionLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>Confirm</span>}

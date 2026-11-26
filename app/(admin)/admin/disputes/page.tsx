@@ -132,7 +132,7 @@ export default function AdminDisputesPage() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-bold text-[#171717]">{dispute.order?.orderNumber || dispute.orderId}</span>
-                    <span className="rounded-full bg-[#EFF4FF] px-2 py-1 text-[11px] font-bold text-[#2F4EFF]">{dispute.status}</span>
+                    <span className="rounded-full bg-[#EFF4FF] px-2 py-1 text-[11px] font-bold text-[#03045E]">{dispute.status}</span>
                     <span className="rounded-full bg-amber-50 px-2 py-1 text-[11px] font-bold text-amber-800">{dispute.reason}</span>
                   </div>
                   <p className="mt-2 text-sm text-[#171717]">{dispute.description}</p>
@@ -149,7 +149,7 @@ export default function AdminDisputesPage() {
                     setMessage(null);
                   }}
                   disabled={Boolean(dispute.ruling) || !["Open", "ShopResponded", "Escalated"].includes(dispute.status)}
-                  className="rounded-xl bg-[#2F4EFF] px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xl bg-[#03045E] px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {dispute.ruling ? "Ruling recorded" : "Review & rule"}
                 </button>
@@ -174,7 +174,7 @@ export default function AdminDisputesPage() {
                     href={evidence.fileUrl.startsWith("/") || evidence.fileUrl.startsWith("https://") ? evidence.fileUrl : undefined}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#CCCBD0] px-3 py-2 text-xs font-bold text-[#2F4EFF]"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#CCCBD0] px-3 py-2 text-xs font-bold text-[#03045E]"
                   >
                     <FileText className="h-4 w-4" /> {evidence.fileType || "Evidence file"}
                   </a>
@@ -219,7 +219,7 @@ export default function AdminDisputesPage() {
             <div className="mt-6 flex justify-end gap-2">
               <button onClick={() => setSelected(null)} className="rounded-xl border border-[#CCCBD0] px-4 py-2 text-sm font-bold">Close</button>
               {!selected.ruling && (
-                <button onClick={submitRuling} disabled={submitting || notes.trim().length < 5} className="rounded-xl bg-[#2F4EFF] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
+                <button onClick={submitRuling} disabled={submitting || notes.trim().length < 5} className="rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
                   {submitting ? "Saving..." : "Record ruling"}
                 </button>
               )}

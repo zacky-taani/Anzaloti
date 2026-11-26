@@ -173,10 +173,10 @@ export default function NewProductPage() {
       <div className="flex items-center gap-2">
         {STEPS.map((label, idx) => (
           <div key={idx} className="flex items-center gap-2">
-            <div className={`flex items-center gap-2 ${idx <= step ? "text-[#2F4EFF]" : "text-[#6B7280]"}`}>
+            <div className={`flex items-center gap-2 ${idx <= step ? "text-[#03045E]" : "text-[#6B7280]"}`}>
               <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black border-2 ${
-                idx < step ? "bg-[#2F4EFF] border-[#2F4EFF] text-white" :
-                idx === step ? "border-[#2F4EFF] text-[#2F4EFF] bg-white" :
+                idx < step ? "bg-[#03045E] border-[#03045E] text-white" :
+                idx === step ? "border-[#03045E] text-[#03045E] bg-white" :
                 "border-[#CCCBD0] text-[#6B7280] bg-white"
               }`}>
                 {idx < step ? <Check className="w-3.5 h-3.5" /> : idx + 1}
@@ -184,7 +184,7 @@ export default function NewProductPage() {
               <span className="text-xs font-bold hidden sm:block">{label}</span>
             </div>
             {idx < STEPS.length - 1 && (
-              <div className={`h-0.5 w-8 ${idx < step ? "bg-[#2F4EFF]" : "bg-[#CCCBD0]"}`} />
+              <div className={`h-0.5 w-8 ${idx < step ? "bg-[#03045E]" : "bg-[#CCCBD0]"}`} />
             )}
           </div>
         ))}
@@ -217,12 +217,12 @@ export default function NewProductPage() {
             <div>
               <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Product Name (EN) *</label>
               <input type="text" value={form.nameEn} onChange={(e) => setForm({ ...form, nameEn: e.target.value })}
-                placeholder="e.g. Wireless Headphones" className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]" />
+                placeholder="e.g. Wireless Headphones" className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]" />
             </div>
             <div>
               <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Product Name (SO) *</label>
               <input type="text" value={form.nameSo} onChange={(e) => setForm({ ...form, nameSo: e.target.value })}
-                placeholder="magaca sheyga" className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]" />
+                placeholder="magaca sheyga" className="w-full h-10 px-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]" />
             </div>
           </div>
 
@@ -241,7 +241,7 @@ export default function NewProductPage() {
             <div className="flex gap-3">
               {["New", "Refurbished", "Used"].map((c) => (
                 <label key={c} className={`flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer text-xs font-bold transition ${
-                  form.condition === c ? "border-[#2F4EFF] bg-[#EFF4FF] text-[#2F4EFF]" : "border-[#CCCBD0] text-[#6B7280]"
+                  form.condition === c ? "border-[#03045E] bg-[#EFF4FF] text-[#03045E]" : "border-[#CCCBD0] text-[#6B7280]"
                 }`}>
                   <input type="radio" value={c} checked={form.condition === c} onChange={() => setForm({ ...form, condition: c })} className="sr-only" />
                   {c}
@@ -254,13 +254,13 @@ export default function NewProductPage() {
             <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Description (EN)</label>
             <textarea rows={3} value={form.descriptionEn} onChange={(e) => setForm({ ...form, descriptionEn: e.target.value })}
               placeholder="Describe the product in English..."
-              className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]" />
+              className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]" />
           </div>
           <div>
             <label className="block text-xs font-bold text-[#171717] uppercase mb-1">Description (SO)</label>
             <textarea rows={3} value={form.descriptionSo} onChange={(e) => setForm({ ...form, descriptionSo: e.target.value })}
               placeholder="Sharrax sheyga Soomaali..."
-              className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]" />
+              className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]" />
           </div>
         </div>
       )}
@@ -270,12 +270,12 @@ export default function NewProductPage() {
         <div className="bg-white border border-[#CCCBD0] rounded-[18px] p-6 space-y-5 shadow-sm">
           <div className="flex items-center justify-between">
             <h2 className="font-black text-[#171717]">Variants & SKUs</h2>
-            <button onClick={addVariant} className="flex items-center gap-1.5 text-xs font-bold text-[#2F4EFF] hover:underline">
+            <button onClick={addVariant} className="flex items-center gap-1.5 text-xs font-bold text-[#03045E] hover:underline">
               <Plus className="w-3.5 h-3.5" /> Add Variant
             </button>
           </div>
 
-          <div className="p-3 bg-[#EFF4FF] rounded-xl text-xs text-[#2F4EFF]">
+          <div className="p-3 bg-[#EFF4FF] rounded-xl text-xs text-[#03045E]">
             SKUs are auto-generated if left blank. Format: SHOP-CAT-PROD-VAR
           </div>
 
@@ -295,23 +295,23 @@ export default function NewProductPage() {
                     <label className="block text-[10px] font-bold text-[#6B7280] uppercase mb-1">Price ($) *</label>
                     <input type="number" step="0.01" min="0.01" value={v.price}
                       onChange={(e) => updateVariant(idx, "price", e.target.value)}
-                      placeholder="0.00" className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#2F4EFF]" />
+                      placeholder="0.00" className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]" />
                   </div>
                   <div>
                     <label className="block text-[10px] font-bold text-[#6B7280] uppercase mb-1">Compare-at Price</label>
                     <input type="number" step="0.01" value={v.compareAtPrice}
                       onChange={(e) => updateVariant(idx, "compareAtPrice", e.target.value)}
-                      placeholder="0.00 (optional)" className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#2F4EFF]" />
+                      placeholder="0.00 (optional)" className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]" />
                   </div>
                   <div>
                     <label className="block text-[10px] font-bold text-[#6B7280] uppercase mb-1">SKU (auto-generated if blank)</label>
                     <input type="text" value={v.sku} onChange={(e) => updateVariant(idx, "sku", e.target.value.toUpperCase())}
-                      placeholder="AUTO-GENERATED" className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#2F4EFF] font-mono" />
+                      placeholder="AUTO-GENERATED" className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E] font-mono" />
                   </div>
                   <div>
                     <label className="block text-[10px] font-bold text-[#6B7280] uppercase mb-1">Barcode (EAN-13/UPC-A)</label>
                     <input type="text" value={v.barcode} onChange={(e) => updateVariant(idx, "barcode", e.target.value)}
-                      placeholder="Optional" className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#2F4EFF]" />
+                      placeholder="Optional" className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]" />
                   </div>
                 </div>
 
@@ -343,7 +343,7 @@ export default function NewProductPage() {
                             value={v.attributes[attr.key] || ""}
                             onChange={(e) => updateVariantAttr(idx, attr.key, e.target.value)}
                             placeholder={attr.labelSo}
-                            className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#2F4EFF]" />
+                            className="w-full h-9 px-2.5 text-xs bg-white border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]" />
                         )}
                       </div>
                     ))}
@@ -370,17 +370,17 @@ export default function NewProductPage() {
                 <span className="text-xs font-bold text-[#6B7280] w-6">{idx + 1}</span>
                 <input type="url" value={url} onChange={(e) => {
                   const next = [...imageUrls]; next[idx] = e.target.value; setImageUrls(next);
-                }} placeholder="https://..." className="flex-1 h-9 px-3 text-xs border border-[#CCCBD0] rounded-lg outline-none focus:border-[#2F4EFF]" />
+                }} placeholder="https://..." className="flex-1 h-9 px-3 text-xs border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]" />
                 {imageUrls.length > 1 && (
                   <button onClick={() => setImageUrls((urls) => urls.filter((_, i) => i !== idx))} className="p-1.5 rounded hover:bg-red-100">
                     <X className="w-3.5 h-3.5 text-[#FF4747]" />
                   </button>
                 )}
-                {idx === 0 && <span className="text-[10px] font-bold text-[#2F4EFF]">Primary</span>}
+                {idx === 0 && <span className="text-[10px] font-bold text-[#03045E]">Primary</span>}
               </div>
             ))}
             <button onClick={() => setImageUrls((u) => [...u, ""])}
-              className="w-full py-2 border border-dashed border-[#CCCBD0] rounded-xl text-xs font-bold text-[#6B7280] hover:border-[#2F4EFF] hover:text-[#2F4EFF] transition">
+              className="w-full py-2 border border-dashed border-[#CCCBD0] rounded-xl text-xs font-bold text-[#6B7280] hover:border-[#03045E] hover:text-[#03045E] transition">
               + Add Image URL
             </button>
           </div>
@@ -393,7 +393,7 @@ export default function NewProductPage() {
             <div className="text-[#6B7280]"><strong>Condition:</strong> {form.condition}</div>
             <div className="text-[#6B7280]"><strong>Variants:</strong> {variants.length}</div>
             <div className="text-[#6B7280]"><strong>Images:</strong> {imageUrls.filter((u) => u.trim()).length}</div>
-            <div className="mt-2 p-2 bg-[#EFF4FF] rounded-lg text-[#2F4EFF] font-semibold">
+            <div className="mt-2 p-2 bg-[#EFF4FF] rounded-lg text-[#03045E] font-semibold">
               This product will be submitted for admin approval. It will appear in the marketplace once approved.
             </div>
           </div>
@@ -412,7 +412,7 @@ export default function NewProductPage() {
 
         {step < STEPS.length - 1 ? (
           <button onClick={handleNext}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold hover:bg-[#263FD4] transition shadow-sm">
+            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition shadow-sm">
             Next Step <ChevronRight className="w-4 h-4" />
           </button>
         ) : (

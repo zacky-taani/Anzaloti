@@ -153,7 +153,7 @@ export default function AdminEarningsPage() {
           <button onClick={loadFinance} className="inline-flex items-center gap-2 rounded-xl border border-[#CCCBD0] bg-white px-4 py-2 text-sm font-bold">
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} /> Refresh
           </button>
-          <button onClick={createBatch} disabled={acting} className="rounded-xl bg-[#2F4EFF] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
+          <button onClick={createBatch} disabled={acting} className="rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
             Prepare payout batch
           </button>
         </div>
@@ -176,7 +176,7 @@ export default function AdminEarningsPage() {
                 <p className="mt-1 text-xs text-[#6B7280]">
                   {batch.totalVendors} vendor(s) · ${batch.totalAmount.toFixed(2)} · {new Date(batch.createdAt).toLocaleString()}
                 </p>
-                <span className="mt-2 inline-flex rounded-full bg-[#EFF4FF] px-2 py-1 text-[11px] font-bold text-[#2F4EFF]">{batch.status}</span>
+                <span className="mt-2 inline-flex rounded-full bg-[#EFF4FF] px-2 py-1 text-[11px] font-bold text-[#03045E]">{batch.status}</span>
                 {batch.paymentAccount && (
                   <p className="mt-2 text-xs text-[#171717]">
                     Vendor-requested payout: {batch.paymentMethod} · {batch.paymentAccount}

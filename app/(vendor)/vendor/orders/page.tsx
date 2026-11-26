@@ -129,7 +129,7 @@ export default function VendorOrdersPage() {
           </button>
           <Link
             href="/vendor"
-            className="px-4 py-2 bg-[#2F4EFF] text-white text-xs font-bold rounded-xl hover:bg-[#253ecb] transition"
+            className="px-4 py-2 bg-[#03045E] text-white text-xs font-bold rounded-xl hover:bg-[#020344] transition"
           >
             {lang === "so" ? "Ku noqo Warbixinta" : "Back to Dashboard"}
           </Link>
@@ -152,7 +152,7 @@ export default function VendorOrdersPage() {
               setOrderFilters((current) => ({ ...current, status: event.target.value }));
               setPage(1);
             }}
-            className="rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm outline-none focus:border-[#2F4EFF]"
+            className="rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm outline-none focus:border-[#03045E]"
           >
             <option value="">{lang === "so" ? "Dhammaan xaaladaha" : "All statuses"}</option>
             {[
@@ -179,7 +179,7 @@ export default function VendorOrdersPage() {
               setOrderFilters((current) => ({ ...current, branchId: event.target.value }));
               setPage(1);
             }}
-            className="rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm outline-none focus:border-[#2F4EFF]"
+            className="rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm outline-none focus:border-[#03045E]"
           >
             <option value="">{lang === "so" ? "Dhammaan laamaha" : "All branches"}</option>
             {branches.map((branch) => (
@@ -196,7 +196,7 @@ export default function VendorOrdersPage() {
               setOrderFilters((current) => ({ ...current, from: event.target.value }));
               setPage(1);
             }}
-            className="rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm outline-none focus:border-[#2F4EFF]"
+            className="rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm outline-none focus:border-[#03045E]"
           />
           <input
             aria-label="Orders through date"
@@ -206,7 +206,7 @@ export default function VendorOrdersPage() {
               setOrderFilters((current) => ({ ...current, to: event.target.value }));
               setPage(1);
             }}
-            className="rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm outline-none focus:border-[#2F4EFF]"
+            className="rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm outline-none focus:border-[#03045E]"
           />
         </div>
 
@@ -250,7 +250,7 @@ export default function VendorOrdersPage() {
                           ord.status === "Paid"
                             ? "bg-[#ECFFEC] text-[#34BF87]"
                             : ord.status === "ReadyForDelivery"
-                            ? "bg-[#EFF4FF] text-[#2F4EFF]"
+                            ? "bg-[#EFF4FF] text-[#03045E]"
                             : "bg-[#FFF8EB] text-[#FE974A]"
                         }`}
                       >
@@ -286,7 +286,7 @@ export default function VendorOrdersPage() {
                         onClick={() =>
                           setExpandedOrderId((current) => (current === ord.id ? null : ord.id))
                         }
-                        className="rounded-lg border border-[#CCCBD0] px-3 py-1.5 text-xs font-bold text-[#2F4EFF] hover:bg-blue-50 transition"
+                        className="rounded-lg border border-[#CCCBD0] px-3 py-1.5 text-xs font-bold text-[#03045E] hover:bg-blue-50 transition"
                       >
                         {lang === "so" ? "Diiwaanka" : "Timeline"}
                       </button>

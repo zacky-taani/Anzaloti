@@ -295,12 +295,12 @@ export default function VendorStaffPage() {
             onClick={handleOpenRoleModal}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition shadow-xs"
           >
-            <Shield className="w-4 h-4 text-[#2F4EFF]" />
+            <Shield className="w-4 h-4 text-[#03045E]" />
             <span>Create Role</span>
           </button>
           <button
             onClick={handleOpenAssignModal}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-[#2F4EFF] text-white hover:bg-[#263FD4] transition shadow-sm"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-[#03045E] text-white hover:bg-[#020344] transition shadow-sm"
           >
             <Plus className="w-4 h-4" />
             <span>Assign Staff / Kudar Shaqaale</span>
@@ -329,9 +329,9 @@ export default function VendorStaffPage() {
       <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] overflow-hidden shadow-xs">
         <div className="p-5 border-b border-[#CCCBD0] dark:border-[#3D3D3D] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#2F4EFF]" />
+            <Users className="w-5 h-5 text-[#03045E]" />
             <h3 className="font-extrabold text-sm text-[#171717] dark:text-white">Assigned Store Staff</h3>
-            <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] text-[11px] font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] text-[11px] font-bold">
               {staffList.length}
             </span>
           </div>
@@ -379,7 +379,7 @@ export default function VendorStaffPage() {
                     </td>
 
                     <td className="py-4 px-4">
-                      <span className="px-2.5 py-1 rounded-md bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] font-bold border border-[#E1EAFF] dark:border-[#2F4EFF]/30">
+                      <span className="px-2.5 py-1 rounded-md bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] font-bold border border-[#E1EAFF] dark:border-[#03045E]/30">
                         {member.customRole?.name || "Standard Staff"}
                       </span>
                       {member.customRole && (
@@ -471,7 +471,7 @@ export default function VendorStaffPage() {
                   value={staffName}
                   onChange={(e) => setStaffName(e.target.value)}
                   placeholder="e.g. Hassan Nur"
-                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                 />
               </div>
 
@@ -486,7 +486,7 @@ export default function VendorStaffPage() {
                     value={staffEmail}
                     onChange={(e) => setStaffEmail(e.target.value)}
                     placeholder="staff@example.com"
-                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                   />
                 </div>
                 <div>
@@ -498,7 +498,7 @@ export default function VendorStaffPage() {
                     value={staffPhone}
                     onChange={(e) => setStaffPhone(e.target.value)}
                     placeholder="+252 61 500 0000"
-                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                   />
                 </div>
               </div>
@@ -510,7 +510,7 @@ export default function VendorStaffPage() {
                 <select
                   value={selectedRoleId}
                   onChange={(e) => setSelectedRoleId(e.target.value)}
-                  className="w-full h-10 px-3 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                 >
                   <option value="">Default Staff (Standard)</option>
                   {roles.map((r) => (
@@ -539,7 +539,7 @@ export default function VendorStaffPage() {
                           type="checkbox"
                           checked={selectedBranchIds.includes(b.id)}
                           onChange={() => toggleBranchSelection(b.id)}
-                          className="w-4 h-4 rounded text-[#2F4EFF] focus:ring-[#2F4EFF]"
+                          className="w-4 h-4 rounded text-[#03045E] focus:ring-[#03045E]"
                         />
                         <span>{b.name} ({b.branchCode})</span>
                       </label>
@@ -559,7 +559,7 @@ export default function VendorStaffPage() {
                 <button
                   type="submit"
                   disabled={isAssigning}
-                  className="px-6 py-2.5 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold shadow-sm hover:bg-[#263FD4] transition flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold shadow-sm hover:bg-[#020344] transition flex items-center gap-2"
                 >
                   {isAssigning ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>Assign Member</span>}
                 </button>
@@ -603,7 +603,7 @@ export default function VendorStaffPage() {
                     key={idx}
                     type="button"
                     onClick={() => applyTemplate(tpl)}
-                    className="text-xs px-3 py-1.5 rounded-lg bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] font-bold border border-[#E1EAFF] dark:border-[#2F4EFF]/30 hover:bg-[#E1EAFF] dark:hover:bg-[#2F4EFF]/30 transition"
+                    className="text-xs px-3 py-1.5 rounded-lg bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] font-bold border border-[#E1EAFF] dark:border-[#03045E]/30 hover:bg-[#E1EAFF] dark:hover:bg-[#03045E]/30 transition"
                   >
                     + {tpl.name}
                   </button>
@@ -622,7 +622,7 @@ export default function VendorStaffPage() {
                   value={roleName}
                   onChange={(e) => setRoleName(e.target.value)}
                   placeholder="e.g. Warehouse Shift Lead"
-                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                 />
               </div>
 
@@ -641,7 +641,7 @@ export default function VendorStaffPage() {
                         type="checkbox"
                         checked={selectedPermissions.includes(perm.key)}
                         onChange={() => togglePermission(perm.key)}
-                        className="w-4 h-4 rounded text-[#2F4EFF] focus:ring-[#2F4EFF]"
+                        className="w-4 h-4 rounded text-[#03045E] focus:ring-[#03045E]"
                       />
                       <span>
                         <strong>{perm.label}</strong>{" "}
@@ -663,7 +663,7 @@ export default function VendorStaffPage() {
                 <button
                   type="submit"
                   disabled={isCreatingRole}
-                  className="px-6 py-2.5 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold shadow-sm hover:bg-[#263FD4] transition flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold shadow-sm hover:bg-[#020344] transition flex items-center gap-2"
                 >
                   {isCreatingRole ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>{editingRoleId ? "Save Changes" : "Create Role"}</span>}
                 </button>

@@ -107,7 +107,7 @@ export default function AdminCouriersPage() {
     <main className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-black text-[#171717]"><Truck className="h-6 w-6 text-[#2F4EFF]" /> Courier Fleet</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-black text-[#171717]"><Truck className="h-6 w-6 text-[#03045E]" /> Courier Fleet</h1>
           <p className="mt-1 text-sm text-[#6B7280]">Review courier KYC and safety checks, then reassign unaccepted dispatch routes.</p>
         </div>
         <button onClick={() => void loadFleet()} disabled={loading} className="inline-flex items-center gap-2 rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm font-bold">
@@ -133,7 +133,7 @@ export default function AdminCouriersPage() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {courier.documents.map((document) => (
-                      <a key={document.fileUrl} href={document.fileUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-[#CCCBD0] px-3 py-2 text-xs font-bold text-[#2F4EFF] hover:bg-[#EFF4FF]">{document.type}: {document.fileName}</a>
+                      <a key={document.fileUrl} href={document.fileUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-[#CCCBD0] px-3 py-2 text-xs font-bold text-[#03045E] hover:bg-[#EFF4FF]">{document.type}: {document.fileName}</a>
                     ))}
                   </div>
                   {courier.kycStatus !== "Approved" && (
@@ -151,7 +151,7 @@ export default function AdminCouriersPage() {
                         <input value={checks.rejectionReason} onChange={(event) => setReviewChecks((current) => ({ ...current, [courier.id]: { ...checks, rejectionReason: event.target.value } }))} className="mt-1 block w-full rounded-lg border border-[#CCCBD0] px-3 py-2" maxLength={1000} />
                       </label>
                       <div className="flex gap-2 sm:col-span-2">
-                        <button disabled={submitting === courier.id} onClick={() => void submitAction(courier.id, { action: "review", courierId: courier.id, decision: "Approved", mobileMoneyVerified: checks.mobileMoneyVerified, backgroundCheckStatus: checks.backgroundCheckStatus })} className="inline-flex items-center gap-2 rounded-xl bg-[#2F4EFF] px-4 py-2 text-sm font-bold text-white disabled:opacity-50"><ShieldCheck className="h-4 w-4" /> Approve & activate</button>
+                        <button disabled={submitting === courier.id} onClick={() => void submitAction(courier.id, { action: "review", courierId: courier.id, decision: "Approved", mobileMoneyVerified: checks.mobileMoneyVerified, backgroundCheckStatus: checks.backgroundCheckStatus })} className="inline-flex items-center gap-2 rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white disabled:opacity-50"><ShieldCheck className="h-4 w-4" /> Approve & activate</button>
                         <button disabled={submitting === courier.id} onClick={() => void submitAction(courier.id, { action: "review", courierId: courier.id, decision: "Rejected", mobileMoneyVerified: checks.mobileMoneyVerified, backgroundCheckStatus: checks.backgroundCheckStatus, rejectionReason: checks.rejectionReason })} className="rounded-xl border border-red-200 px-4 py-2 text-sm font-bold text-red-700 disabled:opacity-50">Reject</button>
                       </div>
                     </div>
@@ -190,7 +190,7 @@ export default function AdminCouriersPage() {
                     href={`https://www.openstreetmap.org/?mlat=${encodeURIComponent(courier.currentLat)}&mlon=${encodeURIComponent(courier.currentLng)}#map=16/${encodeURIComponent(courier.currentLat)}/${encodeURIComponent(courier.currentLng)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-lg border border-[#CCCBD0] px-3 py-2 text-xs font-bold text-[#2F4EFF]"
+                    className="rounded-lg border border-[#CCCBD0] px-3 py-2 text-xs font-bold text-[#03045E]"
                   >
                     Open map
                   </a>
@@ -230,7 +230,7 @@ export default function AdminCouriersPage() {
                     <option value="">Select online courier</option>
                     {couriers.filter((courier) => courier.isApproved && courier.kycStatus === "Approved" && courier.status === "Online").map((courier) => <option key={courier.id} value={courier.id}>{courier.applicant?.name || courier.userId} · {courier.tier}</option>)}
                   </select>
-                  <button disabled={!reassignments[`order:${order.id}`] || submitting === order.id} onClick={() => void submitAction(order.id, { action: "create_route", orderId: order.id, courierId: reassignments[`order:${order.id}`] }, "POST")} className="rounded-xl bg-[#2F4EFF] px-4 py-2 text-sm font-bold text-white disabled:opacity-40">Dispatch</button>
+                  <button disabled={!reassignments[`order:${order.id}`] || submitting === order.id} onClick={() => void submitAction(order.id, { action: "create_route", orderId: order.id, courierId: reassignments[`order:${order.id}`] }, "POST")} className="rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white disabled:opacity-40">Dispatch</button>
                 </div>
               </article>
             ))}

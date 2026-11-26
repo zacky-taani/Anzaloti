@@ -211,7 +211,7 @@ export default function VendorDocumentsPage() {
       {/* Document Requests List */}
       {isLoading ? (
         <div className="flex items-center justify-center h-40">
-          <RefreshCw className="w-6 h-6 animate-spin text-[#2F4EFF]" />
+          <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
         </div>
       ) : requests.length === 0 ? (
         <div className="bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-[18px] p-12 text-center">
@@ -300,7 +300,7 @@ export default function VendorDocumentsPage() {
                         setUploadFiles([{ type: "TradeLicense", fileUrl: "", fileName: "", fileSize: 0, mimeType: "" }]);
                         setSubmitMsg(null);
                       }}
-                      className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold hover:bg-[#263FD4] transition shrink-0"
+                      className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition shrink-0"
                     >
                       <Upload className="w-4 h-4" />
                       {lang === "so" ? "Soo Geli Dukumentiyo" : "Upload Documents"}
@@ -374,7 +374,7 @@ export default function VendorDocumentsPage() {
 
             <button
               onClick={addFileEntry}
-              className="w-full py-2 border border-dashed border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:border-[#2F4EFF] hover:text-[#2F4EFF] transition mb-4"
+              className="w-full py-2 border border-dashed border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:border-[#03045E] hover:text-[#03045E] transition mb-4"
             >
               {lang === "so" ? "+ Ku Dar Dukumenti Kale" : "+ Add Another Document"}
             </button>
@@ -397,7 +397,7 @@ export default function VendorDocumentsPage() {
               <button
                 onClick={handleSubmitDocs}
                 disabled={submitting}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold hover:bg-[#263FD4] transition disabled:opacity-60"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition disabled:opacity-60"
               >
                 {submitting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                 {lang === "so" ? "Gudbi Dukumentiyada" : "Submit Documents"}

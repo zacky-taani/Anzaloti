@@ -162,7 +162,7 @@ export default function AdminDashboardPage() {
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#171717] dark:text-white">
               {lang === "en" ? "Dashboard" : "Dulmar Guud"}
             </h1>
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] border border-[#2F4EFF]/20">
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] border border-[#03045E]/20">
               {lang === "en" ? "Live Operations" : "Howlgalka Tooska ah"}
             </span>
           </div>
@@ -181,7 +181,7 @@ export default function AdminDashboardPage() {
               onClick={() => setActiveTab("orders")}
               className={`px-3 py-1.5 rounded-lg transition ${
                 activeTab === "orders"
-                  ? "bg-[#2F4EFF] text-white shadow-xs"
+                  ? "bg-[#03045E] text-white shadow-xs"
                   : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
               }`}
             >
@@ -191,7 +191,7 @@ export default function AdminDashboardPage() {
               onClick={() => setActiveTab("products")}
               className={`px-3 py-1.5 rounded-lg transition ${
                 activeTab === "products"
-                  ? "bg-[#2F4EFF] text-white shadow-xs"
+                  ? "bg-[#03045E] text-white shadow-xs"
                   : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
               }`}
             >
@@ -201,7 +201,7 @@ export default function AdminDashboardPage() {
               onClick={() => setActiveTab("earnings")}
               className={`px-3 py-1.5 rounded-lg transition ${
                 activeTab === "earnings"
-                  ? "bg-[#2F4EFF] text-white shadow-xs"
+                  ? "bg-[#03045E] text-white shadow-xs"
                   : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
               }`}
             >
@@ -211,7 +211,7 @@ export default function AdminDashboardPage() {
               onClick={() => setActiveTab("promotions")}
               className={`px-3 py-1.5 rounded-lg transition ${
                 activeTab === "promotions"
-                  ? "bg-[#2F4EFF] text-white shadow-xs"
+                  ? "bg-[#03045E] text-white shadow-xs"
                   : "text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#171717] dark:hover:text-white"
               }`}
             >
@@ -232,7 +232,7 @@ export default function AdminDashboardPage() {
 
           <Link
             href="/admin/orders"
-            className="flex items-center gap-1.5 rounded-xl bg-[#2F4EFF] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#2F4EFF]/20 hover:bg-[#253ecb] transition"
+            className="flex items-center gap-1.5 rounded-xl bg-[#03045E] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#03045E]/20 hover:bg-[#020344] transition"
           >
             <Plus className="h-4 w-4" />
             <span>{lang === "en" ? "+ Create Order" : "+ Samee Dalab"}</span>
@@ -243,7 +243,7 @@ export default function AdminDashboardPage() {
             onClick={() => void fetchDashboard()}
             disabled={loading}
             aria-label="Refresh dashboard"
-            className="rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-2 text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#2F4EFF] transition disabled:opacity-50"
+            className="rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-2 text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#03045E] transition disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
           </button>
@@ -273,7 +273,7 @@ export default function AdminDashboardPage() {
           badge="+10%"
           trendText={lang === "en" ? "from last month" : "bishii hore"}
           icon={<TrendingUp className="w-5 h-5" />}
-          accentColor="#2F4EFF"
+          accentColor="#03045E"
         />
         <ReferenceKpiCard
           label={lang === "en" ? "Total Amount" : "Wadarta Iibka (GMV)"}
@@ -297,7 +297,7 @@ export default function AdminDashboardPage() {
           badge="+10%"
           trendText={lang === "en" ? "verified merchants" : "ganacsatada la hubiyay"}
           icon={<Store className="w-5 h-5" />}
-          accentColor="#2F4EFF"
+          accentColor="#03045E"
         />
       </div>
 
@@ -305,7 +305,7 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <Link
           href="/admin/payments"
-          className="p-4 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-[#CCCBD0] dark:border-[#2C2C2E] shadow-xs hover:border-[#2F4EFF] transition flex items-center justify-between"
+          className="p-4 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-[#CCCBD0] dark:border-[#2C2C2E] shadow-xs hover:border-[#03045E] transition flex items-center justify-between"
         >
           <div>
             <span className="text-[11px] font-bold text-[#6B7280] dark:text-[#A0A0A0] uppercase tracking-wider block">
@@ -315,7 +315,7 @@ export default function AdminDashboardPage() {
               {metrics?.pendingPayments ?? 0} {lang === "en" ? "Pending" : "La Sugayo"}
             </span>
           </div>
-          <span className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#2F4EFF] flex items-center justify-center">
+          <span className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#03045E] flex items-center justify-center">
             <CreditCard className="w-4 h-4" />
           </span>
         </Link>
@@ -391,7 +391,7 @@ export default function AdminDashboardPage() {
                   aria-pressed={chartView === period}
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold capitalize transition ${
                     chartView === period
-                      ? "bg-white dark:bg-[#2C2C2E] text-[#2F4EFF] dark:text-white shadow-xs"
+                      ? "bg-white dark:bg-[#2C2C2E] text-[#03045E] dark:text-white shadow-xs"
                       : "text-[#6B7280] dark:text-[#A0A0A0]"
                   }`}
                 >
@@ -409,7 +409,7 @@ export default function AdminDashboardPage() {
                 {chartData.map((day) => (
                   <div key={day.date} className="group flex h-full flex-1 items-end gap-0.5">
                     <div
-                      className="w-1/2 rounded-t-md bg-[#2F4EFF] transition group-hover:brightness-110"
+                      className="w-1/2 rounded-t-md bg-[#03045E] transition group-hover:brightness-110"
                       style={{ height: `${day.revenue > 0 ? Math.max(6, (day.revenue / maxRevenue) * 100) : 0}%` }}
                       title={`${day.date}: ${money(day.revenue)} confirmed revenue`}
                     />
@@ -423,7 +423,7 @@ export default function AdminDashboardPage() {
               </div>
               <div className="mt-4 flex items-center gap-6 text-xs font-semibold text-[#6B7280] dark:text-[#A0A0A0]">
                 <span className="flex items-center gap-2">
-                  <i className="h-3 w-3 rounded bg-[#2F4EFF]" />
+                  <i className="h-3 w-3 rounded bg-[#03045E]" />
                   <span>Gross Revenue ($)</span>
                 </span>
                 <span className="flex items-center gap-2">
@@ -456,7 +456,7 @@ export default function AdminDashboardPage() {
                   className="flex items-center justify-between gap-3 text-sm p-2 rounded-xl hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition"
                 >
                   <span className="truncate font-semibold text-[#171717] dark:text-white">{category.name}</span>
-                  <span className="shrink-0 font-bold text-[#2F4EFF]">{money(category.revenue)}</span>
+                  <span className="shrink-0 font-bold text-[#03045E]">{money(category.revenue)}</span>
                 </li>
               ))}
             </ul>
@@ -488,7 +488,7 @@ export default function AdminDashboardPage() {
               value={orderSearch}
               onChange={(e) => setOrderSearch(e.target.value)}
               placeholder={lang === "en" ? "Search order, customer, shop..." : "Raadi dalab, macmiil, dukaan..."}
-              className="w-full pl-9 pr-4 py-2 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-[#F4F5F7] dark:bg-[#121212] text-xs text-[#171717] dark:text-white focus:outline-none focus:border-[#2F4EFF] transition"
+              className="w-full pl-9 pr-4 py-2 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-[#F4F5F7] dark:bg-[#121212] text-xs text-[#171717] dark:text-white focus:outline-none focus:border-[#03045E] transition"
             />
           </div>
         </div>
@@ -502,10 +502,10 @@ export default function AdminDashboardPage() {
                     type="button"
                     onClick={toggleSelectAll}
                     aria-label="Select all orders"
-                    className="flex items-center text-[#6B7280] hover:text-[#2F4EFF]"
+                    className="flex items-center text-[#6B7280] hover:text-[#03045E]"
                   >
                     {filteredOrders.length > 0 && selectedOrders.size === filteredOrders.length ? (
-                      <CheckSquare className="w-4 h-4 text-[#2F4EFF]" />
+                      <CheckSquare className="w-4 h-4 text-[#03045E]" />
                     ) : (
                       <Square className="w-4 h-4" />
                     )}
@@ -528,7 +528,7 @@ export default function AdminDashboardPage() {
                   <tr
                     key={order.id}
                     className={`transition hover:bg-gray-50/70 dark:hover:bg-[#2C2C2E]/40 ${
-                      isSelected ? "bg-[#EFF4FF]/60 dark:bg-[#2F4EFF]/10" : ""
+                      isSelected ? "bg-[#EFF4FF]/60 dark:bg-[#03045E]/10" : ""
                     }`}
                   >
                     <td className="p-3.5">
@@ -536,10 +536,10 @@ export default function AdminDashboardPage() {
                         type="button"
                         onClick={() => toggleSelectOrder(order.id)}
                         aria-label={`Select order ${order.orderNumber}`}
-                        className="flex items-center text-[#6B7280] hover:text-[#2F4EFF]"
+                        className="flex items-center text-[#6B7280] hover:text-[#03045E]"
                       >
                         {isSelected ? (
-                          <CheckSquare className="w-4 h-4 text-[#2F4EFF]" />
+                          <CheckSquare className="w-4 h-4 text-[#03045E]" />
                         ) : (
                           <Square className="w-4 h-4" />
                         )}
@@ -554,7 +554,7 @@ export default function AdminDashboardPage() {
                     <td className="p-3.5 text-[#6B7280] dark:text-[#A0A0A0] font-medium">
                       {order.shopName}
                     </td>
-                    <td className="p-3.5 font-bold text-[#2F4EFF]">
+                    <td className="p-3.5 font-bold text-[#03045E]">
                       {money(order.total)}
                     </td>
                     <td className="p-3.5">
@@ -576,7 +576,7 @@ export default function AdminDashboardPage() {
                           order.status === "DELIVERED"
                             ? "bg-emerald-50 text-[#34BF87]"
                             : order.status === "SHIPPED"
-                            ? "bg-blue-50 text-[#2F4EFF]"
+                            ? "bg-blue-50 text-[#03045E]"
                             : "bg-gray-100 text-[#6B7280] dark:bg-[#2C2C2E] dark:text-[#A0A0A0]"
                         }`}
                       >
@@ -589,7 +589,7 @@ export default function AdminDashboardPage() {
                     <td className="p-3.5 text-right">
                       <Link
                         href={`/admin/orders/${order.id}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] font-bold text-[11px] hover:bg-[#2F4EFF] hover:text-white transition"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] font-bold text-[11px] hover:bg-[#03045E] hover:text-white transition"
                       >
                         <Eye className="w-3 h-3" />
                         <span>View Details</span>
@@ -649,7 +649,7 @@ function ReferenceKpiCard({
   accentColor: string;
 }) {
   return (
-    <div className="flex flex-col justify-between rounded-3xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-5 sm:p-6 shadow-xs hover:border-[#2F4EFF] transition">
+    <div className="flex flex-col justify-between rounded-3xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-5 sm:p-6 shadow-xs hover:border-[#03045E] transition">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-bold text-[#6B7280] dark:text-[#A0A0A0]">{label}</span>
         <span
@@ -678,7 +678,7 @@ function ReferenceKpiCard({
 function LoadingState() {
   return (
     <div className="flex min-h-24 items-center justify-center text-[#6B7280]" role="status">
-      <RefreshCw className="h-5 w-5 animate-spin text-[#2F4EFF]" />
+      <RefreshCw className="h-5 w-5 animate-spin text-[#03045E]" />
       <span className="sr-only">Loading dashboard data</span>
     </div>
   );

@@ -133,7 +133,7 @@ export default function AdminPaymentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-[#171717] flex items-center gap-3">
-            <CreditCard className="w-7 h-7 text-[#2F4EFF]" />
+            <CreditCard className="w-7 h-7 text-[#03045E]" />
             Manual Payment Verification Queue
           </h1>
           <p className="text-xs text-[#6B7280] mt-1">
@@ -145,7 +145,7 @@ export default function AdminPaymentsPage() {
           onClick={fetchPayments}
           className="p-2.5 bg-white border border-[#CCCBD0] rounded-xl hover:bg-gray-50 text-[#171717] transition flex items-center gap-2 text-xs font-bold shadow-xs self-start sm:self-auto"
         >
-          <RefreshCw className="w-4 h-4 text-[#2F4EFF]" />
+          <RefreshCw className="w-4 h-4 text-[#03045E]" />
           <span>Refresh Queue</span>
         </button>
       </div>
@@ -189,7 +189,7 @@ export default function AdminPaymentsPage() {
               onClick={() => setFilter(st)}
               className={`px-3 py-1.5 rounded-xl transition ${
                 filter === st
-                  ? "bg-[#2F4EFF] text-white font-bold"
+                  ? "bg-[#03045E] text-white font-bold"
                   : "bg-[#F4F5F7] text-[#171717] hover:bg-gray-200"
               }`}
             >
@@ -203,7 +203,7 @@ export default function AdminPaymentsPage() {
       <div className="bg-white rounded-3xl border border-[#CCCBD0]/70 overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-12 text-center">
-            <div className="w-8 h-8 border-4 border-[#2F4EFF] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <div className="w-8 h-8 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <span className="text-xs text-[#6B7280]">Loading payment queue...</span>
           </div>
         ) : filteredPayments.length === 0 ? (
@@ -239,7 +239,7 @@ export default function AdminPaymentsPage() {
                         {p.referenceCode}
                       </span>
                     </td>
-                    <td className="p-4 font-black text-sm text-[#2F4EFF]">${p.amount.toFixed(2)}</td>
+                    <td className="p-4 font-black text-sm text-[#03045E]">${p.amount.toFixed(2)}</td>
                     <td className="p-4">
                       <span
                         className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
@@ -300,7 +300,7 @@ export default function AdminPaymentsPage() {
             </h3>
             <p className="text-xs text-[#6B7280] mb-4">
               Order: <strong className="text-[#171717]">{selectedReq.orderNumber}</strong> • Amount:{" "}
-              <strong className="text-[#2F4EFF]">${selectedReq.amount.toFixed(2)}</strong>
+              <strong className="text-[#03045E]">${selectedReq.amount.toFixed(2)}</strong>
             </p>
 
             <form onSubmit={handleVerifyAction} className="space-y-4">
@@ -315,7 +315,7 @@ export default function AdminPaymentsPage() {
                     value={receiptId}
                     onChange={(e) => setReceiptId(e.target.value)}
                     placeholder="Enter external merchant portal confirmation code"
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] text-xs font-mono outline-none focus:border-[#2F4EFF]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] text-xs font-mono outline-none focus:border-[#03045E]"
                   />
                   <span className="text-[11px] text-[#6B7280] mt-1 block">
                     Confirming will transition the order to <strong>Paid</strong>, calculate 3% product + 2% delivery commission, and credit vendor net payout.
@@ -332,7 +332,7 @@ export default function AdminPaymentsPage() {
                     value={rejectionReason}
                     onChange={(e) => setRejectionReason(e.target.value)}
                     placeholder="e.g. Reference code not found in Hormuud merchant portal"
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] text-xs outline-none focus:border-[#2F4EFF]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] text-xs outline-none focus:border-[#03045E]"
                   />
                   <span className="text-[11px] text-[#6B7280] mt-1 block">
                     Rejecting will cancel the order and immediately release reserved inventory stock.

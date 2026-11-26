@@ -235,7 +235,7 @@ export default function VendorBranchesPage() {
             disabled={!canAddMore}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs shadow-sm transition ${
               canAddMore
-                ? "bg-[#2F4EFF] text-white hover:bg-[#263FD4]"
+                ? "bg-[#03045E] text-white hover:bg-[#020344]"
                 : "bg-gray-200 dark:bg-gray-800 text-gray-500 dark:text-gray-400 cursor-not-allowed"
             }`}
           >
@@ -248,7 +248,7 @@ export default function VendorBranchesPage() {
       {/* Plan Usage Metric Banner */}
       <div className="p-5 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-2xl shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 flex items-center justify-center text-[#2F4EFF] dark:text-[#7B96FF]">
+          <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/20 flex items-center justify-center text-[#03045E] dark:text-[#7B96FF]">
             <Building2 className="w-6 h-6" />
           </div>
           <div>
@@ -256,7 +256,7 @@ export default function VendorBranchesPage() {
               <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider">
                 {lang === "so" ? "Qorshaha Dukaanka:" : "Store Subscription Tier:"}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#E1EAFF] dark:bg-[#2F4EFF]/30 text-[#2F4EFF] dark:text-[#7B96FF] text-xs font-extrabold uppercase">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E1EAFF] dark:bg-[#03045E]/30 text-[#03045E] dark:text-[#7B96FF] text-xs font-extrabold uppercase">
                 {plan} {lang === "so" ? "Qorshaha" : "Plan"}
               </span>
             </div>
@@ -277,7 +277,7 @@ export default function VendorBranchesPage() {
           <div className="w-full bg-[#F4F5F7] dark:bg-[#1E1E1E] h-2.5 rounded-full overflow-hidden border border-[#CCCBD0] dark:border-[#3D3D3D]">
             <div
               className={`h-full transition-all duration-500 ${
-                currentCount >= limit ? "bg-[#FF4747]" : "bg-[#2F4EFF]"
+                currentCount >= limit ? "bg-[#FF4747]" : "bg-[#03045E]"
               }`}
               style={{ width: `${Math.min((currentCount / limit) * 100, 100)}%` }}
             />
@@ -300,7 +300,7 @@ export default function VendorBranchesPage() {
             </p>
             <button
               onClick={handleOpenAddModal}
-              className="mt-4 px-5 py-2.5 bg-[#2F4EFF] text-white rounded-xl text-xs font-bold shadow-xs hover:bg-[#263FD4] transition"
+              className="mt-4 px-5 py-2.5 bg-[#03045E] text-white rounded-xl text-xs font-bold shadow-xs hover:bg-[#020344] transition"
             >
               {lang === "so" ? "Ku Dar Laanta Koowaad" : "Add First Branch"}
             </button>
@@ -320,8 +320,8 @@ export default function VendorBranchesPage() {
                     <div className="flex items-center gap-2">
                       <h3 className="font-extrabold text-base text-[#171717] dark:text-white">{b.name}</h3>
                       {b.isMain && (
-                        <span className="px-2 py-0.5 rounded-md bg-[#EFF4FF] dark:bg-[#2F4EFF]/20 text-[#2F4EFF] dark:text-[#7B96FF] text-[10px] font-extrabold border border-[#E1EAFF] dark:border-[#2F4EFF]/30 flex items-center gap-1">
-                          <Star className="w-2.5 h-2.5 fill-[#2F4EFF]" />
+                        <span className="px-2 py-0.5 rounded-md bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] text-[10px] font-extrabold border border-[#E1EAFF] dark:border-[#03045E]/30 flex items-center gap-1">
+                          <Star className="w-2.5 h-2.5 fill-[#03045E]" />
                           {lang === "so" ? "Ugu Weyn" : "Main"}
                         </span>
                       )}
@@ -347,7 +347,7 @@ export default function VendorBranchesPage() {
                 {/* Details */}
                 <div className="space-y-2 text-xs text-[#6B7280] dark:text-[#9A9FA5] my-3">
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#2F4EFF] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#03045E] shrink-0" />
                     <span className="truncate">{b.address}, {b.city || "Mogadishu"}</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -366,7 +366,7 @@ export default function VendorBranchesPage() {
                       href={`https://www.google.com/maps?q=${b.gpsLat},${b.gpsLng}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#2F4EFF] font-bold flex items-center gap-0.5 hover:underline"
+                      className="text-[#03045E] font-bold flex items-center gap-0.5 hover:underline"
                     >
                       {lang === "so" ? "Khariidada" : "Map"} <ExternalLink className="w-2.5 h-2.5" />
                     </a>
@@ -446,7 +446,7 @@ export default function VendorBranchesPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={lang === "so" ? "Tusaale: Bakhaar Weyne Bakaaro" : "e.g. Bakaara Central Store"}
-                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                 />
               </div>
 
@@ -461,7 +461,7 @@ export default function VendorBranchesPage() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Mogadishu"
-                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                   />
                 </div>
                 <div>
@@ -473,7 +473,7 @@ export default function VendorBranchesPage() {
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                     placeholder="Hodan"
-                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                   />
                 </div>
               </div>
@@ -488,7 +488,7 @@ export default function VendorBranchesPage() {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder={lang === "so" ? "Tusaale: Wadada Wadnaha, Kasoo horjeedka Masjidka" : "e.g. Wadada Wadnaha, Kasoo horjeedka Masjidka"}
-                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                 />
               </div>
 
@@ -503,7 +503,7 @@ export default function VendorBranchesPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+252 61 500 1122"
-                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                   />
                 </div>
                 <div>
@@ -515,7 +515,7 @@ export default function VendorBranchesPage() {
                     value={branchCode}
                     onChange={(e) => setBranchCode(e.target.value)}
                     placeholder="e.g. BKR-01"
-                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                    className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                   />
                 </div>
               </div>
@@ -524,10 +524,10 @@ export default function VendorBranchesPage() {
               <div className="p-4 bg-[#F4F5F7] dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-[#171717] dark:text-white uppercase flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#2F4EFF]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#03045E]" />
                     {lang === "so" ? "Barta GPS-ka (Qasab ah)" : "Mandatory GPS Coordinates"}
                   </span>
-                  <span className="text-[10px] font-bold text-[#2F4EFF]">
+                  <span className="text-[10px] font-bold text-[#03045E]">
                     {lang === "so" ? "Goobaha Diyaarka ah" : "Quick Pin Presets"}
                   </span>
                 </div>
@@ -539,7 +539,7 @@ export default function VendorBranchesPage() {
                       key={idx}
                       type="button"
                       onClick={() => applyPreset(preset)}
-                      className="text-[10px] px-2 py-1 rounded-md bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white font-semibold hover:border-[#2F4EFF] hover:text-[#2F4EFF] transition"
+                      className="text-[10px] px-2 py-1 rounded-md bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white font-semibold hover:border-[#03045E] hover:text-[#03045E] transition"
                     >
                       {preset.name.split(" ")[0]}
                     </button>
@@ -585,7 +585,7 @@ export default function VendorBranchesPage() {
                   value={openingHours}
                   onChange={(e) => setOpeningHours(e.target.value)}
                   placeholder="Sat - Thu: 08:00 - 21:00"
-                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full h-10 px-3.5 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
                 />
               </div>
 
@@ -595,7 +595,7 @@ export default function VendorBranchesPage() {
                   id="isMainCheck"
                   checked={isMain}
                   onChange={(e) => setIsMain(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#2F4EFF] focus:ring-[#2F4EFF]"
+                  className="w-4 h-4 rounded text-[#03045E] focus:ring-[#03045E]"
                 />
                 <label htmlFor="isMainCheck" className="text-xs font-semibold text-[#171717] dark:text-white">
                   {lang === "so" ? "U qoondee laanta koowaad (Xarunta Weyn)" : "Designate as primary/main branch"}
@@ -614,7 +614,7 @@ export default function VendorBranchesPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-2.5 rounded-xl bg-[#2F4EFF] text-white text-xs font-bold shadow-sm hover:bg-[#263FD4] transition flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold shadow-sm hover:bg-[#020344] transition flex items-center gap-2"
                 >
                   {isSubmitting ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />

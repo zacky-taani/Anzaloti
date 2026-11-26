@@ -47,7 +47,7 @@ export default function AdminLayout({
               </button>
             </div>
             <div className="flex items-center gap-3 pl-2 border-l border-[#CCCBD0] dark:border-[#2C2C2E]">
-              <div className="w-9 h-9 rounded-full bg-[#2F4EFF] text-white font-bold flex items-center justify-center text-sm shadow-sm">
+              <div className="w-9 h-9 rounded-full bg-[#03045E] text-white font-bold flex items-center justify-center text-sm shadow-sm">
                 SA
               </div>
               <div className="hidden sm:flex flex-col">

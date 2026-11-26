@@ -199,7 +199,7 @@ export default function AdminProductsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by product name, shop, or SKU..."
-            className="w-full h-11 pl-10 pr-4 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#2F4EFF]"
+            className="w-full h-11 pl-10 pr-4 text-xs bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl outline-none focus:border-[#03045E]"
           />
         </div>
         <div className="w-full md:w-56">
@@ -217,7 +217,7 @@ export default function AdminProductsPage() {
               key={s}
               onClick={() => setStatusFilter(s)}
               className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
-                statusFilter === s ? "bg-[#2F4EFF] text-white shadow-sm" : "text-[#6B7280] hover:text-[#171717]"
+                statusFilter === s ? "bg-[#03045E] text-white shadow-sm" : "text-[#6B7280] hover:text-[#171717]"
               }`}
             >
               {s === "PendingApproval" ? "Pending" : s}
@@ -233,7 +233,7 @@ export default function AdminProductsPage() {
       <div className="bg-white rounded-[18px] border border-[#CCCBD0] overflow-hidden shadow-sm">
         {isLoading ? (
           <div className="flex items-center justify-center h-48">
-            <RefreshCw className="w-6 h-6 animate-spin text-[#2F4EFF]" />
+            <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
           </div>
         ) : filtered.length === 0 ? (
             <div className="py-16 text-center text-[#6B7280] text-sm">No products found in this category.</div>
@@ -262,7 +262,7 @@ export default function AdminProductsPage() {
                           }}
                         />
                       ) : (
-                        <Package className="w-6 h-6 text-[#2F4EFF]" />
+                        <Package className="w-6 h-6 text-[#03045E]" />
                       )}
                     </div>
 
@@ -277,7 +277,7 @@ export default function AdminProductsPage() {
                         <span className="text-xs text-[#6B7280] flex items-center gap-1">
                           <Tag className="w-3 h-3" /> {product.category.nameEn}
                         </span>
-                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#EFF4FF] text-[#2F4EFF] font-medium">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#EFF4FF] text-[#03045E] font-medium">
                           {product.condition}
                         </span>
                         {hasPendingEdit && (
@@ -375,7 +375,7 @@ export default function AdminProductsPage() {
                             {product.variants.map((v) => (
                               <div key={v.id} className="p-2 bg-white rounded-lg border border-[#CCCBD0] text-xs">
                                 <div className="flex items-center justify-between">
-                                  <span className="font-mono font-bold text-[#2F4EFF]">{v.sku}</span>
+                                  <span className="font-mono font-bold text-[#03045E]">{v.sku}</span>
                                   <span className="font-bold text-[#171717]">${v.price.toFixed(2)}</span>
                                 </div>
                                 {v.barcode && <div className="text-[#6B7280] mt-0.5">Barcode: {v.barcode}</div>}
@@ -404,7 +404,7 @@ export default function AdminProductsPage() {
                                   href={img.fileUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="w-20 h-20 rounded-xl bg-[#EFF4FF] overflow-hidden border border-[#CCCBD0] hover:border-[#2F4EFF] transition relative"
+                                  className="w-20 h-20 rounded-xl bg-[#EFF4FF] overflow-hidden border border-[#CCCBD0] hover:border-[#03045E] transition relative"
                                 >
                                   <Image
                                     src={img.fileUrl}
@@ -415,7 +415,7 @@ export default function AdminProductsPage() {
                                     onError={(e) => { e.currentTarget.style.display = "none"; }}
                                   />
                                   {img.isPrimary && (
-                                    <span className="absolute bottom-0 left-0 right-0 bg-[#2F4EFF] text-white text-[9px] text-center py-0.5 font-bold">
+                                    <span className="absolute bottom-0 left-0 right-0 bg-[#03045E] text-white text-[9px] text-center py-0.5 font-bold">
                                       Primary
                                     </span>
                                   )}
@@ -460,7 +460,7 @@ export default function AdminProductsPage() {
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
                   placeholder="Explain why this product was rejected..."
-                  className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#2F4EFF]"
+                  className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]"
                 />
               </div>
             )}

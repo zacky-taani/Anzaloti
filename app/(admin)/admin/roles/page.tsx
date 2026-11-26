@@ -121,7 +121,7 @@ export default function PlatformRolesPage() {
     <main className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-black text-[#171717] dark:text-white"><KeyRound className="h-6 w-6 text-[#2F4EFF]" /> Platform Staff Roles</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-black text-[#171717] dark:text-white"><KeyRound className="h-6 w-6 text-[#03045E]" /> Platform Staff Roles</h1>
           <p className="mt-1 text-sm text-[#6B7280] dark:text-[#9A9FA5]">Define least-privilege permissions and assign active accounts to System Staff roles.</p>
         </div>
         <button onClick={() => void load()} disabled={loading} className="inline-flex items-center gap-2 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2 text-sm font-bold"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} /> Refresh</button>
@@ -132,7 +132,7 @@ export default function PlatformRolesPage() {
         <section className="space-y-4 rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] p-5">
           <h2 className="text-lg font-black text-[#171717] dark:text-white">{editingId ? "Edit platform role" : "Create platform role"}</h2>
           <label className="block text-sm font-bold text-[#171717] dark:text-white">Role name
-            <input value={name} onChange={(event) => setName(event.target.value)} maxLength={80} className="mt-1 w-full rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2.5 outline-none focus:border-[#2F4EFF]" placeholder="e.g. Logistics Dispatcher" />
+            <input value={name} onChange={(event) => setName(event.target.value)} maxLength={80} className="mt-1 w-full rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2.5 outline-none focus:border-[#03045E]" placeholder="e.g. Logistics Dispatcher" />
           </label>
           <div className="space-y-4">
             {permissionGroups.map((group) => (
@@ -141,7 +141,7 @@ export default function PlatformRolesPage() {
                 <div className="grid gap-2 sm:grid-cols-2">
                   {permissions.filter((permission) => permission.group === group).map((permission) => (
                     <label key={permission.key} className="flex items-start gap-2 text-sm text-[#171717] dark:text-white cursor-pointer">
-                      <input type="checkbox" checked={selected.includes(permission.key)} onChange={() => setSelected((current) => current.includes(permission.key) ? current.filter((key) => key !== permission.key) : [...current, permission.key])} className="accent-[#2F4EFF] mt-1" />
+                      <input type="checkbox" checked={selected.includes(permission.key)} onChange={() => setSelected((current) => current.includes(permission.key) ? current.filter((key) => key !== permission.key) : [...current, permission.key])} className="accent-[#03045E] mt-1" />
                       {permission.label}
                     </label>
                   ))}
@@ -150,30 +150,30 @@ export default function PlatformRolesPage() {
             ))}
           </div>
           <div className="flex gap-2">
-            <button onClick={() => void saveRole()} disabled={busy || name.trim().length < 2 || selected.length === 0} className="inline-flex items-center gap-2 rounded-xl bg-[#2F4EFF] hover:bg-[#263FD4] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Save className="h-4 w-4" /> {editingId ? "Save changes" : "Create role"}</button>
+            <button onClick={() => void saveRole()} disabled={busy || name.trim().length < 2 || selected.length === 0} className="inline-flex items-center gap-2 rounded-xl bg-[#03045E] hover:bg-[#020344] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Save className="h-4 w-4" /> {editingId ? "Save changes" : "Create role"}</button>
             {editingId && <button onClick={resetForm} className="rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] px-4 py-2.5 text-sm font-bold text-[#6B7280] dark:text-[#9A9FA5]">Cancel</button>}
           </div>
         </section>
 
         <div className="space-y-6">
           <section className="space-y-4 rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] p-5">
-            <h2 className="flex items-center gap-2 text-lg font-black text-[#171717] dark:text-white"><Users className="h-5 w-5 text-[#2F4EFF]" /> Assign System Staff</h2>
+            <h2 className="flex items-center gap-2 text-lg font-black text-[#171717] dark:text-white"><Users className="h-5 w-5 text-[#03045E]" /> Assign System Staff</h2>
             <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">The account must already exist, be active, and not be a Shop Owner, Shop Staff, Courier, or System Admin.</p>
             <label className="block text-sm font-bold text-[#171717] dark:text-white">Account email
-              <input type="email" value={staffEmail} onChange={(event) => setStaffEmail(event.target.value)} className="mt-1 w-full rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2.5 outline-none focus:border-[#2F4EFF]" placeholder="staff@anzaloti.com" />
+              <input type="email" value={staffEmail} onChange={(event) => setStaffEmail(event.target.value)} className="mt-1 w-full rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2.5 outline-none focus:border-[#03045E]" placeholder="staff@anzaloti.com" />
             </label>
             <label className="block text-sm font-bold text-[#171717] dark:text-white">Platform role (blank removes staff access)
-              <select value={staffRoleId} onChange={(event) => setStaffRoleId(event.target.value)} className="mt-1 w-full rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2.5 outline-none focus:border-[#2F4EFF]">
+              <select value={staffRoleId} onChange={(event) => setStaffRoleId(event.target.value)} className="mt-1 w-full rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2.5 outline-none focus:border-[#03045E]">
                 <option value="">Remove System Staff access</option>
                 {roles.map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}
               </select>
             </label>
-            <button onClick={() => void assignRole()} disabled={busy || !staffEmail.includes("@") || Boolean(staffRoleId && !roles.some((role) => role.id === staffRoleId))} className="inline-flex items-center gap-2 rounded-xl bg-[#2F4EFF] hover:bg-[#263FD4] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Plus className="h-4 w-4" /> Update assignment</button>
+            <button onClick={() => void assignRole()} disabled={busy || !staffEmail.includes("@") || Boolean(staffRoleId && !roles.some((role) => role.id === staffRoleId))} className="inline-flex items-center gap-2 rounded-xl bg-[#03045E] hover:bg-[#020344] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Plus className="h-4 w-4" /> Update assignment</button>
             <div className="divide-y divide-[#CCCBD0] dark:divide-[#3D3D3D]">
               {staff.map((member) => (
                 <div key={member.id} className="flex items-center justify-between gap-3 py-3 text-sm">
                   <div><p className="font-bold text-[#171717] dark:text-white">{member.name || member.email}</p><p className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">{member.email} · {member.isActive ? "Active" : "Suspended"}</p></div>
-                  <span className="rounded-full bg-[#EFF4FF] dark:bg-[#2F4EFF]/15 px-2.5 py-1 text-xs font-bold text-[#2F4EFF]">{roles.find((role) => role.id === member.platformStaffRoleId)?.name || "No role"}</span>
+                  <span className="rounded-full bg-[#EFF4FF] dark:bg-[#03045E]/15 px-2.5 py-1 text-xs font-bold text-[#03045E]">{roles.find((role) => role.id === member.platformStaffRoleId)?.name || "No role"}</span>
                 </div>
               ))}
               {!staff.length && <p className="py-3 text-sm text-[#6B7280] dark:text-[#9A9FA5]">No System Staff assignments.</p>}
