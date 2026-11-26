@@ -113,7 +113,7 @@ export default function RegisterPage() {
             </h1>
             <p className="text-[14px] text-[#7E7E7E] dark:text-[#9A9FA5] font-medium">
               {lang === "en" ? "Already have an account?" : "Horay ma u lahayd koonto?"}{" "}
-              <Link href="/login" className="text-[#3BB77E] font-semibold hover:underline">
+              <Link href="/login" className="text-[#03045E] dark:text-[#7090FF] font-semibold hover:underline">
                 {lang === "en" ? "Log in" : "Gal halkan"}
               </Link>
             </p>

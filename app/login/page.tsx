@@ -325,7 +325,7 @@ function LoginForm() {
                         value={digit}
                         onChange={(e) => handleOtpChange(idx, e.target.value)}
                         onKeyDown={(e) => handleKeyDown(idx, e)}
-                        className="w-full h-14 text-center text-2xl font-black text-[#253D4E] dark:text-white bg-white dark:bg-[#1E1E1E] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] outline-none shadow-sm transition"
+                        className="w-full h-14 text-center text-2xl font-black text-[#253D4E] dark:text-white bg-white dark:bg-[#1E1E1E] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] outline-none shadow-sm transition"
                       />
                     ))}
                   </div>
@@ -349,7 +349,7 @@ function LoginForm() {
                           ? "6-digit code or 20-character recovery code"
                           : "Koodhka 6-lambar ah ama koodhka soo kabashada 20-xaraf ah"
                       }
-                      className="h-12 w-full rounded-[10px] border border-[#ECECEC] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#253D4E] dark:text-white px-4 font-mono outline-none focus:border-[#3BB77E]"
+                      className="h-12 w-full rounded-[10px] border border-[#ECECEC] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#253D4E] dark:text-white px-4 font-mono outline-none focus:border-[#03045E]"
                     />
                   </div>
                 </div>
@@ -362,7 +362,7 @@ function LoginForm() {
                   <button
                     type="button"
                     onClick={() => handleStandardSubmit(new Event("submit") as unknown as React.FormEvent)}
-                    className="text-[#3BB77E] font-semibold hover:underline"
+                    className="text-[#03045E] dark:text-[#7090FF] font-semibold hover:underline"
                   >
                     {lang === "en" ? "Resend Code" : "Dib U Dir Koodhka"}
                   </button>
@@ -372,7 +372,7 @@ function LoginForm() {
                   <button
                     type="submit"
                     disabled={isLoading || otp.join("").length !== 6}
-                    className="bg-[#3BB77E] hover:bg-[#34a870] transition text-white px-8 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex-1 flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="bg-[#03045E] hover:bg-[#020344] transition text-white px-8 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex-1 flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {isLoading ? (
                       <RefreshCw className="w-5 h-5 animate-spin" />
