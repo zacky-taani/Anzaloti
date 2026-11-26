@@ -147,7 +147,7 @@ export default function VendorsDirectoryPage() {
           <div className="shrink-0 flex flex-col gap-3 w-full md:w-auto">
             <Link
               href="/register/vendor"
-              className="px-6 py-3.5 bg-[#34BF87] hover:bg-[#2eaa75] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition"
+              className="px-6 py-3.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition"
             >
               <span>{lang === "en" ? "Apply as a Merchant" : "Ka mid noqo Ganacsatada"}</span>
               <ArrowRight className="w-4 h-4" />

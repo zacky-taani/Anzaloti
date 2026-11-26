@@ -277,7 +277,7 @@ export default function ContactPage() {
             <div className="pt-2">
               <Link
                 href="/register/vendor"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#34BF87] text-white text-xs font-bold hover:bg-[#2eaa75] transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition"
               >
                 <Building className="w-3.5 h-3.5" />
                 <span>{lang === "en" ? "Vendor Hub" : "Diiwaangeli Dukaan"}</span>

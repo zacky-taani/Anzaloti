@@ -225,7 +225,7 @@ export default function WishlistPage() {
                   <div className="flex items-center gap-2 pt-3 border-t border-[#CCCBD0]/40">
                     <button
                       onClick={() => moveToCart(item)}
-                      className="flex-1 py-2.5 bg-[#34BF87] hover:bg-[#2eaa75] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition shadow-xs"
+                      className="flex-1 py-2.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition shadow-xs"
                     >
                       <ShoppingBag className="w-3.5 h-3.5" />
                       <span>{lang === "en" ? "Move to Cart" : "U wareeji Gaadhiga"}</span>
