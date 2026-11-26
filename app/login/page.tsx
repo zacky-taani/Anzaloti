@@ -211,7 +211,7 @@ function LoginForm() {
             </h1>
             <p className="text-[14px] text-[#7E7E7E] dark:text-[#9A9FA5] mb-7 font-medium">
               {lang === "en" ? "Don't have an account?" : "Miyaanad koonto lahayn?"}{" "}
-              <Link href="/register" className="text-[#3BB77E] font-semibold hover:underline">
+              <Link href="/register" className="text-[#03045E] dark:text-[#7090FF] font-semibold hover:underline">
                 {lang === "en" ? "Create here" : "Ka sameyso halkan"}
               </Link>
             </p>
@@ -241,7 +241,7 @@ function LoginForm() {
                     value={usernameOrEmail}
                     onChange={(e) => setUsernameOrEmail(e.target.value)}
                     placeholder={lang === "en" ? "Username or Email *" : "Magaca isticmaalaha ama Iimaylka *"}
-                    className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+                    className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
                   />
                 </div>
 
@@ -251,7 +251,7 @@ function LoginForm() {
                     value={passwordOrOtp}
                     onChange={(e) => setPasswordOrOtp(e.target.value)}
                     placeholder={lang === "en" ? "Your password *" : "Furahaaga sirta ah *"}
-                    className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#3BB77E] focus:ring-1 focus:ring-[#3BB77E] transition shadow-sm"
+                    className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
                   />
                 </div>
 
@@ -260,7 +260,7 @@ function LoginForm() {
                     <input
                       type="checkbox"
                       defaultChecked
-                      className="w-4 h-4 rounded text-[#3BB77E] accent-[#3BB77E] border-gray-300 dark:border-gray-600"
+                      className="w-4 h-4 rounded text-[#03045E] accent-[#03045E] border-gray-300 dark:border-gray-600"
                     />
                     <span>{lang === "en" ? "Remember me" : "I xasuuso"}</span>
                   </label>
@@ -277,17 +277,17 @@ function LoginForm() {
                       }
                       handleStandardSubmit(new Event("submit") as unknown as React.FormEvent);
                     }}
-                    className="hover:text-[#3BB77E] transition"
+                    className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition"
                   >
                     {lang === "en" ? "Forgot your password?" : "Ma ilowday furahaaga?"}
                   </button>
                 </div>
 
-                {/* Dark Navy Button matching login.jpg */}
+                {/* Brand Blue Button matching brand.md */}
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="bg-[#253D4E] dark:bg-[#03045E] hover:bg-[#1E2E3B] dark:hover:bg-[#020344] transition text-white px-10 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="bg-[#03045E] hover:bg-[#020344] transition text-white px-10 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {isLoading ? (
                     <RefreshCw className="w-5 h-5 animate-spin" />
