@@ -1,34 +1,34 @@
 import { PrismaClient } from "@prisma/client";
 
-async function testCreate() {
+async function main() {
   if (process.env.ALLOW_TEST_DB_WRITES !== "true") {
     throw new Error("Set ALLOW_TEST_DB_WRITES=true to create and delete a test user.");
   }
 
-  const p = new PrismaClient({
-    datasources: { db: { url: "mongodb://127.0.0.1:27017/anzaloti?directConnection=true" } }
-  });
+  const p = new PrismaClient();
   try {
-    const testEmail = "test_" + Date.now() + "@example.com";
+    const testEmail = "test_nophone_" + Date.now() + "@example.com";
     const user = await p.user.create({
       data: {
         email: testEmail,
-        name: "Test User",
+        name: "Test User No Phone",
         role: "Customer",
         isActive: true
       }
     });
-    console.log("SUCCESS! User created:", user.id, user.email);
+    console.log("SUCCESS! Created user without phone:", user.id, user.email, user.phone);
 
     const found = await p.user.findUnique({ where: { email: testEmail } });
-    console.log("SUCCESS! User findUnique found:", found.id, found.email);
+    if (!found) throw new Error("Created test user could not be found.");
+    console.log("SUCCESS! Found user:", found.id, found.email);
 
     await p.user.delete({ where: { id: user.id } });
-    console.log("SUCCESS! Test user deleted cleanly.");
+    console.log("SUCCESS! Cleaned up.");
   } catch (e) {
-    console.error("Operation error:", e.message);
+    console.error("Error:", e instanceof Error ? e.message : String(e));
   } finally {
     await p.$disconnect();
   }
 }
-testCreate();
+
+main();

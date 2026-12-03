@@ -20,7 +20,7 @@ async function fixIndex() {
       });
       console.log("Dropped User_phone_key index:", dropRes);
     } catch (e) {
-      console.log("Drop index error:", e.message);
+      console.log("Drop index error:", e instanceof Error ? e.message : String(e));
     }
 
     // Create a sparse unique index on phone
@@ -38,7 +38,7 @@ async function fixIndex() {
     console.log("Created sparse User_phone_key index:", createRes);
 
   } catch (e) {
-    console.error("Error:", e.message);
+    console.error("Error:", e instanceof Error ? e.message : String(e));
   } finally {
     await p.$disconnect();
   }

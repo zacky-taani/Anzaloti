@@ -53,6 +53,9 @@ async function run() {
   const dbUser = await prisma.user.findUnique({
     where: { email: customerEmail.toLowerCase() },
   });
+  if (!dbUser?.passwordHash) {
+    throw new Error('Registered customer or password hash was not found.');
+  }
 
   console.log('\nRetrieved User from MongoDB:');
   console.log({
@@ -91,6 +94,9 @@ async function run() {
   const dbVendor = await prisma.user.findUnique({
     where: { email: vendorEmail.toLowerCase() },
   });
+  if (!dbVendor) {
+    throw new Error('Registered vendor was not found.');
+  }
 
   const dbShop = dbVendor.shopId ? await prisma.shop.findUnique({
     where: { id: dbVendor.shopId },

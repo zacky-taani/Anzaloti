@@ -3,6 +3,10 @@ import fs from 'fs';
 import os from 'os';
 import crypto from 'crypto';
 
+type CdpTarget = { type: string; webSocketDebuggerUrl?: string };
+type CdpResult = { data?: string };
+type CdpMessage = { id?: number; result?: CdpResult; error?: { message?: string } };
+
 async function main() {
   const artifactDir = os.tmpdir();
   const chrome = spawn(process.env.CHROME_PATH || 'chrome', [
@@ -16,22 +20,27 @@ async function main() {
 
   await new Promise(r => setTimeout(r, 3000));
   const res = await fetch('http://127.0.0.1:9246/json');
-  const targets = await res.json();
-  const t = targets.find(t => t.type === 'page');
+  const targets = await res.json() as CdpTarget[];
+  const t = targets.find(target => target.type === 'page');
+  if (!t?.webSocketDebuggerUrl) throw new Error('Chrome did not expose a page target.');
   const ws = new WebSocket(t.webSocketDebuggerUrl);
 
   let id = 1;
-  const send = (m, p = {}) => new Promise((resolve) => {
+  const send = (method: string, params: Record<string, unknown> = {}): Promise<CdpResult> => new Promise((resolve, reject) => {
     const cur = id++;
-    const handler = (e) => {
-      const d = JSON.parse(e.data);
-      if (d.id === cur) { ws.removeEventListener('message', handler); resolve(d.result); }
+    const handler = (event: MessageEvent<string>) => {
+      const message = JSON.parse(event.data) as CdpMessage;
+      if (message.id === cur) {
+        ws.removeEventListener('message', handler);
+        if (message.error) reject(new Error(message.error.message || 'Chrome DevTools request failed.'));
+        else resolve(message.result || {});
+      }
     };
     ws.addEventListener('message', handler);
-    ws.send(JSON.stringify({ id: cur, method: m, params: p }));
+    ws.send(JSON.stringify({ id: cur, method, params }));
   });
 
-  await new Promise(r => ws.onopen = r);
+  await new Promise<void>(resolve => ws.addEventListener('open', () => resolve(), { once: true }));
   await send('Page.enable');
   await send('Runtime.enable');
 
@@ -67,6 +76,7 @@ async function main() {
   await new Promise(r => setTimeout(r, 600));
 
   let shot = await send('Page.captureScreenshot', { format: 'png' });
+  if (!shot.data) throw new Error('Chrome did not return screenshot data.');
   fs.writeFileSync(`${artifactDir}/register_filled_with_password.png`, Buffer.from(shot.data, 'base64'));
   console.log('Saved register_filled_with_password.png');
 

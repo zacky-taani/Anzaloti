@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 
-async function testUri(name, url) {
+async function testUri(name: string, url: string): Promise<boolean> {
   console.log(`\n--- Testing ${name} ---`);
   const p = new PrismaClient({
     datasources: { db: { url } },
@@ -9,7 +9,7 @@ async function testUri(name, url) {
     const res = await p.user.findFirst({ select: { id: true } });
     console.log(`[${name}] SUCCESS! User found:`, Boolean(res));
     return true;
-  } catch (e) {
+  } catch {
     console.log(`[${name}] FAILED`);
     return false;
   } finally {
