@@ -107,10 +107,14 @@ export async function POST(request: Request) {
       );
     }
 
+    const isDevFallback =
+      process.env.NODE_ENV !== "production" && process.env.LOCAL_EMAIL_FALLBACK === "true";
+
     return NextResponse.json({
       success: true,
       message: "Koodhka OTP-ga waxaa loo diray email-kaaga / OTP code has been sent to your email.",
       email: normalizedEmail,
+      ...(isDevFallback ? { devOtp: otpCode } : {}),
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "Internal server error";

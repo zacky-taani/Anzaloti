@@ -21,6 +21,90 @@ export const authOptions: NextAuthOptions = {
   },
   providers: [
     CredentialsProvider({
+      id: "credentials",
+      name: "Username or Email and Password",
+      credentials: {
+        email: { label: "Username or Email", type: "text" },
+        password: { label: "Password", type: "password" },
+      },
+      async authorize(credentials) {
+        if (!credentials?.email || !credentials?.password) {
+          throw new Error("Fadlan geli email-kaaga/magacaaga iyo password-kaaga / Please provide email/username and password.");
+        }
+
+        const identifier = credentials.email.trim();
+        const emailLower = identifier.toLowerCase();
+
+        const user = await prisma.user.findFirst({
+          where: {
+            OR: [
+              { email: emailLower },
+              { name: identifier },
+            ],
+          },
+        });
+
+        if (!user) {
+          throw new Error("Akoon laguma helin xogtan / No account found with this email or username. Please register.");
+        }
+
+        if (!user.isActive) {
+          throw new Error("Akoonkaagu waa xiran yahay / Your account has been suspended.");
+        }
+
+        const now = new Date();
+        if (isAccountLocked(user.lockedUntil, now)) {
+          throw new Error("Too many failed attempts. Try again in 30 minutes.");
+        }
+
+        if (!user.passwordHash) {
+          throw new Error("Akoonkani ma laha password. Fadlan ku gal koodhka OTP-ga / This account has no password set. Please log in with OTP.");
+        }
+
+        const isValid = await bcrypt.compare(credentials.password, user.passwordHash);
+        if (!isValid) {
+          const failedUser = await prisma.user.update({
+            where: { id: user.id },
+            data: { failedLoginAttempts: { increment: 1 } },
+            select: { failedLoginAttempts: true },
+          });
+          const lockedUntil = getLoginLockUntil(failedUser.failedLoginAttempts, now);
+          if (lockedUntil) {
+            await prisma.user.update({
+              where: { id: user.id },
+              data: { lockedUntil },
+            });
+          }
+          throw new Error("Password-ku waa khalad / Incorrect password.");
+        }
+
+        await prisma.user.update({
+          where: { id: user.id },
+          data: { failedLoginAttempts: 0, lockedUntil: null },
+        });
+
+        const role = Object.values(UserRole).find((candidate) => candidate === user.role) || UserRole.Customer;
+        const staffProfile = user.role === UserRole.ShopStaff
+          ? await prisma.shopStaff.findFirst({
+              where: { userId: user.id, isActive: true },
+              select: { branchIds: true, customRoleId: true },
+            })
+          : null;
+
+        return {
+          id: user.id,
+          email: user.email,
+          name: user.name,
+          role,
+          shopId: user.shopId || undefined,
+          courierId: user.courierId || undefined,
+          branchIds: staffProfile?.branchIds || [],
+          customRoleId: staffProfile?.customRoleId || undefined,
+          twoFactorVerified: false,
+        };
+      },
+    }),
+    CredentialsProvider({
       id: "email-otp",
       name: "Email OTP",
       credentials: {

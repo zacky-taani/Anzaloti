@@ -27,16 +27,29 @@ export default function RegisterPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (role === UserRole.ShopOwner) {
-      router.push("/register/vendor");
-      return;
-    }
-
-    if (!username || !email) {
+    if (!username.trim() || !email.trim()) {
       setError(
         lang === "en"
           ? "Please fill in your username and email address."
           : "Fadlan buuxi magacaaga iyo cinwaankaaga iimaylka."
+      );
+      return;
+    }
+
+    if (!password.trim()) {
+      setError(
+        lang === "en"
+          ? "Please enter a password for your account."
+          : "Fadlan geli furahaaga sirta ah (password)."
+      );
+      return;
+    }
+
+    if (role === UserRole.ShopOwner && !shopName.trim()) {
+      setError(
+        lang === "en"
+          ? "Please provide your Shop or Business Name."
+          : "Fadlan geli magaca dukaankaaga ama ganacsigaaga."
       );
       return;
     }
@@ -54,14 +67,16 @@ export default function RegisterPage() {
     setError(null);
 
     try {
-      // 1. Register user
+      // 1. Register user with all information saved in MongoDB
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: username,
+          name: username.trim(),
           email: email.trim(),
-          role: UserRole.Customer,
+          password: password.trim(),
+          role,
+          shopName: role === UserRole.ShopOwner ? shopName.trim() : undefined,
         }),
       });
 
@@ -80,15 +95,17 @@ export default function RegisterPage() {
 
       setSuccess(true);
 
-      // 2. Automatically dispatch OTP to the registered email
-      await fetch("/api/auth/send-otp", {
+      // 2. Also dispatch OTP in background for instant verification option
+      const otpRes = await fetch("/api/auth/send-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email.trim() }),
       });
+      const otpData = await otpRes.json().catch(() => ({}));
 
-      // 3. Immediate instant transition to login
-      router.push(`/login?registered=true&email=${encodeURIComponent(email.trim())}`);
+      // 3. Immediate transition to login with email prefilled
+      const devOtpParam = otpData.devOtp ? `&devOtp=${otpData.devOtp}` : "";
+      router.push(`/login?registered=true&email=${encodeURIComponent(email.trim())}${devOtpParam}`);
     } catch {
       setError(
         lang === "en"

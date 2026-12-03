@@ -10,6 +10,7 @@ import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import { getRoleRedirectUrl } from "@/lib/rbac";
 import { useLanguageStore } from "@/lib/i18n";
+import { UserRole } from "@/types";
 
 function LoginForm() {
   const router = useRouter();
@@ -17,17 +18,38 @@ function LoginForm() {
   const lang = useLanguageStore((state) => state.lang);
   const callbackUrl = searchParams.get("callbackUrl") || "/";
 
+  const initialEmail = searchParams.get("email") || "";
+  const initialDevOtp = searchParams.get("devOtp") || "";
+  const isRegistered = searchParams.get("registered") === "true";
+
   // Login mode: 'standard' (Username/Email + Password/OTP) or 'otp-step' (6-digit input)
-  const [authMode, setAuthMode] = useState<"standard" | "otp-verify">("standard");
-  const [usernameOrEmail, setUsernameOrEmail] = useState(searchParams.get("email") || "");
+  const [authMode, setAuthMode] = useState<"standard" | "otp-verify">(
+    initialDevOtp || isRegistered ? "otp-verify" : "standard"
+  );
+  const [usernameOrEmail, setUsernameOrEmail] = useState(initialEmail);
   const [passwordOrOtp, setPasswordOrOtp] = useState("");
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  const [devOtpCode, setDevOtpCode] = useState(initialDevOtp);
   const [authenticatorCode, setAuthenticatorCode] = useState("");
   
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(
+    isRegistered
+      ? (lang === "en" ? "Account created successfully! Enter the OTP code to log in." : "Akoonkaaga si guul leh ayaa loo abuuray! Geli koodhka OTP si aad u gasho.")
+      : null
+  );
   const [timer, setTimer] = useState(600); // 10 minutes countdown
+
+  useEffect(() => {
+    if (initialDevOtp) {
+      setDevOtpCode(initialDevOtp);
+      // Auto-populate the 6 boxes if initialDevOtp is 6 digits
+      if (/^\d{6}$/.test(initialDevOtp)) {
+        setOtp(initialDevOtp.split(""));
+      }
+    }
+  }, [initialDevOtp]);
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -61,13 +83,51 @@ function LoginForm() {
     setError(null);
     setSuccessMsg(null);
 
-    // If passwordOrOtp is a 6-digit code, verify it directly
+    // 1. If passwordOrOtp is a 6-digit numeric code, verify it directly as OTP
     if (/^\d{6}$/.test(passwordOrOtp.trim())) {
       await verifyOtpCode(passwordOrOtp.trim());
       return;
     }
 
-    // Otherwise, dispatch instant OTP to email
+    // 2. If user entered a password, authenticate directly with credentials
+    if (passwordOrOtp.trim().length > 0) {
+      try {
+        const signInRes = await signIn("credentials", {
+          email: usernameOrEmail.trim(),
+          password: passwordOrOtp.trim(),
+          redirect: false,
+        });
+
+        if (signInRes?.ok) {
+          const session = await getSession();
+          if (session?.user?.twoFactorSetupRequired) {
+            router.push("/security");
+            router.refresh();
+            return;
+          }
+          const target = callbackUrl !== "/" ? callbackUrl : getRoleRedirectUrl(session?.user?.role || UserRole.Customer);
+          router.push(target);
+          router.refresh();
+          return;
+        }
+
+        if (signInRes?.error) {
+          setError(signInRes.error);
+          setIsLoading(false);
+          return;
+        }
+      } catch {
+        setError(
+          lang === "en"
+            ? "Authentication error. Please check your credentials."
+            : "Khalad ayaa ka dhacay xaqiijinta. Fadlan hubi furahaaga sirta ah."
+        );
+        setIsLoading(false);
+        return;
+      }
+    }
+
+    // 3. Otherwise (no password entered or OTP requested), dispatch instant OTP to email
     try {
       const res = await fetch("/api/auth/send-otp", {
         method: "POST",
@@ -94,6 +154,13 @@ function LoginForm() {
         }
         setIsLoading(false);
         return;
+      }
+
+      if (data.devOtp) {
+        setDevOtpCode(data.devOtp);
+        if (/^\d{6}$/.test(data.devOtp)) {
+          setOtp(data.devOtp.split(""));
+        }
       }
 
       setSuccessMsg(
@@ -197,8 +264,9 @@ function LoginForm() {
             <div className="relative w-full max-w-[480px] aspect-[470/556] rounded-[28px] overflow-hidden shadow-sm border border-[#ECECEC] dark:border-[#3D3D3D]">
               <Image
                 src="/login-hero.png"
-                alt="Person logging into Anzaloti store on laptop"
+                alt="Young Somali woman logging into Anzaloti store on laptop"
                 fill
+                priority
                 className="w-full h-full object-cover object-center"
               />
             </div>
@@ -310,6 +378,23 @@ function LoginForm() {
                     ? "System Admin and System Staff must also enter an authenticator-app code or a one-time recovery code."
                     : "Maamulayaasha iyo shaqaalaha nidaamka waa inay sidoo kale geliyaan koodhka Authenticator-ka ama koodhka soo kabashada."}
                 </p>
+                {devOtpCode && (
+                  <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700/60 rounded-2xl p-4 text-center space-y-1.5 shadow-xs">
+                    <div className="text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <span>{lang === "en" ? "Verification OTP Code:" : "Koodhkaaga Xaqiijinta ee OTP:"}</span>
+                    </div>
+                    <div className="font-mono text-3xl font-black tracking-widest text-[#03045E] dark:text-[#5B8DEF]">
+                      {devOtpCode}
+                    </div>
+                    <div className="text-[11px] text-[#6B7280] dark:text-[#9DA4B0]">
+                      {lang === "en"
+                        ? "(Generated securely for your session — digits pre-filled below)"
+                        : "(Si toos ah ayaa laguu soo saaray — lambarada hoos ku qoran)"}
+                    </div>
+                  </div>
+                )}
+
                 <div>
                   <label className="block text-xs font-bold text-[#7E7E7E] dark:text-[#9A9FA5] uppercase tracking-wider mb-3">
                     {lang === "en" ? "Enter 6-Digit Verification Code" : "Geli 6-da Lambar ee Xaqiijinta"}
