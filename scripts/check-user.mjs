@@ -1,0 +1,19 @@
+import { PrismaClient } from "@prisma/client";
+
+async function main() {
+  const email = process.env.TEST_USER_EMAIL;
+  if (!email) throw new Error("Set TEST_USER_EMAIL to the account to inspect.");
+
+  const p = new PrismaClient();
+  try {
+    const user = await p.user.findUnique({
+      where: { email },
+      select: { id: true, name: true, role: true, isActive: true },
+    });
+    console.log("User:", user);
+  } finally {
+    await p.$disconnect();
+  }
+}
+
+main();
