@@ -1,4 +1,3 @@
-// scripts/seedInitialData.mjs
 // Production seed script for Anzaloti Platform (Phase 15.6)
 import { PrismaClient } from "@prisma/client";
 

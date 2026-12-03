@@ -1,7 +1,7 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
+import type { NextConfig } from "next";
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: "standalone",
   devIndicators: false,

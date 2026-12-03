@@ -13,7 +13,7 @@ The repository contains the application and deployment automation; it does not p
    - Create a dedicated Atlas user with `insert` permission only on `anzaloti_audit.audit_events`. Set `AUDIT_MONGODB_URI` to this database's connection string. Do not grant the application `MONGODB_URI` user access to the audit database.
 6. Configure the GitHub `production` environment with `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PRIVATE_KEY`, and `DEPLOY_KNOWN_HOSTS`. The known-hosts value must be verified out-of-band. Enable required reviewers for production deployments.
 7. Set Sentry's server/client DSNs and `SENTRY_ENVIRONMENT`. To upload source maps during builds, also configure `SENTRY_ORG`, `SENTRY_PROJECT`, and a private `SENTRY_AUTH_TOKEN` in the deployment environment.
-8. Build and start the standalone Next.js server with `pm2 startOrReload ecosystem.config.cjs --env production --update-env`, then run `pm2 save` and configure `pm2 startup`.
+8. From the repository root, build and start the standalone Next.js server with `pm2 startOrReload ecosystem.config.json --env production --update-env`, then run `pm2 save` and configure `pm2 startup`.
 9. Install PM2 log rotation with `sh deploy/configure-pm2-logrotate.sh`.
 10. Add the entries in `crontab.example` to the deployment user's crontab. The cron script calls only allow-listed endpoints and reads `CRON_SECRET` from the protected `.env`.
 

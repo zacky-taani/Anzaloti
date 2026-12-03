@@ -17,7 +17,7 @@ async function main() {
     const res = await prisma.$runCommandRaw({ replSetInitiate: config });
     console.log("Replica set initiated successfully:", res);
   } catch (err) {
-    console.error("Init error:", err.message);
+    console.error("Init error:", err instanceof Error ? err.message : String(err));
   } finally {
     await prisma.$disconnect();
   }

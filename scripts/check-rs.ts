@@ -13,7 +13,7 @@ async function main() {
     const status = await prisma.$runCommandRaw({ replSetGetStatus: {} });
     console.log('Replica Set Status:', JSON.stringify(status, null, 2));
   } catch (e) {
-    console.error('Error getting rs status:', e.message);
+    console.error('Error getting rs status:', e instanceof Error ? e.message : String(e));
   } finally {
     await prisma.$disconnect();
   }

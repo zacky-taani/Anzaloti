@@ -7,7 +7,7 @@ async function main() {
 
   const shop = await prisma.shop.findFirst({ where: { slug: "bakaara-fresh" } });
   if (!shop) {
-    console.error("Shop bakaara-fresh not found. Run seedInitialData.mjs first.");
+    console.error("Shop bakaara-fresh not found. Run `npm run seed` first.");
     return;
   }
 

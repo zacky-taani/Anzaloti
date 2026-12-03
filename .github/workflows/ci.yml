@@ -51,4 +51,4 @@ jobs:
           test -n "$DEPLOY_USER"
           ssh -i "$HOME/.ssh/id_ed25519" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             "$DEPLOY_USER@$DEPLOY_HOST" \
-            'cd /var/www/anzaloti && test -f .env && git pull --ff-only origin main && npm ci --legacy-peer-deps && npx prisma generate && npm run build && pm2 startOrReload ecosystem.config.cjs --env production --update-env && pm2 save'
+            'cd /var/www/anzaloti && test -f .env && git pull --ff-only origin main && npm ci --legacy-peer-deps && npx prisma generate && npm run build && pm2 startOrReload ecosystem.config.json --env production --update-env && pm2 save'
