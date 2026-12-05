@@ -142,7 +142,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-tr from-[#DEF9EC] to-[#EFF4FF] rounded-3xl p-8 sm:p-10 flex flex-col justify-between space-y-6 border border-[#BCE3C9]/40">
+          <div className="bg-[#EFF4FF] dark:bg-[#0D0D0F] rounded-3xl p-8 sm:p-10 flex flex-col justify-between space-y-6 border border-[#CCCBD0] dark:border-[#222226]">
             <div className="space-y-2">
               <span className="text-xs font-bold uppercase tracking-wider text-[#34BF87]">
                 {lang === "en" ? "Join The Platform" : "Nagu Soo Biir"}

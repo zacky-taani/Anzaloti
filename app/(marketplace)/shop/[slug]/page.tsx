@@ -115,8 +115,8 @@ export default function ShopStorefrontPage() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
         {/* Shop Storefront Header Banner */}
         <div className="bg-white rounded-3xl border border-[#CCCBD0]/70 p-6 sm:p-10 shadow-sm relative overflow-hidden">
-          {/* Subtle gradient banner background */}
-          <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-r from-[#03045E] to-[#FE974A] opacity-90" />
+          {/* Brand banner background */}
+          <div className="absolute top-0 left-0 right-0 h-28 bg-[#03045E]" />
 
           <div className="relative pt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-end gap-5">

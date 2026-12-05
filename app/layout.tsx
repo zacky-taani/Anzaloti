@@ -55,7 +55,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-150">
+      <body suppressHydrationWarning className="antialiased min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-150">
         {children}
       </body>
     </html>

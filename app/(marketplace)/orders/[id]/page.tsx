@@ -279,7 +279,7 @@ export default function OrderTrackingPage() {
         {/* Special Handover OTP Banner (for InTransit orders) */}
         {order.status === "InTransit" && (
           order.deliveryOtp ? (
-            <div className="bg-gradient-to-r from-[#03045E] to-[#171717] rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="bg-[#03045E] rounded-3xl p-6 sm:p-8 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
                 <div className="flex items-center gap-2 mb-2 text-[#FE974A] text-xs font-black uppercase tracking-wider">
                   <KeyRound className="w-4 h-4" />
@@ -305,7 +305,7 @@ export default function OrderTrackingPage() {
               </div>
             </div>
           ) : (
-            <div className="bg-gradient-to-r from-[#171717] to-[#253D4E] rounded-3xl p-6 sm:p-8 text-white shadow-lg space-y-4">
+            <div className="bg-[#171717] rounded-3xl p-6 sm:p-8 text-white shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-[#FE974A] text-xs font-black uppercase tracking-wider">
                 <KeyRound className="w-4 h-4" />
                 <span>Protected Delivery OTP / Koodhka Sirta Ah</span>

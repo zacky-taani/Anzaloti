@@ -196,10 +196,6 @@ export default function VendorsDirectoryPage() {
         {/* Page Banner */}
         <div className="bg-white dark:bg-[#16181D] rounded-3xl border border-[#CCCBD0]/60 dark:border-[#2B303B] p-8 sm:p-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-2 bg-[#EFF4FF] dark:bg-[#17285E]/60 text-[#03045E] dark:text-[#5B8DEF] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-              <ShieldCheck className="w-4 h-4" />
-              <span>{lang === "en" ? "100% KYC Verified Merchants" : "Ganacsato La Xaqiijiyay"}</span>
-            </div>
             <h1 className="text-3xl sm:text-4xl font-black text-[#171717] dark:text-white tracking-tight">
               {lang === "en" ? "Verified Vendor Directory" : "Dukaamada La Xaqiijiyay"}
             </h1>

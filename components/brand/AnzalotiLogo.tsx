@@ -38,8 +38,6 @@ export default function AnzalotiLogo({
         } font-black flex items-center justify-center shrink-0 shadow-sm relative overflow-hidden transition-transform duration-150 active:scale-95`}
       >
         <span className="relative z-10 tracking-tighter">A</span>
-        {/* Subtle geometric light accent */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-black/10 via-transparent to-white/20 pointer-events-none" />
       </div>
 
       {/* Wordmark (hidden if collapsed) */}

@@ -10,7 +10,6 @@ import {
   Layers,
   ArrowRight,
   Search,
-  Sparkles,
 } from "lucide-react";
 
 interface CategoryItem {
@@ -234,11 +233,6 @@ export default function CategoriesPage() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-10">
         {/* Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-[#EFF4FF] dark:bg-[#17285E]/60 text-[#03045E] dark:text-[#5B8DEF] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-xs">
-            <Sparkles className="w-4 h-4" />
-            <span>{lang === "en" ? "16 Verified Categories" : "16 Qaybood oo La Xaqiijiyay"}</span>
-          </div>
-
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#171717] dark:text-white tracking-tight">
             {lang === "en" ? "Explore Marketplace Categories" : "Sahmi Qaybaha Badeecadaha"}
           </h1>
@@ -279,8 +273,7 @@ export default function CategoriesPage() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover group-hover:scale-108 transition duration-500 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition duration-300" />
-                  <span className="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                  <span className="absolute bottom-3 right-3 bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
                     {cat.productCount} {lang === "en" ? "products" : "alaab"}
                   </span>
                 </div>

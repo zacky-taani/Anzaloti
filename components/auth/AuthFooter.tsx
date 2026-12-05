@@ -16,38 +16,36 @@ import {
   Truck,
   RefreshCw,
   Award,
+  ArrowRight,
 } from "lucide-react";
 
 export default function AuthFooter() {
   const lang = useLanguageStore((state) => state.lang);
 
   return (
-    <footer className="w-full bg-white dark:bg-[#171717] font-sans text-[#171717] dark:text-white pt-12 border-t border-[#CCCBD0]/60 dark:border-[#3D3D3D] transition-colors">
-      {/* 1. NEWSLETTER & BRAND BANNER */}
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 mb-12">
-        <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-r from-[#EFF4FF] via-[#F4F5F7] to-[#E1EAFF] dark:from-[#1E1E1E] dark:via-[#1A1A1A] dark:to-[#242424] border border-[#03045E]/20 dark:border-[#3D3D3D] min-h-[320px] flex flex-col lg:flex-row items-center justify-between p-8 sm:p-12 lg:p-14 gap-8 shadow-xs">
+    <footer className="w-full bg-white dark:bg-black font-sans text-[#171717] dark:text-white pt-14 border-t border-[#CCCBD0] dark:border-[#222226] transition-colors">
+      {/* 1. NEWSLETTER & BRAND BANNER (Pure white in light mode, crisp black in dark mode, zero gradients) */}
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 mb-14">
+        <div className="rounded-[28px] bg-white dark:bg-[#0D0D0F] border border-[#CCCBD0] dark:border-[#222226] min-h-[380px] flex flex-col lg:flex-row items-center justify-between p-8 sm:p-12 lg:p-16 gap-10 shadow-sm">
           {/* Left Text & Form */}
-          <div className="relative z-10 max-w-2xl space-y-4">
-            <span className="text-xs font-semibold text-[#03045E]">
-              {lang === "en" ? "Anzaloti Marketplace & Delivery" : "Suuqa & Gaarsiinta Anzaloti"}
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#171717] dark:text-white leading-tight tracking-tight">
-              Duni aad wax walba ka heli karto, <br className="hidden sm:inline" />
-              <span className="text-[#03045E]">oo gacantaada ku jirta.</span>
+          <div className="max-w-3xl space-y-6">
+            <h2 className="flex flex-col gap-3 text-3xl sm:text-[34px] lg:text-[36px] font-black text-[#171717] dark:text-white leading-[1.35] tracking-[0.01em]">
+              <span className="block">Duni aad wax walba ka heli karto,</span>
+              <span className="block text-[#03045E] dark:text-[#7090FF]">oo gacantaada ku jirta.</span>
             </h2>
-            <p className="text-[#6B7280] dark:text-[#9A9FA5] text-sm sm:text-base font-medium">
+            <p className="text-[#374151] dark:text-[#D4D4D8] text-base sm:text-[17px] font-normal leading-[1.8] tracking-[0.015em] max-w-xl">
               {lang === "en"
-                ? "A world of everything, right in your hands. Connect with verified Somali retailers, enjoy doorstep delivery with Anzaloti-Delivery, and pay effortlessly via EVC Plus & ZAAD."
-                : "Dunida oo dhan, gacantaada ku jirta. Ku xirnow ganacsatada la aaminsan yahay ee Soomaaliyeed, ku raaxayso gaarsiinta gurigaaga ee Anzaloti-Delivery, oo ku bixi si fudud EVC Plus & ZAAD."}
+                ? "Connect with verified Somali retailers, enjoy doorstep delivery with Anzaloti-Delivery, and pay effortlessly via EVC Plus & ZAAD."
+                : "Ku xirnow ganacsatada la aaminsan yahay ee Soomaaliyeed, ku raaxayso gaarsiinta gurigaaga ee Anzaloti-Delivery, oo ku bixi si fudud EVC Plus & ZAAD."}
             </p>
 
             {/* Subscribe Form */}
             <form
               onSubmit={(e) => e.preventDefault()}
-              className="flex items-center bg-white dark:bg-[#1E1E1E] rounded-full p-2 max-w-[480px] shadow-sm border border-[#CCCBD0] dark:border-[#3D3D3D]"
+              className="flex items-center bg-white dark:bg-[#111113] rounded-full p-2.5 max-w-[540px] shadow-sm border border-[#CCCBD0] dark:border-[#27272A]"
             >
-              <div className="pl-4 text-[#6B7280] dark:text-[#9A9FA5]">
-                <Send className="w-4 h-4 text-[#03045E]" />
+              <div className="pl-4 text-[#6B7280] dark:text-[#A1A1AA]">
+                <Send className="w-5 h-5 text-[#03045E] dark:text-[#7090FF]" />
               </div>
               <input
                 type="email"
@@ -56,55 +54,73 @@ export default function AuthFooter() {
                     ? "Enter your email for exclusive deals..."
                     : "Geli emailkaaga si aad u hesho qiimo dhimis..."
                 }
-                className="w-full px-4 text-xs sm:text-sm text-[#171717] dark:text-white outline-none bg-transparent placeholder-[#6B7280] dark:placeholder-[#9A9FA5]"
+                className="w-full px-4 text-sm sm:text-base text-[#171717] dark:text-white outline-none bg-transparent placeholder-[#6B7280] dark:placeholder-[#71717A]"
               />
               <button
                 type="submit"
-                className="bg-[#03045E] hover:bg-[#020344] transition text-white px-6 py-2.5 sm:px-8 sm:py-3 rounded-full font-bold text-xs sm:text-sm shrink-0 shadow-md shadow-[#03045E]/20"
+                className="bg-[#03045E] hover:bg-[#020344] transition text-white px-7 py-3.5 sm:px-9 sm:py-3.5 rounded-full font-bold text-sm sm:text-base shrink-0"
               >
                 {lang === "en" ? "Subscribe" : "Is-qor"}
               </button>
             </form>
           </div>
 
-          {/* Right Feature Graphic (Clean Vector presentation) */}
-          <div className="hidden lg:flex relative z-10 flex-col gap-3 w-80 bg-white/90 dark:bg-[#242424]/90 backdrop-blur-xs p-6 rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] shadow-md">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#ECFFEC] dark:bg-[#152A20] text-[#34BF87] flex items-center justify-center font-bold">
-                <Truck className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-xs font-black text-[#171717] dark:text-white block">Anzaloti-Delivery</span>
-                <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5]">
-                  {lang === "en" ? "Real-time live fleet tracking" : "Raacitaanka tooska ah ee gaadiidka"}
-                </span>
-              </div>
+          {/* Right Quick-Access Card (Functional Storefront Shortcuts) */}
+          <div className="hidden lg:flex flex-col w-[400px] shrink-0 bg-white dark:bg-[#111113] rounded-2xl border border-[#CCCBD0] dark:border-[#222226] overflow-hidden shadow-sm">
+            <div className="px-6 py-4 bg-[#F4F5F7] dark:bg-[#0A0A0C] border-b border-[#CCCBD0] dark:border-[#222226] flex items-center justify-between">
+              <span className="text-sm font-black text-[#171717] dark:text-white tracking-normal">
+                {lang === "en" ? "Explore Marketplace" : "Sahmi Suuqa"}
+              </span>
+              <span className="text-xs font-bold text-[#03045E] dark:text-[#7090FF]">
+                {lang === "en" ? "Direct Access" : "Si Toos Ah"}
+              </span>
             </div>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] flex items-center justify-center font-bold">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-xs font-black text-[#171717] dark:text-white block">
-                  {lang === "en" ? "100% Escrow Protection" : "100% Lacag Bixin Aamin ah"}
-                </span>
-                <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5]">
-                  {lang === "en" ? "48-Hour buyer dispute window" : "48 saacadood dacwo furasho"}
-                </span>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#FFF8EB] dark:bg-[#2A2219] text-[#FE974A] flex items-center justify-center font-bold">
-                <Award className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-xs font-black text-[#171717] dark:text-white block">
-                  {lang === "en" ? "Verified Merchants" : "Ganacsato La Hubiyay"}
-                </span>
-                <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5]">
-                  {lang === "en" ? "National ID & KYC audited" : "Aqoonsi Qaran & Ganacsi la xaqiijiyay"}
-                </span>
-              </div>
+
+            <div className="divide-y divide-[#CCCBD0]/70 dark:divide-[#222226]">
+              <Link
+                href="/deals"
+                className="flex items-center justify-between px-6 py-4 hover:bg-[#F4F5F7] dark:hover:bg-[#18181B] transition-colors group"
+              >
+                <div className="space-y-0.5">
+                  <span className="text-sm font-bold text-[#171717] dark:text-white block leading-snug group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] transition-colors">
+                    {lang === "en" ? "Daily Flash Deals" : "Qiimo Dhimista Maalinlaha"}
+                  </span>
+                  <span className="text-xs text-[#6B7280] dark:text-[#A1A1AA] block leading-relaxed">
+                    {lang === "en" ? "Save up to 30% on groceries & tech" : "Kaydi ilaa 30% raashinka & qalabka"}
+                  </span>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#6B7280] dark:text-[#A1A1AA] group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] group-hover:translate-x-1 transition-all shrink-0" />
+              </Link>
+
+              <Link
+                href="/shops"
+                className="flex items-center justify-between px-6 py-4 hover:bg-[#F4F5F7] dark:hover:bg-[#18181B] transition-colors group"
+              >
+                <div className="space-y-0.5">
+                  <span className="text-sm font-bold text-[#171717] dark:text-white block leading-snug group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] transition-colors">
+                    {lang === "en" ? "Mogadishu & Hargeisa Shops" : "Dukaamada Muqdisho & Hargeysa"}
+                  </span>
+                  <span className="text-xs text-[#6B7280] dark:text-[#A1A1AA] block leading-relaxed">
+                    {lang === "en" ? "Browse official multi-branch stores" : "Daawo dukaamada rasmiga ah ee laamaha leh"}
+                  </span>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#6B7280] dark:text-[#A1A1AA] group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] group-hover:translate-x-1 transition-all shrink-0" />
+              </Link>
+
+              <Link
+                href="/order-tracking"
+                className="flex items-center justify-between px-6 py-4 hover:bg-[#F4F5F7] dark:hover:bg-[#18181B] transition-colors group"
+              >
+                <div className="space-y-0.5">
+                  <span className="text-sm font-bold text-[#171717] dark:text-white block leading-snug group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] transition-colors">
+                    {lang === "en" ? "Track Your Parcel" : "Raac Dalabkaaga"}
+                  </span>
+                  <span className="text-xs text-[#6B7280] dark:text-[#A1A1AA] block leading-relaxed">
+                    {lang === "en" ? "Live route status & 4-digit handover OTP" : "Xaaladda gaadiidka & lambarka OTP-ga"}
+                  </span>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#6B7280] dark:text-[#A1A1AA] group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] group-hover:translate-x-1 transition-all shrink-0" />
+              </Link>
             </div>
           </div>
         </div>
@@ -112,72 +128,72 @@ export default function AuthFooter() {
 
       {/* 2. VALUE PROPOSITION FEATURE STRIP (5 CARDS) */}
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 mb-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="bg-[#F4F5F7] dark:bg-[#242424] hover:shadow-md transition-shadow rounded-2xl p-5 flex items-center gap-4 border border-[#CCCBD0]/50 dark:border-[#3D3D3D]">
-            <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] flex items-center justify-center shrink-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="bg-[#F4F5F7] dark:bg-[#0D0D0F] hover:shadow-md transition-shadow rounded-2xl p-6 flex items-center gap-4 border border-[#CCCBD0]/70 dark:border-[#222226]">
+            <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/25 text-[#03045E] dark:text-[#7090FF] flex items-center justify-center shrink-0">
               <Award className="w-6 h-6" />
             </div>
-            <div>
-              <h4 className="font-bold text-sm text-[#171717] dark:text-white leading-snug">
+            <div className="space-y-1">
+              <h4 className="font-bold text-sm sm:text-[15px] text-[#171717] dark:text-white leading-snug tracking-[0.01em]">
                 {lang === "en" ? "Best Prices & Deals" : "Qiimaha & Fursadaha Ugu Fiican"}
               </h4>
-              <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] font-medium mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] dark:text-[#A1A1AA] font-medium leading-[1.6]">
                 {lang === "en" ? "Direct from Somali merchants" : "Toos uga timid ganacsatada"}
               </p>
             </div>
           </div>
 
-          <div className="bg-[#F4F5F7] dark:bg-[#242424] hover:shadow-md transition-shadow rounded-2xl p-5 flex items-center gap-4 border border-[#CCCBD0]/50 dark:border-[#3D3D3D]">
+          <div className="bg-[#F4F5F7] dark:bg-[#0D0D0F] hover:shadow-md transition-shadow rounded-2xl p-6 flex items-center gap-4 border border-[#CCCBD0]/70 dark:border-[#222226]">
             <div className="w-12 h-12 rounded-xl bg-[#ECFFEC] dark:bg-[#152A20] text-[#34BF87] flex items-center justify-center shrink-0">
               <Truck className="w-6 h-6" />
             </div>
-            <div>
-              <h4 className="font-bold text-sm text-[#171717] dark:text-white leading-snug">
+            <div className="space-y-1">
+              <h4 className="font-bold text-sm sm:text-[15px] text-[#171717] dark:text-white leading-snug tracking-[0.01em]">
                 Anzaloti-Delivery
               </h4>
-              <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] font-medium mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] dark:text-[#A1A1AA] font-medium leading-[1.6]">
                 {lang === "en" ? "Cars, motorcycles & trucks" : "Baabuur, mootooyin & gaadiid"}
               </p>
             </div>
           </div>
 
-          <div className="bg-[#F4F5F7] dark:bg-[#242424] hover:shadow-md transition-shadow rounded-2xl p-5 flex items-center gap-4 border border-[#CCCBD0]/50 dark:border-[#3D3D3D]">
-            <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] flex items-center justify-center shrink-0">
+          <div className="bg-[#F4F5F7] dark:bg-[#0D0D0F] hover:shadow-md transition-shadow rounded-2xl p-6 flex items-center gap-4 border border-[#CCCBD0]/70 dark:border-[#222226]">
+            <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/25 text-[#03045E] dark:text-[#7090FF] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <div>
-              <h4 className="font-bold text-sm text-[#171717] dark:text-white leading-snug">
+            <div className="space-y-1">
+              <h4 className="font-bold text-sm sm:text-[15px] text-[#171717] dark:text-white leading-snug tracking-[0.01em]">
                 {lang === "en" ? "Secure Mobile Money" : "Lacag Bixin Mobile oo Aamin ah"}
               </h4>
-              <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] font-medium mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] dark:text-[#A1A1AA] font-medium leading-[1.6]">
                 EVC Plus, ZAAD, SAHAL
               </p>
             </div>
           </div>
 
-          <div className="bg-[#F4F5F7] dark:bg-[#242424] hover:shadow-md transition-shadow rounded-2xl p-5 flex items-center gap-4 border border-[#CCCBD0]/50 dark:border-[#3D3D3D]">
+          <div className="bg-[#F4F5F7] dark:bg-[#0D0D0F] hover:shadow-md transition-shadow rounded-2xl p-6 flex items-center gap-4 border border-[#CCCBD0]/70 dark:border-[#222226]">
             <div className="w-12 h-12 rounded-xl bg-[#FFF8EB] dark:bg-[#2A2219] text-[#FE974A] flex items-center justify-center shrink-0">
               <RefreshCw className="w-6 h-6" />
             </div>
-            <div>
-              <h4 className="font-bold text-sm text-[#171717] dark:text-white leading-snug">
+            <div className="space-y-1">
+              <h4 className="font-bold text-sm sm:text-[15px] text-[#171717] dark:text-white leading-snug tracking-[0.01em]">
                 {lang === "en" ? "Hassle-Free Returns" : "Soo Celin Fudud oo Aan Dhib Lahayn"}
               </h4>
-              <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] font-medium mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] dark:text-[#A1A1AA] font-medium leading-[1.6]">
                 {lang === "en" ? "Fair mediation & refunds" : "Dhex-dhexaadin & lacag-celin"}
               </p>
             </div>
           </div>
 
-          <div className="bg-[#F4F5F7] dark:bg-[#242424] hover:shadow-md transition-shadow rounded-2xl p-5 flex items-center gap-4 border border-[#CCCBD0]/50 dark:border-[#3D3D3D]">
-            <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] flex items-center justify-center shrink-0">
+          <div className="bg-[#F4F5F7] dark:bg-[#0D0D0F] hover:shadow-md transition-shadow rounded-2xl p-6 flex items-center gap-4 border border-[#CCCBD0]/70 dark:border-[#222226]">
+            <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/25 text-[#03045E] dark:text-[#7090FF] flex items-center justify-center shrink-0">
               <Headphones className="w-6 h-6" />
             </div>
-            <div>
-              <h4 className="font-bold text-sm text-[#171717] dark:text-white leading-snug">
+            <div className="space-y-1">
+              <h4 className="font-bold text-sm sm:text-[15px] text-[#171717] dark:text-white leading-snug tracking-[0.01em]">
                 {lang === "en" ? "24/7 Local Support" : "Taageero Maxalli ah 24/7"}
               </h4>
-              <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] font-medium mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] dark:text-[#A1A1AA] font-medium leading-[1.6]">
                 {lang === "en" ? "Bilingual English & Somali" : "Laba-luqadood: Soomaali & Ingiriis"}
               </p>
             </div>
@@ -186,41 +202,41 @@ export default function AuthFooter() {
       </div>
 
       {/* 3. MULTI-COLUMN SITEMAP */}
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 mb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 pb-12 border-b border-[#CCCBD0]/60 dark:border-[#3D3D3D]">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 pb-16 border-b border-[#CCCBD0] dark:border-[#222226]">
           {/* Col 1: Brand Info & Contact */}
-          <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-[#03045E] flex items-center justify-center font-black text-white text-xl shadow-sm">
+          <div className="lg:col-span-2 space-y-6">
+            <Link href="/" className="flex items-center gap-3.5">
+              <div className="h-11 w-11 rounded-xl bg-[#03045E] flex items-center justify-center font-black text-white text-xl shadow-sm">
                 A
               </div>
-              <div>
-                <span className="font-black text-xl text-[#171717] dark:text-white block leading-tight">Anzaloti</span>
-                <span className="text-[10px] text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider font-bold">
+              <div className="space-y-1">
+                <span className="font-black text-xl text-[#171717] dark:text-white block leading-tight tracking-normal">Anzaloti</span>
+                <span className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA] uppercase tracking-widest font-bold block">
                   {lang === "en" ? "Marketplace" : "Suuqa Ganacsiga"}
                 </span>
               </div>
             </Link>
-            <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed max-w-sm">
+            <p className="text-[15px] text-[#4B5563] dark:text-[#A1A1AA] leading-[1.9] tracking-[0.02em] max-w-md">
               {lang === "en"
                 ? "A multi-vendor e-commerce platform connecting trusted merchants across Mogadishu, Hargeisa, and Kismayo."
                 : "Suuqa ganacsiga ee dukaamada badan oo isku xiraya ganacsatada la aaminsan yahay ee Muqdisho, Hargeysa, iyo Kismaayo."}
             </p>
-            <div className="space-y-2 text-xs text-[#171717] dark:text-white">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#03045E] shrink-0" />
+            <div className="space-y-4 text-[15px] text-[#171717] dark:text-[#E4E4E7] leading-[1.7] tracking-[0.015em]">
+              <div className="flex items-center gap-3">
+                <MapPin className="w-4 h-4 text-[#03045E] dark:text-[#7090FF] shrink-0" />
                 <span>
                   {lang === "en"
                     ? "KM4 Commerce Center, Mogadishu, Somalia"
                     : "Xarunta Ganacsiga KM4, Muqdisho, Soomaaliya"}
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <Headphones className="w-4 h-4 text-[#03045E] shrink-0" />
+              <div className="flex items-center gap-3">
+                <Headphones className="w-4 h-4 text-[#03045E] dark:text-[#7090FF] shrink-0" />
                 <span className="font-bold">Hotline: 1900 - 888 / +252 61 500 0000</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#03045E] shrink-0" />
+              <div className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-[#03045E] dark:text-[#7090FF] shrink-0" />
                 <span>support@anzaloti.com</span>
               </div>
             </div>
@@ -228,37 +244,37 @@ export default function AuthFooter() {
 
           {/* Col 2: Marketplace Surfaces */}
           <div>
-            <h4 className="text-sm font-black text-[#171717] dark:text-white mb-4 uppercase tracking-wider">
+            <h4 className="text-sm font-black text-[#171717] dark:text-white mb-6 uppercase tracking-widest">
               {lang === "en" ? "Marketplace" : "Suuqa"}
             </h4>
-            <ul className="space-y-2 text-xs text-[#6B7280] dark:text-[#9A9FA5] font-semibold">
+            <ul className="space-y-4 text-[15px] text-[#4B5563] dark:text-[#A1A1AA] font-medium leading-[1.7] tracking-[0.02em]">
               <li>
-                <Link href="/search" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/search" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Browse Catalog" : "Baadh Badeecadaha"}
                 </Link>
               </li>
               <li>
-                <Link href="/categories" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/categories" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "All Categories" : "Dhammaan Qaybaha"}
                 </Link>
               </li>
               <li>
-                <Link href="/shops" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/shops" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Merchant Shops" : "Dukaamada Ganacsatada"}
                 </Link>
               </li>
               <li>
-                <Link href="/deals" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/deals" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Daily Deals" : "Qiimo Dhimista Maalinlaha"}
                 </Link>
               </li>
               <li>
-                <Link href="/order-tracking" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/order-tracking" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Order Tracking" : "Raadinta Dalabka"}
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/dashboard" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "My Account" : "Koontadayda"}
                 </Link>
               </li>
@@ -267,37 +283,37 @@ export default function AuthFooter() {
 
           {/* Col 3: Business & Portals */}
           <div>
-            <h4 className="text-sm font-black text-[#171717] dark:text-white mb-4 uppercase tracking-wider">
+            <h4 className="text-sm font-black text-[#171717] dark:text-white mb-6 uppercase tracking-widest">
               {lang === "en" ? "Portals" : "Xarumaha"}
             </h4>
-            <ul className="space-y-2 text-xs text-[#6B7280] dark:text-[#9A9FA5] font-semibold">
+            <ul className="space-y-4 text-[15px] text-[#4B5563] dark:text-[#A1A1AA] font-medium leading-[1.7] tracking-[0.02em]">
               <li>
-                <Link href="/vendor" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/vendor" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Vendor Hub" : "Xarunta Ganacsadaha"}
                 </Link>
               </li>
               <li>
-                <Link href="/register/vendor" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/register/vendor" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Apply as Vendor" : "Codso Inaad Noqoto Ganacsade"}
                 </Link>
               </li>
               <li>
-                <Link href="/delivery" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/delivery" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Courier Portal" : "Xarunta Gaarsiiyaha"}
                 </Link>
               </li>
               <li>
-                <Link href="/courier-application" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/courier-application" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Join Fleet Network" : "Ku Biir Gaadiidka Gaarsiinta"}
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/admin" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Admin Operations" : "Maamulka Guud"}
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/login" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Portal Sign In" : "Gal Xarunta"}
                 </Link>
               </li>
@@ -306,32 +322,32 @@ export default function AuthFooter() {
 
           {/* Col 4: Corporate & Policy */}
           <div>
-            <h4 className="text-sm font-black text-[#171717] dark:text-white mb-4 uppercase tracking-wider">
+            <h4 className="text-sm font-black text-[#171717] dark:text-white mb-6 uppercase tracking-widest">
               {lang === "en" ? "Corporate" : "Shirkadda"}
             </h4>
-            <ul className="space-y-2 text-xs text-[#6B7280] dark:text-[#9A9FA5] font-semibold">
+            <ul className="space-y-4 text-[15px] text-[#4B5563] dark:text-[#A1A1AA] font-medium leading-[1.7] tracking-[0.02em]">
               <li>
-                <Link href="/about" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/about" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "About Anzaloti" : "Nagu Saabsan"}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/contact" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Contact & Help" : "Xiriir & Caawinaad"}
                 </Link>
               </li>
               <li>
-                <Link href="/compare" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/compare" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Compare Items" : "Barbardhig Alaabta"}
                 </Link>
               </li>
               <li>
-                <Link href="/wishlist" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/wishlist" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Saved Wishlist" : "Waxyaabaha La Doortay"}
                 </Link>
               </li>
               <li>
-                <Link href="/cart" className="hover:text-[#03045E] dark:hover:text-[#7B96FF] transition">
+                <Link href="/cart" className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition">
                   {lang === "en" ? "Checkout Cart" : "Gaadhiga Wax-iibsiga"}
                 </Link>
               </li>
@@ -340,25 +356,25 @@ export default function AuthFooter() {
 
           {/* Col 5: Payment Methods */}
           <div>
-            <h4 className="text-sm font-black text-[#171717] dark:text-white mb-4 uppercase tracking-wider">
+            <h4 className="text-sm font-black text-[#171717] dark:text-white mb-6 uppercase tracking-widest">
               {lang === "en" ? "Accepted Payments" : "Lacag-bixinta La Ogolyahay"}
             </h4>
-            <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mb-3">
+            <p className="text-[15px] text-[#4B5563] dark:text-[#A1A1AA] leading-[1.8] tracking-[0.015em] mb-5">
               {lang === "en"
                 ? "Instant mobile money escrow settlement"
                 : "Dejinta degdegga ah ee mobile money aamin ah"}
             </p>
-            <div className="flex flex-wrap gap-2 items-center">
-              <span className="px-3 py-1.5 rounded-lg bg-[#EFF4FF] dark:bg-[#03045E]/20 text-xs font-bold text-[#03045E] dark:text-[#7B96FF] border border-[#E1EAFF] dark:border-[#03045E]/30">
+            <div className="flex flex-wrap gap-2.5 items-center">
+              <span className="px-3.5 py-2 rounded-lg bg-[#EFF4FF] dark:bg-[#0D0D0F] text-xs sm:text-[13px] font-bold text-[#03045E] dark:text-[#7090FF] border border-[#CCCBD0] dark:border-[#222226]">
                 EVC Plus
               </span>
-              <span className="px-3 py-1.5 rounded-lg bg-[#EFF4FF] dark:bg-[#03045E]/20 text-xs font-bold text-[#03045E] dark:text-[#7B96FF] border border-[#E1EAFF] dark:border-[#03045E]/30">
+              <span className="px-3.5 py-2 rounded-lg bg-[#EFF4FF] dark:bg-[#0D0D0F] text-xs sm:text-[13px] font-bold text-[#03045E] dark:text-[#7090FF] border border-[#CCCBD0] dark:border-[#222226]">
                 ZAAD
               </span>
-              <span className="px-3 py-1.5 rounded-lg bg-[#EFF4FF] dark:bg-[#03045E]/20 text-xs font-bold text-[#03045E] dark:text-[#7B96FF] border border-[#E1EAFF] dark:border-[#03045E]/30">
+              <span className="px-3.5 py-2 rounded-lg bg-[#EFF4FF] dark:bg-[#0D0D0F] text-xs sm:text-[13px] font-bold text-[#03045E] dark:text-[#7090FF] border border-[#CCCBD0] dark:border-[#222226]">
                 SAHAL
               </span>
-              <span className="px-3 py-1.5 rounded-lg bg-[#F4F5F7] dark:bg-[#242424] text-xs font-bold text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D]">
+              <span className="px-3.5 py-2 rounded-lg bg-[#F4F5F7] dark:bg-[#0D0D0F] text-xs sm:text-[13px] font-bold text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#222226]">
                 {lang === "en" ? "Cash On Delivery" : "Lacag Cadaan ah"}
               </span>
             </div>
@@ -367,7 +383,7 @@ export default function AuthFooter() {
       </div>
 
       {/* 4. BOTTOM COPYRIGHT & SOCIAL BAR */}
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#6B7280] dark:text-[#9A9FA5] gap-4">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed gap-4">
         <p>
           &copy; {new Date().getFullYear()}{" "}
           <strong className="text-[#171717] dark:text-white">Anzaloti</strong> —{" "}

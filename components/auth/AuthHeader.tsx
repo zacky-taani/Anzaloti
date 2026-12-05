@@ -561,7 +561,7 @@ export default function AuthHeader() {
             {/* Top header with close button */}
             <div className="flex items-center justify-between pb-4 border-b border-[#ECECEC] dark:border-[#3D3D3D]">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#34BF87] to-[#03045E] flex items-center justify-center text-white font-black text-lg">
+                <div className="w-9 h-9 rounded-lg bg-[#03045E] flex items-center justify-center text-white font-black text-lg">
                   A
                 </div>
                 <span className="font-extrabold text-xl text-[#171717] dark:text-white">Anzaloti</span>

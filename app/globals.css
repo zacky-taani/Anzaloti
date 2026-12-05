@@ -34,13 +34,13 @@
 }
 
 html.dark {
-  --bg-page: #171717;
-  --bg-surface: #242424;
-  --bg-header: #171717;
-  --border-subtle: #3D3D3D;
+  --bg-page: #000000;
+  --bg-surface: #0D0D0F;
+  --bg-header: #000000;
+  --border-subtle: #222226;
   --text-primary: #FFFFFF;
-  --text-muted: #9A9FA5;
-  --nav-active-bg: #3D3D3D;
+  --text-muted: #A1A1AA;
+  --nav-active-bg: #18181B;
   --nav-active-text: #FFFFFF;
   --status-pending-bg: #2A2219;
   --status-success-bg: #152A20;
@@ -54,19 +54,19 @@ html.dark {
   }
 
   body {
-    @apply min-h-screen bg-[var(--bg-page)] font-sans text-sm leading-[1.45] text-[var(--text-primary)];
+    @apply min-h-screen bg-[var(--bg-page)] font-sans text-sm leading-[1.6] tracking-[0.01em] text-[var(--text-primary)];
   }
 
   h1 {
-    @apply text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.15];
+    @apply text-[clamp(1.65rem,2.9vw,2.25rem)] leading-[1.22] tracking-normal;
   }
 
   h2 {
-    @apply text-[clamp(1.2rem,2vw,1.5rem)] leading-[1.2];
+    @apply text-[clamp(1.3rem,2.1vw,1.65rem)] leading-[1.25] tracking-normal;
   }
 
   h3 {
-    @apply text-[clamp(0.95rem,1.5vw,1.2rem)] leading-[1.25];
+    @apply text-[clamp(1rem,1.5vw,1.25rem)] leading-[1.3] tracking-normal;
   }
 
   button,
@@ -112,6 +112,15 @@ html.dark {
     @apply block h-4 w-4 rounded-full border-[3px] border-white bg-[#03045E];
     box-shadow: 0 1px 6px rgba(23, 23, 23, 0.45);
   }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @layer base {
@@ -119,15 +128,15 @@ html.dark {
   html.dark body,
   html.dark .min-h-screen:not([data-theme-ignore]),
   html.dark main:not([data-theme-ignore]) {
-    background-color: #171717 !important;
+    background-color: #000000 !important;
     color: #FFFFFF !important;
   }
 
   html.dark header:not([data-theme-ignore]),
   html.dark aside:not([data-theme-ignore]):not(.admin-sidebar),
   html.dark nav:not([data-theme-ignore]) {
-    background-color: #171717 !important;
-    border-color: #3D3D3D !important;
+    background-color: #000000 !important;
+    border-color: #222226 !important;
   }
 
   html.dark aside.admin-sidebar {
@@ -158,11 +167,11 @@ html.dark {
   html.dark [role="menu"],
   html.dark .shadow-xl,
   html.dark .shadow-2xl {
-    background-color: #242424 !important;
+    background-color: #0D0D0F !important;
   }
 
   html.dark .anzaloti-card {
-    border-color: #3D3D3D !important;
+    border-color: #222226 !important;
   }
 
   html.dark .border-\[\#CCCBD0\],
@@ -182,7 +191,7 @@ html.dark {
   html.dark .divide-gray-200,
   html.dark table td,
   html.dark table tbody tr {
-    border-color: #3D3D3D !important;
+    border-color: #222226 !important;
   }
 
   html.dark .text-\[\#171717\],
@@ -197,20 +206,20 @@ html.dark {
   html.dark .text-\[\#7E7E7E\],
   html.dark .text-gray-600,
   html.dark .text-gray-500 {
-    color: #9A9FA5 !important;
+    color: #A1A1AA !important;
   }
 
   html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
   html.dark select,
   html.dark textarea {
-    background-color: #1E1E1E !important;
-    border-color: #3D3D3D !important;
+    background-color: #0D0D0F !important;
+    border-color: #27272A !important;
     color: #FFFFFF !important;
   }
 
   html.dark input::placeholder,
   html.dark textarea::placeholder {
-    color: #6B7280 !important;
+    color: #71717A !important;
   }
 
   html.dark table {
@@ -237,9 +246,9 @@ html.dark {
     color: #7B96FF !important;
   }
 
-  html.dark .bg-\[\#EFF4FF\],
-  html.dark .bg-\[\#E1EAFF\],
-  html.dark .bg-blue-50 {
+  html.dark .bg-\[\#EFF4FF\]:not([class*="dark:bg-"]),
+  html.dark .bg-\[\#E1EAFF\]:not([class*="dark:bg-"]),
+  html.dark .bg-blue-50:not([class*="dark:bg-"]) {
     background-color: rgb(47 78 255 / 16%) !important;
   }
 

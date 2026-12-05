@@ -322,12 +322,8 @@ export default function DealsPage() {
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-10">
         {/* Hero Header */}
-        <div className="bg-gradient-to-r from-[#03045E] via-[#020344] to-[#17285E] rounded-3xl p-8 sm:p-12 text-white shadow-lg relative overflow-hidden">
+        <div className="bg-[#03045E] rounded-3xl p-8 sm:p-12 text-white shadow-sm relative overflow-hidden">
           <div className="relative z-10 max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-4 h-4 text-amber-300" />
-              <span>{lang === "en" ? "14 Verified Real Deals" : "14 Qiimo Dhimis Oo La Xaqiijiyay"}</span>
-            </div>
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
               {lang === "en" ? "Exclusive Marketplace Deals" : "Qiimo Dhimis Gaar Ah Oo Suuqa"}
             </h1>
