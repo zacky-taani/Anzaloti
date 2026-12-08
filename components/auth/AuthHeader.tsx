@@ -3,24 +3,28 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { getSession } from "next-auth/react";
+import { UserRole } from "@/types";
 import { useLanguageStore } from "@/lib/i18n";
+import { getRoleRedirectUrl } from "@/lib/rbac";
 import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import {
-  Search,
-  ChevronDown,
-  Repeat,
-  Heart,
-  ShoppingCart,
-  LayoutGrid,
-  Flame,
-  Headphones,
-  Menu,
-  X,
   Check,
-  Globe,
+  ChevronDown,
   DollarSign,
+  Flame,
+  Globe,
+  Headphones,
+  Heart,
+  LayoutDashboard,
+  LayoutGrid,
+  Menu,
   Package,
+  Repeat,
+  Search,
+  ShoppingCart,
+  X,
 } from "lucide-react";
 
 const CATEGORIES = [
@@ -57,9 +61,10 @@ export default function AuthHeader() {
   const setCurrentLang = useLanguageStore((state) => state.setLang);
   const [currentCurrency, setCurrentCurrency] = useState("USD");
 
-  // Dynamic Badges
+  // Dynamic Badges & Auth Session
   const [cartCount, setCartCount] = useState(0);
   const [wishlistCount, setWishlistCount] = useState(0);
+  const [sessionUser, setSessionUser] = useState<{ name?: string | null; email?: string | null; role?: UserRole } | null>(null);
 
   // References for outside click dismissal
   const categoryRef = useRef<HTMLDivElement>(null);
@@ -130,6 +135,21 @@ export default function AuthHeader() {
         }
       })
       .catch(() => {});
+
+    // Fetch live session to toggle Sign In vs Dashboard
+    getSession()
+      .then((session) => {
+        if (session?.user) {
+          setSessionUser({
+            name: session.user.name,
+            email: session.user.email,
+            role: session.user.role as UserRole | undefined,
+          });
+        } else {
+          setSessionUser(null);
+        }
+      })
+      .catch(() => setSessionUser(null));
 
     // Listen to custom sync events
     window.addEventListener("anzaloti-cart-updated", syncBadges);
@@ -430,15 +450,27 @@ export default function AuthHeader() {
             </span>
           </Link>
 
-          {/* Log in */}
-          <Link
-            href="/login"
-            className="flex items-center gap-1.5 text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#03045E] transition"
-          >
-            <span className="hidden sm:inline">
-              {currentLang === "en" ? "Sign In" : "Gal"}
-            </span>
-          </Link>
+          {/* Dashboard (when signed in) or Sign In (when logged out) */}
+          {sessionUser ? (
+            <Link
+              href={sessionUser.role ? getRoleRedirectUrl(sessionUser.role) : "/dashboard"}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EFF4FF] dark:bg-[#0D0D0F] border border-[#03045E]/20 dark:border-[#222226] text-xs font-bold text-[#03045E] dark:text-[#7090FF] hover:bg-[#03045E] hover:text-white dark:hover:bg-[#03045E] dark:hover:text-white transition"
+            >
+              <LayoutDashboard className="w-4 h-4" />
+              <span className="hidden sm:inline">
+                {currentLang === "en" ? "Dashboard" : "Dashboard"}
+              </span>
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              className="flex items-center gap-1.5 text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#03045E] transition"
+            >
+              <span className="hidden sm:inline">
+                {currentLang === "en" ? "Sign In" : "Gal"}
+              </span>
+            </Link>
+          )}
 
           {/* Mobile menu button */}
           <button
@@ -723,13 +755,24 @@ export default function AuthHeader() {
               </div>
 
               <div className="pt-2 flex flex-col gap-2">
-                <Link
-                  href="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center py-2.5 bg-[#03045E] text-white font-bold rounded-lg text-sm shadow-sm"
-                >
-                  {currentLang === "en" ? "Sign In / Register" : "Gal / Is-diiwaangeli"}
-                </Link>
+                {sessionUser ? (
+                  <Link
+                    href={sessionUser.role ? getRoleRedirectUrl(sessionUser.role) : "/dashboard"}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full text-center py-2.5 bg-[#03045E] text-white font-bold rounded-lg text-sm shadow-sm flex items-center justify-center gap-2"
+                  >
+                    <LayoutDashboard className="w-4 h-4" />
+                    <span>{currentLang === "en" ? "Go to Dashboard" : "Tag Dashboard-ka"}</span>
+                  </Link>
+                ) : (
+                  <Link
+                    href="/login"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full text-center py-2.5 bg-[#03045E] text-white font-bold rounded-lg text-sm shadow-sm"
+                  >
+                    {currentLang === "en" ? "Sign In / Register" : "Gal / Is-diiwaangeli"}
+                  </Link>
+                )}
               </div>
             </div>
           </div>
