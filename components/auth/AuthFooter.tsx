@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
 import { useLanguageStore } from "@/lib/i18n";
 import {
   ArrowRight,
@@ -206,17 +207,12 @@ export default function AuthFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 pb-16 border-b border-[#CCCBD0] dark:border-[#222226]">
           {/* Col 1: Brand Info & Contact */}
           <div className="lg:col-span-2 space-y-6">
-            <Link href="/" className="flex items-center gap-3.5">
-              <div className="h-11 w-11 rounded-xl bg-[#03045E] flex items-center justify-center font-black text-white text-xl shadow-sm">
-                A
-              </div>
-              <div className="space-y-1">
-                <span className="font-black text-xl text-[#171717] dark:text-white block leading-tight tracking-normal">Anzaloti</span>
-                <span className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA] uppercase tracking-widest font-bold block">
-                  {lang === "en" ? "Marketplace" : "Suuqa Ganacsiga"}
-                </span>
-              </div>
-            </Link>
+            <div className="space-y-1.5">
+              <AnzalotiLogo href="/" size="lg" />
+              <span className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA] uppercase tracking-widest font-bold block">
+                {lang === "en" ? "Marketplace" : "Suuqa Ganacsiga"}
+              </span>
+            </div>
             <p className="text-[15px] text-[#4B5563] dark:text-[#A1A1AA] leading-[1.9] tracking-[0.02em] max-w-md">
               {lang === "en"
                 ? "A multi-vendor e-commerce platform connecting trusted merchants across Mogadishu, Hargeisa, and Kismayo."
