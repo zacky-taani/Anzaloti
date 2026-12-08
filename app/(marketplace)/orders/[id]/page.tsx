@@ -7,17 +7,17 @@ import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
-  Package,
-  Truck,
+  AlertCircle,
+  ArrowRight,
   CheckCircle2,
   Clock,
-  AlertCircle,
-  ShieldAlert,
-  ArrowRight,
-  Store,
-  MapPin,
   FileText,
   KeyRound,
+  MapPin,
+  Package,
+  ShieldAlert,
+  Store,
+  Truck,
   XCircle,
 } from "lucide-react";
 import { OrderStatus } from "@/lib/marketplace";

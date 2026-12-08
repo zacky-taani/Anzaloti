@@ -6,11 +6,7 @@ import Link from "next/link";
 import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
-import {
-  Layers,
-  ArrowRight,
-  Search,
-} from "lucide-react";
+import { ArrowRight, Layers, Search } from "lucide-react";
 
 interface CategoryItem {
   id: string;

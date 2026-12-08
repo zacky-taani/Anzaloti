@@ -7,14 +7,14 @@ import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import { useLanguageStore } from "@/lib/i18n";
 import {
-  Flame,
-  Clock,
-  ShoppingBag,
   ArrowRight,
-  Store,
   Award,
   CheckCircle2,
+  Clock,
+  Flame,
+  ShoppingBag,
   Sparkles,
+  Store,
 } from "lucide-react";
 
 interface DealItem {

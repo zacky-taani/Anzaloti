@@ -6,12 +6,7 @@ import dynamic from "next/dynamic";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import { useLanguageStore } from "@/lib/i18n";
-import {
-  MapPin,
-  Send,
-  CheckCircle2,
-  AlertCircle,
-} from "lucide-react";
+import { AlertCircle, CheckCircle2, MapPin, Send } from "lucide-react";
 import {
   CONTACT_LOCATIONS,
   ContactLocation,

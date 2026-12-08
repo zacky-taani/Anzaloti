@@ -8,21 +8,21 @@ import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
-  ShoppingBag,
-  Store,
-  ShieldCheck,
-  Zap,
-  Star,
+  AlertCircle,
+  ArrowRight,
   Award,
   CheckCircle2,
-  ArrowRight,
-  Plus,
-  Minus,
-  Truck,
-  MapPin,
   Clock,
-  AlertCircle,
   Heart,
+  MapPin,
+  Minus,
+  Plus,
+  ShieldCheck,
+  ShoppingBag,
+  Star,
+  Store,
+  Truck,
+  Zap,
 } from "lucide-react";
 
 export default function ProductDetailPage() {
@@ -59,7 +59,7 @@ export default function ProductDetailPage() {
         { id: "var_1", sku: item ? "ELEC-DEMO-0001" : "BAK-FRU-0001-01", price: item?.price || 2.5, compareAtPrice: item ? undefined : 3.0, attributes: { Weight: "1 unit" } },
         { id: "var_2", sku: item ? "ELEC-DEMO-0002" : "BAK-FRU-0001-02", price: item ? item.price + 10 : 4.5, compareAtPrice: item ? undefined : 5.5, attributes: { Weight: item ? "2 units" : "2 kg Box" } },
       ],
-      images: [{ fileUrl: item?.image || "/categories/cat-4.png", isPrimary: true }],
+      images: [{ fileUrl: item?.image || "/products/trending/bananas.jpg", isPrimary: true }],
       shop: {
         id: "shop_demo_1",
         name: item?.shop || "Bakaara Fresh Supermarket",
@@ -197,7 +197,7 @@ export default function ProductDetailPage() {
           nameEn: product.nameEn,
           nameSo: product.nameSo,
           price: selectedVariant?.price || 0,
-          image: product.images?.[0]?.fileUrl || "/categories/cat-1.png",
+          image: product.images?.[0]?.fileUrl || "/products/trending/camel-milk.jpg",
           shopName: product.shop?.name || "Anzaloti Merchant",
         });
         setIsWishlisted(true);

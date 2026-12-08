@@ -6,13 +6,13 @@ import Image from "next/image";
 import { useLanguageStore } from "@/lib/i18n";
 import {
   ArrowRight,
+  Award,
+  CheckCircle2,
+  Clock,
   Send,
   ShieldCheck,
-  Truck,
-  Award,
   Store,
-  Clock,
-  CheckCircle2,
+  Truck,
   Zap,
 } from "lucide-react";
 import AuthHeader from "@/components/auth/AuthHeader";
@@ -30,7 +30,7 @@ const DEFAULT_PRODUCTS = [
     price: 2.5,
     oldPrice: 3.0,
     rating: 4.9,
-    image: "/categories/cat-4.png",
+    image: "/products/trending/bananas.jpg",
     slug: "fresh-somali-bananas",
     badge: "Anzaloti Express",
   },
@@ -42,7 +42,7 @@ const DEFAULT_PRODUCTS = [
     price: 4.0,
     oldPrice: 5.0,
     rating: 5.0,
-    image: "/categories/cat-1.png",
+    image: "/products/trending/camel-milk.jpg",
     slug: "somali-camel-milk",
     badge: "Official Store",
   },
@@ -54,7 +54,7 @@ const DEFAULT_PRODUCTS = [
     price: 3.2,
     oldPrice: null,
     rating: 4.8,
-    image: "/categories/cat-2.png",
+    image: "/products/trending/papaya.jpg",
     slug: "organic-sweet-papaya",
     badge: "Verified Merchant",
   },
@@ -66,7 +66,7 @@ const DEFAULT_PRODUCTS = [
     price: 5.5,
     oldPrice: 6.5,
     rating: 4.9,
-    image: "/categories/cat-4.png",
+    image: "/products/trending/red-apples.jpg",
     slug: "red-apple-box",
     badge: "Top Rated Seller",
   },
@@ -78,7 +78,7 @@ const DEFAULT_PRODUCTS = [
     price: 6.0,
     oldPrice: null,
     rating: 4.9,
-    image: "/categories/cat-10.png",
+    image: "/products/trending/spiced-coffee-tea.jpg",
     slug: "spiced-tea-coffee",
     badge: "Anzaloti Express",
   },
@@ -128,11 +128,13 @@ export default function HomePage() {
             price: p.minPrice || p.variants?.[0]?.price || 2.5,
             oldPrice: p.variants?.[0]?.compareAtPrice || null,
             rating: 4.9,
-            image: p.primaryImage || p.images?.[0]?.fileUrl || "/categories/cat-1.png",
+            image: p.primaryImage || p.images?.[0]?.fileUrl || "/products/trending/camel-milk.jpg",
             slug: p.slug,
             badge: "Anzaloti Express",
           }));
-          setProducts(mapped.slice(0, 10));
+          const defaultSlugs = new Set(DEFAULT_PRODUCTS.map((d) => d.slug));
+          const extra = mapped.filter((m: any) => !defaultSlugs.has(m.slug));
+          setProducts([...DEFAULT_PRODUCTS, ...extra].slice(0, 5));
         }
       })
       .catch(() => {});
@@ -374,14 +376,14 @@ export default function HomePage() {
                 key={p.id}
                 className="group bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] p-4 hover:shadow-xl hover:border-[#03045E]/40 transition-all flex flex-col justify-between"
               >
-                <div className="relative w-full aspect-square bg-[#F4F5F7] dark:bg-[#1E1E1E] rounded-2xl mb-3 flex items-center justify-center overflow-hidden p-4">
+                <div className="relative w-full aspect-square bg-[#F4F5F7] dark:bg-[#1E1E1E] rounded-2xl mb-3 flex items-center justify-center overflow-hidden">
                   <Link href={`/product/${p.slug}`} className="w-full h-full flex items-center justify-center">
                     <Image
                       src={p.image}
                       alt={p.name}
                       width={400}
                       height={400}
-                      className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                     />
                   </Link>
                   {p.badge && (

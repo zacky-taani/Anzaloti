@@ -7,14 +7,14 @@ import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import { useLanguageStore } from "@/lib/i18n";
 import {
+  ArrowRight,
+  CheckCircle2,
+  MapPin,
   Repeat,
   ShoppingBag,
-  Trash2,
-  CheckCircle2,
   Store,
-  MapPin,
+  Trash2,
   Truck,
-  ArrowRight,
 } from "lucide-react";
 
 interface CompareProduct {
@@ -37,7 +37,7 @@ const DEMO_COMPARE: CompareProduct[] = [
     nameSo: "Muus Cusub Oo Soomaali Ah (1kg)",
     slug: "fresh-somali-bananas",
     price: 2.5,
-    image: "/categories/cat-4.png",
+    image: "/products/trending/bananas.jpg",
     shopName: "Bakaara Fresh Supermarket",
     category: "Fresh Fruits",
     deliveryMethod: "Anzaloti-Delivery ($1.50) & Pickup",
@@ -49,7 +49,7 @@ const DEMO_COMPARE: CompareProduct[] = [
     nameSo: "Caano Geel Oo Saafi Ah (1L)",
     slug: "somali-camel-milk",
     price: 4.0,
-    image: "/categories/cat-1.png",
+    image: "/products/trending/camel-milk.jpg",
     shopName: "Dalsan Organic Farm",
     category: "Camel Milk & Dairy",
     deliveryMethod: "Cold-chain Anzaloti-Delivery",
@@ -61,7 +61,7 @@ const DEMO_COMPARE: CompareProduct[] = [
     nameSo: "Babaay Macaan Oo Dabiici Ah",
     slug: "organic-sweet-papaya",
     price: 3.2,
-    image: "/categories/cat-2.png",
+    image: "/products/trending/papaya.jpg",
     shopName: "Bakaara Fresh Supermarket",
     category: "Fresh Fruits",
     deliveryMethod: "Anzaloti-Delivery ($1.50)",
@@ -96,7 +96,7 @@ export default function ComparePage() {
             nameSo: p.nameSo || p.nameEn,
             slug: p.slug,
             price: p.minPrice || p.variants?.[0]?.price || 2.5,
-            image: p.primaryImage || p.images?.[0]?.fileUrl || "/categories/cat-1.png",
+            image: p.primaryImage || p.images?.[0]?.fileUrl || "/products/trending/camel-milk.jpg",
             shopName: p.shop?.name || "Bakaara Fresh Supermarket",
             category: p.category?.nameEn || "Fresh Produce",
             deliveryMethod: "Anzaloti-Delivery ($1.50) & Pickup",

@@ -6,14 +6,14 @@ import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import { useLanguageStore } from "@/lib/i18n";
 import {
-  ShieldCheck,
-  Truck,
-  Store,
-  Users,
-  Award,
-  HeartHandshake,
-  CheckCircle2,
   ArrowRight,
+  Award,
+  CheckCircle2,
+  HeartHandshake,
+  ShieldCheck,
+  Store,
+  Truck,
+  Users,
 } from "lucide-react";
 
 export default function AboutPage() {

@@ -8,12 +8,12 @@ import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
-  Filter,
   ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  Filter,
   ShoppingBag,
   SlidersHorizontal,
-  ChevronDown,
-  CheckCircle2,
 } from "lucide-react";
 
 export default function CategoryProductsPage() {
@@ -78,8 +78,8 @@ export default function CategoryProductsPage() {
       ],
     };
     setProducts(productsByCategory[slug] || [
-      { id: "prod_demo_1", nameEn: "Fresh Somali Bananas (1kg)", nameSo: "Muus Cusub Oo Soomaali Ah (1kg)", minPrice: 2.5, primaryImage: "/categories/cat-4.png", slug: "fresh-somali-bananas", shop: { name: "Bakaara Fresh Supermarket" } },
-      { id: "prod_demo_2", nameEn: "Somali Camel Milk (1L Pure)", nameSo: "Caano Geel Oo Saafi Ah (1L)", minPrice: 4.0, primaryImage: "/categories/cat-1.png", slug: "somali-camel-milk", shop: { name: "Dalsan Organic Groceries" } },
+      { id: "prod_demo_1", nameEn: "Fresh Somali Bananas (1kg)", nameSo: "Muus Cusub Oo Soomaali Ah (1kg)", minPrice: 2.5, primaryImage: "/products/trending/bananas.jpg", slug: "fresh-somali-bananas", shop: { name: "Bakaara Fresh Supermarket" } },
+      { id: "prod_demo_2", nameEn: "Somali Camel Milk (1L Pure)", nameSo: "Caano Geel Oo Saafi Ah (1L)", minPrice: 4.0, primaryImage: "/products/trending/camel-milk.jpg", slug: "somali-camel-milk", shop: { name: "Dalsan Organic Groceries" } },
     ]);
   }, [formatSlugName, slug]);
 
