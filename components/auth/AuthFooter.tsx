@@ -3,20 +3,20 @@
 import Link from "next/link";
 import { useLanguageStore } from "@/lib/i18n";
 import {
-  Send,
-  MapPin,
-  Headphones,
-  Mail,
+  ArrowRight,
+  Award,
   Clock,
   Facebook,
-  Twitter,
+  Headphones,
   Instagram,
-  Youtube,
+  Mail,
+  MapPin,
+  RefreshCw,
+  Send,
   ShieldCheck,
   Truck,
-  RefreshCw,
-  Award,
-  ArrowRight,
+  Twitter,
+  Youtube,
 } from "lucide-react";
 
 export default function AuthFooter() {
