@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
@@ -15,6 +16,8 @@ import {
   CircleDollarSign,
   Bell,
   FileText,
+  Menu,
+  X,
 } from "lucide-react";
 
 export default function VendorLayout({
@@ -24,6 +27,7 @@ export default function VendorLayout({
 }) {
   const pathname = usePathname();
   const lang = useLanguageStore((state) => state.lang);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const navItems = [
     { label: lang === "so" ? "Hoggaanka Guud" : "Dashboard", href: "/vendor", icon: LayoutDashboard },
@@ -40,17 +44,40 @@ export default function VendorLayout({
   return (
     <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white font-sans transition-colors duration-150">
       <div className="flex">
-        {/* Vendor Sidebar */}
+        {/* Mobile Backdrop */}
+        {mobileNavOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[1px] md:hidden"
+            onClick={() => setMobileNavOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Vendor Sidebar (Desktop sticky + Mobile drawer) */}
         <aside
-          className="admin-sidebar w-72 bg-[#03045E] dark:bg-[#111317] border-r border-[#020344] dark:border-[#23252B] text-white min-h-screen p-5 sm:p-6 hidden md:flex flex-col justify-between shrink-0 font-sans transition-all duration-200 select-none shadow-xl"
+          className={`admin-sidebar w-72 bg-[#03045E] dark:bg-[#111317] border-r border-[#020344] dark:border-[#23252B] text-white min-h-screen p-5 sm:p-6 flex-col justify-between shrink-0 font-sans transition-all duration-200 select-none shadow-xl overflow-y-auto ${
+            mobileNavOpen
+              ? "fixed inset-y-0 left-0 z-50 flex md:sticky md:top-0 md:h-screen"
+              : "hidden md:flex md:sticky md:top-0 md:h-screen"
+          }`}
         >
           <div>
             {/* Brand Logo & Title */}
-            <div className="mb-8 px-2">
-              <AnzalotiLogo href="/vendor" size="md" inverted />
-              <span className="text-[11px] text-white/70 dark:text-[#5D626F] font-medium block mt-1.5">
-                {lang === "so" ? "Xarunta & Hawlaha Ganacsatada" : "Vendor Hub & Operations"}
-              </span>
+            <div className="mb-8 px-2 flex items-start justify-between gap-2">
+              <div>
+                <AnzalotiLogo href="/vendor" size="sm" inverted />
+                <span className="text-[11px] text-white/70 dark:text-[#5D626F] font-medium block mt-1.5">
+                  {lang === "so" ? "Xarunta & Hawlaha Ganacsatada" : "Vendor Hub & Operations"}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(false)}
+                aria-label="Close vendor navigation"
+                className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             {/* Navigation Menu */}
@@ -64,6 +91,7 @@ export default function VendorLayout({
                   <Link
                     key={item.href}
                     href={item.href}
+                    onClick={() => setMobileNavOpen(false)}
                     className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 active:scale-[0.98] ${
                       isActive
                         ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm font-semibold dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
@@ -89,13 +117,23 @@ export default function VendorLayout({
 
         {/* Main Header & Content */}
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-16 border-b border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 transition-colors duration-150">
-            <h2 className="text-sm font-bold text-[#6B7280] dark:text-[#A0A0A0]">
-              {lang === "so" ? "Albaabka Maamulka Ganacsatada" : "Merchant Management Portal"}
-            </h2>
-            <div className="flex items-center gap-3 sm:gap-4">
+          <header className="h-16 border-b border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sticky top-0 z-30 transition-colors duration-150">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(true)}
+                aria-label="Open vendor navigation"
+                className="md:hidden p-2 -ml-1 rounded-xl text-[#171717] dark:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition shrink-0"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <h2 className="text-xs sm:text-sm font-bold text-[#6B7280] dark:text-[#A0A0A0] truncate">
+                {lang === "so" ? "Albaabka Maamulka Ganacsatada" : "Merchant Management Portal"}
+              </h2>
+            </div>
+            <div className="flex items-center gap-2 sm:gap-4 shrink-0">
               <ThemeToggle />
-              <span className="badge-status badge-success">
+              <span className="hidden sm:inline-flex badge-status badge-success whitespace-nowrap">
                 {lang === "so" ? "Dukaan La Xaqiijiyey" : "Verified Store"}
               </span>
               <button
