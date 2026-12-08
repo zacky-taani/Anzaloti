@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import ThemeToggle from "@/components/theme/ThemeToggle";
-import { Bell, Calendar } from "lucide-react";
+import { Bell, Calendar, Menu } from "lucide-react";
 import { useLanguageStore } from "@/lib/i18n";
 
 export default function DashboardLayout({
@@ -11,18 +12,30 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const lang = useLanguageStore((state) => state.lang);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#121212] text-[#171717] dark:text-[#E0E0E0] flex font-sans transition-colors duration-150">
       {/* Sidebar */}
-      <AdminSidebar />
+      <AdminSidebar
+        mobileOpen={mobileNavOpen}
+        onCloseMobile={() => setMobileNavOpen(false)}
+      />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header matching anzaloti-light-full-sidebar.jpg */}
-        <header className="h-16 border-b border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 transition-colors duration-150">
-          <div className="flex items-center gap-3">
-            <h2 className="text-sm font-bold text-[#6B7280] dark:text-[#A0A0A0]">
+        <header className="h-16 border-b border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sticky top-0 z-30 transition-colors duration-150">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              aria-label="Open navigation"
+              className="md:hidden p-2 -ml-1 rounded-xl text-[#171717] dark:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition shrink-0"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <h2 className="text-xs sm:text-sm font-bold text-[#6B7280] dark:text-[#A0A0A0] truncate">
               {lang === "so" ? "Maamulka & Hawlaha Madasha" : "Platform Operations & Admin"}
             </h2>
           </div>
