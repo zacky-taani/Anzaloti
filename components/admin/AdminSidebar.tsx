@@ -25,11 +25,20 @@ import {
   Truck,
   UserCheck,
   Users,
+  X,
 } from "lucide-react";
 import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
 import { useLanguageStore } from "@/lib/i18n";
 
-export default function AdminSidebar() {
+interface AdminSidebarProps {
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
+}
+
+export default function AdminSidebar({
+  mobileOpen = false,
+  onCloseMobile,
+}: AdminSidebarProps) {
   const pathname = usePathname();
   const lang = useLanguageStore((state) => state.lang);
   const [collapsed, setCollapsed] = useState(false);
@@ -42,40 +51,54 @@ export default function AdminSidebar() {
     pathname.startsWith("/vendor/inventory");
 
   return (
-    <aside
-      className={`admin-sidebar no-scrollbar sticky top-0 h-screen overflow-y-auto overscroll-contain bg-[#03045E] dark:bg-[#111317] border-r border-[#020344] dark:border-[#23252B] flex flex-col justify-between shrink-0 font-sans transition-all duration-200 select-none shadow-xl ${
-        collapsed ? "w-20 p-3.5" : "w-[280px] p-5 sm:p-6"
-      }`}
-    >
+    <>
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[1px] md:hidden"
+          onClick={onCloseMobile}
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        className={`admin-sidebar no-scrollbar overflow-y-auto overscroll-contain bg-[#03045E] dark:bg-[#111317] border-r border-[#020344] dark:border-[#23252B] flex-col justify-between shrink-0 font-sans transition-all duration-200 select-none shadow-xl ${
+          mobileOpen
+            ? "fixed inset-y-0 left-0 z-50 flex w-[280px] p-5 md:sticky md:top-0 md:h-screen"
+            : "hidden md:flex md:sticky md:top-0 md:h-screen"
+        } ${collapsed ? "md:w-20 md:p-3.5" : "md:w-[280px] md:p-5 lg:p-6"}`}
+      >
       <div className="space-y-7">
         {/* Sidebar Header with Brand Logo & Collapse Toggle */}
         <div className="flex items-center justify-between pb-4 border-b border-white/15 dark:border-[#23252B] min-h-[52px]">
-          <Link href="/admin" className="flex items-center gap-3 select-none group">
-            {/* Logo Badge: White in Light Mode, Brand Blue with subtle glow in Dark Mode */}
-            <div className="w-9 h-9 rounded-xl bg-white text-[#03045E] dark:bg-[#03045E] dark:text-white dark:border dark:border-[#2E4A9E]/40 font-black flex items-center justify-center shrink-0 shadow-sm relative overflow-hidden transition-transform duration-150 group-active:scale-95">
-              <span className="relative z-10 tracking-tighter text-lg">A</span>
-            </div>
+          <Link href="/admin" className="flex flex-col gap-0.5 select-none group">
+            <AnzalotiLogo href="" size="sm" inverted collapsed={collapsed} />
             {!collapsed && (
-              <div className="flex flex-col leading-none">
-                <span className="text-xl font-black tracking-tight text-white">
-                  Anzaloti
-                </span>
-                <span className="text-[10px] font-medium text-white/60 dark:text-[#5D626F] mt-0.5">
-                  Platform Admin
-                </span>
-              </div>
+              <span className="text-[10px] font-medium text-white/60 dark:text-[#5D626F] pl-0.5">
+                Platform Admin
+              </span>
             )}
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setCollapsed(!collapsed)}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-white bg-white/10 hover:bg-white/20 dark:bg-transparent dark:text-[#6B7280] dark:hover:text-white dark:hover:bg-[#1A1C23] border border-transparent dark:border-[#23252B] transition-all duration-150 active:scale-95"
-          >
-            {collapsed ? <ChevronsRight className="w-4 h-4" /> : <ChevronsLeft className="w-4 h-4" />}
-          </button>
+          <div className="flex items-center gap-1.5">
+            {onCloseMobile && (
+              <button
+                type="button"
+                onClick={onCloseMobile}
+                aria-label="Close navigation"
+                className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setCollapsed(!collapsed)}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              className="hidden md:flex w-8 h-8 rounded-lg items-center justify-center text-white/70 hover:text-white bg-white/10 hover:bg-white/20 dark:bg-transparent dark:text-[#6B7280] dark:hover:text-white dark:hover:bg-[#1A1C23] border border-transparent dark:border-[#23252B] transition-all duration-150 active:scale-95"
+            >
+              {collapsed ? <ChevronsRight className="w-4 h-4" /> : <ChevronsLeft className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
 
         {/* Back to Home / Storefront Link */}
@@ -392,5 +415,6 @@ export default function AdminSidebar() {
         </div>
       )}
     </aside>
+    </>
   );
 }
