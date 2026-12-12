@@ -5,14 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowLeft,
-  Building2,
+  Store,
+  Boxes,
+  Layers,
   ChevronDown,
   ChevronsLeft,
   ChevronsRight,
-  CircleDollarSign,
+  Banknote,
   ClipboardList,
   HelpCircle,
-  Layers,
   LayoutDashboard,
   MessageSquare,
   Package,
@@ -60,7 +61,7 @@ export default function AdminSidebar({
         />
       )}
       <aside
-        className={`admin-sidebar no-scrollbar overflow-y-auto overscroll-contain bg-[#03045E] dark:bg-[#111317] border-r border-[#020344] dark:border-[#23252B] flex-col justify-between shrink-0 font-sans transition-all duration-200 select-none shadow-xl ${
+        className={`admin-sidebar no-scrollbar overflow-y-auto overscroll-contain bg-white dark:bg-[#000000] border-r border-[#CCCBD0] dark:border-[#222226] text-[#171717] dark:text-white flex-col justify-between shrink-0 font-sans transition-all duration-200 select-none shadow-sm ${
           mobileOpen
             ? "fixed inset-y-0 left-0 z-50 flex w-[280px] p-5 md:sticky md:top-0 md:h-screen"
             : "hidden md:flex md:sticky md:top-0 md:h-screen"
@@ -68,11 +69,11 @@ export default function AdminSidebar({
       >
       <div className="space-y-7">
         {/* Sidebar Header with Brand Logo & Collapse Toggle */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/15 dark:border-[#23252B] min-h-[52px]">
+        <div className="flex items-center justify-between pb-4 border-b border-[#CCCBD0]/70 dark:border-[#222226] min-h-[52px]">
           <Link href="/admin" className="flex flex-col gap-0.5 select-none group">
-            <AnzalotiLogo href="" size="sm" inverted collapsed={collapsed} />
+            <AnzalotiLogo href="" size="sm" collapsed={collapsed} />
             {!collapsed && (
-              <span className="text-[10px] font-medium text-white/60 dark:text-[#5D626F] pl-0.5">
+              <span className="text-[10px] font-medium text-[#6B7280] dark:text-[#A1A1AA] pl-0.5">
                 Platform Admin
               </span>
             )}
@@ -84,9 +85,9 @@ export default function AdminSidebar({
                 type="button"
                 onClick={onCloseMobile}
                 aria-label="Close navigation"
-                className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition"
+                className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#171717] bg-[#F4F5F7] hover:bg-[#EFF4FF] dark:text-[#A1A1AA] dark:hover:text-white dark:bg-[#18181B] transition"
               >
-                <X className="w-4 h-4" />
+                <X aria-hidden="true" className="w-[16px] h-[16px]" />
               </button>
             )}
             <button
@@ -94,9 +95,9 @@ export default function AdminSidebar({
               onClick={() => setCollapsed(!collapsed)}
               aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
               title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              className="hidden md:flex w-8 h-8 rounded-lg items-center justify-center text-white/70 hover:text-white bg-white/10 hover:bg-white/20 dark:bg-transparent dark:text-[#6B7280] dark:hover:text-white dark:hover:bg-[#1A1C23] border border-transparent dark:border-[#23252B] transition-all duration-150 active:scale-95"
+              className="hidden md:flex w-8 h-8 rounded-lg items-center justify-center text-[#6B7280] hover:text-[#03045E] bg-[#F4F5F7] hover:bg-[#EFF4FF] dark:bg-[#18181B] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#222226] border border-[#CCCBD0] dark:border-[#222226] transition-all duration-150 active:scale-95"
             >
-              {collapsed ? <ChevronsRight className="w-4 h-4" /> : <ChevronsLeft className="w-4 h-4" />}
+              {collapsed ? <ChevronsRight aria-hidden="true" className="w-[16px] h-[16px]" /> : <ChevronsLeft aria-hidden="true" className="w-[16px] h-[16px]" />}
             </button>
           </div>
         </div>
@@ -105,18 +106,18 @@ export default function AdminSidebar({
         <Link
           href="/"
           title={lang === "en" ? "Back to Home" : "Ku Noqo Hoyga"}
-          className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold leading-relaxed tracking-[0.01em] text-white bg-white/10 hover:bg-white/20 dark:bg-[#171920] dark:hover:bg-[#1F222C] border border-white/15 dark:border-[#2A2D36] transition-all duration-150 group active:scale-[0.98] ${
+          className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold leading-relaxed tracking-[0.01em] text-[#171717] bg-[#F4F5F7] hover:bg-[#EFF4FF] hover:text-[#03045E] dark:text-white dark:bg-[#18181B] dark:hover:bg-[#222226] border border-[#CCCBD0] dark:border-[#222226] transition-all duration-150 group active:scale-[0.98] ${
             collapsed ? "justify-center px-0" : ""
           }`}
         >
-          <ArrowLeft className="w-4 h-4 shrink-0 group-hover:-translate-x-0.5 transition-transform" />
+          <ArrowLeft aria-hidden="true" className="w-[16px] h-[16px] shrink-0 group-hover:-translate-x-0.5 transition-transform" />
           {!collapsed && <span>{lang === "en" ? "Back to Home" : "Ku Noqo Hoyga"}</span>}
         </Link>
 
         {/* SECTION 1: MAIN */}
         <div className="space-y-2">
           {!collapsed && (
-            <div className="px-3.5 text-xs font-bold text-white/60 dark:text-[#71717A] uppercase tracking-widest mb-3">
+            <div className="px-3.5 text-xs font-bold text-[#6B7280] dark:text-[#71717A] uppercase tracking-widest mb-3">
               {lang === "en" ? "Main" : "Guud"}
             </div>
           )}
@@ -126,12 +127,12 @@ export default function AdminSidebar({
             href="/dashboard"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               isDashboardActive
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Dashboard" : "Dulmar"}
           >
-            <LayoutDashboard className="w-[18px] h-[18px] shrink-0" />
+            <LayoutDashboard aria-hidden="true" className="w-[24px] h-[24px] shrink-0" />
             {!collapsed && <span>{lang === "en" ? "Dashboard" : "Dulmar"}</span>}
           </Link>
 
@@ -140,18 +141,18 @@ export default function AdminSidebar({
             <button
               type="button"
               onClick={() => setEcommerceOpen(!ecommerceOpen)}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23] ${
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B] ${
                 collapsed ? "justify-center" : ""
               }`}
               title={lang === "en" ? "Ecommerce" : "Ganacsiga"}
             >
               <div className="flex items-center gap-3.5">
-                <ShoppingBag className="w-[18px] h-[18px] shrink-0 text-white/90 dark:text-[#A1A1AA]" />
+                <ShoppingBag aria-hidden="true" className="w-[24px] h-[24px] shrink-0" />
                 {!collapsed && <span>{lang === "en" ? "Ecommerce" : "Ganacsiga"}</span>}
               </div>
               {!collapsed && (
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 text-white/70 dark:text-[#6B7280] ${
+                <ChevronDown aria-hidden="true"
+                  className={`w-[16px] h-[16px] transition-transform duration-200 text-[#6B7280] dark:text-[#A1A1AA] ${
                     ecommerceOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -160,16 +161,16 @@ export default function AdminSidebar({
 
             {/* Submenu */}
             {ecommerceOpen && !collapsed && (
-              <div className="ml-5 pl-4 border-l-2 border-white/20 dark:border-[#23252B] space-y-1.5 my-2">
+              <div className="ml-5 pl-4 border-l-2 border-[#CCCBD0] dark:border-[#222226] space-y-1.5 my-2">
                 <Link
                   href="/admin"
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
                     pathname === "/admin"
-                      ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                      : "text-white/80 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                      ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                      : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
                   }`}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                  <ClipboardList size={16} aria-hidden="true" />
                   <span>{lang === "en" ? "All Orders" : "Dhammaan Dalabaadka"}</span>
                 </Link>
 
@@ -177,11 +178,11 @@ export default function AdminSidebar({
                   href="/admin/products"
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
                     pathname === "/admin/products"
-                      ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                      : "text-white/80 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                      ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                      : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
                   }`}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                  <Package size={16} aria-hidden="true" />
                   <span>{lang === "en" ? "All Products" : "Dhammaan Alaabta"}</span>
                 </Link>
 
@@ -189,11 +190,11 @@ export default function AdminSidebar({
                   href="/admin/categories"
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
                     pathname === "/admin/categories"
-                      ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                      : "text-white/80 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                      ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                      : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
                   }`}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                  <Layers size={16} aria-hidden="true" />
                   <span>{lang === "en" ? "Categories" : "Qaybaha"}</span>
                 </Link>
 
@@ -201,11 +202,11 @@ export default function AdminSidebar({
                   href="/vendor/inventory"
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
                     pathname.startsWith("/vendor/inventory")
-                      ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                      : "text-white/80 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                      ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                      : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
                   }`}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                  <Boxes size={16} aria-hidden="true" />
                   <span>{lang === "en" ? "Inventory & Restock" : "Kaydka & Soo Celinta"}</span>
                 </Link>
               </div>
@@ -217,12 +218,12 @@ export default function AdminSidebar({
             href="/vendor/branches"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname.startsWith("/vendor/branches")
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Branches" : "Laamaha"}
           >
-            <Building2 className="w-[18px] h-[18px] shrink-0" />
+            <Store aria-hidden="true" className="w-[24px] h-[24px] shrink-0" />
             {!collapsed && <span>{lang === "en" ? "Branches" : "Laamaha"}</span>}
           </Link>
 
@@ -231,12 +232,12 @@ export default function AdminSidebar({
             href="/admin/couriers"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/admin/couriers"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title="Anzaloti-Delivery"
           >
-            <Truck className="w-[18px] h-[18px] shrink-0 text-[#FE974A]" />
+            <Truck aria-hidden="true" className="w-[24px] h-[24px] shrink-0 text-[#FE974A]" />
             {!collapsed && <span>Anzaloti-Delivery</span>}
           </Link>
 
@@ -245,12 +246,12 @@ export default function AdminSidebar({
             href="/admin/earnings"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/admin/earnings"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Earnings & Finance" : "Dakhliga & Maaliyadda"}
           >
-            <CircleDollarSign className="w-[18px] h-[18px] shrink-0 text-[#34BF87]" />
+            <Banknote aria-hidden="true" className="w-[24px] h-[24px] shrink-0 text-[#34BF87]" />
             {!collapsed && <span>{lang === "en" ? "Earnings" : "Dakhliga"}</span>}
           </Link>
 
@@ -259,12 +260,12 @@ export default function AdminSidebar({
             href="/deals"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/deals"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Promotions & Deals" : "Qiimo Dhimisyada"}
           >
-            <Tag className="w-[18px] h-[18px] shrink-0" />
+            <Tag aria-hidden="true" className="w-[24px] h-[24px] shrink-0" />
             {!collapsed && <span>{lang === "en" ? "Promotion" : "Xayeysiinta"}</span>}
           </Link>
 
@@ -273,12 +274,12 @@ export default function AdminSidebar({
             href="/admin/shops"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/admin/shops"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Verified Merchants & Customers" : "Macaamiisha & Ganacsatada"}
           >
-            <Users className="w-[18px] h-[18px] shrink-0" />
+            <Users aria-hidden="true" className="w-[24px] h-[24px] shrink-0" />
             {!collapsed && <span>{lang === "en" ? "Customer & Shops" : "Macaamiisha & Dukaamada"}</span>}
           </Link>
 
@@ -287,12 +288,12 @@ export default function AdminSidebar({
             href="/contact"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/contact"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Message Center" : "Xarunta Fariimaha"}
           >
-            <MessageSquare className="w-[18px] h-[18px] shrink-0" />
+            <MessageSquare aria-hidden="true" className="w-[24px] h-[24px] shrink-0" />
             {!collapsed && <span>{lang === "en" ? "Message Center" : "Fariimaha"}</span>}
           </Link>
         </div>
@@ -300,7 +301,7 @@ export default function AdminSidebar({
         {/* SECTION 2: PRODUCT & OPERATIONS */}
         <div className="space-y-2">
           {!collapsed && (
-            <div className="px-3.5 text-xs font-bold text-white/60 dark:text-[#71717A] uppercase tracking-widest mb-3">
+            <div className="px-3.5 text-xs font-bold text-[#6B7280] dark:text-[#71717A] uppercase tracking-widest mb-3">
               {lang === "en" ? "Product & Operations" : "Alaabta & Howlgallada"}
             </div>
           )}
@@ -310,13 +311,13 @@ export default function AdminSidebar({
             href="/admin/disputes"
             className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/admin/disputes"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Return Requests" : "Codsiyada Soo Celinta"}
           >
             <div className="flex items-center gap-3.5">
-              <RotateCcw className="w-[18px] h-[18px] shrink-0 text-[#FF4747]" />
+              <RotateCcw aria-hidden="true" className="w-[24px] h-[24px] shrink-0 text-[#FF4747]" />
               {!collapsed && <span>{lang === "en" ? "Return Requests" : "Soo Celinta"}</span>}
             </div>
             {!collapsed && (
@@ -331,12 +332,12 @@ export default function AdminSidebar({
             href="/admin/disputes"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/admin/disputes"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Disputes Center" : "Xallinta Dacwadaha"}
           >
-            <ShieldAlert className="w-[18px] h-[18px] shrink-0" />
+            <ShieldAlert aria-hidden="true" className="w-[24px] h-[24px] shrink-0" />
             {!collapsed && <span>{lang === "en" ? "Disputes" : "Dacwadaha"}</span>}
           </Link>
 
@@ -345,12 +346,12 @@ export default function AdminSidebar({
             href="/search"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/search"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Reviews" : "Faallooyinka"}
           >
-            <Star className="w-[18px] h-[18px] shrink-0 text-amber-400" />
+            <Star aria-hidden="true" className="w-[24px] h-[24px] shrink-0 text-[var(--color-accent-orange)]" />
             {!collapsed && <span>{lang === "en" ? "Reviews" : "Faallooyinka"}</span>}
           </Link>
         </div>
@@ -358,7 +359,7 @@ export default function AdminSidebar({
         {/* SECTION 3: ACCOUNT */}
         <div className="space-y-2">
           {!collapsed && (
-            <div className="px-3.5 text-xs font-bold text-white/60 dark:text-[#71717A] uppercase tracking-widest mb-3">
+            <div className="px-3.5 text-xs font-bold text-[#6B7280] dark:text-[#71717A] uppercase tracking-widest mb-3">
               {lang === "en" ? "Account" : "Koontada"}
             </div>
           )}
@@ -368,12 +369,12 @@ export default function AdminSidebar({
             href="/admin/roles"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/admin/roles"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Staff & Custom Roles" : "Shaqaalaha & Xilalka"}
           >
-            <UserCheck className="w-[18px] h-[18px] shrink-0" />
+            <UserCheck aria-hidden="true" className="w-[24px] h-[24px] shrink-0" />
             {!collapsed && <span>{lang === "en" ? "Staff & Custom Roles" : "Shaqaalaha & Xilalka"}</span>}
           </Link>
 
@@ -382,12 +383,12 @@ export default function AdminSidebar({
             href="/contact"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/contact"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Help & Support" : "Caawinaad & Taageero"}
           >
-            <HelpCircle className="w-[18px] h-[18px] shrink-0" />
+            <HelpCircle aria-hidden="true" className="w-[24px] h-[24px] shrink-0" />
             {!collapsed && <span>{lang === "en" ? "Help & Support" : "Caawinaad"}</span>}
           </Link>
 
@@ -396,12 +397,12 @@ export default function AdminSidebar({
             href="/admin/security"
             className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold leading-relaxed tracking-[0.01em] transition-all duration-150 active:scale-[0.98] ${
               pathname === "/admin/security"
-                ? "sidebar-active-pill bg-white text-[#03045E] shadow-sm dark:!bg-[#17285E] dark:text-white dark:border dark:border-[#2E4A9E]/40"
-                : "text-white/85 hover:text-white hover:bg-white/10 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1A1C23]"
+                ? "sidebar-active-pill bg-[#EFF4FF] text-[#03045E] border border-[#E1EAFF] shadow-xs font-bold dark:!bg-[#03045E] dark:text-white dark:border-[#03045E]"
+                : "text-[#171717]/80 hover:text-[#03045E] hover:bg-[#F4F5F7] dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#18181B]"
             } ${collapsed ? "justify-center" : ""}`}
             title={lang === "en" ? "Settings & Security" : "Habaynta & Amniga"}
           >
-            <Settings className="w-[18px] h-[18px] shrink-0" />
+            <Settings aria-hidden="true" className="w-[24px] h-[24px] shrink-0" />
             {!collapsed && <span>{lang === "en" ? "Settings" : "Habaynta"}</span>}
           </Link>
         </div>
@@ -409,9 +410,9 @@ export default function AdminSidebar({
 
       {/* Footer info badge */}
       {!collapsed && (
-        <div className="pt-4 mt-6 border-t border-white/15 dark:border-[#23252B] text-[11px] text-white/60 dark:text-[#5D626F]">
-          <span className="block font-bold text-white dark:text-[#8E929C]">Anzaloti Platform</span>
-          <span className="block text-[10px] text-white/50 dark:text-[#5D626F]">Secure Operations Hub</span>
+        <div className="pt-4 mt-6 border-t border-[#CCCBD0]/70 dark:border-[#222226] text-[11px] text-[#6B7280] dark:text-[#A1A1AA]">
+          <span className="block font-bold text-[#171717] dark:text-white">Anzaloti Platform</span>
+          <span className="block text-[10px] text-[#6B7280] dark:text-[#71717A]">Secure Operations Hub</span>
         </div>
       )}
     </aside>
