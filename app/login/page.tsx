@@ -11,52 +11,48 @@ import {
   CheckCircle2,
   Mail,
   RefreshCw,
-  ShieldCheck,
 } from "lucide-react";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
-import { getRoleRedirectUrl } from "@/lib/rbac";
+import { maskEmail, passwordInput } from "@/lib/auth-input";
 import { useLanguageStore } from "@/lib/i18n";
-import { UserRole } from "@/types";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const lang = useLanguageStore((state) => state.lang);
-  const callbackUrl = searchParams.get("callbackUrl") || "/";
+  const rawCallback = searchParams.get("callbackUrl") || "/";
+  const callbackUrl = /^\/(?![\/\\])[^\\]*$/.test(rawCallback) ? rawCallback : "/";
 
   const initialEmail = searchParams.get("email") || "";
-  const initialDevOtp = searchParams.get("devOtp") || "";
-  const isRegistered = searchParams.get("registered") === "true";
+  const isRegistered = searchParams.get("verify") === "1";
 
   // Login mode: 'standard' (Username/Email + Password/OTP) or 'otp-step' (6-digit input)
   const [authMode, setAuthMode] = useState<"standard" | "otp-verify">(
-    initialDevOtp || isRegistered ? "otp-verify" : "standard"
+    isRegistered ? "otp-verify" : "standard"
   );
   const [usernameOrEmail, setUsernameOrEmail] = useState(initialEmail);
   const [passwordOrOtp, setPasswordOrOtp] = useState("");
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
-  const [devOtpCode, setDevOtpCode] = useState(initialDevOtp);
   const [authenticatorCode, setAuthenticatorCode] = useState("");
+  const [resetMode, setResetMode] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
   
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(
     isRegistered
-      ? (lang === "en" ? "Account created successfully! Enter the OTP code to log in." : "Akoonkaaga si guul leh ayaa loo abuuray! Geli koodhka OTP si aad u gasho.")
+      ? (lang === "en" ? `Verification code sent to ${maskEmail(initialEmail)}.` : `Koodhka waxaa loo diray ${maskEmail(initialEmail)}.`)
       : null
   );
   const [timer, setTimer] = useState(600); // 10 minutes countdown
 
+  const [resendCooldown, setResendCooldown] = useState(isRegistered ? 60 : 0);
   useEffect(() => {
-    if (initialDevOtp) {
-      setDevOtpCode(initialDevOtp);
-      // Auto-populate the 6 boxes if initialDevOtp is 6 digits
-      if (/^\d{6}$/.test(initialDevOtp)) {
-        setOtp(initialDevOtp.split(""));
-      }
-    }
-  }, [initialDevOtp]);
+    if (resendCooldown <= 0) return;
+    const tick = setTimeout(() => setResendCooldown(resendCooldown - 1), 1000);
+    return () => clearTimeout(tick);
+  }, [resendCooldown]);
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -75,12 +71,12 @@ function LoginForm() {
   };
 
   // Standard submission from login.jpg form
-  const handleStandardSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleStandardSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
     if (!usernameOrEmail) {
       setError(
         lang === "en"
-          ? "Please enter your Username or Email address."
+          ? "Please enter your Email or Phone address."
           : "Fadlan geli Magacaaga ama cinwaankaaga Iimaylka."
       );
       return;
@@ -90,34 +86,33 @@ function LoginForm() {
     setError(null);
     setSuccessMsg(null);
 
-    // 1. If passwordOrOtp is a 6-digit numeric code, verify it directly as OTP
-    if (/^\d{6}$/.test(passwordOrOtp.trim())) {
-      await verifyOtpCode(passwordOrOtp.trim());
-      return;
-    }
-
-    // 2. If user entered a password, authenticate directly with credentials
+    // If user entered a password, authenticate directly with credentials
     if (passwordOrOtp.trim().length > 0) {
       try {
         const signInRes = await signIn("credentials", {
           email: usernameOrEmail.trim(),
-          password: passwordOrOtp.trim(),
+          password: passwordOrOtp,
           redirect: false,
         });
 
-        if (signInRes?.ok) {
+        if (signInRes?.ok && !signInRes.error) {
           const session = await getSession();
           if (session?.user?.twoFactorSetupRequired) {
             router.push("/security");
             router.refresh();
             return;
           }
-          const target = callbackUrl !== "/" ? callbackUrl : getRoleRedirectUrl(session?.user?.role || UserRole.Customer);
+          const target = callbackUrl;
           router.push(target);
           router.refresh();
           return;
         }
 
+        if (signInRes?.error === "EMAIL_VERIFICATION_REQUIRED") {
+          showVerification();
+          setIsLoading(false);
+          return;
+        }
         if (signInRes?.error) {
           setError(signInRes.error);
           setIsLoading(false);
@@ -134,17 +129,33 @@ function LoginForm() {
       }
     }
 
-    // 3. Otherwise (no password entered or OTP requested), dispatch instant OTP to email
+    setResetMode(false);
+    await requestOtp("login");
+  };
+
+  function showVerification() {
+    const destination = maskEmail(usernameOrEmail.trim());
+    setSuccessMsg(destination ? (lang === "en" ? `Verification code sent to ${destination}.` : `Koodhka waxaa loo diray ${destination}.`) : (lang === "en" ? "Verification code sent to the email linked to this account." : "Koodhka waxaa loo diray iimaylka koontada."));
+    setAuthMode("otp-verify");
+    setOtp(["", "", "", "", "", ""]);
+    setTimer(600);
+    setResendCooldown(60);
+  }
+
+  async function requestOtp(purpose: "login" | "password-reset" = resetMode ? "password-reset" : "login") {
+    setIsLoading(true);
+    setError(null);
     try {
       const res = await fetch("/api/auth/send-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: usernameOrEmail }),
+        body: JSON.stringify({ email: usernameOrEmail, purpose }),
       });
 
       const data = await res.json();
 
       if (!res.ok || !data.success) {
+        if (Number.isInteger(data.retryAfter)) setResendCooldown(data.retryAfter);
         if (data.notFound) {
           setError(
             lang === "en"
@@ -163,20 +174,7 @@ function LoginForm() {
         return;
       }
 
-      if (data.devOtp) {
-        setDevOtpCode(data.devOtp);
-        if (/^\d{6}$/.test(data.devOtp)) {
-          setOtp(data.devOtp.split(""));
-        }
-      }
-
-      setSuccessMsg(
-        lang === "en"
-          ? "Security OTP sent to your email. Enter code to continue."
-          : "Koodhka xaqiijinta waxaa loo diray iimaylkaaga. Geli koodhka si aad u sii wadato."
-      );
-      setAuthMode("otp-verify");
-      setTimer(600);
+      showVerification();
     } catch {
       setError(
         lang === "en"
@@ -186,10 +184,14 @@ function LoginForm() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }
 
   // OTP Verification
   const verifyOtpCode = async (code: string) => {
+    if (resetMode && !passwordInput.safeParse(newPassword).success) {
+      setError(lang === "en" ? "Choose a password of at least 8 characters and no more than 72 bytes." : "Dooro fure sir ah oo ugu yaraan 8 xaraf ah.");
+      return;
+    }
     setIsLoading(true);
     setError(null);
 
@@ -198,6 +200,7 @@ function LoginForm() {
         email: usernameOrEmail,
         otp: code,
         totp: authenticatorCode,
+        ...(resetMode ? { newPassword } : {}),
         redirect: false,
       });
 
@@ -223,9 +226,7 @@ function LoginForm() {
         return;
       }
 
-      const targetDestination =
-        callbackUrl !== "/" ? callbackUrl : getRoleRedirectUrl(session.user.role);
-      router.push(targetDestination);
+      router.push(callbackUrl);
       router.refresh();
     } catch {
       setError(
@@ -294,14 +295,14 @@ function LoginForm() {
             {/* Error & Dev Alerts */}
             {error && (
               <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-sm flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                <AlertCircle aria-hidden="true" className="w-[20px] h-[20px] shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
 
             {successMsg && (
               <div className="mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-sm flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+                <CheckCircle2 aria-hidden="true" className="w-[20px] h-[20px] shrink-0 mt-0.5" />
                 <span>{successMsg}</span>
               </div>
             )}
@@ -315,7 +316,7 @@ function LoginForm() {
                     required
                     value={usernameOrEmail}
                     onChange={(e) => setUsernameOrEmail(e.target.value)}
-                    placeholder={lang === "en" ? "Username or Email *" : "Magaca isticmaalaha ama Iimaylka *"}
+                    placeholder={lang === "en" ? "Email or Phone *" : "Magaca isticmaalaha ama Iimaylka *"}
                     className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
                   />
                 </div>
@@ -350,7 +351,8 @@ function LoginForm() {
                         );
                         return;
                       }
-                      handleStandardSubmit(new Event("submit") as unknown as React.FormEvent);
+                      setResetMode(true);
+                      void requestOtp("password-reset");
                     }}
                     className="hover:text-[#03045E] dark:hover:text-[#7090FF] transition"
                   >
@@ -359,13 +361,13 @@ function LoginForm() {
                 </div>
 
                 {/* Brand Blue Button matching brand.md */}
-                <button
+                <button aria-label={lang === "en" ? "Log in" : "Gal"}
                   type="submit"
                   disabled={isLoading}
                   className="bg-[#03045E] hover:bg-[#020344] transition text-white px-10 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {isLoading ? (
-                    <RefreshCw className="w-5 h-5 animate-spin" />
+                    <RefreshCw aria-hidden="true" className="w-[20px] h-[20px] animate-spin motion-reduce:animate-none" />
                   ) : (
                     <span>{lang === "en" ? "Log in" : "Gal"}</span>
                   )}
@@ -385,22 +387,6 @@ function LoginForm() {
                     ? "System Admin and System Staff must also enter an authenticator-app code or a one-time recovery code."
                     : "Maamulayaasha iyo shaqaalaha nidaamka waa inay sidoo kale geliyaan koodhka Authenticator-ka ama koodhka soo kabashada."}
                 </p>
-                {devOtpCode && (
-                  <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700/60 rounded-2xl p-4 text-center space-y-1.5 shadow-xs">
-                    <div className="text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                      <span>{lang === "en" ? "Verification OTP Code:" : "Koodhkaaga Xaqiijinta ee OTP:"}</span>
-                    </div>
-                    <div className="font-mono text-3xl font-black tracking-widest text-[#03045E] dark:text-[#5B8DEF]">
-                      {devOtpCode}
-                    </div>
-                    <div className="text-[11px] text-[#6B7280] dark:text-[#9DA4B0]">
-                      {lang === "en"
-                        ? "(Generated securely for your session — digits pre-filled below)"
-                        : "(Si toos ah ayaa laguu soo saaray — lambarada hoos ku qoran)"}
-                    </div>
-                  </div>
-                )}
 
                 <div>
                   <label className="block text-xs font-bold text-[#7E7E7E] dark:text-[#9A9FA5] uppercase tracking-wider mb-3">
@@ -446,6 +432,21 @@ function LoginForm() {
                   </div>
                 </div>
 
+                {resetMode && (
+                  <label className="block text-xs font-semibold">
+                    {lang === "en" ? "New password" : "Furaha sirta cusub"}
+                    <input
+                      type="password"
+                      autoComplete="new-password"
+                      minLength={8}
+                      required
+                      value={newPassword}
+                      onChange={(event) => setNewPassword(event.target.value)}
+                      className="mt-2 h-12 w-full rounded-[10px] border border-[#ECECEC] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] px-4"
+                    />
+                  </label>
+                )}
+
                 <div className="flex items-center justify-between text-xs text-[#7E7E7E] dark:text-[#9A9FA5]">
                   <span>
                     {lang === "en" ? "Expires in: " : "Wuxuu dhacayaa: "}
@@ -453,28 +454,29 @@ function LoginForm() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => handleStandardSubmit(new Event("submit") as unknown as React.FormEvent)}
+                    disabled={isLoading || resendCooldown > 0}
+                    onClick={() => void (usernameOrEmail.includes("@") ? requestOtp() : handleStandardSubmit())}
                     className="text-[#03045E] dark:text-[#7090FF] font-semibold hover:underline"
                   >
-                    {lang === "en" ? "Resend Code" : "Dib U Dir Koodhka"}
+                    {lang === "en" ? "Resend Code" : "Dib U Dir Koodhka"}{resendCooldown > 0 && ` (${resendCooldown}s)`}
                   </button>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <button
+                  <button aria-label={lang === "en" ? "Verify & Log In" : "Xaqiiji oo Gal"}
                     type="submit"
-                    disabled={isLoading || otp.join("").length !== 6}
+                    disabled={isLoading || timer <= 0 || otp.join("").length !== 6}
                     className="bg-[#03045E] hover:bg-[#020344] transition text-white px-8 py-3.5 rounded-[10px] font-bold text-[15px] shadow-sm flex-1 flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {isLoading ? (
-                      <RefreshCw className="w-5 h-5 animate-spin" />
+                      <RefreshCw aria-hidden="true" className="w-[20px] h-[20px] animate-spin motion-reduce:animate-none" />
                     ) : (
                       <span>{lang === "en" ? "Verify & Log In" : "Xaqiiji oo Gal"}</span>
                     )}
                   </button>
                   <button
                     type="button"
-                    onClick={() => setAuthMode("standard")}
+                    onClick={() => { setAuthMode("standard"); setResetMode(false); setNewPassword(""); }}
                     className="px-4 py-3.5 border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] text-xs font-semibold text-[#7E7E7E] dark:text-[#9A9FA5] hover:text-[#253D4E] dark:hover:text-white"
                   >
                     {lang === "en" ? "Back" : "Dib u noqo"}
@@ -496,7 +498,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-white">
-          <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
+          <RefreshCw aria-hidden="true" className="w-[24px] h-[24px] animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
         </div>
       }
     >
