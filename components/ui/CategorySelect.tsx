@@ -101,7 +101,7 @@ export default function CategorySelect({
   return (
     <div className={`relative ${showIcon ? "flex items-center" : ""}`}>
       {showIcon && (
-        <Folder className="w-4 h-4 text-[#6B7280] dark:text-[#9A9FA5] absolute left-3 pointer-events-none" />
+        <Folder aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)] absolute left-3 pointer-events-none" />
       )}
       <select
         id={id}
@@ -131,7 +131,7 @@ export default function CategorySelect({
           })}
       </select>
       {loading && (
-        <Loader2 className="w-3.5 h-3.5 text-[#03045E] animate-spin absolute right-8 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Loader2 aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)] animate-spin motion-reduce:animate-none absolute right-8 top-1/2 -translate-y-1/2 pointer-events-none" />
       )}
     </div>
   );
