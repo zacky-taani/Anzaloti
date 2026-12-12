@@ -124,7 +124,7 @@ export default function VendorOrdersPage() {
             disabled={loading}
             className="flex items-center gap-2 px-4 py-2 bg-white border border-[#CCCBD0] text-xs font-bold text-[#171717] rounded-xl hover:bg-gray-50 transition"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+            <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} />
             <span>{lang === "so" ? "Cusbooneysii" : "Refresh"}</span>
           </button>
           <Link
