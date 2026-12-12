@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import {
-  Tag, Plus, Edit2, Trash2, ChevronRight, RefreshCw, X, Check,
+  Tag, Plus, Pencil, Trash2, ChevronRight, RefreshCw, X, Check,
   ChevronDown, ChevronUp, AlertTriangle
 } from "lucide-react";
 
@@ -43,8 +43,8 @@ function AttributeRow({
     <div className="p-3 bg-[#F4F5F7] rounded-xl space-y-2 border border-[#CCCBD0]">
       <div className="flex items-center justify-between">
         <span className="text-xs font-bold text-[#171717]">Attribute</span>
-        <button onClick={onRemove} className="p-1 rounded hover:bg-red-100">
-          <X className="w-3.5 h-3.5 text-[#FF4747]" />
+        <button aria-label="Remove attribute" onClick={onRemove} className="p-1 rounded hover:bg-red-100">
+          <X aria-hidden="true" className="w-[16px] h-[16px] text-[#FF4747]" />
         </button>
       </div>
       <div className="grid grid-cols-2 gap-2">
@@ -237,17 +237,17 @@ export default function AdminCategoriesPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button
+          <button aria-label="Refresh categories"
             onClick={fetchCategories}
             className="p-2.5 rounded-xl border border-[#CCCBD0] hover:bg-gray-50 text-[#6B7280] transition"
           >
-            <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
+            <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           </button>
           <button
             onClick={openCreate}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition shadow-sm"
           >
-            <Plus className="w-4 h-4" />
+            <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
             New Category
           </button>
         </div>
@@ -277,11 +277,11 @@ export default function AdminCategoriesPage() {
       <div className="bg-white rounded-[18px] border border-[#CCCBD0] overflow-hidden shadow-sm">
         {isLoading ? (
           <div className="flex items-center justify-center h-48">
-            <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
+            <RefreshCw aria-hidden="true" className="w-[24px] h-[24px] animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
           </div>
         ) : categories.length === 0 ? (
           <div className="py-16 text-center">
-            <Tag className="w-12 h-12 text-[#CCCBD0] mx-auto mb-4" />
+            <Tag aria-hidden="true" className="w-[32px] h-[32px] text-[#CCCBD0] mx-auto mb-4" />
             <h3 className="font-bold text-[#171717]">No categories yet</h3>
             <p className="text-sm text-[#6B7280] mt-1">Create your first category to enable product listings</p>
             <button onClick={openCreate} className="mt-4 px-4 py-2 rounded-xl bg-[#03045E] text-white text-xs font-bold">
@@ -294,7 +294,7 @@ export default function AdminCategoriesPage() {
               <div key={cat.id}>
                 <div className="p-4 flex items-center gap-4 hover:bg-[#F9FAFB] transition">
                   <div className="w-9 h-9 rounded-xl bg-[#EFF4FF] flex items-center justify-center shrink-0">
-                    <Tag className="w-4 h-4 text-[#03045E]" />
+                    <Tag aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="font-bold text-sm text-[#171717]">{cat.nameEn}</div>
@@ -318,24 +318,24 @@ export default function AdminCategoriesPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <button
+                    <button aria-label="Edit category"
                       onClick={() => openEdit(cat)}
                       className="p-2 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#03045E] hover:border-[#03045E] transition"
                     >
-                      <Edit2 className="w-3.5 h-3.5" />
+                      <Pencil aria-hidden="true" className="w-[16px] h-[16px]" />
                     </button>
-                    <button
+                    <button aria-label="Delete category"
                       onClick={() => setDeleteId(cat.id)}
                       className="p-2 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#FF4747] hover:border-[#FF4747] transition"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 aria-hidden="true" className="w-[16px] h-[16px]" />
                     </button>
                     {cat.subcategories.length > 0 && (
-                      <button
+                      <button aria-label="Toggle subcategories"
                         onClick={() => setExpandedId(expandedId === cat.id ? null : cat.id)}
                         className="p-2 rounded-lg border border-[#CCCBD0] text-[#6B7280] transition"
                       >
-                        {expandedId === cat.id ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                        {expandedId === cat.id ? <ChevronUp aria-hidden="true" className="w-[16px] h-[16px]" /> : <ChevronDown aria-hidden="true" className="w-[16px] h-[16px]" />}
                       </button>
                     )}
                   </div>
@@ -344,17 +344,17 @@ export default function AdminCategoriesPage() {
                 {/* Subcategories */}
                 {expandedId === cat.id && cat.subcategories.map((sub) => (
                   <div key={sub.id} className="pl-10 pr-4 py-3 flex items-center gap-3 bg-[#F9FAFB] border-t border-[#CCCBD0]">
-                    <ChevronRight className="w-3.5 h-3.5 text-[#CCCBD0] shrink-0" />
+                    <ChevronRight aria-hidden="true" className="w-[16px] h-[16px] text-[#CCCBD0] shrink-0" />
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold text-[#171717]">{sub.nameEn}</div>
                       <div className="text-xs text-[#6B7280]">{sub.nameSo} · /{sub.slug}</div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <button onClick={() => openEdit(sub)} className="p-1.5 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#03045E] hover:border-[#03045E] transition">
-                        <Edit2 className="w-3 h-3" />
+                      <button aria-label="Edit subcategory" onClick={() => openEdit(sub)} className="p-1.5 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#03045E] hover:border-[#03045E] transition">
+                        <Pencil aria-hidden="true" className="w-[16px] h-[16px]" />
                       </button>
-                      <button onClick={() => setDeleteId(sub.id)} className="p-1.5 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#FF4747] hover:border-[#FF4747] transition">
-                        <Trash2 className="w-3 h-3" />
+                      <button aria-label="Delete subcategory" onClick={() => setDeleteId(sub.id)} className="p-1.5 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#FF4747] hover:border-[#FF4747] transition">
+                        <Trash2 aria-hidden="true" className="w-[16px] h-[16px]" />
                       </button>
                     </div>
                   </div>
@@ -374,8 +374,8 @@ export default function AdminCategoriesPage() {
                 <h3 className="text-lg font-black text-[#171717]">
                   {editingId ? "Edit Category" : "New Category"}
                 </h3>
-                <button onClick={() => setShowForm(false)} className="p-1.5 rounded-lg hover:bg-gray-100">
-                  <X className="w-4 h-4 text-[#6B7280]" />
+                <button aria-label="Close category form" onClick={() => setShowForm(false)} className="p-1.5 rounded-lg hover:bg-gray-100">
+                  <X aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)]" />
                 </button>
               </div>
 
@@ -441,7 +441,7 @@ export default function AdminCategoriesPage() {
                       onClick={() => setAttrs((prev) => [...prev, blankAttr()])}
                       className="flex items-center gap-1 text-xs font-bold text-[#03045E] hover:underline"
                     >
-                      <Plus className="w-3.5 h-3.5" /> Add Attribute
+                      <Plus aria-hidden="true" className="w-[16px] h-[16px]" /> Add Attribute
                     </button>
                   </div>
                   <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -483,7 +483,7 @@ export default function AdminCategoriesPage() {
                     disabled={saving}
                     className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold disabled:opacity-60 hover:bg-[#020344] transition"
                   >
-                    {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+                    {saving ? <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] animate-spin motion-reduce:animate-none" /> : <Check aria-hidden="true" className="w-[16px] h-[16px]" />}
                     {editingId ? "Save Changes" : "Create Category"}
                   </button>
                 </div>
@@ -497,7 +497,7 @@ export default function AdminCategoriesPage() {
       {deleteId && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-[24px] max-w-sm w-full p-6 shadow-xl border border-[#CCCBD0]">
-            <AlertTriangle className="w-10 h-10 text-[#FF4747] mx-auto mb-3" />
+            <AlertTriangle aria-hidden="true" className="w-[32px] h-[32px] text-[#FF4747] mx-auto mb-3" />
             <h3 className="text-base font-black text-[#171717] text-center mb-2">Delete Category?</h3>
             <p className="text-xs text-[#6B7280] text-center mb-5">
               This will also delete all subcategories and their attributes. Products linked to this category will lose their category assignment.
