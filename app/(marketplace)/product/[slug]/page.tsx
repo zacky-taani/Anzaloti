@@ -10,20 +10,17 @@ import AuthFooter from "@/components/auth/AuthFooter";
 import {
   AlertCircle,
   ArrowRight,
-  Award,
   CheckCircle2,
   Clock,
   Heart,
   MapPin,
   Minus,
   Plus,
-  ShieldCheck,
-  ShoppingBag,
-  Star,
+  ShoppingCart,
   Store,
-  Truck,
-  Zap,
+  LoaderCircle,
 } from "lucide-react";
+import { TrustBadgeIcon } from "@/components/ui/TrustBadgeIcon";
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -212,7 +209,7 @@ export default function ProductDetailPage() {
       <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
         <AuthHeader />
         <div className="flex-1 flex items-center justify-center p-12">
-          <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin" />
+          <LoaderCircle size={32} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
         </div>
         <AuthFooter />
       </div>
@@ -359,7 +356,7 @@ export default function ProductDetailPage() {
               {product.shop?.branches?.length > 0 && (
                 <div className="mb-6">
                   <label className="block text-xs font-bold text-[#171717] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#03045E]" />
+                    <MapPin aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                     {lang === "en" ? "Fulfill From Branch:" : "Laanta Laga Soo Dirayo:"}
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -385,18 +382,18 @@ export default function ProductDetailPage() {
               {/* Quantity Selector & Action Buttons */}
               <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-[#CCCBD0]/40">
                 <div className="flex items-center border border-[#CCCBD0] rounded-xl overflow-hidden bg-white shrink-0">
-                  <button
+                  <button aria-label="Decrease quantity"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     className="p-3 hover:bg-gray-100 text-[#171717] transition"
                   >
-                    <Minus className="w-4 h-4" />
+                    <Minus aria-hidden="true" className="w-[16px] h-[16px]" />
                   </button>
                   <span className="px-5 font-bold text-sm text-[#171717]">{quantity}</span>
-                  <button
+                  <button aria-label="Increase quantity"
                     onClick={() => setQuantity((q) => q + 1)}
                     className="p-3 hover:bg-gray-100 text-[#171717] transition"
                   >
-                    <Plus className="w-4 h-4" />
+                    <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
                   </button>
                 </div>
 
@@ -406,7 +403,7 @@ export default function ProductDetailPage() {
                   disabled={addingToCart}
                   className="w-full sm:flex-1 py-3.5 bg-white border-2 border-[#03045E] text-[#03045E] hover:bg-[#EFF4FF] font-bold rounded-xl transition flex items-center justify-center gap-2 text-sm"
                 >
-                  <ShoppingBag className="w-4 h-4" />
+                  <ShoppingCart aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>{lang === "en" ? "Add to Cart" : "Ku Dar Gaadhiga"}</span>
                 </button>
 
@@ -417,7 +414,7 @@ export default function ProductDetailPage() {
                   className="w-full sm:flex-1 py-3.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl transition flex items-center justify-center gap-2 shadow-md shadow-[#03045E]/20 text-sm"
                 >
                   <span>{lang === "en" ? "Buy Now" : "Iibso Hadda"}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                 </button>
 
                 {/* Wishlist Button */}
@@ -431,13 +428,13 @@ export default function ProductDetailPage() {
                       : "bg-white border-[#CCCBD0] text-[#6B7280] hover:text-rose-500 hover:border-rose-200"
                   }`}
                 >
-                  <Heart className={`w-5 h-5 ${isWishlisted ? "fill-rose-500" : ""}`} />
+                  <Heart aria-hidden="true" className={`w-[20px] h-[20px] ${isWishlisted ? "fill-rose-500" : ""}`} />
                 </button>
               </div>
 
               {addedMessage && (
                 <div className="p-3 bg-emerald-50 border border-emerald-200 text-[#34BF87] text-xs font-bold rounded-xl flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                   <span>{addedMessage}</span>
                   <Link href="/cart" className="ml-auto underline text-[#03045E]">
                     {lang === "en" ? "View Cart" : "Eeg Gaadhiga"}
@@ -451,7 +448,7 @@ export default function ProductDetailPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-white border border-[#CCCBD0]/60 flex items-center justify-center text-[#03045E] font-black text-sm">
-                    <Store className="w-5 h-5" />
+                    <Store aria-hidden="true" className="w-[20px] h-[20px]" />
                   </div>
                   <div>
                     <Link
@@ -470,7 +467,7 @@ export default function ProductDetailPage() {
                   href={`/shop/${product.shop?.slug}`}
                   className="text-xs font-bold text-[#03045E] hover:underline"
                 >
-                  {lang === "en" ? "Visit Store" : "Booqo Dukaanka"} →
+                  {lang === "en" ? "Visit Store" : "Booqo Dukaanka"} <ArrowRight size={16} aria-hidden="true" className="inline-block align-text-bottom" />
                 </Link>
               </div>
 
@@ -478,25 +475,25 @@ export default function ProductDetailPage() {
               <div className="flex flex-wrap gap-2 pt-2 border-t border-[#CCCBD0]/30 text-[11px] font-semibold">
                 {badges?.isVerifiedMerchant && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF4FF] text-[#03045E] border border-[#03045E]/20">
-                    <CheckCircle2 className="w-3 h-3" />
+                    <TrustBadgeIcon badge="Verified Merchant" />
                     {lang === "en" ? "Verified Merchant" : "Ganacsade La Xaqiijiyay"}
                   </span>
                 )}
                 {badges?.isOfficialStore && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EB] text-[#FE974A] border border-[#FE974A]/20">
-                    <Award className="w-3 h-3" />
+                    <TrustBadgeIcon badge="Official Store" />
                     {lang === "en" ? "Official Store" : "Dukaan Rasmi ah"}
                   </span>
                 )}
                 {badges?.isAnzalotiExpress && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF3EB] text-[#FE974A] border border-[#FE974A]/20">
-                    <Zap className="w-3 h-3" />
+                    <TrustBadgeIcon badge="Anzaloti Express" />
                     {lang === "en" ? "Anzaloti Express" : "Gaarsiin Degdeg ah"}
                   </span>
                 )}
                 {badges?.isTopRatedSeller && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#ECFFEC] text-[#34BF87] border border-[#34BF87]/20">
-                    <Star className="w-3 h-3" />
+                    <TrustBadgeIcon badge="Top Rated Seller" />
                     {lang === "en" ? "Top Rated Seller" : "Ganacsade Heersare ah"}
                   </span>
                 )}
