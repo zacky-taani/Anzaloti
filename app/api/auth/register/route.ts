@@ -1,110 +1,61 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import prisma from "@/lib/prisma";
+import { emailInput, passwordInput, phoneInput } from "@/lib/auth-input";
+import { AccountOtpError, issueAccountOtp } from "@/lib/account-otp";
 import { UserRole } from "@/types";
 
-const RegisterSchema = z.object({
-  name: z.string().min(2, "Magacu waa inuu ka badnaadaa 2 xaraf / Name must be at least 2 characters"),
-  email: z.string().email("Fadlan geli email sax ah / Please provide a valid email"),
-  password: z.string().min(4, "Password-ku waa inuu ka badnaadaa 4 xaraf / Password must be at least 4 characters").optional(),
-  phone: z.string().trim().optional(),
-  role: z.nativeEnum(UserRole).default(UserRole.Customer),
-  shopName: z.string().trim().optional(),
+const registration = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: emailInput,
+  password: passwordInput,
+  phone: phoneInput.optional(),
+  role: z.literal(UserRole.Customer).optional(),
 });
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const validation = RegisterSchema.safeParse(body);
-
-    if (!validation.success) {
-      return NextResponse.json(
-        { success: false, error: validation.error.issues[0].message },
-        { status: 400 }
-      );
-    }
-
-    const { name, email, password, phone, role, shopName } = validation.data;
-    const normalizedEmail = email.toLowerCase().trim();
-    const normalizedPhone = phone ? phone.trim() : undefined;
-
-    // Check if user already exists
-    const existingUser = await prisma.user.findUnique({
-      where: { email: normalizedEmail },
-    });
-
-    if (existingUser) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Email-kan akoon kale ayaa leh. Fadlan gal / An account with this email already exists. Please log in.",
-        },
-        { status: 409 }
-      );
-    }
-
-    // Hash password if provided
-    let passwordHash: string | undefined = undefined;
-    if (password && password.trim().length > 0) {
-      passwordHash = await bcrypt.hash(password.trim(), 10);
-    }
-
-    // Create user in MongoDB
-    const newUser = await prisma.user.create({
-      data: {
-        name,
-        email: normalizedEmail,
-        passwordHash,
-        ...(normalizedPhone ? { phone: normalizedPhone } : {}),
-        role,
-        isActive: true,
-      },
-    });
-
-    // If Vendor/Shop, create corresponding Shop record in MongoDB
-    let createdShop = null;
-    if (role === UserRole.ShopOwner && shopName && shopName.trim().length > 0) {
-      const slugBase = shopName
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "-")
-        .replace(/-+/g, "-")
-        .replace(/^-|-$/g, "") || "shop";
-      const slug = `${slugBase}-${Date.now().toString().slice(-4)}`;
-
-      createdShop = await prisma.shop.create({
-        data: {
-          name: shopName.trim(),
-          slug,
-          ownerId: newUser.id,
-          phone: normalizedPhone || "N/A",
-          email: normalizedEmail,
-          status: "Pending",
-          plan: "Starter",
-        },
-      });
-
-      // Update user with shopId
-      await prisma.user.update({
-        where: { id: newUser.id },
-        data: { shopId: createdShop.id },
-      });
-    }
-
-    return NextResponse.json({
-      success: true,
-      message: "Akoonkaaga si guul leh ayaa loo kaydiyay! / Account created and saved successfully in database!",
-      user: {
-        id: newUser.id,
-        name: newUser.name,
-        email: newUser.email,
-        role: newUser.role,
-        shopId: createdShop?.id || newUser.shopId,
-      },
-    });
-  } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Internal server error";
-    console.error("[Register Error]:", error);
-    return NextResponse.json({ success: false, error: message }, { status: 500 });
+  const result = registration.safeParse(await request.json().catch(() => null));
+  if (!result.success) {
+    return NextResponse.json({ success: false, error: result.error.issues[0].message }, { status: 400 });
   }
+
+  const { name, email, password, phone } = result.data;
+  try {
+    const existing = await prisma.user.findFirst({
+      where: { OR: [{ email }, ...(phone ? [{ phone }] : [])] },
+      select: { id: true },
+    });
+    if (existing) return conflict();
+
+    const user = await prisma.user.create({
+      data: {
+        name, email, phone, role: UserRole.Customer,
+        passwordHash: await bcrypt.hash(password, 12),
+        registrationPending: true,
+      },
+      select: { id: true },
+    });
+
+    let response: NextResponse;
+    try {
+      const delivery = await issueAccountOtp(user.id);
+      response = NextResponse.json({ success: true, ...delivery }, { status: 201 });
+    } catch (error) {
+      const status = error instanceof AccountOtpError ? error.status : 503;
+      response = NextResponse.json({
+        success: false, verificationPending: true,
+        error: "Account created. Email delivery could not be confirmed. Request a new code from the sign-in page.",
+      }, { status });
+    }
+    return response;
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") return conflict();
+    console.error("[auth] Could not create the customer account.");
+    return NextResponse.json({ success: false, error: "Registration is temporarily unavailable." }, { status: 503 });
+  }
+}
+
+function conflict() {
+  return NextResponse.json({ success: false, error: "An account already uses this email or phone." }, { status: 409 });
 }
