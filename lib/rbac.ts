@@ -131,3 +131,7 @@ export function getRoleRedirectUrl(role: UserRole): string {
       return "/";
   }
 }
+
+export function getRoleDashboardUrl(role: UserRole): string {
+  return role === UserRole.Customer ? "/dashboard" : getRoleRedirectUrl(role);
+}
