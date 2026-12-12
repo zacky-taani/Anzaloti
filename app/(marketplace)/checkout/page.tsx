@@ -10,7 +10,7 @@ import {
   ShoppingBag,
   MapPin,
   Phone,
-  User,
+  UserRound,
   FileText,
   ShieldCheck,
   CreditCard,
@@ -208,7 +208,7 @@ export default function CheckoutPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-8 border-b border-[#CCCBD0]/60 gap-4">
           <div>
             <h1 className="text-3xl font-black tracking-tight text-[#171717] flex items-center gap-3">
-              <CreditCard className="w-8 h-8 text-[#03045E]" />
+              <CreditCard aria-hidden="true" className="w-[32px] h-[32px] text-[var(--icon-primary)]" />
               {createdOrders
                 ? lang === "en"
                   ? "Complete Mobile Money Payment"
@@ -253,7 +253,7 @@ export default function CheckoutPage() {
         {paymentSuccess ? (
           <div className="max-w-xl mx-auto bg-white rounded-3xl p-10 border border-[#34BF87]/40 text-center shadow-lg my-12">
             <div className="w-20 h-20 bg-[#ECFFEC] text-[#34BF87] rounded-full flex items-center justify-center mx-auto mb-6">
-              <CheckCircle2 className="w-12 h-12" />
+              <CheckCircle2 aria-hidden="true" className="w-[32px] h-[32px]" />
             </div>
             <h2 className="text-2xl font-black text-[#171717] mb-2">
               {lang === "en" ? "Payment Under Review!" : "Lacag-bixinta Waa La Helay!"}
@@ -355,7 +355,7 @@ export default function CheckoutPage() {
                         onClick={() => copyToClipboard(activeProvider.merchantNumber, "merchant")}
                         className="p-1.5 hover:bg-gray-100 rounded-lg text-gray-500 text-xs flex items-center gap-1 font-bold"
                       >
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy aria-hidden="true" className="w-[16px] h-[16px]" />
                         {copiedKey === "merchant" ? "Copied!" : "Copy"}
                       </button>
                     </div>
@@ -372,7 +372,7 @@ export default function CheckoutPage() {
                         onClick={() => copyToClipboard(grandTotal.toFixed(2), "amount")}
                         className="p-1.5 hover:bg-gray-100 rounded-lg text-gray-500 text-xs flex items-center gap-1 font-bold"
                       >
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy aria-hidden="true" className="w-[16px] h-[16px]" />
                         {copiedKey === "amount" ? "Copied!" : "Copy"}
                       </button>
                     </div>
@@ -381,7 +381,7 @@ export default function CheckoutPage() {
 
                 {/* 15-Minute Expiry Countdown Notice */}
                 <div className="mt-6 flex items-center gap-3 p-4 bg-[#FFF8F2] rounded-2xl border border-[#FE974A]/40 text-xs text-[#171717]">
-                  <AlertCircle className="w-5 h-5 text-[#FE974A] shrink-0" />
+                  <AlertCircle aria-hidden="true" className="w-[20px] h-[20px] text-[#FE974A] shrink-0" />
                   <span>
                     {lang === "en"
                       ? "Your inventory is reserved for 15 minutes. Please complete the transfer and submit your transaction code below to secure your items."
@@ -464,7 +464,7 @@ export default function CheckoutPage() {
                     ) : (
                       <>
                         <span>{lang === "en" ? "I Have Paid" : "Waan Bixiyay Lacagta"}</span>
-                        <CheckCircle2 className="w-5 h-5" />
+                        <CheckCircle2 aria-hidden="true" className="w-[20px] h-[20px]" />
                       </>
                     )}
                   </button>
@@ -479,13 +479,13 @@ export default function CheckoutPage() {
             <div className="lg:col-span-7 space-y-6">
               <form onSubmit={handlePlaceOrder} className="bg-white rounded-3xl border border-[#CCCBD0]/70 p-6 sm:p-8 shadow-sm space-y-6">
                 <h3 className="text-xl font-black text-[#171717] pb-4 border-b border-[#CCCBD0]/40 flex items-center gap-2">
-                  <User className="w-5 h-5 text-[#03045E]" />
+                  <UserRound aria-hidden="true" className="w-[20px] h-[20px] text-[var(--icon-primary)]" />
                   {lang === "en" ? "Delivery & Contact Information" : "Macluumaadka Gaarsiinta & Xidhiidhka"}
                 </h3>
 
                 {orderError && (
                   <div className="p-4 bg-red-50 border border-red-200 text-[#FF4747] rounded-xl text-xs font-bold flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                     <span>{orderError}</span>
                   </div>
                 )}
@@ -562,7 +562,7 @@ export default function CheckoutPage() {
                   ) : (
                     <>
                       <span>{lang === "en" ? "Place Order & Pay with Mobile Money" : "Gudbi Dalabka & Bixi Lacagta"}</span>
-                      <ArrowRight className="w-5 h-5" />
+                      <ArrowRight aria-hidden="true" className="w-[20px] h-[20px]" />
                     </>
                   )}
                 </button>
