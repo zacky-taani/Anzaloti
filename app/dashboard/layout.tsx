@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import AdminSidebar from "@/components/admin/AdminSidebar";
@@ -15,7 +15,7 @@ export default function DashboardLayout({
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#121212] text-[#171717] dark:text-[#E0E0E0] flex font-sans transition-colors duration-150">
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#000000] text-[#171717] dark:text-white flex font-sans transition-colors duration-150">
       {/* Sidebar */}
       <AdminSidebar
         mobileOpen={mobileNavOpen}
@@ -25,7 +25,7 @@ export default function DashboardLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header matching anzaloti-light-full-sidebar.jpg */}
-        <header className="h-16 border-b border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sticky top-0 z-30 transition-colors duration-150">
+        <header className="h-16 border-b border-[#CCCBD0] dark:border-[#222226] bg-white dark:bg-[#000000] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sticky top-0 z-30 transition-colors duration-150">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -79,4 +79,3 @@ export default function DashboardLayout({
     </div>
   );
 }
-
