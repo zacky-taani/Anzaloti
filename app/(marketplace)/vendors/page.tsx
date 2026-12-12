@@ -16,6 +16,7 @@ import {
   Search,
   CheckCircle2,
 } from "lucide-react";
+import { TrustBadgeIcon } from "@/components/ui/TrustBadgeIcon";
 
 interface VendorProfile {
   id: string;
@@ -212,14 +213,14 @@ export default function VendorsDirectoryPage() {
               className="px-6 py-3.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition"
             >
               <span>{lang === "en" ? "Apply as a Merchant" : "Ka mid noqo Ganacsatada"}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
             </Link>
           </div>
         </div>
 
         {/* Search Bar */}
         <div className="flex items-center gap-3 bg-white dark:bg-[#16181D] px-5 py-3.5 rounded-2xl border border-[#CCCBD0] dark:border-[#2B303B] max-w-md shadow-xs focus-within:border-[#03045E] dark:focus-within:border-[#5B8DEF] transition">
-          <Search className="w-5 h-5 text-[#6B7280] dark:text-[#9DA4B0] shrink-0" />
+          <Search aria-hidden="true" className="w-[20px] h-[20px] text-[#6B7280] dark:text-[#9DA4B0] shrink-0" />
           <input
             type="text"
             value={search}
@@ -257,7 +258,7 @@ export default function VendorsDirectoryPage() {
                       <h2 className="text-lg font-bold text-[#171717] dark:text-white group-hover:text-[#03045E] dark:group-hover:text-[#5B8DEF] transition flex items-center gap-2">
                         <span>{vendor.name}</span>
                         {vendor.isVerified && (
-                          <ShieldCheck className="w-4 h-4 text-[#34BF87] shrink-0" />
+                          <ShieldCheck aria-hidden="true" className="w-[16px] h-[16px] text-[#34BF87] shrink-0" />
                         )}
                       </h2>
                       <span className="text-xs text-[#6B7280] dark:text-[#9DA4B0]">{vendor.category}</span>
@@ -265,7 +266,7 @@ export default function VendorsDirectoryPage() {
                   </div>
 
                   <div className="flex items-center gap-1 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 px-2.5 py-1 rounded-lg text-xs font-bold">
-                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                    <Star aria-hidden="true" className="w-[16px] h-[16px] fill-amber-400 text-amber-400" />
                     <span>{vendor.rating.toFixed(1)}</span>
                     <span className="text-[#6B7280] dark:text-[#9DA4B0] text-[10px]">({vendor.reviewsCount})</span>
                   </div>
@@ -275,12 +276,12 @@ export default function VendorsDirectoryPage() {
                 <div className="flex flex-wrap gap-2">
                   {vendor.isOfficialStore && (
                     <span className="bg-[#EFF4FF] dark:bg-[#17285E]/50 text-[#03045E] dark:text-[#8BB4FF] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                      {lang === "en" ? "Official Store" : "Dukaan Rasmi ah"}
+                      <TrustBadgeIcon badge="Official Store" /> {lang === "en" ? "Official Store" : "Dukaan Rasmi ah"}
                     </span>
                   )}
                   {vendor.isAnzalotiExpress && (
                     <span className="bg-emerald-50 dark:bg-emerald-950/40 text-[#34BF87] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                      {lang === "en" ? "Anzaloti Express" : "Anzaloti Degdeg ah"}
+                      <TrustBadgeIcon badge="Anzaloti Express" /> {lang === "en" ? "Anzaloti Express" : "Anzaloti Degdeg ah"}
                     </span>
                   )}
                   <span className="bg-gray-100 dark:bg-[#20242C] text-[#6B7280] dark:text-[#9DA4B0] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
@@ -293,7 +294,7 @@ export default function VendorsDirectoryPage() {
 
                 {/* Location */}
                 <div className="flex items-center gap-1.5 text-xs text-[#6B7280] dark:text-[#9DA4B0]">
-                  <MapPin className="w-3.5 h-3.5 text-[#03045E] dark:text-[#5B8DEF] shrink-0" />
+                  <MapPin aria-hidden="true" className="w-[16px] h-[16px] text-[#03045E] dark:text-[#5B8DEF] shrink-0" />
                   <span className="truncate">{vendor.location}</span>
                 </div>
               </div>
@@ -308,7 +309,7 @@ export default function VendorsDirectoryPage() {
                   className="px-5 py-2.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl text-xs flex items-center gap-2 transition shadow-sm"
                 >
                   <span>{lang === "en" ? "Visit Store" : "Booqo Dukaanka"}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                 </Link>
               </div>
             </div>
