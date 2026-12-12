@@ -2,18 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  Camera,
-  Home,
-  Shirt,
-  Sparkles,
-  Wrench,
-  Armchair,
-  Dumbbell,
-  Apple,
-  ArrowRight,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
+import { getCategoryIcon } from "@/components/ui/category-icons";
 import { useLanguageStore } from "@/lib/i18n";
 
 export type CategoryItem = {
@@ -30,7 +20,6 @@ export type CategoryItem = {
   highlightSo: string;
   tags: string[];
   tagsSo: string[];
-  icon: React.ComponentType<{ className?: string }>;
 };
 
 const EIGHT_CATEGORIES: CategoryItem[] = [
@@ -48,7 +37,6 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     highlightSo: "Tiknoolaji La Hubiyay • Damaanad",
     tags: ["Phones", "Cameras", "Audio"],
     tagsSo: ["Telefoonno", "Kaamiro", "Maqal"],
-    icon: Camera,
   },
   {
     id: "cat-home",
@@ -64,7 +52,6 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     highlightSo: "Tayo Sare • Gaarsiin Degdeg",
     tags: ["Cookware", "Dining", "Storage"],
     tagsSo: ["Dheri", "Maacuun", "Kaydin"],
-    icon: Home,
   },
   {
     id: "cat-fashion",
@@ -80,7 +67,6 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     highlightSo: "Cusub • Asli La Hubiyay",
     tags: ["Apparel", "Footwear", "Bags"],
     tagsSo: ["Dhar", "Kabo", "Boorso"],
-    icon: Shirt,
   },
   {
     id: "cat-skincare",
@@ -96,7 +82,6 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     highlightSo: "100% Asli • Xiran",
     tags: ["Serums", "Cleansers", "Oils"],
     tagsSo: ["Kareem", "Nadiifiye", "Saliid"],
-    icon: Sparkles,
   },
   {
     id: "cat-industrial",
@@ -112,7 +97,6 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     highlightSo: "Awood Badan • Tayo Xirfadeed",
     tags: ["Power Tools", "Hardware", "Safety"],
     tagsSo: ["Qalab Koronto", "Biraha", "Badbaado"],
-    icon: Wrench,
   },
   {
     id: "cat-office",
@@ -128,7 +112,6 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     highlightSo: "Xafiisyo • Dalab Jumlo",
     tags: ["Chairs", "Desks", "Lighting"],
     tagsSo: ["Kuraas", "Miisas", "Nalal"],
-    icon: Armchair,
   },
   {
     id: "cat-sports",
@@ -144,7 +127,6 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     highlightSo: "Diyaar • Diris Maanta",
     tags: ["Weights", "Yoga", "Training"],
     tagsSo: ["Biraha", "Yoga", "Tababar"],
-    icon: Dumbbell,
   },
   {
     id: "cat-groceries",
@@ -160,7 +142,6 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     highlightSo: "Beerta Kasoo Go'ay • Maanta",
     tags: ["Fruits", "Dairy", "Organic"],
     tagsSo: ["Miro", "Caano", "Dabiici"],
-    icon: Apple,
   },
 ];
 
@@ -243,14 +224,14 @@ export function ShopByCategory() {
             className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#03045E] dark:text-[#7B83EB] hover:underline shrink-0"
           >
             <span>{isSo ? "Eeg Dhammaan Qeybaha" : "View All Categories"}</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
           </Link>
         </div>
 
         {/* 8-Card 4-Column Rich Category Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {categories.map((cat, idx) => {
-            const IconComponent = cat.icon;
+            const IconComponent = getCategoryIcon(cat.slug);
             const isActive = idx === activeIdx;
             const title = isSo ? cat.nameSo : cat.name;
             const desc = isSo ? cat.descriptionSo : cat.description;
@@ -289,7 +270,7 @@ export function ShopByCategory() {
                         : "bg-white/95 dark:bg-[#0D0D0F]/90 text-[#03045E] dark:text-[#7B83EB] border border-[#E5E7EB] dark:border-[#2A2A32]"
                     }`}
                   >
-                    <IconComponent className="w-4 h-4" />
+                    <IconComponent aria-hidden="true" className="w-[16px] h-[16px]" />
                   </span>
                 </div>
 
@@ -326,12 +307,12 @@ export function ShopByCategory() {
                   {/* Footer Meta + Browse CTA */}
                   <div className="mt-auto pt-4 border-t border-[#F0F1F4] dark:border-[#222226] flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1 min-w-0 text-[11px] font-medium text-[#6B7280] dark:text-[#9CA3AF]">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#03045E] dark:text-[#7B83EB] shrink-0" />
+                      <ShieldCheck aria-hidden="true" className="w-[16px] h-[16px] text-[#03045E] dark:text-[#7B83EB] shrink-0" />
                       <span className="truncate">{highlight}</span>
                     </span>
                     <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#03045E] dark:text-[#7B83EB] shrink-0 group-hover:translate-x-0.5 transition-transform">
                       <span>{isSo ? "Sahmi" : "Browse"}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                     </span>
                   </div>
                 </div>
