@@ -11,9 +11,8 @@ import {
   Award,
   CheckCircle2,
   Clock,
-  Flame,
-  ShoppingBag,
-  Sparkles,
+  Tag,
+  ShoppingCart,
   Store,
 } from "lucide-react";
 
@@ -365,7 +364,7 @@ export default function DealsPage() {
               {/* Top Badge & Discount Pill */}
               <div className="flex items-center justify-between mb-4">
                 <span className="bg-[#FE974A] text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-xs flex items-center gap-1">
-                  <Flame className="w-3.5 h-3.5" />
+                  <Tag aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>{deal.badge}</span>
                 </span>
                 <span className="bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-black px-2.5 py-1 rounded-lg">
@@ -392,7 +391,7 @@ export default function DealsPage() {
               {/* Content */}
               <div className="space-y-3">
                 <div className="flex items-center gap-1.5 text-xs text-[#6B7280] dark:text-[#9DA4B0]">
-                  <Store className="w-3.5 h-3.5 text-[#03045E] dark:text-[#5B8DEF] shrink-0" />
+                  <Store aria-hidden="true" className="w-[16px] h-[16px] text-[#03045E] dark:text-[#5B8DEF] shrink-0" />
                   <span className="font-semibold truncate">{deal.shopName}</span>
                 </div>
 
@@ -415,7 +414,7 @@ export default function DealsPage() {
 
                 {/* Countdown Timer */}
                 <div className="flex items-center gap-1.5 text-xs text-[#FE974A] font-bold bg-amber-50 dark:bg-amber-950/40 px-3 py-1.5 rounded-xl">
-                  <Clock className="w-3.5 h-3.5 shrink-0" />
+                  <Clock aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                   <span>
                     {lang === "en"
                       ? `Ends in ~${deal.endsInHours} hours`
@@ -434,12 +433,12 @@ export default function DealsPage() {
                 >
                   {addedId === deal.id ? (
                     <>
-                      <CheckCircle2 className="w-4 h-4" />
+                      <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px]" />
                       <span>{lang === "en" ? "Added to Cart!" : "Waa lagu daray!"}</span>
                     </>
                   ) : (
                     <>
-                      <ShoppingBag className="w-4 h-4" />
+                      <ShoppingCart aria-hidden="true" className="w-[16px] h-[16px]" />
                       <span>{lang === "en" ? "Claim This Deal" : "Iibso Qiimo Dhimistan"}</span>
                     </>
                   )}
