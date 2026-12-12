@@ -12,8 +12,9 @@ import {
   CheckCircle2,
   ChevronDown,
   Filter,
-  ShoppingBag,
+  PackageOpen,
   SlidersHorizontal,
+  LoaderCircle,
 } from "lucide-react";
 
 export default function CategoryProductsPage() {
@@ -163,7 +164,7 @@ export default function CategoryProductsPage() {
           <div className="lg:col-span-3 space-y-6">
             <div className="bg-white rounded-3xl border border-[#CCCBD0]/70 p-6 shadow-sm space-y-6">
               <h3 className="font-black text-base text-[#171717] flex items-center gap-2 pb-3 border-b border-[#CCCBD0]/40">
-                <SlidersHorizontal className="w-4 h-4 text-[#03045E]" />
+                <SlidersHorizontal aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                 {lang === "en" ? "Filters" : "Kala Shaandhee"}
               </h3>
 
@@ -204,12 +205,12 @@ export default function CategoryProductsPage() {
           <div className="lg:col-span-9 space-y-6">
             {loading ? (
               <div className="p-16 text-center">
-                <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+                <LoaderCircle size={32} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--icon-primary)] mx-auto mb-3" />
                 <span className="text-xs text-[#6B7280]">Loading products...</span>
               </div>
             ) : filteredProducts.length === 0 ? (
               <div className="bg-white rounded-3xl p-12 text-center border border-[#CCCBD0]/60">
-                <ShoppingBag className="w-12 h-12 text-[#6B7280] mx-auto mb-3 opacity-40" />
+                <PackageOpen aria-hidden="true" className="w-[32px] h-[32px] text-[var(--text-muted)] mx-auto mb-3 opacity-40" />
                 <h3 className="font-bold text-base text-[#171717] mb-1">
                   {lang === "en" ? "No products found" : "Badeecooyin lama helin"}
                 </h3>
