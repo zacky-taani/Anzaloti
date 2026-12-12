@@ -14,6 +14,7 @@ import {
   FileText,
   DollarSign,
   Eye,
+  LoaderCircle,
 } from "lucide-react";
 
 interface PaymentReq {
@@ -133,7 +134,7 @@ export default function AdminPaymentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-[#171717] flex items-center gap-3">
-            <CreditCard className="w-7 h-7 text-[#03045E]" />
+            <CreditCard aria-hidden="true" className="w-[32px] h-[32px] text-[var(--icon-primary)]" />
             Manual Payment Verification Queue
           </h1>
           <p className="text-xs text-[#6B7280] mt-1">
@@ -145,7 +146,7 @@ export default function AdminPaymentsPage() {
           onClick={fetchPayments}
           className="p-2.5 bg-white border border-[#CCCBD0] rounded-xl hover:bg-gray-50 text-[#171717] transition flex items-center gap-2 text-xs font-bold shadow-xs self-start sm:self-auto"
         >
-          <RefreshCw className="w-4 h-4 text-[#03045E]" />
+          <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
           <span>Refresh Queue</span>
         </button>
       </div>
@@ -159,9 +160,9 @@ export default function AdminPaymentsPage() {
           }`}
         >
           {feedback.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
           ) : (
-            <AlertCircle className="w-4 h-4 shrink-0" />
+            <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
           )}
           <span>{feedback.msg}</span>
         </div>
@@ -170,7 +171,7 @@ export default function AdminPaymentsPage() {
       {/* Filter & Search Bar */}
       <div className="bg-white rounded-2xl border border-[#CCCBD0]/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
         <div className="flex items-center gap-2 bg-[#F4F5F7] px-3 py-2 rounded-xl border border-[#CCCBD0]/60 flex-1 max-w-md">
-          <Search className="w-4 h-4 text-[#6B7280]" />
+          <Search aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)]" />
           <input
             type="text"
             value={search}
@@ -181,7 +182,7 @@ export default function AdminPaymentsPage() {
         </div>
 
         <div className="flex items-center gap-2 text-xs font-semibold">
-          <Filter className="w-4 h-4 text-[#6B7280]" />
+          <Filter aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)]" />
           <span className="text-[#6B7280]">Status:</span>
           {["all", "Pending", "Confirmed", "Rejected"].map((st) => (
             <button
@@ -203,7 +204,7 @@ export default function AdminPaymentsPage() {
       <div className="bg-white rounded-3xl border border-[#CCCBD0]/70 overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-12 text-center">
-            <div className="w-8 h-8 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <LoaderCircle size={32} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--icon-primary)] mx-auto mb-2" />
             <span className="text-xs text-[#6B7280]">Loading payment queue...</span>
           </div>
         ) : filteredPayments.length === 0 ? (
