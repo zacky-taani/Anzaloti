@@ -22,6 +22,7 @@
   --border-subtle: #CCCBD0;
   --text-primary: #171717;
   --text-muted: #6B7280;
+  --icon-primary: var(--color-primary);
   --nav-active-bg: #E1EAFF;
   --nav-active-text: #03045E;
   --status-pending-bg: rgba(254, 151, 74, 0.12);
@@ -40,6 +41,7 @@ html.dark {
   --border-subtle: #222226;
   --text-primary: #FFFFFF;
   --text-muted: #A1A1AA;
+  --icon-primary: var(--color-pale-blue);
   --nav-active-bg: #18181B;
   --nav-active-text: #FFFFFF;
   --status-pending-bg: #2A2219;
@@ -109,7 +111,7 @@ html.dark {
   }
 
   .fleet-map-marker {
-    @apply block h-4 w-4 rounded-full border-[3px] border-white bg-[#03045E];
+    @apply flex size-[22px] items-center justify-center rounded-full border-2 border-white bg-[#03045E] text-white;
     box-shadow: 0 1px 6px rgba(23, 23, 23, 0.45);
   }
 
@@ -121,6 +123,12 @@ html.dark {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Lucide handles the outline geometry. Variants inherit the surrounding semantic color. */
+svg.lucide {
+  stroke-width: 1.75;
+  flex-shrink: 0;
 }
 
 @layer base {
@@ -140,16 +148,16 @@ html.dark {
   }
 
   html.dark aside.admin-sidebar {
-    background-color: #111317 !important;
-    border-color: #23252B !important;
-    color: #E0E0E0 !important;
+    background-color: #000000 !important;
+    border-color: #222226 !important;
+    color: #FFFFFF !important;
   }
 
   html.dark .admin-sidebar .sidebar-active-pill {
-    background-color: #17285E !important;
+    background-color: #03045E !important;
     color: #FFFFFF !important;
-    border: 1px solid rgba(46, 74, 158, 0.45) !important;
-    box-shadow: 0 2px 10px rgba(23, 40, 94, 0.4) !important;
+    border: 1px solid #03045E !important;
+    box-shadow: 0 2px 10px rgba(3, 4, 94, 0.35) !important;
   }
 
   html.dark .admin-sidebar .sidebar-active-pill * {
