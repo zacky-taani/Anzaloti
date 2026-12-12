@@ -80,7 +80,7 @@ export default function WholesaleBanner() {
                 <div
                   className={`w-14 h-14 rounded-2xl ${item.bgColor} ${item.iconColor} ${item.borderColor} border flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105`}
                 >
-                  <Icon className="w-6 h-6" />
+                  <Icon aria-hidden="true" className="w-[24px] h-[24px]" />
                 </div>
 
                 <div className="min-w-0 flex-1 space-y-1">
@@ -114,7 +114,7 @@ export default function WholesaleBanner() {
             className="w-full sm:w-auto px-8 py-4 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl text-base transition-all duration-200 flex items-center justify-center gap-2.5 group"
           >
             <span>{lang === "en" ? "Start Sourcing" : "Bilow Soo Iibsiga"}</span>
-            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+            <ArrowRight aria-hidden="true" className="w-[20px] h-[20px] transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
       </div>
