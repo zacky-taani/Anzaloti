@@ -289,20 +289,20 @@ export default function VendorStaffPage() {
             className="p-2.5 rounded-xl bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white transition shadow-xs"
             title="Refresh"
           >
-            <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
+            <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           </button>
           <button
             onClick={handleOpenRoleModal}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition shadow-xs"
           >
-            <Shield className="w-4 h-4 text-[#03045E]" />
+            <Shield aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
             <span>Create Role</span>
           </button>
           <button
             onClick={handleOpenAssignModal}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-[#03045E] text-white hover:bg-[#020344] transition shadow-sm"
           >
-            <Plus className="w-4 h-4" />
+            <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
             <span>Assign Staff / Kudar Shaqaale</span>
           </button>
         </div>
@@ -329,7 +329,7 @@ export default function VendorStaffPage() {
       <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] overflow-hidden shadow-xs">
         <div className="p-5 border-b border-[#CCCBD0] dark:border-[#3D3D3D] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#03045E]" />
+            <Users aria-hidden="true" className="w-[20px] h-[20px] text-[var(--icon-primary)]" />
             <h3 className="font-extrabold text-sm text-[#171717] dark:text-white">Assigned Store Staff</h3>
             <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] text-[11px] font-bold">
               {staffList.length}
@@ -366,12 +366,12 @@ export default function VendorStaffPage() {
                         {member.user.name || "Unnamed Staff"}
                       </div>
                       <div className="flex items-center gap-2 text-[11px] text-[#6B7280] dark:text-[#9A9FA5] mt-0.5">
-                        <Mail className="w-3 h-3" />
+                        <Mail aria-hidden="true" className="w-[16px] h-[16px]" />
                         <span>{member.user.email}</span>
                         {member.user.phone && (
                           <>
                             <span>•</span>
-                            <Phone className="w-3 h-3" />
+                            <Phone aria-hidden="true" className="w-[16px] h-[16px]" />
                             <span>{member.user.phone}</span>
                           </>
                         )}
@@ -448,14 +448,14 @@ export default function VendorStaffPage() {
 
             {assignError && (
               <div className="p-3 my-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
+                <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{assignError}</span>
               </div>
             )}
 
             {assignSuccess && (
               <div className="p-3 my-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-xs flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{assignSuccess}</span>
               </div>
             )}
@@ -556,12 +556,12 @@ export default function VendorStaffPage() {
                 >
                   Cancel
                 </button>
-                <button
+                <button aria-label="Assign Member"
                   type="submit"
                   disabled={isAssigning}
                   className="px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold shadow-sm hover:bg-[#020344] transition flex items-center gap-2"
                 >
-                  {isAssigning ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>Assign Member</span>}
+                  {isAssigning ? <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] animate-spin motion-reduce:animate-none" /> : <span>Assign Member</span>}
                 </button>
               </div>
             </form>
@@ -580,14 +580,14 @@ export default function VendorStaffPage() {
 
             {roleError && (
               <div className="p-3 my-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
+                <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{roleError}</span>
               </div>
             )}
 
             {roleSuccess && (
               <div className="p-3 my-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-xs flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{roleSuccess}</span>
               </div>
             )}
@@ -660,12 +660,12 @@ export default function VendorStaffPage() {
                 >
                   Cancel
                 </button>
-                <button
+                <button aria-label={editingRoleId ? "Save Changes" : "Create Role"}
                   type="submit"
                   disabled={isCreatingRole}
                   className="px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold shadow-sm hover:bg-[#020344] transition flex items-center gap-2"
                 >
-                  {isCreatingRole ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>{editingRoleId ? "Save Changes" : "Create Role"}</span>}
+                  {isCreatingRole ? <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] animate-spin motion-reduce:animate-none" /> : <span>{editingRoleId ? "Save Changes" : "Create Role"}</span>}
                 </button>
               </div>
             </form>
