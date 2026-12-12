@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft } from "lucide-react";
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -115,7 +116,7 @@ export default function CourierApplicationPage() {
     <main className="min-h-screen bg-[#F4F5F7] px-4 py-10 text-[#171717]">
       <section className="mx-auto max-w-2xl rounded-3xl border border-[#CCCBD0] bg-white p-6 shadow-sm sm:p-9">
         <Link href="/" className="text-sm font-bold text-[#03045E]">
-          {lang === "en" ? "← Back to Anzaloti" : "← Ku noqo Anzaloti"}
+          <ArrowLeft size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {lang === "en" ? "Back to Anzaloti" : "Ku noqo Anzaloti"}
         </Link>
         <h1 className="mt-5 text-2xl font-black">
           {lang === "en" ? "Apply to become a courier" : "Codso inaad noqoto gaadiidle (Courier)"}
