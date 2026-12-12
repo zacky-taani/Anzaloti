@@ -240,7 +240,7 @@ export default function CategoriesPage() {
 
           {/* Search Bar */}
           <div className="relative max-w-lg mx-auto pt-2">
-            <Search className="w-5 h-5 text-[#6B7280] dark:text-[#9DA4B0] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search aria-hidden="true" className="w-[20px] h-[20px] text-[#6B7280] dark:text-[#9DA4B0] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -300,7 +300,7 @@ export default function CategoriesPage() {
                 </span>
                 <span className="text-xs font-bold text-[#03045E] dark:text-[#5B8DEF] flex items-center gap-1.5 group-hover:translate-x-1 transition">
                   <span>{lang === "en" ? "Browse Catalog" : "Sahmi Qaybta"}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                 </span>
               </div>
             </Link>
