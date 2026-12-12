@@ -1,69 +1,42 @@
-// Test full OTP login and session creation
+﻿import { readFileSync } from "node:fs";
+
 async function testFullAuth() {
-  if (process.env.ALLOW_TEST_DB_WRITES !== "true") {
-    throw new Error("Set ALLOW_TEST_DB_WRITES=true before requesting a test OTP.");
-  }
-
-  const baseUrl = 'http://localhost:3000';
-  const email = process.env.TEST_USER_EMAIL;
-  if (!email) throw new Error('Set TEST_USER_EMAIL to the account to test.');
-
-  console.log('1. Requesting OTP for the configured test account...');
-  const otpRes = await fetch(`${baseUrl}/api/auth/send-otp`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email })
-  });
-  const otpData = await otpRes.json();
-  const otpCode = otpData.devOtp;
-  if (!otpCode) {
-    throw new Error('No devOtp received');
-  }
-
-  console.log('\n2. Fetching CSRF Token...');
-  const csrfRes = await fetch(`${baseUrl}/api/auth/csrf`);
-  const csrfCookies = csrfRes.headers.get('set-cookie') || '';
-  const csrfData = await csrfRes.json();
-  console.log('\n3. Logging in with NextAuth email-otp provider...');
-  const params = new URLSearchParams();
-  params.append('email', email);
-  params.append('otp', otpCode);
-  params.append('csrfToken', csrfData.csrfToken);
-  params.append('callbackUrl', `${baseUrl}/`);
-  params.append('json', 'true');
-
-  // Extract csrf cookie
-  const cookieHeader = csrfCookies.split(';')[0];
-
-  const signInRes = await fetch(`${baseUrl}/api/auth/callback/email-otp`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      'Cookie': cookieHeader
-    },
-    body: params.toString(),
-    redirect: 'manual'
-  });
-
-  const signInCookies = signInRes.headers.get('set-cookie') || '';
-  console.log('SignIn Response Status:', signInRes.status);
-  console.log('\n4. Verifying Session with Session Cookie...');
-  // Combine cookies
-  const allCookies = [cookieHeader, signInCookies.split(';')[0]].filter(Boolean).join('; ');
-  const sessionRes = await fetch(`${baseUrl}/api/auth/session`, {
-    headers: {
-      'Cookie': allCookies
+  if (process.env.ALLOW_TEST_DB_WRITES !== "true") throw new Error("Authorize an OTP test before running this script.");
+  const email = process.env.TEST_USER_EMAIL?.trim().toLowerCase();
+  if (!email) throw new Error("Configure the authorized test account.");
+  const baseUrl = "http://localhost:3000";
+  if (process.argv.includes("--request")) {
+    const response = await fetch(baseUrl + "/api/auth/send-otp", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }),
+    });
+    const body = await response.json();
+    if (Object.keys(body).some((key) => /^(devOtp|otp|otpCode|code|token|tokenHash)$/i.test(key))) {
+      throw new Error("Unexpected verification credential in the response.");
     }
-  });
-  const sessionData = await sessionRes.json();
-  if (sessionData?.user?.email === email) {
-    console.log('\nSUCCESS! User is officially authenticated and session is active!');
-  } else {
-    console.log('\nSession verification failed.');
+    if (!response.ok || !body.success) throw new Error("Delivery was not confirmed by the application.");
+    console.log("The application requested private email delivery.");
+    return;
   }
+
+  if (process.stdin.isTTY) throw new Error("Pass the privately received code through a masked local prompt via stdin.");
+  const otp = readFileSync(0, "utf8").trim();
+  if (!/^\d{6}$/.test(otp)) throw new Error("The verification input must contain six digits.");
+  const csrf = await fetch(baseUrl + "/api/auth/csrf");
+  const { csrfToken } = await csrf.json();
+  const cookies = csrf.headers.getSetCookie().map((cookie) => cookie.split(";")[0]);
+  const response = await fetch(baseUrl + "/api/auth/callback/email-otp", {
+    method: "POST",
+    headers: { Cookie: cookies.join("; ") },
+    body: new URLSearchParams({ email, otp, csrfToken, callbackUrl: baseUrl, json: "true" }),
+    redirect: "manual",
+  });
+  cookies.push(...response.headers.getSetCookie().map((cookie) => cookie.split(";")[0]));
+  const result = await fetch(baseUrl + "/api/auth/session", { headers: { Cookie: cookies.join("; ") } });
+  if ((await result.json()).user?.email !== email) throw new Error("Session verification failed.");
+  console.log("The private verification code created the expected session.");
 }
 
-testFullAuth().catch(err => {
-  console.error('Error during test:', err);
-  process.exit(1);
+testFullAuth().catch((error: Error) => {
+  console.error(error.message);
+  process.exitCode = 1;
 });
