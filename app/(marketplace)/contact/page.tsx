@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import { useLanguageStore } from "@/lib/i18n";
-import { AlertCircle, CheckCircle2, MapPin, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, MapPin, Send, LoaderCircle } from "lucide-react";
 import {
   CONTACT_LOCATIONS,
   ContactLocation,
@@ -247,7 +247,7 @@ export default function ContactPage() {
                   onClick={() => handleSelectLocation(loc)}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-[#03045E] hover:bg-[#020344] text-white transition shadow-xs active:scale-95"
                 >
-                  <MapPin className="w-4 h-4" />
+                  <MapPin aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>{lang === "en" ? "View map" : "Eeg Khariidadda"}</span>
                 </button>
               </div>
@@ -284,9 +284,9 @@ export default function ContactPage() {
                   role="alert"
                 >
                   {statusMessage.type === "success" ? (
-                    <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+                    <CheckCircle2 aria-hidden="true" className="w-[20px] h-[20px] shrink-0 mt-0.5" />
                   ) : (
-                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                    <AlertCircle aria-hidden="true" className="w-[20px] h-[20px] shrink-0 mt-0.5" />
                   )}
                   <div className="font-semibold">{statusMessage.text}</div>
                 </div>
@@ -368,12 +368,12 @@ export default function ContactPage() {
                   >
                     {loading ? (
                       <>
-                        <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <LoaderCircle size={16} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-white" />
                         <span>{lang === "en" ? "Sending..." : "Dirayaa..."}</span>
                       </>
                     ) : (
                       <>
-                        <Send className="w-4 h-4" />
+                        <Send aria-hidden="true" className="w-[16px] h-[16px]" />
                         <span>{lang === "en" ? "Send message" : "Dir fariinta"}</span>
                       </>
                     )}
