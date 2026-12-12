@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { getSession } from "next-auth/react";
 import {
   Store,
-  User,
+  UserRound,
   UploadCloud,
   FileText,
   CheckCircle2,
@@ -203,7 +203,7 @@ export default function VendorRegisterPage() {
         {/* Wizard Header */}
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF4FF] dark:bg-[#03045E]/15 text-[#03045E] text-xs font-bold mb-3 border border-[#E1EAFF] dark:border-[#3D3D3D]">
-            <Store className="w-3.5 h-3.5" />
+            <Store aria-hidden="true" className="w-[16px] h-[16px]" />
             <span>{lang === "en" ? "Merchant Onboarding" : "Ku Biir Ganacsatada"}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-[#171717] dark:text-white tracking-tight">
@@ -219,7 +219,7 @@ export default function VendorRegisterPage() {
           {!isCheckingSession && !accountEmail && (
             <div className="mt-6 p-4 rounded-2xl bg-[#EFF4FF] dark:bg-[#03045E]/15 border border-[#E1EAFF] dark:border-[#3D3D3D] flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
               <div className="flex items-center gap-3">
-                <AlertCircle className="w-5 h-5 text-[#03045E] shrink-0" />
+                <AlertCircle aria-hidden="true" className="w-[20px] h-[20px] text-[var(--icon-primary)] shrink-0" />
                 <span className="text-xs text-[#171717] dark:text-white font-semibold">
                   {lang === "en"
                     ? "You must sign in with your customer account before uploading KYC documents and submitting."
@@ -254,7 +254,7 @@ export default function VendorRegisterPage() {
                       : "bg-white dark:bg-[#242424] text-[#6B7280] dark:text-[#9A9FA5] border border-[#CCCBD0] dark:border-[#3D3D3D]"
                   }`}
                 >
-                  {step > s.num ? <Check className="w-4 h-4" /> : s.num}
+                  {step > s.num ? <Check aria-hidden="true" className="w-[16px] h-[16px]" /> : s.num}
                 </div>
                 <span className="text-[11px] font-bold mt-1 text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider hidden sm:inline">
                   {s.title}
@@ -270,7 +270,7 @@ export default function VendorRegisterPage() {
             /* Success Confirmation */
             <div className="text-center py-8">
               <div className="w-16 h-16 rounded-full bg-[#34BF87]/15 text-[#34BF87] flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-10 h-10" />
+                <CheckCircle2 aria-hidden="true" className="w-[32px] h-[32px]" />
               </div>
               <h2 className="text-2xl font-black text-[#171717] dark:text-white">
                 {lang === "en" ? "Application Submitted!" : "Codsigaagu wuu Gudbay!"}
@@ -361,7 +361,7 @@ export default function VendorRegisterPage() {
                       className="bg-[#03045E] hover:bg-[#020344] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
                       <span>{lang === "en" ? "Continue" : "Sii Wad"}</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                     </button>
                   </div>
                 </div>
@@ -487,7 +487,7 @@ export default function VendorRegisterPage() {
                       className="bg-[#03045E] hover:bg-[#020344] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
                       <span>{lang === "en" ? "Continue" : "Sii Wad"}</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                     </button>
                   </div>
                 </div>
@@ -511,7 +511,7 @@ export default function VendorRegisterPage() {
 
                   {uploadError && (
                     <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0" />
+                      <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                       <span>{uploadError}</span>
                     </div>
                   )}
@@ -519,7 +519,7 @@ export default function VendorRegisterPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {/* Trade License */}
                     <div className="p-6 rounded-2xl border border-dashed border-[#CCCBD0] dark:border-[#3D3D3D] bg-[#F4F5F7] dark:bg-[#1E1E1E] text-center">
-                      <FileText className="w-8 h-8 text-[#03045E] mx-auto mb-2" />
+                      <FileText aria-hidden="true" className="w-[32px] h-[32px] text-[var(--icon-primary)] mx-auto mb-2" />
                       <h4 className="font-bold text-sm text-[#171717] dark:text-white">
                         {lang === "en" ? "Trade License" : "Liisanka Ganacsiga"}
                       </h4>
@@ -537,14 +537,14 @@ export default function VendorRegisterPage() {
                       </label>
                       {documents.find((d) => d.documentType === "TradeLicense") && (
                         <p className="text-xs text-[#34BF87] font-semibold mt-2 flex items-center justify-center gap-1">
-                          <Check className="w-3.5 h-3.5" /> {lang === "en" ? "Uploaded: " : "Waa la soo geliyay: "} {documents.find((d) => d.documentType === "TradeLicense")?.fileName}
+                          <Check aria-hidden="true" className="w-[16px] h-[16px]" /> {lang === "en" ? "Uploaded: " : "Waa la soo geliyay: "} {documents.find((d) => d.documentType === "TradeLicense")?.fileName}
                         </p>
                       )}
                     </div>
 
                     {/* National ID / Passport */}
                     <div className="p-6 rounded-2xl border border-dashed border-[#CCCBD0] dark:border-[#3D3D3D] bg-[#F4F5F7] dark:bg-[#1E1E1E] text-center">
-                      <ShieldCheck className="w-8 h-8 text-[#03045E] mx-auto mb-2" />
+                      <ShieldCheck aria-hidden="true" className="w-[32px] h-[32px] text-[var(--icon-primary)] mx-auto mb-2" />
                       <h4 className="font-bold text-sm text-[#171717] dark:text-white">
                         {lang === "en" ? "National ID / Passport" : "Aqoonsiga Qaranka / Baasaboor"}
                       </h4>
@@ -562,7 +562,7 @@ export default function VendorRegisterPage() {
                       </label>
                       {documents.find((d) => d.documentType === "NationalId") && (
                         <p className="text-xs text-[#34BF87] font-semibold mt-2 flex items-center justify-center gap-1">
-                          <Check className="w-3.5 h-3.5" /> {lang === "en" ? "Uploaded: " : "Waa la soo geliyay: "} {documents.find((d) => d.documentType === "NationalId")?.fileName}
+                          <Check aria-hidden="true" className="w-[16px] h-[16px]" /> {lang === "en" ? "Uploaded: " : "Waa la soo geliyay: "} {documents.find((d) => d.documentType === "NationalId")?.fileName}
                         </p>
                       )}
                     </div>
@@ -583,7 +583,7 @@ export default function VendorRegisterPage() {
                       className="bg-[#03045E] hover:bg-[#020344] transition text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 disabled:opacity-50 shadow-sm"
                     >
                       <span>{lang === "en" ? "Continue to Review" : "U Gudub Dib U Eegista"}</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                     </button>
                   </div>
                 </div>
@@ -600,7 +600,7 @@ export default function VendorRegisterPage() {
 
                   {submitError && (
                     <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-[#FF4747] text-sm flex items-start gap-2">
-                      <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                      <AlertCircle aria-hidden="true" className="w-[20px] h-[20px] shrink-0 mt-0.5" />
                       <span>{submitError}</span>
                     </div>
                   )}
@@ -662,14 +662,14 @@ export default function VendorRegisterPage() {
                     >
                       {lang === "en" ? "Back" : "Dib u noqo"}
                     </button>
-                    <button
+                    <button aria-label={lang === "en" ? "Submit Application" : "Gudbi Codsiga"}
                       type="button"
                       disabled={isSubmitting}
                       onClick={handleFinalSubmit}
                       className="bg-[#03045E] hover:bg-[#020344] transition text-white px-9 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-sm disabled:opacity-50"
                     >
                       {isSubmitting ? (
-                        <RefreshCw className="w-5 h-5 animate-spin" />
+                        <RefreshCw aria-hidden="true" className="w-[20px] h-[20px] animate-spin motion-reduce:animate-none" />
                       ) : (
                         <span>{lang === "en" ? "Submit Application" : "Gudbi Codsiga"}</span>
                       )}
