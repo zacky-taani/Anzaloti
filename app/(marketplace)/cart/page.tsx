@@ -7,7 +7,7 @@ import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import {
-  ShoppingBag,
+  ShoppingCart,
   Trash2,
   Plus,
   Minus,
@@ -159,7 +159,7 @@ export default function CartPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-8 border-b border-[#CCCBD0]/60 gap-4">
           <div>
             <h1 className="text-3xl font-black tracking-tight text-[#171717] flex items-center gap-3">
-              <ShoppingBag className="w-8 h-8 text-[#03045E]" />
+              <ShoppingCart aria-hidden="true" className="w-[32px] h-[32px] text-[var(--icon-primary)]" />
               {lang === "en" ? "Shopping Cart" : "Gaadhiga Iibsiga"}
             </h1>
             <p className="text-sm text-[#6B7280] mt-1">
@@ -203,7 +203,7 @@ export default function CartPage() {
         ) : items.length === 0 ? (
           <div className="bg-white rounded-3xl p-16 text-center border border-[#CCCBD0]/60 mt-10 shadow-sm max-w-xl mx-auto">
             <div className="w-20 h-20 rounded-full bg-[#EFF4FF] text-[#03045E] flex items-center justify-center mx-auto mb-6">
-              <ShoppingBag className="w-10 h-10" />
+              <ShoppingCart aria-hidden="true" className="w-[32px] h-[32px]" />
             </div>
             <h2 className="text-2xl font-bold text-[#171717] mb-2">
               {lang === "en" ? "Your Cart is Empty" : "Gaadhigaagu Waa Madhan Yahay"}
@@ -218,7 +218,7 @@ export default function CartPage() {
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl transition shadow-md shadow-[#03045E]/20"
             >
               {lang === "en" ? "Explore Marketplace" : "Baadh Suuqa"}
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
             </Link>
           </div>
         ) : (
@@ -234,7 +234,7 @@ export default function CartPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#CCCBD0]/40 gap-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-[#EFF4FF] text-[#03045E] flex items-center justify-center font-black text-sm">
-                        <Store className="w-5 h-5" />
+                        <Store aria-hidden="true" className="w-[20px] h-[20px]" />
                       </div>
                       <div>
                         <h3 className="font-bold text-[#171717] text-base">{group.shopName}</h3>
@@ -253,7 +253,7 @@ export default function CartPage() {
                             : "text-[#6B7280] hover:text-[#171717]"
                         }`}
                       >
-                        <Truck className="w-3.5 h-3.5" />
+                        <Truck aria-hidden="true" className="w-[16px] h-[16px]" />
                         <span>{lang === "en" ? "Delivery ($2.50)" : "Gaarsiin ($2.50)"}</span>
                       </button>
                       <button
@@ -265,7 +265,7 @@ export default function CartPage() {
                             : "text-[#6B7280] hover:text-[#171717]"
                         }`}
                       >
-                        <Store className="w-3.5 h-3.5" />
+                        <Store aria-hidden="true" className="w-[16px] h-[16px]" />
                         <span>{lang === "en" ? "Pickup ($0)" : "Iska Qaadasho ($0)"}</span>
                       </button>
                     </div>
@@ -300,7 +300,7 @@ export default function CartPage() {
                               className="px-2.5 py-1 hover:bg-gray-100 text-[#171717] transition"
                               aria-label="Decrease quantity"
                             >
-                              <Minus className="w-3 h-3" />
+                              <Minus aria-hidden="true" className="w-[16px] h-[16px]" />
                             </button>
                             <span className="px-3 py-1 text-xs font-bold text-[#171717] min-w-[32px] text-center">
                               {item.quantity}
@@ -310,7 +310,7 @@ export default function CartPage() {
                               className="px-2.5 py-1 hover:bg-gray-100 text-[#171717] transition"
                               aria-label="Increase quantity"
                             >
-                              <Plus className="w-3 h-3" />
+                              <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
                             </button>
                           </div>
 
@@ -323,7 +323,7 @@ export default function CartPage() {
                             className="p-1.5 text-gray-400 hover:text-[#FF4747] transition rounded-lg hover:bg-red-50"
                             aria-label="Remove item"
                           >
-                            <Trash2 className="w-4 h-4" />
+                            <Trash2 aria-hidden="true" className="w-[16px] h-[16px]" />
                           </button>
                         </div>
                       </div>
@@ -383,12 +383,12 @@ export default function CartPage() {
                   className="w-full mt-6 py-4 bg-[#03045E] hover:bg-[#020344] text-white font-black rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#03045E]/25 transition transform active:scale-[0.99]"
                 >
                   <span>{lang === "en" ? "Proceed to Checkout" : "U Gudub Bixinta"}</span>
-                  <ArrowRight className="w-5 h-5" />
+                  <ArrowRight aria-hidden="true" className="w-[20px] h-[20px]" />
                 </button>
 
                 <div className="mt-6 pt-6 border-t border-[#CCCBD0]/40 space-y-3 text-xs text-[#6B7280]">
                   <div className="flex items-center gap-2 text-[#34BF87]">
-                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    <ShieldCheck aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                     <span>
                       {lang === "en"
                         ? "100% Buyer Protection & 48h Dispute Window"
@@ -396,7 +396,7 @@ export default function CartPage() {
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-[#03045E] shrink-0" />
+                    <CreditCard aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)] shrink-0" />
                     <span>
                       {lang === "en"
                         ? "Manual Mobile Pay: EVC Plus, ZAAD, SAHAL"
