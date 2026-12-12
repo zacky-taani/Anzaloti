@@ -54,7 +54,7 @@ export default function ThemeToggle({
         aria-label="Toggle theme"
         className={`w-9 h-9 rounded-xl flex items-center justify-center border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#6B7280] dark:text-[#9A9FA5] opacity-0 ${className}`}
       >
-        <Moon className="w-4 h-4" />
+        <Moon aria-hidden="true" className="w-[16px] h-[16px]" />
       </button>
     );
   }
@@ -69,12 +69,12 @@ export default function ThemeToggle({
     >
       {theme === "dark" ? (
         <>
-          <Sun className="w-4 h-4 text-[#FE974A] transition-transform duration-200 rotate-0 hover:rotate-45" />
+          <Sun aria-hidden="true" className="w-[16px] h-[16px] text-[#FE974A] transition-transform duration-200 rotate-0 hover:rotate-45" />
           {showLabel && <span className="text-xs font-bold">Light</span>}
         </>
       ) : (
         <>
-          <Moon className="w-4 h-4 text-[#03045E] transition-transform duration-200" />
+          <Moon aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)] transition-transform duration-200" />
           {showLabel && <span className="text-xs font-bold">Dark</span>}
         </>
       )}
