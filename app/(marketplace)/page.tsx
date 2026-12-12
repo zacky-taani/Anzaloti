@@ -7,14 +7,16 @@ import { useLanguageStore } from "@/lib/i18n";
 import {
   ArrowRight,
   Award,
-  CheckCircle2,
+  Wallet,
   Clock,
   Send,
   ShieldCheck,
   Store,
   Truck,
-  Zap,
+  Star,
+  Heart,
 } from "lucide-react";
+import { TrustBadgeIcon } from "@/components/ui/TrustBadgeIcon";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthFooter from "@/components/auth/AuthFooter";
 import ShopByCategory from "@/components/marketplace/ShopByCategory";
@@ -211,20 +213,20 @@ export default function HomePage() {
                 className="px-7 py-3.5 bg-[#03045E] hover:bg-[#020344] active:scale-[0.98] text-white font-bold rounded-xl text-sm transition-all flex items-center gap-2 group"
               >
                 <span>{lang === "en" ? "Shop Marketplace" : "Adeegso Suuqa"}</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight aria-hidden="true" className="w-[16px] h-[16px] group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 href="/order-tracking"
                 className="px-6 py-3.5 bg-[#F4F5F7] dark:bg-[#111113] border border-[#CCCBD0] dark:border-[#27272A] hover:bg-[#E5E7EB] dark:hover:bg-[#18181B] text-[#171717] dark:text-white font-bold rounded-xl text-sm transition-all flex items-center gap-2"
               >
-                <Truck className="w-4 h-4 text-[#03045E] dark:text-[#7090FF]" />
+                <Truck aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                 <span>{lang === "en" ? "Track Delivery" : "Raac Gaarsiinta"}</span>
               </Link>
               <Link
                 href="/register/vendor"
                 className="px-6 py-3.5 bg-[#EFF4FF] dark:bg-[#111113] hover:bg-[#E1EAFF] dark:hover:bg-[#18181B] text-[#03045E] dark:text-[#7090FF] border border-[#03045E]/25 dark:border-[#27272A] font-bold rounded-xl text-sm transition-all flex items-center gap-2"
               >
-                <Store className="w-4 h-4" />
+                <Store aria-hidden="true" className="w-[16px] h-[16px]" />
                 <span>{lang === "en" ? "Become a Merchant" : "Noqo Ganacsade"}</span>
               </Link>
             </div>
@@ -232,15 +234,15 @@ export default function HomePage() {
             {/* Quick Trust Row */}
             <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-semibold text-[#4B5563] dark:text-[#A1A1AA]">
               <div className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-[#FE974A]" />
+                <Truck aria-hidden="true" className="w-[16px] h-[16px] text-[#FE974A]" />
                 <span>{lang === "en" ? "Same-Day Doorstep Dispatch" : "Gaarsiin Maalinta Gudaheeda ah"}</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#34BF87]" />
+                <ShieldCheck aria-hidden="true" className="w-[16px] h-[16px] text-[#34BF87]" />
                 <span>{lang === "en" ? "100% Escrow Protection" : "100% Lacag Bixin Aamin ah"}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#03045E] dark:text-[#7090FF]" />
+                <Wallet aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                 <span>EVC Plus • ZAAD • SAHAL</span>
               </div>
             </div>
@@ -264,7 +266,7 @@ export default function HomePage() {
               {/* 1. Fleet */}
               <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#F4F5F7] dark:bg-[#0A0A0C] border border-[#CCCBD0]/80 dark:border-[#222226] transition-colors">
                 <div className="w-11 h-11 rounded-xl bg-[#03045E] text-white flex items-center justify-center shrink-0">
-                  <Truck className="w-5 h-5" />
+                  <Truck aria-hidden="true" className="w-[20px] h-[20px]" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h4 className="font-bold text-sm text-[#171717] dark:text-white leading-snug">
@@ -281,7 +283,7 @@ export default function HomePage() {
               {/* 2. Escrow */}
               <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#F4F5F7] dark:bg-[#0A0A0C] border border-[#CCCBD0]/80 dark:border-[#222226] transition-colors">
                 <div className="w-11 h-11 rounded-xl bg-[#34BF87] text-white flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-5 h-5" />
+                  <ShieldCheck aria-hidden="true" className="w-[20px] h-[20px]" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h4 className="font-bold text-sm text-[#171717] dark:text-white leading-snug">
@@ -298,7 +300,7 @@ export default function HomePage() {
               {/* 3. Verified Somali Merchants */}
               <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#F4F5F7] dark:bg-[#0A0A0C] border border-[#CCCBD0]/80 dark:border-[#222226] transition-colors">
                 <div className="w-11 h-11 rounded-xl bg-[#FE974A] text-white flex items-center justify-center shrink-0">
-                  <Award className="w-5 h-5" />
+                  <Award aria-hidden="true" className="w-[20px] h-[20px]" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h4 className="font-bold text-sm text-[#171717] dark:text-white leading-snug">
@@ -330,7 +332,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="p-2.5 rounded-xl bg-[#F4F5F7] dark:bg-[#0A0A0C] border border-[#CCCBD0]/70 dark:border-[#222226]">
-                <div className="text-xs sm:text-sm font-black text-[#FE974A]">4.9 ★</div>
+                <div className="text-xs sm:text-sm font-black text-[#FE974A]">4.9 <Star size={16} aria-hidden="true" className="inline-block align-text-bottom" /></div>
                 <div className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA] font-medium mt-0.5">
                   {lang === "en" ? "Customer Trust" : "Kalsoonida"}
                 </div>
@@ -366,7 +368,7 @@ export default function HomePage() {
               className="text-xs sm:text-sm font-bold text-[#03045E] dark:text-[#7B96FF] hover:underline flex items-center gap-1"
             >
               <span>{lang === "en" ? "Explore All Products" : "Sahmi Dhammaan"}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
             </Link>
           </div>
 
@@ -388,7 +390,7 @@ export default function HomePage() {
                   </Link>
                   {p.badge && (
                     <span className="absolute top-2.5 left-2.5 bg-[#03045E] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
-                      {p.badge}
+                      <TrustBadgeIcon badge={p.badge} onDarkSurface /> {p.badge}
                     </span>
                   )}
                   {/* Quick Wishlist button */}
@@ -418,7 +420,7 @@ export default function HomePage() {
                     aria-label="Wishlist"
                     className="absolute top-2.5 right-2.5 p-2 bg-white dark:bg-[#242424] hover:bg-rose-50 dark:hover:bg-rose-900/30 text-[#6B7280] dark:text-[#9A9FA5] hover:text-rose-500 rounded-full shadow-sm transition"
                   >
-                    <span className="text-xs">♥</span>
+                    <Heart size={16} aria-hidden="true" className="inline-block align-text-bottom" />
                   </button>
                 </div>
 
@@ -442,7 +444,7 @@ export default function HomePage() {
                         </span>
                       )}
                     </div>
-                    <span className="text-xs font-bold text-[#34BF87]">★ {p.rating}</span>
+                    <span className="text-xs font-bold text-[#34BF87]"><Star size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {p.rating}</span>
                   </div>
 
                   {/* Add to Cart Button */}
@@ -501,7 +503,7 @@ export default function HomePage() {
               className="text-xs sm:text-sm font-bold text-[#03045E] dark:text-[#7B96FF] hover:underline flex items-center gap-1"
             >
               <span>{lang === "en" ? "Explore All Shops" : "Sahmi Dhammaan"}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
             </Link>
           </div>
 
@@ -517,7 +519,7 @@ export default function HomePage() {
                     <span className="text-xs font-bold text-[#03045E] dark:text-[#7B96FF] bg-[#EFF4FF] dark:bg-[#03045E]/20 px-2.5 py-0.5 rounded-full">
                       {shop.plan}
                     </span>
-                    <span className="text-xs font-bold text-[#34BF87]">★ {shop.rating}</span>
+                    <span className="text-xs font-bold text-[#34BF87]"><Star size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {shop.rating}</span>
                   </div>
 
                   <h3 className="text-lg font-black text-[#171717] dark:text-white group-hover:text-[#03045E] dark:group-hover:text-[#7B96FF] transition mb-1.5">
@@ -533,7 +535,7 @@ export default function HomePage() {
                         key={b}
                         className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F4F5F7] dark:bg-[#1E1E1E] text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#3D3D3D]"
                       >
-                        ✓ {lang === "so"
+                        <TrustBadgeIcon badge={b} /> {lang === "so"
                             ? (b === "Official Store" ? "Dukaan Rasmi ah" : b === "Anzaloti Express" ? "Gaarsiin Degdeg ah" : "Ganacsade La Hubiyay")
                             : b}
                       </span>
@@ -543,7 +545,7 @@ export default function HomePage() {
 
                 <div className="mt-5 pt-4 border-t border-[#CCCBD0]/40 dark:border-[#3D3D3D] flex items-center justify-between text-xs font-bold text-[#03045E] dark:text-[#7B96FF]">
                   <span>{lang === "en" ? "Visit Shop Storefront" : "Booqo Dukaanka"}</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition transform" />
+                  <ArrowRight aria-hidden="true" className="w-[16px] h-[16px] group-hover:translate-x-1 transition transform" />
                 </div>
               </Link>
             ))}
