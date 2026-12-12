@@ -8,7 +8,7 @@ import {
   Award,
   Clock,
   Facebook,
-  Headphones,
+  Headset,
   Instagram,
   Mail,
   MapPin,
@@ -46,7 +46,7 @@ export default function AuthFooter() {
               className="flex items-center bg-white dark:bg-[#111113] rounded-full p-2.5 max-w-[540px] shadow-sm border border-[#CCCBD0] dark:border-[#27272A]"
             >
               <div className="pl-4 text-[#6B7280] dark:text-[#A1A1AA]">
-                <Send className="w-5 h-5 text-[#03045E] dark:text-[#7090FF]" />
+                <Send aria-hidden="true" className="w-[20px] h-[20px] text-[var(--icon-primary)]" />
               </div>
               <input
                 type="email"
@@ -90,7 +90,7 @@ export default function AuthFooter() {
                     {lang === "en" ? "Save up to 30% on groceries & tech" : "Kaydi ilaa 30% raashinka & qalabka"}
                   </span>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#6B7280] dark:text-[#A1A1AA] group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] group-hover:translate-x-1 transition-all shrink-0" />
+                <ArrowRight aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)] group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] group-hover:translate-x-1 transition-all shrink-0" />
               </Link>
 
               <Link
@@ -105,7 +105,7 @@ export default function AuthFooter() {
                     {lang === "en" ? "Browse official multi-branch stores" : "Daawo dukaamada rasmiga ah ee laamaha leh"}
                   </span>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#6B7280] dark:text-[#A1A1AA] group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] group-hover:translate-x-1 transition-all shrink-0" />
+                <ArrowRight aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)] group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] group-hover:translate-x-1 transition-all shrink-0" />
               </Link>
 
               <Link
@@ -120,7 +120,7 @@ export default function AuthFooter() {
                     {lang === "en" ? "Live route status & 4-digit handover OTP" : "Xaaladda gaadiidka & lambarka OTP-ga"}
                   </span>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#6B7280] dark:text-[#A1A1AA] group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] group-hover:translate-x-1 transition-all shrink-0" />
+                <ArrowRight aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)] group-hover:text-[#03045E] dark:group-hover:text-[#7090FF] group-hover:translate-x-1 transition-all shrink-0" />
               </Link>
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function AuthFooter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           <div className="bg-[#F4F5F7] dark:bg-[#0D0D0F] hover:shadow-md transition-shadow rounded-2xl p-6 flex items-center gap-4 border border-[#CCCBD0]/70 dark:border-[#222226]">
             <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/25 text-[#03045E] dark:text-[#7090FF] flex items-center justify-center shrink-0">
-              <Award className="w-6 h-6" />
+              <Award aria-hidden="true" className="w-[24px] h-[24px]" />
             </div>
             <div className="space-y-1">
               <h4 className="font-bold text-sm sm:text-[15px] text-[#171717] dark:text-white leading-snug tracking-[0.01em]">
@@ -146,7 +146,7 @@ export default function AuthFooter() {
 
           <div className="bg-[#F4F5F7] dark:bg-[#0D0D0F] hover:shadow-md transition-shadow rounded-2xl p-6 flex items-center gap-4 border border-[#CCCBD0]/70 dark:border-[#222226]">
             <div className="w-12 h-12 rounded-xl bg-[#ECFFEC] dark:bg-[#152A20] text-[#34BF87] flex items-center justify-center shrink-0">
-              <Truck className="w-6 h-6" />
+              <Truck aria-hidden="true" className="w-[24px] h-[24px]" />
             </div>
             <div className="space-y-1">
               <h4 className="font-bold text-sm sm:text-[15px] text-[#171717] dark:text-white leading-snug tracking-[0.01em]">
@@ -160,7 +160,7 @@ export default function AuthFooter() {
 
           <div className="bg-[#F4F5F7] dark:bg-[#0D0D0F] hover:shadow-md transition-shadow rounded-2xl p-6 flex items-center gap-4 border border-[#CCCBD0]/70 dark:border-[#222226]">
             <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/25 text-[#03045E] dark:text-[#7090FF] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-6 h-6" />
+              <ShieldCheck aria-hidden="true" className="w-[24px] h-[24px]" />
             </div>
             <div className="space-y-1">
               <h4 className="font-bold text-sm sm:text-[15px] text-[#171717] dark:text-white leading-snug tracking-[0.01em]">
@@ -174,7 +174,7 @@ export default function AuthFooter() {
 
           <div className="bg-[#F4F5F7] dark:bg-[#0D0D0F] hover:shadow-md transition-shadow rounded-2xl p-6 flex items-center gap-4 border border-[#CCCBD0]/70 dark:border-[#222226]">
             <div className="w-12 h-12 rounded-xl bg-[#FFF8EB] dark:bg-[#2A2219] text-[#FE974A] flex items-center justify-center shrink-0">
-              <RefreshCw className="w-6 h-6" />
+              <RefreshCw aria-hidden="true" className="w-[24px] h-[24px]" />
             </div>
             <div className="space-y-1">
               <h4 className="font-bold text-sm sm:text-[15px] text-[#171717] dark:text-white leading-snug tracking-[0.01em]">
@@ -188,7 +188,7 @@ export default function AuthFooter() {
 
           <div className="bg-[#F4F5F7] dark:bg-[#0D0D0F] hover:shadow-md transition-shadow rounded-2xl p-6 flex items-center gap-4 border border-[#CCCBD0]/70 dark:border-[#222226]">
             <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/25 text-[#03045E] dark:text-[#7090FF] flex items-center justify-center shrink-0">
-              <Headphones className="w-6 h-6" />
+              <Headset aria-hidden="true" className="w-[24px] h-[24px]" />
             </div>
             <div className="space-y-1">
               <h4 className="font-bold text-sm sm:text-[15px] text-[#171717] dark:text-white leading-snug tracking-[0.01em]">
@@ -220,7 +220,7 @@ export default function AuthFooter() {
             </p>
             <div className="space-y-4 text-[15px] text-[#171717] dark:text-[#E4E4E7] leading-[1.7] tracking-[0.015em]">
               <div className="flex items-center gap-3">
-                <MapPin className="w-4 h-4 text-[#03045E] dark:text-[#7090FF] shrink-0" />
+                <MapPin aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)] shrink-0" />
                 <span>
                   {lang === "en"
                     ? "KM4 Commerce Center, Mogadishu, Somalia"
@@ -228,11 +228,11 @@ export default function AuthFooter() {
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <Headphones className="w-4 h-4 text-[#03045E] dark:text-[#7090FF] shrink-0" />
+                <Headset aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)] shrink-0" />
                 <span className="font-bold">Hotline: 1900 - 888 / +252 61 500 0000</span>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#03045E] dark:text-[#7090FF] shrink-0" />
+                <Mail aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)] shrink-0" />
                 <span>support@anzaloti.com</span>
               </div>
             </div>
@@ -400,7 +400,7 @@ export default function AuthFooter() {
             aria-label="Facebook"
             className="w-8 h-8 rounded-full bg-[#03045E] text-white flex items-center justify-center hover:opacity-90 transition shadow-xs"
           >
-            <Facebook className="w-4 h-4" />
+            <Facebook aria-hidden="true" className="w-[16px] h-[16px]" />
           </a>
           <a
             href="https://twitter.com"
@@ -409,7 +409,7 @@ export default function AuthFooter() {
             aria-label="Twitter"
             className="w-8 h-8 rounded-full bg-[#03045E] text-white flex items-center justify-center hover:opacity-90 transition shadow-xs"
           >
-            <Twitter className="w-4 h-4" />
+            <Twitter aria-hidden="true" className="w-[16px] h-[16px]" />
           </a>
           <a
             href="https://instagram.com"
@@ -418,7 +418,7 @@ export default function AuthFooter() {
             aria-label="Instagram"
             className="w-8 h-8 rounded-full bg-[#03045E] text-white flex items-center justify-center hover:opacity-90 transition shadow-xs"
           >
-            <Instagram className="w-4 h-4" />
+            <Instagram aria-hidden="true" className="w-[16px] h-[16px]" />
           </a>
           <a
             href="https://youtube.com"
@@ -427,7 +427,7 @@ export default function AuthFooter() {
             aria-label="YouTube"
             className="w-8 h-8 rounded-full bg-[#03045E] text-white flex items-center justify-center hover:opacity-90 transition shadow-xs"
           >
-            <Youtube className="w-4 h-4" />
+            <Youtube aria-hidden="true" className="w-[16px] h-[16px]" />
           </a>
         </div>
       </div>
