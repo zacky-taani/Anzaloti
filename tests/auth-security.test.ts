@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { isTrustedDevice, trustedDeviceValue } from "../lib/auth-device";
 import {
   getLoginLockUntil,
   isAccountLocked,
@@ -64,4 +65,20 @@ describe("authentication lockout policy", () => {
 
     resetIpRateLimit(testIp);
   });
+});
+
+it("requires email verification when device trust is absent, expired or belongs to another account", () => {
+  const now = Date.now();
+  const user = { id: "test-user", passwordChangedAt: null };
+  vi.stubEnv("NEXTAUTH_SECRET", "test-only-device-signing-secret");
+  try {
+    const cookie = trustedDeviceValue(user, now + 1000);
+    expect(isTrustedDevice(user, undefined, now)).toBe(false);
+    expect(isTrustedDevice(user, cookie, now)).toBe(true);
+    expect(isTrustedDevice(user, cookie, now + 1000)).toBe(false);
+    expect(isTrustedDevice({ ...user, id: "other-user" }, cookie, now)).toBe(false);
+    expect(isTrustedDevice({ ...user, passwordChangedAt: new Date(now) }, cookie, now)).toBe(false);
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });
