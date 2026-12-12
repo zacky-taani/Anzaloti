@@ -2,7 +2,10 @@
 
 import { useState, useEffect, useCallback } from "react";
 import {
-  FileText, AlertTriangle, CheckCircle2, Clock, Upload, RefreshCw, X, Eye
+  FileText, AlertTriangle, CheckCircle2, Clock, Upload, RefreshCw, X, Eye,
+  CalendarDays,
+  CircleCheck,
+  ClipboardList,
 } from "lucide-react";
 import { useLanguageStore } from "@/lib/i18n";
 
@@ -43,7 +46,7 @@ function DeadlineCountdown({ deadline, status, lang }: { deadline: string; statu
 
   return (
     <span className={`text-xs font-bold flex items-center gap-1 ${isUrgent ? "text-[#FF4747]" : "text-[#FE974A]"}`}>
-      <Clock className="w-3 h-3" />
+      <Clock aria-hidden="true" className="w-[16px] h-[16px]" />
       {remaining}
     </span>
   );
@@ -181,7 +184,7 @@ export default function VendorDocumentsPage() {
           onClick={fetchRequests}
           className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#171717] dark:text-white hover:bg-gray-50 dark:hover:bg-[#2C2C2E] transition shadow-sm self-start"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
+          <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           {lang === "so" ? "Cusbooneysii" : "Refresh"}
         </button>
       </div>
@@ -211,11 +214,11 @@ export default function VendorDocumentsPage() {
       {/* Document Requests List */}
       {isLoading ? (
         <div className="flex items-center justify-center h-40">
-          <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
+          <RefreshCw aria-hidden="true" className="w-[24px] h-[24px] animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
         </div>
       ) : requests.length === 0 ? (
         <div className="bg-white dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-[18px] p-12 text-center">
-          <CheckCircle2 className="w-12 h-12 text-[#34BF87] mx-auto mb-4" />
+          <CheckCircle2 aria-hidden="true" className="w-[32px] h-[32px] text-[#34BF87] mx-auto mb-4" />
           <h3 className="font-bold text-[#171717] dark:text-white">
             {lang === "so" ? "Ma jiraan codsiyo dukumentiyo ah" : "No document requests"}
           </h3>
@@ -244,11 +247,11 @@ export default function VendorDocumentsPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-2">
                       {req.status === "Fulfilled" ? (
-                        <CheckCircle2 className="w-5 h-5 text-[#34BF87] shrink-0" />
+                        <CheckCircle2 aria-hidden="true" className="w-[20px] h-[20px] text-[#34BF87] shrink-0" />
                       ) : isOverdue ? (
-                        <AlertTriangle className="w-5 h-5 text-[#FF4747] shrink-0" />
+                        <AlertTriangle aria-hidden="true" className="w-[20px] h-[20px] text-[#FF4747] shrink-0" />
                       ) : (
-                        <FileText className="w-5 h-5 text-[#FE974A] shrink-0" />
+                        <FileText aria-hidden="true" className="w-[20px] h-[20px] text-[#FE974A] shrink-0" />
                       )}
                       <span
                         className={`text-xs font-black uppercase px-2 py-0.5 rounded-full ${
@@ -272,7 +275,7 @@ export default function VendorDocumentsPage() {
                     </p>
                     <div className="text-xs text-[#6B7280] dark:text-[#9A9FA5] flex flex-wrap gap-4 mt-2">
                       <span>
-                        📅 {lang === "so" ? "Waqtiga kama dambaysta ah: " : "Deadline: "}
+                        <CalendarDays size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {lang === "so" ? "Waqtiga kama dambaysta ah: " : "Deadline: "}
                         <strong>
                           {deadlineDate.toLocaleDateString(lang === "so" ? "so-SO" : "en-GB", {
                             day: "numeric",
@@ -283,7 +286,7 @@ export default function VendorDocumentsPage() {
                       </span>
                       {req.submittedAt && (
                         <span>
-                          ✅ {lang === "so" ? "La gudbiyey: " : "Submitted: "}
+                          <CircleCheck size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {lang === "so" ? "La gudbiyey: " : "Submitted: "}
                           {new Date(req.submittedAt).toLocaleDateString(lang === "so" ? "so-SO" : "en-GB")}
                         </span>
                       )}
@@ -302,7 +305,7 @@ export default function VendorDocumentsPage() {
                       }}
                       className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition shrink-0"
                     >
-                      <Upload className="w-4 h-4" />
+                      <Upload aria-hidden="true" className="w-[16px] h-[16px]" />
                       {lang === "so" ? "Soo Geli Dukumentiyo" : "Upload Documents"}
                     </button>
                   )}
@@ -321,16 +324,16 @@ export default function VendorDocumentsPage() {
               <h3 className="text-lg font-black text-[#171717] dark:text-white">
                 {lang === "so" ? "Soo Geli Dukumentiyada Loo Baahan Yahay" : "Upload Required Documents"}
               </h3>
-              <button
+              <button aria-label="Close upload dialog"
                 onClick={() => { setSelectedRequest(null); setUploadFiles([]); }}
                 className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
               >
-                <X className="w-4 h-4 text-[#6B7280]" />
+                <X aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)]" />
               </button>
             </div>
 
             <div className="p-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-xl mb-5 text-xs text-[#FE974A] font-semibold">
-              📋 {selectedRequest.reason}
+              <ClipboardList size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {selectedRequest.reason}
             </div>
 
             <div className="space-y-3 mb-5">
@@ -341,11 +344,11 @@ export default function VendorDocumentsPage() {
                       {lang === "so" ? `Dukumenti ${idx + 1}` : `Document ${idx + 1}`}
                     </label>
                     {uploadFiles.length > 1 && (
-                      <button
+                      <button aria-label="Remove file"
                         onClick={() => removeFileEntry(idx)}
                         className="p-1 rounded hover:bg-red-100 dark:hover:bg-red-950/40"
                       >
-                        <X className="w-3.5 h-3.5 text-[#FF4747]" />
+                        <X aria-hidden="true" className="w-[16px] h-[16px] text-[#FF4747]" />
                       </button>
                     )}
                   </div>
@@ -399,7 +402,7 @@ export default function VendorDocumentsPage() {
                 disabled={submitting}
                 className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition disabled:opacity-60"
               >
-                {submitting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                {submitting ? <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] animate-spin motion-reduce:animate-none" /> : <Upload aria-hidden="true" className="w-[16px] h-[16px]" />}
                 {lang === "so" ? "Gudbi Dukumentiyada" : "Submit Documents"}
               </button>
             </div>
