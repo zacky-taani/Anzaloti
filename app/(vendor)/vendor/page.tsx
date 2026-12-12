@@ -7,7 +7,7 @@ import {
   Store,
   DollarSign,
   Package,
-  Layers,
+  Boxes,
   Users,
   AlertTriangle,
   ArrowRight,
@@ -198,7 +198,7 @@ export default function VendorHubDashboardPage() {
 
       {withdrawSuccess && (
         <div className="p-4 bg-emerald-50 border border-emerald-200 text-[#34BF87] text-xs font-bold rounded-2xl flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
           <span>{withdrawSuccess}</span>
         </div>
       )}
@@ -216,7 +216,7 @@ export default function VendorHubDashboardPage() {
               {lang === "en" ? "Available Payout" : "Haraaga La Bixi Karo"}
             </span>
             <div className="w-8 h-8 rounded-xl bg-[#ECFFEC] text-[#34BF87] flex items-center justify-center">
-              <DollarSign className="w-4 h-4" />
+              <DollarSign aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-black text-[#34BF87]">
@@ -259,7 +259,7 @@ export default function VendorHubDashboardPage() {
               {lang === "en" ? "Held Escrow (48h)" : "Lacagta Xayiran (48h)"}
             </span>
             <div className="w-8 h-8 rounded-xl bg-[#EFF4FF] text-[#03045E] flex items-center justify-center">
-              <Clock className="w-4 h-4" />
+              <Clock aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-black text-[#171717]">
@@ -279,14 +279,14 @@ export default function VendorHubDashboardPage() {
               {lang === "en" ? "Fulfillment Branches" : "Laamaha Shaqeynaya"}
             </span>
             <div className="w-8 h-8 rounded-xl bg-[#FFF8EB] text-[#FE974A] flex items-center justify-center">
-              <Store className="w-4 h-4" />
+              <Store aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-black text-[#171717]">
             {shop.branchesCount} / {shop.maxBranches}
           </div>
           <Link href="/vendor/branches" className="text-[11px] font-bold text-[#03045E] hover:underline mt-3 block">
-            Manage Branches →
+            Manage Branches <ArrowRight size={16} aria-hidden="true" className="inline-block align-text-bottom" />
           </Link>
         </div>
 
@@ -316,12 +316,12 @@ export default function VendorHubDashboardPage() {
               {lang === "en" ? "Low Stock Alerts" : "Digniinta Alaabta"}
             </span>
             <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center">
-              <AlertTriangle className="w-4 h-4" />
+              <AlertTriangle aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-black text-amber-500">{shop.lowStockCount}</div>
           <Link href="/vendor/inventory" className="text-[11px] font-bold text-[#03045E] hover:underline mt-3 block">
-            Restock Inventory →
+            Restock Inventory <ArrowRight size={16} aria-hidden="true" className="inline-block align-text-bottom" />
           </Link>
         </div>
       </div>
@@ -333,7 +333,7 @@ export default function VendorHubDashboardPage() {
           className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#03045E]/50 transition flex items-center gap-4"
         >
           <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] text-[#03045E] flex items-center justify-center shrink-0">
-            <Layers className="w-6 h-6" />
+            <Boxes aria-hidden="true" className="w-[24px] h-[24px]" />
           </div>
           <div>
             <h4 className="font-bold text-sm text-[#171717]">
@@ -350,7 +350,7 @@ export default function VendorHubDashboardPage() {
           className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#03045E]/50 transition flex items-center gap-4"
         >
           <div className="w-12 h-12 rounded-xl bg-[#ECFFEC] text-[#34BF87] flex items-center justify-center shrink-0">
-            <Store className="w-6 h-6" />
+            <Store aria-hidden="true" className="w-[24px] h-[24px]" />
           </div>
           <div>
             <h4 className="font-bold text-sm text-[#171717]">
@@ -367,7 +367,7 @@ export default function VendorHubDashboardPage() {
           className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#03045E]/50 transition flex items-center gap-4"
         >
           <div className="w-12 h-12 rounded-xl bg-[#FFF8EB] text-[#FE974A] flex items-center justify-center shrink-0">
-            <Users className="w-6 h-6" />
+            <Users aria-hidden="true" className="w-[24px] h-[24px]" />
           </div>
           <div>
             <h4 className="font-bold text-sm text-[#171717]">
