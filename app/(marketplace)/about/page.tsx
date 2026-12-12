@@ -27,7 +27,7 @@ export default function AboutPage() {
         {/* Hero Section */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 bg-[#EFF4FF] text-[#03045E] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4 text-[#FE974A]" />
+            <ShieldCheck aria-hidden="true" className="w-[16px] h-[16px] text-[#FE974A]" />
             <span>{lang === "en" ? "About Anzaloti Marketplace" : "Nagu Saabsan Anzaloti"}</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-[#171717] tracking-tight leading-tight">
@@ -46,7 +46,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 space-y-4 shadow-xs">
             <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#03045E] flex items-center justify-center">
-              <ShieldCheck className="w-7 h-7" />
+              <ShieldCheck aria-hidden="true" className="w-[32px] h-[32px]" />
             </div>
             <h2 className="text-lg font-bold text-[#171717]">
               {lang === "en" ? "100% KYC Verified" : "Dukaamo La Hubiyay"}
@@ -60,7 +60,7 @@ export default function AboutPage() {
 
           <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 space-y-4 shadow-xs">
             <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-[#34BF87] flex items-center justify-center">
-              <Truck className="w-7 h-7" />
+              <Truck aria-hidden="true" className="w-[32px] h-[32px]" />
             </div>
             <h2 className="text-lg font-bold text-[#171717]">
               {lang === "en" ? "Anzaloti-Delivery Fleet" : "Gaadiidka Gaarsiinta"}
@@ -74,7 +74,7 @@ export default function AboutPage() {
 
           <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 space-y-4 shadow-xs">
             <div className="w-14 h-14 rounded-2xl bg-amber-50 text-[#FE974A] flex items-center justify-center">
-              <Store className="w-7 h-7" />
+              <Store aria-hidden="true" className="w-[32px] h-[32px]" />
             </div>
             <h2 className="text-lg font-bold text-[#171717]">
               {lang === "en" ? "Multi-Branch Engine" : "Maamulka Laamaha"}
@@ -88,7 +88,7 @@ export default function AboutPage() {
 
           <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-8 space-y-4 shadow-xs">
             <div className="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
-              <HeartHandshake className="w-7 h-7" />
+              <HeartHandshake aria-hidden="true" className="w-[32px] h-[32px]" />
             </div>
             <h2 className="text-lg font-bold text-[#171717]">
               {lang === "en" ? "Fair Community Commerce" : "Ganacsi Caddaalad ah"}
@@ -116,7 +116,7 @@ export default function AboutPage() {
             </p>
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#171717]">
-                <CheckCircle2 className="w-5 h-5 text-[#34BF87] shrink-0" />
+                <CheckCircle2 aria-hidden="true" className="w-[20px] h-[20px] text-[#34BF87] shrink-0" />
                 <span>
                   {lang === "en"
                     ? "Direct riverbank sourcing of bananas, papaya, and farm greens"
@@ -124,7 +124,7 @@ export default function AboutPage() {
                 </span>
               </div>
               <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#171717]">
-                <CheckCircle2 className="w-5 h-5 text-[#34BF87] shrink-0" />
+                <CheckCircle2 aria-hidden="true" className="w-[20px] h-[20px] text-[#34BF87] shrink-0" />
                 <span>
                   {lang === "en"
                     ? "Pure, unadulterated Somali camel milk delivered cold-chain"
@@ -132,7 +132,7 @@ export default function AboutPage() {
                 </span>
               </div>
               <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#171717]">
-                <CheckCircle2 className="w-5 h-5 text-[#34BF87] shrink-0" />
+                <CheckCircle2 aria-hidden="true" className="w-[20px] h-[20px] text-[#34BF87] shrink-0" />
                 <span>
                   {lang === "en"
                     ? "Safe manual payments via EVC Plus, e-Dahab, and Premier Wallet"
