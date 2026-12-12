@@ -19,6 +19,8 @@ import {
   Store,
   Truck,
   XCircle,
+  Check,
+  LoaderCircle,
 } from "lucide-react";
 import { OrderStatus } from "@/lib/marketplace";
 
@@ -137,7 +139,7 @@ export default function OrderTrackingPage() {
       <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
         <AuthHeader />
         <div className="flex-1 flex items-center justify-center p-12">
-          <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin" />
+          <LoaderCircle size={32} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
         </div>
         <AuthFooter />
       </div>
@@ -236,7 +238,7 @@ export default function OrderTrackingPage() {
 
         {actionSuccess && (
           <div className="p-4 bg-emerald-50 border border-emerald-200 text-[#34BF87] text-xs font-bold rounded-2xl flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
             <span>{actionSuccess}</span>
           </div>
         )}
@@ -264,7 +266,7 @@ export default function OrderTrackingPage() {
                     }`}
                   >
                     <div className="w-8 h-8 rounded-full mx-auto mb-2 flex items-center justify-center text-xs font-bold bg-white shadow-xs">
-                      {isPastOrCurrent ? "✓" : i + 1}
+                      {isPastOrCurrent ? <Check size={16} aria-hidden="true" className="inline-block align-text-bottom" /> : i + 1}
                     </div>
                     <span className="text-xs block font-bold leading-tight">
                       {lang === "en" ? st.labelEn : st.labelSo}
@@ -282,7 +284,7 @@ export default function OrderTrackingPage() {
             <div className="bg-[#03045E] rounded-3xl p-6 sm:p-8 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
                 <div className="flex items-center gap-2 mb-2 text-[#FE974A] text-xs font-black uppercase tracking-wider">
-                  <KeyRound className="w-4 h-4" />
+                  <KeyRound aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>Doorstep Handover OTP / Lambarka Sirta Ah</span>
                 </div>
                 <h3 className="text-2xl font-black mb-1">
@@ -307,7 +309,7 @@ export default function OrderTrackingPage() {
           ) : (
             <div className="bg-[#171717] rounded-3xl p-6 sm:p-8 text-white shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-[#FE974A] text-xs font-black uppercase tracking-wider">
-                <KeyRound className="w-4 h-4" />
+                <KeyRound aria-hidden="true" className="w-[16px] h-[16px]" />
                 <span>Protected Delivery OTP / Koodhka Sirta Ah</span>
               </div>
               <div>
@@ -396,7 +398,7 @@ export default function OrderTrackingPage() {
                 {order.statusHistory?.map((h: any, idx: number) => (
                   <div key={h.id || idx} className="flex items-start gap-3 text-xs">
                     <div className="w-6 h-6 rounded-full bg-[#EFF4FF] text-[#03045E] flex items-center justify-center font-bold shrink-0 mt-0.5">
-                      ✓
+                      <Check size={16} aria-hidden="true" className="inline-block align-text-bottom" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
@@ -455,7 +457,7 @@ export default function OrderTrackingPage() {
                   className="w-full py-3 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition"
                 >
                   <span>{lang === "en" ? "Pay Now" : "Bixi Hadda"}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                 </Link>
               )}
 
@@ -465,7 +467,7 @@ export default function OrderTrackingPage() {
                   onClick={() => setShowCancelModal(true)}
                   className="w-full py-3 border border-red-200 text-[#FF4747] hover:bg-red-50 font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition"
                 >
-                  <XCircle className="w-4 h-4" />
+                  <XCircle aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>{["PendingPayment", "Paid"].includes(order.status)
                     ? (lang === "en" ? "Cancel Order" : "Jooji Dalabka")
                     : (lang === "en" ? "Request Cancellation" : "Codso Joojinta")}</span>
@@ -483,7 +485,7 @@ export default function OrderTrackingPage() {
                   onClick={() => setShowDisputeModal(true)}
                   className="w-full py-3 bg-[#FFF3EB] border border-[#FE974A] text-[#FE974A] hover:bg-[#ffe7d6] font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition"
                 >
-                  <ShieldAlert className="w-4 h-4" />
+                  <ShieldAlert aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>
                     {lang === "en" ? "Raise a Dispute (48h Window)" : "Fur Dacwad (48 Saac Gudahood)"}
                   </span>
@@ -553,7 +555,7 @@ export default function OrderTrackingPage() {
           <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-[#CCCBD0]">
               <div className="flex items-center gap-2 text-[#FE974A] mb-2 font-black text-xs uppercase tracking-wider">
-                <ShieldAlert className="w-5 h-5" />
+                <ShieldAlert aria-hidden="true" className="w-[20px] h-[20px]" />
                 <span>Anzaloti Buyer Protection</span>
               </div>
               <h3 className="text-lg font-black text-[#171717] mb-2">
