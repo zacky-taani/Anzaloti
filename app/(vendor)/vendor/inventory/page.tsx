@@ -1,5 +1,6 @@
 "use client";
 
+import { Boxes, ArrowLeftRight, ClipboardList, PackagePlus, ListOrdered, type LucideIcon, TriangleAlert, X, ChevronUp, ChevronDown, ChevronsUpDown, ArrowRight } from "lucide-react";
 import { useState, useEffect, useCallback, useMemo } from "react";
 
 type Tab = "stock" | "transfers" | "counts" | "restock" | "movements";
@@ -87,6 +88,13 @@ export default function InventoryPage() {
       setSortDirection("asc");
     }
   };
+
+  function renderSortIcon(field: typeof sortField) {
+    const Icon = field !== sortField
+      ? ChevronsUpDown
+      : sortDirection === "asc" ? ChevronUp : ChevronDown;
+    return <Icon size={16} aria-hidden="true" className="inline-block align-text-bottom" />;
+  }
 
   const branchesList = useMemo(() => {
     const map = new Map<string, { id: string; name: string; branchCode: string }>();
@@ -336,12 +344,12 @@ export default function InventoryPage() {
     }
   };
 
-  const tabs: { key: Tab; label: string; icon: string }[] = [
-    { key: "stock", label: "Stock Levels", icon: "📦" },
-    { key: "transfers", label: "Transfers", icon: "🔄" },
-    { key: "counts", label: "Physical Counts", icon: "📋" },
-    { key: "restock", label: "Restock", icon: "📥" },
-    { key: "movements", label: "Movement Log", icon: "📊" },
+  const tabs: { key: Tab; label: string; Icon: LucideIcon }[] = [
+    { key: "stock", label: "Stock Levels", Icon: Boxes },
+    { key: "transfers", label: "Transfers", Icon: ArrowLeftRight },
+    { key: "counts", label: "Physical Counts", Icon: ClipboardList },
+    { key: "restock", label: "Restock", Icon: PackagePlus },
+    { key: "movements", label: "Movement Log", Icon: ListOrdered },
   ];
 
   const statusColor = (status: string) => {
@@ -364,7 +372,7 @@ export default function InventoryPage() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-[#171717] dark:text-white">
-            📦 Inventory Management
+            <Boxes size={24} aria-hidden="true" className="inline-block align-middle" /> Inventory Management
           </h1>
           <p className="text-[#6B7280] mt-1">
             Maaraynta alaabta / Manage stock levels, transfers, and counting
@@ -372,7 +380,7 @@ export default function InventoryPage() {
           {lowStockCount > 0 && (
             <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
               <span className="text-red-600 dark:text-red-400 font-semibold">
-                ⚠️ {lowStockCount} item{lowStockCount !== 1 ? "s" : ""} below low-stock threshold
+                <TriangleAlert size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {lowStockCount} item{lowStockCount !== 1 ? "s" : ""} below low-stock threshold
               </span>
             </div>
           )}
@@ -382,22 +390,22 @@ export default function InventoryPage() {
         {error && (
           <div className="mb-4 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300">
             {error}
-            <button
+            <button aria-label="Dismiss message"
               onClick={() => setError("")}
               className="ml-3 text-red-500 hover:text-red-700 font-bold"
             >
-              ✕
+              <X size={16} aria-hidden="true" className="inline-block align-text-bottom" />
             </button>
           </div>
         )}
         {success && (
           <div className="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl text-green-700 dark:text-green-300">
             {success}
-            <button
+            <button aria-label="Dismiss message"
               onClick={() => setSuccess("")}
               className="ml-3 text-green-500 hover:text-green-700 font-bold"
             >
-              ✕
+              <X size={16} aria-hidden="true" className="inline-block align-text-bottom" />
             </button>
           </div>
         )}
@@ -414,7 +422,7 @@ export default function InventoryPage() {
                   : "bg-white dark:bg-[#242424] text-[#3D3D3D] dark:text-[#CCCBD0] hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] border border-[#CCCBD0] dark:border-[#3D3D3D]"
               }`}
             >
-              {tab.icon} {tab.label}
+              <tab.Icon size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {tab.label}
             </button>
           ))}
         </div>
@@ -499,49 +507,49 @@ export default function InventoryPage() {
                         onClick={() => handleSort("productName")}
                         className="px-6 py-3 text-left font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
                       >
-                        Product {sortField === "productName" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                        Product {renderSortIcon("productName")}
                       </th>
                       <th
                         onClick={() => handleSort("sku")}
                         className="px-6 py-3 text-left font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
                       >
-                        SKU {sortField === "sku" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                        SKU {renderSortIcon("sku")}
                       </th>
                       <th
                         onClick={() => handleSort("branch")}
                         className="px-6 py-3 text-left font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
                       >
-                        Branch {sortField === "branch" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                        Branch {renderSortIcon("branch")}
                       </th>
                       <th
                         onClick={() => handleSort("quantity")}
                         className="px-6 py-3 text-right font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
                       >
-                        Available {sortField === "quantity" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                        Available {renderSortIcon("quantity")}
                       </th>
                       <th
                         onClick={() => handleSort("reserved")}
                         className="px-6 py-3 text-right font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
                       >
-                        Reserved {sortField === "reserved" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                        Reserved {renderSortIcon("reserved")}
                       </th>
                       <th
                         onClick={() => handleSort("inTransit")}
                         className="px-6 py-3 text-right font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
                       >
-                        In Transit {sortField === "inTransit" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                        In Transit {renderSortIcon("inTransit")}
                       </th>
                       <th
                         onClick={() => handleSort("threshold")}
                         className="px-6 py-3 text-right font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
                       >
-                        Threshold {sortField === "threshold" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                        Threshold {renderSortIcon("threshold")}
                       </th>
                       <th
                         onClick={() => handleSort("status")}
                         className="px-6 py-3 text-center font-medium text-[#6B7280] cursor-pointer select-none hover:text-[#171717] dark:hover:text-white transition-colors"
                       >
-                        Status {sortField === "status" ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                        Status {renderSortIcon("status")}
                       </th>
                     </tr>
                   </thead>
@@ -811,7 +819,7 @@ export default function InventoryPage() {
                         <span className="font-medium">
                           {t.sourceBranch?.name || t.sourceBranchId}
                         </span>
-                        <span className="text-[#03045E]">→</span>
+                        <ArrowRight size={16} aria-hidden="true" className="text-[var(--icon-primary)]" />
                         <span className="font-medium">
                           {t.destBranch?.name || t.destBranchId}
                         </span>
@@ -910,7 +918,7 @@ export default function InventoryPage() {
         {activeTab === "restock" && (
           <div className="bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] shadow-sm p-6">
             <h2 className="text-lg font-semibold text-[#171717] dark:text-white mb-6">
-              📥 Restock Inventory
+              <PackagePlus size={16} aria-hidden="true" className="inline-block align-text-bottom" /> Restock Inventory
             </h2>
 
             <form onSubmit={handleRestock} className="space-y-5 max-w-xl">
