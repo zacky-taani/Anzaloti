@@ -15,7 +15,7 @@ export default function AdminLayout({
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white flex font-sans transition-colors duration-150">
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#000000] text-[#171717] dark:text-white flex font-sans transition-colors duration-150">
       {/* Sidebar */}
       <AdminSidebar
         mobileOpen={mobileNavOpen}
@@ -25,7 +25,7 @@ export default function AdminLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header matching brand.md §3.3 */}
-        <header className="h-16 border-b border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sticky top-0 z-30 transition-colors duration-150">
+        <header className="h-16 border-b border-[#CCCBD0] dark:border-[#222226] bg-white dark:bg-[#000000] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sticky top-0 z-30 transition-colors duration-150">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -33,7 +33,7 @@ export default function AdminLayout({
               aria-label="Open navigation"
               className="md:hidden p-2 -ml-1 rounded-xl text-[#171717] dark:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition shrink-0"
             >
-              <Menu className="w-5 h-5" />
+              <Menu aria-hidden="true" className="w-[20px] h-[20px]" />
             </button>
             <h2 className="text-xs sm:text-sm font-bold text-[#6B7280] dark:text-[#9A9FA5] truncate">
               {lang === "so" ? "Maamulka & Hawlaha Madasha" : "Platform Operations & Admin"}
@@ -48,14 +48,14 @@ export default function AdminLayout({
               aria-label="Calendar"
               className="p-2 rounded-xl text-[#6B7280] dark:text-[#A0A0A0] hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition"
             >
-              <Calendar className="w-5 h-5" />
+              <Calendar aria-hidden="true" className="w-[20px] h-[20px]" />
             </button>
             <div className="relative">
               <button
                 aria-label="Notifications"
                 className="p-2 rounded-xl text-[#6B7280] dark:text-[#A0A0A0] hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition relative"
               >
-                <Bell className="w-5 h-5" />
+                <Bell aria-hidden="true" className="w-[20px] h-[20px]" />
                 <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#FF4747]" />
               </button>
             </div>
