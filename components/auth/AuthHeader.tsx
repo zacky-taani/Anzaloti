@@ -3,44 +3,46 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { getSession } from "next-auth/react";
-import { UserRole } from "@/types";
+import { signOut, useSession } from "next-auth/react";
 import { useLanguageStore } from "@/lib/i18n";
-import { getRoleRedirectUrl } from "@/lib/rbac";
+import { getRoleDashboardUrl } from "@/lib/rbac";
 import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
+import { getCategoryIcon } from "@/components/ui/category-icons";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import {
   Check,
   ChevronDown,
   DollarSign,
-  Flame,
+  Tag,
   Globe,
-  Headphones,
+  Headset,
   Heart,
   LayoutDashboard,
   LayoutGrid,
   Menu,
   Package,
-  Repeat,
+  Scale,
   Search,
   ShoppingCart,
   X,
+  ArrowRight,
+  UserRound,
 } from "lucide-react";
 
 const CATEGORIES = [
   { id: "all", name: "All Categories", slug: "" },
-  { id: "fruits", name: "Fresh Fruits", slug: "fruits", icon: "🍎" },
-  { id: "vegetables", name: "Vegetables", slug: "vegetables", icon: "🥦" },
-  { id: "dairy", name: "Camel Milk & Dairy", slug: "dairy", icon: "🥛" },
-  { id: "meat", name: "Meat & Poultry", slug: "meat", icon: "🥩" },
-  { id: "bakery", name: "Cake & Milk", slug: "cake-milk", icon: "🍰" },
-  { id: "coffee-tea", name: "Coffee & Tea", slug: "coffee-tea", icon: "☕" },
-  { id: "electronics", name: "Electronics", slug: "electronics-mobile", icon: "📱" },
-  { id: "home-kitchen", name: "Home & Kitchen", slug: "home-living", icon: "🏠" },
-  { id: "fashion", name: "Fashion", slug: "fashion-clothing", icon: "👗" },
-  { id: "beauty", name: "Skin Care", slug: "beauty-fragrance", icon: "🧴" },
-  { id: "snacks", name: "Snacks", slug: "snack", icon: "🍿" },
-];
+  { id: "fruits", name: "Fresh Fruits", slug: "fruits" },
+  { id: "vegetables", name: "Vegetables", slug: "vegetables" },
+  { id: "dairy", name: "Camel Milk & Dairy", slug: "dairy" },
+  { id: "meat", name: "Meat & Poultry", slug: "meat" },
+  { id: "bakery", name: "Cake & Milk", slug: "cake-milk" },
+  { id: "coffee-tea", name: "Coffee & Tea", slug: "coffee-tea" },
+  { id: "electronics", name: "Electronics", slug: "electronics-mobile" },
+  { id: "home-kitchen", name: "Home & Kitchen", slug: "home-living" },
+  { id: "fashion", name: "Fashion", slug: "fashion-clothing" },
+  { id: "beauty", name: "Skin Care", slug: "beauty-fragrance" },
+  { id: "snacks", name: "Snacks", slug: "snack" },
+].map((category) => ({ ...category, Icon: getCategoryIcon(category.slug) }));
 
 export default function AuthHeader() {
   const router = useRouter();
@@ -64,7 +66,9 @@ export default function AuthHeader() {
   // Dynamic Badges & Auth Session
   const [cartCount, setCartCount] = useState(0);
   const [wishlistCount, setWishlistCount] = useState(0);
-  const [sessionUser, setSessionUser] = useState<{ name?: string | null; email?: string | null; role?: UserRole } | null>(null);
+  const { data: session, status: sessionStatus } = useSession();
+  const sessionUser = session?.user?.id ? session.user : null;
+  const dashboardHref = sessionUser?.twoFactorSetupRequired ? "/admin/security" : sessionUser ? getRoleDashboardUrl(sessionUser.role) : undefined;
 
   // References for outside click dismissal
   const categoryRef = useRef<HTMLDivElement>(null);
@@ -129,27 +133,12 @@ export default function AuthHeader() {
             name: c.nameEn,
             nameSo: c.nameSo,
             slug: c.slug,
-            icon: "📦",
+            Icon: getCategoryIcon(c.slug),
           }));
-          setCategoryList([{ id: "all", name: "All Categories", slug: "" }, ...apiCats]);
+          setCategoryList([CATEGORIES[0], ...apiCats]);
         }
       })
       .catch(() => {});
-
-    // Fetch live session to toggle Sign In vs Dashboard
-    getSession()
-      .then((session) => {
-        if (session?.user) {
-          setSessionUser({
-            name: session.user.name,
-            email: session.user.email,
-            role: session.user.role as UserRole | undefined,
-          });
-        } else {
-          setSessionUser(null);
-        }
-      })
-      .catch(() => setSessionUser(null));
 
     // Listen to custom sync events
     window.addEventListener("anzaloti-cart-updated", syncBadges);
@@ -225,8 +214,8 @@ export default function AuthHeader() {
             <Link href="/about" className="hover:text-[#03045E] transition">
               {currentLang === "en" ? "About Us" : "Nagu Saabsan"}
             </Link>
-            <Link href="/login" className="pl-4 hover:text-[#03045E] transition">
-              {currentLang === "en" ? "My Account" : "Koontadayda"}
+            <Link href={dashboardHref || "/login"} className="pl-4 hover:text-[#03045E] transition">
+              {sessionUser ? (currentLang === "en" ? "Dashboard" : "Dashboard") : (currentLang === "en" ? "My Account" : "Koontadayda")}
             </Link>
             <Link href="/wishlist" className="pl-4 hover:text-[#03045E] transition">
               {currentLang === "en" ? "Wishlist" : "Waxyaabaha La Doortay"}
@@ -234,6 +223,11 @@ export default function AuthHeader() {
             <Link href="/order-tracking" className="pl-4 hover:text-[#03045E] transition">
               {currentLang === "en" ? "Order Tracking" : "Raadinta Dalabka"}
             </Link>
+            {sessionUser && (
+              <button type="button" className="pl-4 whitespace-nowrap hover:text-[#03045E] transition" onClick={() => void signOut({ callbackUrl: "/" })}>
+                {currentLang === "en" ? "Sign Out" : "Ka bax"}
+              </button>
+            )}
           </div>
 
           {/* Top Center Announcement */}
@@ -259,9 +253,9 @@ export default function AuthHeader() {
                 onClick={() => setLangDropdownOpen(!langDropdownOpen)}
                 className="flex items-center gap-1 cursor-pointer hover:text-[#03045E] transition font-medium"
               >
-                <Globe className="w-3.5 h-3.5 text-[#03045E]" />
+                <Globe aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                 <span>{currentLang === "en" ? "English" : "Af-Soomaali"}</span>
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown aria-hidden="true" className="w-[16px] h-[16px]" />
               </button>
 
               {langDropdownOpen && (
@@ -271,14 +265,14 @@ export default function AuthHeader() {
                     className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] text-[#171717] dark:text-white transition"
                   >
                     <span>English</span>
-                    {currentLang === "en" && <Check className="w-3.5 h-3.5 text-[#03045E]" />}
+                    {currentLang === "en" && <Check aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />}
                   </button>
                   <button
                     onClick={() => handleLanguageChange("so")}
                     className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] text-[#171717] dark:text-white transition"
                   >
                     <span>Af-Soomaali</span>
-                    {currentLang === "so" && <Check className="w-3.5 h-3.5 text-[#03045E]" />}
+                    {currentLang === "so" && <Check aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />}
                   </button>
                 </div>
               )}
@@ -292,7 +286,7 @@ export default function AuthHeader() {
                 className="flex items-center gap-1 cursor-pointer hover:text-[#03045E] transition font-medium"
               >
                 <span>{currentCurrency === "USD" ? "USD ($)" : "SOS (Sh.So.)"}</span>
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown aria-hidden="true" className="w-[16px] h-[16px]" />
               </button>
 
               {currencyDropdownOpen && (
@@ -305,7 +299,7 @@ export default function AuthHeader() {
                     className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] text-[#171717] dark:text-white transition"
                   >
                     <span>USD ($)</span>
-                    {currentCurrency === "USD" && <Check className="w-3.5 h-3.5 text-[#03045E]" />}
+                    {currentCurrency === "USD" && <Check aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />}
                   </button>
                   <button
                     onClick={() => {
@@ -315,7 +309,7 @@ export default function AuthHeader() {
                     className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] text-[#171717] dark:text-white transition"
                   >
                     <span>SOS (Sh.So.)</span>
-                    {currentCurrency === "SOS" && <Check className="w-3.5 h-3.5 text-[#03045E]" />}
+                    {currentCurrency === "SOS" && <Check aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />}
                   </button>
                 </div>
               )}
@@ -335,7 +329,7 @@ export default function AuthHeader() {
         <AnzalotiLogo href="/" size="md" />
 
         {/* Center Search Bar */}
-        <div className="hidden md:flex flex-1 max-w-[650px] mx-4">
+        <div className="hidden min-w-0 md:flex flex-1 max-w-[650px] mx-4">
           <form
             onSubmit={handleSearchSubmit}
             className="w-full flex items-center border-2 border-[#E1EAFF] dark:border-[#3D3D3D] rounded-lg h-[50px] bg-white dark:bg-[#1E1E1E] px-2 focus-within:border-[#03045E] transition shadow-xs"
@@ -350,7 +344,7 @@ export default function AuthHeader() {
                 <span className="max-w-[120px] truncate">
                   {selectedCategory === "All Categories" ? (currentLang === "so" ? "Dhammaan Qaybaha" : "All Categories") : selectedCategory}
                 </span>
-                <ChevronDown className="w-4 h-4 text-[#6B7280] dark:text-[#9A9FA5]" />
+                <ChevronDown aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)]" />
               </button>
 
               {/* Category Dropdown Menu */}
@@ -369,10 +363,10 @@ export default function AuthHeader() {
                       }`}
                     >
                       <span className="flex items-center gap-2">
-                        {cat.icon && <span>{cat.icon}</span>}
+                        <cat.Icon size={16} aria-hidden="true" className="shrink-0" />
                         {currentLang === "so" && (cat as any).nameSo ? (cat as any).nameSo : (cat.name === "All Categories" && currentLang === "so" ? "Dhammaan Qaybaha" : cat.name)}
                       </span>
-                      {selectedCategory === cat.name && <Check className="w-4 h-4 text-[#03045E]" />}
+                      {selectedCategory === cat.name && <Check aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />}
                     </button>
                   ))}
                 </div>
@@ -385,7 +379,7 @@ export default function AuthHeader() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={currentLang === "en" ? "I'm looking for fresh groceries, camel milk..." : "Raadi khudaarta, caanaha geela..."}
-              className="flex-1 px-4 text-[14px] text-[#171717] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-transparent outline-none"
+              className="min-w-0 flex-1 px-4 text-[14px] text-[#171717] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-transparent outline-none"
             />
 
             {/* Search Icon / Button */}
@@ -394,7 +388,7 @@ export default function AuthHeader() {
               aria-label="Search"
               className="px-3 text-[#171717] dark:text-white hover:text-[#03045E] transition"
             >
-              <Search className="w-5 h-5 text-[#6B7280] dark:text-[#9A9FA5]" />
+              <Search aria-hidden="true" className="w-[20px] h-[20px] text-[var(--text-muted)]" />
             </button>
           </form>
         </div>
@@ -407,7 +401,7 @@ export default function AuthHeader() {
             className="hidden xl:flex items-center gap-2 hover:text-[#03045E] transition group"
           >
             <div className="relative">
-              <Repeat className="w-6 h-6 text-[#171717] dark:text-white group-hover:text-[#03045E] transition" />
+              <Scale aria-hidden="true" className="w-[24px] h-[24px] text-[var(--icon-primary)] transition-colors group-hover:text-[var(--text-muted)]" />
             </div>
             <span className="text-[14px] text-[#6B7280] dark:text-[#9A9FA5] group-hover:text-[#03045E] transition">
               {currentLang === "en" ? "Compare" : "Barbardhig"}
@@ -420,7 +414,7 @@ export default function AuthHeader() {
             className="hidden sm:flex items-center gap-2 hover:text-[#03045E] transition group"
           >
             <div className="relative">
-              <Heart className="w-6 h-6 text-[#171717] dark:text-white group-hover:text-[#03045E] transition" />
+              <Heart aria-hidden="true" className="w-[24px] h-[24px] text-[var(--icon-primary)] transition-colors group-hover:text-[var(--text-muted)]" />
               {wishlistCount > 0 && (
                 <span className="absolute -top-2 -right-2.5 bg-[#03045E] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center animate-in zoom-in">
                   {wishlistCount}
@@ -435,10 +429,11 @@ export default function AuthHeader() {
           {/* Cart */}
           <Link
             href="/cart"
+            aria-label={currentLang === "en" ? "Cart" : "Gaadhiga"}
             className="flex items-center gap-2 hover:text-[#03045E] transition group"
           >
             <div className="relative">
-              <ShoppingCart className="w-6 h-6 text-[#171717] dark:text-white group-hover:text-[#03045E] transition" />
+              <ShoppingCart aria-hidden="true" className="w-[24px] h-[24px] text-[var(--icon-primary)] transition-colors group-hover:text-[var(--text-muted)]" />
               {cartCount > 0 && (
                 <span className="absolute -top-2 -right-2.5 bg-[#03045E] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center animate-in zoom-in">
                   {cartCount}
@@ -453,10 +448,11 @@ export default function AuthHeader() {
           {/* Dashboard (when signed in) or Sign In (when logged out) */}
           {sessionUser ? (
             <Link
-              href={sessionUser.role ? getRoleRedirectUrl(sessionUser.role) : "/dashboard"}
+              href={dashboardHref || "/dashboard"}
+              aria-label="Dashboard"
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EFF4FF] dark:bg-[#0D0D0F] border border-[#03045E]/20 dark:border-[#222226] text-xs font-bold text-[#03045E] dark:text-[#7090FF] hover:bg-[#03045E] hover:text-white dark:hover:bg-[#03045E] dark:hover:text-white transition"
             >
-              <LayoutDashboard className="w-4 h-4" />
+              <LayoutDashboard aria-hidden="true" className="w-[16px] h-[16px]" />
               <span className="hidden sm:inline">
                 {currentLang === "en" ? "Dashboard" : "Dashboard"}
               </span>
@@ -464,8 +460,12 @@ export default function AuthHeader() {
           ) : (
             <Link
               href="/login"
-              className="flex items-center gap-1.5 text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#03045E] transition"
+              aria-hidden={sessionStatus === "loading" || undefined}
+              tabIndex={sessionStatus === "loading" ? -1 : undefined}
+              className={`flex items-center gap-1.5 text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#03045E] transition ${sessionStatus === "loading" ? "invisible" : ""}`}
+              aria-label={currentLang === "en" ? "Sign In" : "Gal"}
             >
+              <UserRound size={16} aria-hidden="true" className="text-[var(--icon-primary)]" />
               <span className="hidden sm:inline">
                 {currentLang === "en" ? "Sign In" : "Gal"}
               </span>
@@ -478,7 +478,7 @@ export default function AuthHeader() {
             className="lg:hidden text-[#171717] dark:text-white p-1.5 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424] transition"
             aria-label="Toggle Navigation"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6 text-[#03045E]" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X aria-hidden="true" className="w-[24px] h-[24px] text-[var(--icon-primary)]" /> : <Menu aria-hidden="true" className="w-[24px] h-[24px]" />}
           </button>
         </div>
       </div>
@@ -494,9 +494,9 @@ export default function AuthHeader() {
                 onClick={() => setBrowseCategoriesOpen(!browseCategoriesOpen)}
                 className="bg-[#03045E] hover:bg-[#020344] transition text-white px-5 py-3 rounded-[6px] font-bold text-[15px] flex items-center gap-2.5 shadow-sm"
               >
-                <LayoutGrid className="w-4 h-4" />
+                <LayoutGrid aria-hidden="true" className="w-[16px] h-[16px]" />
                 <span>{currentLang === "en" ? "Browse All Categories" : "Qaybaha Badeecadaha"}</span>
-                <ChevronDown className={`w-4 h-4 ml-1 transition-transform ${browseCategoriesOpen ? "rotate-180" : ""}`} />
+                <ChevronDown aria-hidden="true" className={`w-[16px] h-[16px] ml-1 transition-transform ${browseCategoriesOpen ? "rotate-180" : ""}`} />
               </button>
 
               {/* Browse Categories Dropdown Mega-Menu */}
@@ -514,7 +514,7 @@ export default function AuthHeader() {
                         className="flex items-center justify-between px-4 py-2.5 text-sm font-semibold text-[#171717] dark:text-white hover:text-[#03045E] hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] transition"
                       >
                         <span className="flex items-center gap-3">
-                          <span className="text-base">{c.icon}</span>
+                          <c.Icon size={16} aria-hidden="true" className="shrink-0" />
                           <span>{currentLang === "so" && (c as any).nameSo ? (c as any).nameSo : c.name}</span>
                         </span>
                         <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">
@@ -529,7 +529,7 @@ export default function AuthHeader() {
                       onClick={() => setBrowseCategoriesOpen(false)}
                       className="block text-center text-xs font-bold text-[#03045E] hover:underline"
                     >
-                      {currentLang === "en" ? "View all categories →" : "Eeg dhammaan qaybaha →"}
+                      {currentLang === "en" ? "View all categories" : "Eeg dhammaan qaybaha"} <ArrowRight size={16} aria-hidden="true" className="inline-block align-text-bottom" />
                     </Link>
                   </div>
                 </div>
@@ -551,7 +551,7 @@ export default function AuthHeader() {
                 <span>{currentLang === "en" ? "Vendors" : "Ganacsatada"}</span>
               </Link>
               <Link href="/deals" className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition ${isActiveRoute("/deals") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF]" : "hover:text-[#03045E]"}`}>
-                <Flame className="w-4 h-4 text-[#FE974A]" />
+                <Tag aria-hidden="true" className="w-[16px] h-[16px] text-[#FE974A]" />
                 <span>{currentLang === "en" ? "Deals" : "Qiimo Dhimis"}</span>
               </Link>
               <Link href="/order-tracking" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/order-tracking") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF]" : "hover:text-[#03045E]"}`}>
@@ -568,7 +568,7 @@ export default function AuthHeader() {
 
           {/* Right Support Hotline */}
           <div className="flex items-center gap-3 py-3">
-            <Headphones className="w-8 h-8 text-[#171717] dark:text-white" />
+            <Headset aria-hidden="true" className="w-[32px] h-[32px] text-[var(--text-primary)]" />
             <div className="flex flex-col">
               <span className="text-[#03045E] font-black text-xl leading-none">1900 - 888</span>
               <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] tracking-wider uppercase font-medium">
@@ -598,13 +598,19 @@ export default function AuthHeader() {
                 </div>
                 <span className="font-extrabold text-xl text-[#171717] dark:text-white">Anzaloti</span>
               </div>
-              <button
+              <button aria-label="Close menu"
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2 text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#03045E] rounded-lg"
               >
-                <X className="w-5 h-5" />
+                <X aria-hidden="true" className="w-[20px] h-[20px]" />
               </button>
             </div>
+
+            {sessionUser && (
+              <button type="button" className="mt-3 text-xs font-semibold text-[var(--text-muted)]" onClick={() => void signOut({ callbackUrl: "/" })}>
+                {currentLang === "en" ? "Sign Out" : "Ka bax"}
+              </button>
+            )}
 
             {/* Mobile Search */}
             <form onSubmit={handleSearchSubmit} className="mt-4 flex items-center border border-[#E1EAFF] dark:border-[#3D3D3D] rounded-lg p-2 bg-[#F9FAF8] dark:bg-[#1E1E1E]">
@@ -615,8 +621,8 @@ export default function AuthHeader() {
                 placeholder={currentLang === "en" ? "Search products..." : "Raadi..."}
                 className="flex-1 bg-transparent text-sm text-[#171717] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] outline-none px-2"
               />
-              <button type="submit" className="p-1.5 text-[#03045E]">
-                <Search className="w-4 h-4" />
+              <button aria-label="Search" type="submit" className="p-1.5 text-[#03045E]">
+                <Search aria-hidden="true" className="w-[16px] h-[16px]" />
               </button>
             </form>
 
@@ -627,7 +633,7 @@ export default function AuthHeader() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424] text-[#03045E]"
               >
-                <Flame className="w-4 h-4" />
+                <Tag aria-hidden="true" className="w-[16px] h-[16px]" />
                 <span>{currentLang === "en" ? "Deals & Offers" : "Qiimo Dhimis"}</span>
               </Link>
               <Link
@@ -656,7 +662,7 @@ export default function AuthHeader() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
-                <Package className="w-4 h-4 text-[#6B7280] dark:text-[#9A9FA5]" />
+                <Package aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)]" />
                 <span>{currentLang === "en" ? "Order Tracking" : "Raadinta Dalabka"}</span>
               </Link>
               <Link
@@ -665,7 +671,7 @@ export default function AuthHeader() {
                 className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
                 <span className="flex items-center gap-2">
-                  <Heart className="w-4 h-4 text-[#6B7280] dark:text-[#9A9FA5]" />
+                  <Heart aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)]" />
                   <span>{currentLang === "en" ? "Wishlist" : "Waxyaabaha La Doortay"}</span>
                 </span>
                 {wishlistCount > 0 && (
@@ -680,7 +686,7 @@ export default function AuthHeader() {
                 className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-[#EFF4FF] dark:hover:bg-[#242424]"
               >
                 <span className="flex items-center gap-2">
-                  <ShoppingCart className="w-4 h-4 text-[#6B7280] dark:text-[#9A9FA5]" />
+                  <ShoppingCart aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)]" />
                   <span>{currentLang === "en" ? "Shopping Cart" : "Gaadhiga"}</span>
                 </span>
                 {cartCount > 0 && (
@@ -718,7 +724,7 @@ export default function AuthHeader() {
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-2 py-1.5 px-2 hover:text-[#03045E] transition"
                   >
-                    <span>{c.icon}</span>
+                    <c.Icon size={16} aria-hidden="true" className="shrink-0" />
                     <span>{currentLang === "so" && (c as any).nameSo ? (c as any).nameSo : c.name}</span>
                   </Link>
                 ))}
@@ -757,11 +763,11 @@ export default function AuthHeader() {
               <div className="pt-2 flex flex-col gap-2">
                 {sessionUser ? (
                   <Link
-                    href={sessionUser.role ? getRoleRedirectUrl(sessionUser.role) : "/dashboard"}
+                    href={dashboardHref || "/dashboard"}
                     onClick={() => setMobileMenuOpen(false)}
                     className="w-full text-center py-2.5 bg-[#03045E] text-white font-bold rounded-lg text-sm shadow-sm flex items-center justify-center gap-2"
                   >
-                    <LayoutDashboard className="w-4 h-4" />
+                    <LayoutDashboard aria-hidden="true" className="w-[16px] h-[16px]" />
                     <span>{currentLang === "en" ? "Go to Dashboard" : "Tag Dashboard-ka"}</span>
                   </Link>
                 ) : (
