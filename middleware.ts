@@ -61,10 +61,9 @@ export async function middleware(request: NextRequest) {
   });
 
   const role = token?.role as UserRole | undefined;
-  const isDev = process.env.NODE_ENV !== "production";
 
-  // Protect Admin Portal (enforce strict authentication in production, allow evaluation in dev)
-  if (adminSurface && !isDev) {
+  // Protect Admin Portal
+  if (adminSurface) {
     if (!token) {
       return authorizationFailure(request, 401, "Authentication required");
     }
@@ -77,8 +76,8 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // Protect Vendor Portal (enforce strict authentication in production, allow evaluation in dev)
-  if (vendorSurface && !isDev && !pathname.startsWith("/api/vendor/apply")) {
+  // Protect Vendor Portal
+  if (vendorSurface && !pathname.startsWith("/api/vendor/apply")) {
     if (!token) {
       return authorizationFailure(request, 401, "Authentication required");
     }
