@@ -10,10 +10,11 @@ import CategorySelect from "@/components/ui/CategorySelect";
 import { useLanguageStore } from "@/lib/i18n";
 import {
   Search,
-  ShoppingBag,
+  PackageSearch,
   SlidersHorizontal,
   ArrowRight,
   Store,
+  LoaderCircle,
 } from "lucide-react";
 
 function SearchContent() {
@@ -86,7 +87,7 @@ function SearchContent() {
         <div className="bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-6 sm:p-8 shadow-sm">
           <form onSubmit={onSearchSubmit} className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
             <div className="flex items-center gap-3 bg-[#F4F5F7] dark:bg-[#1E1E1E] px-4 py-3 rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] flex-1">
-              <Search className="w-5 h-5 text-[#6B7280] dark:text-[#9A9FA5]" />
+              <Search aria-hidden="true" className="w-[20px] h-[20px] text-[var(--text-muted)]" />
               <input
                 type="text"
                 value={query}
@@ -162,14 +163,14 @@ function SearchContent() {
         {/* Product Grid */}
         {loading ? (
           <div className="p-16 text-center">
-            <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+            <LoaderCircle size={32} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--icon-primary)] mx-auto mb-3" />
             <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">
               {lang === "en" ? "Searching marketplace..." : "Waxaa la baarayaa suuqa..."}
             </span>
           </div>
         ) : filtered.length === 0 ? (
           <div className="bg-white dark:bg-[#242424] rounded-3xl p-16 text-center border border-[#CCCBD0]/60 dark:border-[#3D3D3D]">
-            <ShoppingBag className="w-12 h-12 text-[#6B7280] dark:text-[#9A9FA5] mx-auto mb-3 opacity-40" />
+            <PackageSearch aria-hidden="true" className="w-[32px] h-[32px] text-[var(--text-muted)] mx-auto mb-3 opacity-40" />
             <h3 className="font-bold text-base text-[#171717] dark:text-white mb-1">
               {lang === "en" ? "No products found" : "Badeecooyin lama helin"}
             </h3>
@@ -206,7 +207,7 @@ function SearchContent() {
                       ${p.minPrice ? p.minPrice.toFixed(2) : "0.00"}
                     </span>
                     <span className="text-[10px] text-[#6B7280] dark:text-[#9A9FA5] flex items-center gap-1">
-                      <Store className="w-3 h-3 text-[#03045E]" />
+                      <Store aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                       <span className="truncate max-w-[80px]">{p.shop?.name}</span>
                     </span>
                   </div>
@@ -229,7 +230,7 @@ export default function SearchResultsPage() {
         <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-[#171717]">
           <AuthHeader />
           <div className="flex-1 flex items-center justify-center p-12">
-            <div className="w-8 h-8 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin" />
+            <LoaderCircle size={32} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
           </div>
           <AuthFooter />
         </div>
