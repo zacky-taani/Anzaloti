@@ -5,13 +5,34 @@ import prisma from "./prisma";
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: { user: process.env.GMAIL_USER || "", pass: process.env.GMAIL_APP_PASSWORD || "" },
+  connectionTimeout: 10_000,
+  greetingTimeout: 10_000,
+  socketTimeout: 15_000,
 });
+
+export async function sendLoginLockAlert(to: string) {
+  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) return;
+  try {
+    await transporter.sendMail({
+      from: `"Anzaloti" <${process.env.GMAIL_USER}>`,
+      to,
+      subject: "Anzaloti — Security alert / Digniin amni",
+      text: "Anzaloti temporarily locked your account for 30 minutes after repeated sign-in failures. If this was not you, review your account security and reset your password. Never share a verification code.\n\nAnzaloti waxay koontadaada xirtay 30 daqiiqo kadib isku dayo gelitaan oo fashilmay. Haddii aadan adigu ahayn, hubi ammaanka koontadaada oo dib u deji furahaaga sirta ah.",
+    });
+  } catch {
+    console.warn("[auth] Gmail SMTP did not accept the security alert.");
+  }
+}
 
 /**
  * Send 6-digit OTP verification email (Bilingual: Somali + English)
  */
-export async function sendOtpEmail(toEmail: string, otpCode: string): Promise<boolean> {
-  const subject = `Anzaloti — Koodhkaaga Xaqiijinta / Your Verification Code: ${otpCode}`;
+export async function sendOtpEmail(toEmail: string, otpCode: string, purpose: "login" | "registration" | "password-reset" = "login"): Promise<boolean> {
+  const subject = purpose === "registration"
+    ? "Anzaloti — Xaqiiji akoonkaaga / Verify your account"
+    : purpose === "password-reset"
+      ? "Anzaloti — Dib u deji furahaaga / Reset your password"
+      : "Anzaloti — Koodhkaaga Gelitaanka / Sign-in code";
 
   const html = `
     <!DOCTYPE html>
@@ -44,8 +65,8 @@ export async function sendOtpEmail(toEmail: string, otpCode: string): Promise<bo
           <div class="body">
             <h2 class="title">Koodhkaaga Gelitaanka / Your Access Code</h2>
             <p class="desc">
-              Fadlan isticmaal koodhkan 6-god ah si aad u dhamaystirto gelitaankaaga platform-ka Anzaloti.<br />
-              <em>Please use this 6-digit verification code to complete your login to Anzaloti.</em>
+              Fadlan isticmaal koodhkan 6-god ah ee Anzaloti.<br />
+              <em>${purpose === "registration" ? "Use this 6-digit code to verify your Anzaloti account." : purpose === "password-reset" ? "Use this 6-digit code to reset your Anzaloti password." : "Use this 6-digit code to sign in to Anzaloti."}</em>
             </p>
             <div class="code-box">
               <span class="code">${otpCode}</span>
@@ -68,20 +89,6 @@ export async function sendOtpEmail(toEmail: string, otpCode: string): Promise<bo
   `;
 
   try {
-    if (process.env.NODE_ENV !== "production" && process.env.LOCAL_EMAIL_FALLBACK === "true") {
-      console.warn(`[DEV OTP EMAIL TO: ${toEmail}] Verification code: ${otpCode}`);
-      await prisma.emailLog.create({
-        data: {
-          to: toEmail,
-          subject,
-          template: "otp_verification",
-          status: "Sent",
-          error: "Local development fallback; no email was sent.",
-        },
-      });
-      return true;
-    }
-
     if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
       throw new Error("GMAIL_USER and GMAIL_APP_PASSWORD must be configured to send OTP email.");
     }
@@ -93,30 +100,9 @@ export async function sendOtpEmail(toEmail: string, otpCode: string): Promise<bo
       html,
     });
 
-    await prisma.emailLog.create({
-      data: {
-        to: toEmail,
-        subject,
-        template: "otp_verification",
-        status: info.messageId ? "Sent" : "Failed",
-      },
-    });
-
-    return true;
-  } catch (error: unknown) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    console.error("[Email Error] Failed to send OTP email:", errorMessage);
-
-    await prisma.emailLog.create({
-      data: {
-        to: toEmail,
-        subject,
-        template: "otp_verification",
-        status: "Failed",
-        error: errorMessage,
-      },
-    });
-
+    return info.accepted.length > 0;
+  } catch {
+    console.error("[auth] Gmail SMTP did not accept the verification message.");
     return false;
   }
 }
