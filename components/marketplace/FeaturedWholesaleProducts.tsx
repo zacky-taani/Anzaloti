@@ -235,7 +235,7 @@ export default function FeaturedWholesaleProducts() {
               {/* Quick View Eye Badge in Primary Blue (#03045E) from brand.md */}
               {product.hasQuickView && (
                 <div className="absolute top-2.5 right-2.5 z-10 w-6 h-6 rounded-full bg-[#03045E] text-white flex items-center justify-center shadow-xs">
-                  <Eye className="w-3.5 h-3.5" />
+                  <Eye aria-hidden="true" className="w-[16px] h-[16px]" />
                 </div>
               )}
 
@@ -282,7 +282,7 @@ export default function FeaturedWholesaleProducts() {
               >
                 {isAdded ? (
                   <>
-                    <Check className="w-3 h-3" />
+                    <Check aria-hidden="true" className="w-[16px] h-[16px]" />
                     <span>{lang === "en" ? "Added" : "Waa Lagu Daray"}</span>
                   </>
                 ) : (
