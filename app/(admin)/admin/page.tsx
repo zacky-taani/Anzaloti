@@ -13,7 +13,7 @@ import {
   Search,
   ShieldAlert,
   Store,
-  TrendingUp,
+  ChartNoAxesCombined,
   Truck,
   Users,
   CheckSquare,
@@ -226,7 +226,7 @@ export default function AdminDashboardPage() {
             disabled={!filteredOrders.length}
             className="flex items-center gap-1.5 rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] px-3.5 py-2 text-xs font-bold text-[#171717] dark:text-white shadow-xs hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] transition disabled:opacity-50"
           >
-            <Download className="h-3.5 w-3.5 text-[#6B7280]" />
+            <Download aria-hidden="true" className="h-[16px] w-[16px] text-[var(--text-muted)]" />
             <span>{lang === "en" ? "Export" : "Dhoofi"}</span>
           </button>
 
@@ -234,7 +234,7 @@ export default function AdminDashboardPage() {
             href="/admin/orders"
             className="flex items-center gap-1.5 rounded-xl bg-[#03045E] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#03045E]/20 hover:bg-[#020344] transition"
           >
-            <Plus className="h-4 w-4" />
+            <Plus aria-hidden="true" className="h-[16px] w-[16px]" />
             <span>{lang === "en" ? "+ Create Order" : "+ Samee Dalab"}</span>
           </Link>
 
@@ -245,7 +245,7 @@ export default function AdminDashboardPage() {
             aria-label="Refresh dashboard"
             className="rounded-xl border border-[#CCCBD0] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1A1A] p-2 text-[#6B7280] dark:text-[#A0A0A0] hover:text-[#03045E] transition disabled:opacity-50"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+            <RefreshCw aria-hidden="true" className={`h-[16px] w-[16px] ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           </button>
         </div>
       </div>
@@ -255,7 +255,7 @@ export default function AdminDashboardPage() {
           className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 dark:bg-red-950/30 dark:border-red-800 p-4 text-sm text-[#FF4747]"
           role="alert"
         >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+          <AlertCircle aria-hidden="true" className="mt-0.5 h-[20px] w-[20px] shrink-0" />
           <div>
             <p className="font-bold">
               {lang === "en" ? "Dashboard data could not be loaded" : "Xogta dulmarka lama soo shubi karin"}
@@ -272,7 +272,7 @@ export default function AdminDashboardPage() {
           value={metrics ? metrics.totalOrders.toLocaleString() : "—"}
           badge="+10%"
           trendText={lang === "en" ? "from last month" : "bishii hore"}
-          icon={<TrendingUp className="w-5 h-5" />}
+          icon={<ChartNoAxesCombined aria-hidden="true" className="w-[20px] h-[20px]" />}
           accentColor="#03045E"
         />
         <ReferenceKpiCard
@@ -280,7 +280,7 @@ export default function AdminDashboardPage() {
           value={metrics ? money(metrics.gmv) : "—"}
           badge="+10%"
           trendText={lang === "en" ? "confirmed sales" : "iibka la xaqiijiyay"}
-          icon={<DollarSign className="w-5 h-5" />}
+          icon={<DollarSign aria-hidden="true" className="w-[20px] h-[20px]" />}
           accentColor="#34BF87"
         />
         <ReferenceKpiCard
@@ -288,7 +288,7 @@ export default function AdminDashboardPage() {
           value={metrics ? money(metrics.totalCommissions) : "—"}
           badge="+10%"
           trendText={lang === "en" ? "commission balance" : "dakhliga nidaamka"}
-          icon={<CreditCard className="w-5 h-5" />}
+          icon={<CreditCard aria-hidden="true" className="w-[20px] h-[20px]" />}
           accentColor="#FE974A"
         />
         <ReferenceKpiCard
@@ -296,7 +296,7 @@ export default function AdminDashboardPage() {
           value={metrics ? `${metrics.activeVendors} ${lang === "en" ? "Active" : "Furan"}` : "—"}
           badge="+10%"
           trendText={lang === "en" ? "verified merchants" : "ganacsatada la hubiyay"}
-          icon={<Store className="w-5 h-5" />}
+          icon={<Store aria-hidden="true" className="w-[20px] h-[20px]" />}
           accentColor="#03045E"
         />
       </div>
@@ -316,7 +316,7 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <span className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#03045E] flex items-center justify-center">
-            <CreditCard className="w-4 h-4" />
+            <CreditCard aria-hidden="true" className="w-[16px] h-[16px]" />
           </span>
         </Link>
 
@@ -333,7 +333,7 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <span className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[#34BF87] flex items-center justify-center">
-            <Store className="w-4 h-4" />
+            <Store aria-hidden="true" className="w-[16px] h-[16px]" />
           </span>
         </Link>
 
@@ -350,7 +350,7 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <span className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#FF4747] flex items-center justify-center">
-            <ShieldAlert className="w-4 h-4" />
+            <ShieldAlert aria-hidden="true" className="w-[16px] h-[16px]" />
           </span>
         </Link>
 
@@ -367,7 +367,7 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <span className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#FE974A] flex items-center justify-center">
-            <Truck className="w-4 h-4" />
+            <Truck aria-hidden="true" className="w-[16px] h-[16px]" />
           </span>
         </Link>
       </div>
@@ -482,7 +482,7 @@ export default function AdminDashboardPage() {
 
           {/* Table Search */}
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
+            <Search aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[16px] h-[16px] text-[var(--text-muted)]" />
             <input
               type="text"
               value={orderSearch}
@@ -505,9 +505,9 @@ export default function AdminDashboardPage() {
                     className="flex items-center text-[#6B7280] hover:text-[#03045E]"
                   >
                     {filteredOrders.length > 0 && selectedOrders.size === filteredOrders.length ? (
-                      <CheckSquare className="w-4 h-4 text-[#03045E]" />
+                      <CheckSquare aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                     ) : (
-                      <Square className="w-4 h-4" />
+                      <Square aria-hidden="true" className="w-[16px] h-[16px]" />
                     )}
                   </button>
                 </th>
@@ -539,9 +539,9 @@ export default function AdminDashboardPage() {
                         className="flex items-center text-[#6B7280] hover:text-[#03045E]"
                       >
                         {isSelected ? (
-                          <CheckSquare className="w-4 h-4 text-[#03045E]" />
+                          <CheckSquare aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                         ) : (
-                          <Square className="w-4 h-4" />
+                          <Square aria-hidden="true" className="w-[16px] h-[16px]" />
                         )}
                       </button>
                     </td>
@@ -591,7 +591,7 @@ export default function AdminDashboardPage() {
                         href={`/admin/orders/${order.id}`}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] font-bold text-[11px] hover:bg-[#03045E] hover:text-white transition"
                       >
-                        <Eye className="w-3 h-3" />
+                        <Eye aria-hidden="true" className="w-[16px] h-[16px]" />
                         <span>View Details</span>
                       </Link>
                     </td>
@@ -664,7 +664,7 @@ function ReferenceKpiCard({
           {value}
         </div>
         <div className="flex items-center gap-1 text-xs font-bold text-[#34BF87] bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
-          <ArrowUpRight className="w-3.5 h-3.5" />
+          <ArrowUpRight aria-hidden="true" className="w-[16px] h-[16px]" />
           <span>{badge}</span>
         </div>
       </div>
@@ -678,7 +678,7 @@ function ReferenceKpiCard({
 function LoadingState() {
   return (
     <div className="flex min-h-24 items-center justify-center text-[#6B7280]" role="status">
-      <RefreshCw className="h-5 w-5 animate-spin text-[#03045E]" />
+      <RefreshCw aria-hidden="true" className="h-[20px] w-[20px] animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
       <span className="sr-only">Loading dashboard data</span>
     </div>
   );
