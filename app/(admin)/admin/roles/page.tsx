@@ -121,10 +121,10 @@ export default function PlatformRolesPage() {
     <main className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-black text-[#171717] dark:text-white"><KeyRound className="h-6 w-6 text-[#03045E]" /> Platform Staff Roles</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-black text-[#171717] dark:text-white"><KeyRound aria-hidden="true" className="h-[24px] w-[24px] text-[var(--icon-primary)]" /> Platform Staff Roles</h1>
           <p className="mt-1 text-sm text-[#6B7280] dark:text-[#9A9FA5]">Define least-privilege permissions and assign active accounts to System Staff roles.</p>
         </div>
-        <button onClick={() => void load()} disabled={loading} className="inline-flex items-center gap-2 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2 text-sm font-bold"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} /> Refresh</button>
+        <button onClick={() => void load()} disabled={loading} className="inline-flex items-center gap-2 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2 text-sm font-bold"><RefreshCw aria-hidden="true" className={`h-[16px] w-[16px] ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /> Refresh</button>
       </header>
       {message && <div role="status" className={`rounded-xl border p-3 text-sm ${message.type === "success" ? "border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-400" : "border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 text-red-800 dark:text-red-400"}`}>{message.text}</div>}
 
@@ -150,14 +150,14 @@ export default function PlatformRolesPage() {
             ))}
           </div>
           <div className="flex gap-2">
-            <button onClick={() => void saveRole()} disabled={busy || name.trim().length < 2 || selected.length === 0} className="inline-flex items-center gap-2 rounded-xl bg-[#03045E] hover:bg-[#020344] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Save className="h-4 w-4" /> {editingId ? "Save changes" : "Create role"}</button>
+            <button onClick={() => void saveRole()} disabled={busy || name.trim().length < 2 || selected.length === 0} className="inline-flex items-center gap-2 rounded-xl bg-[#03045E] hover:bg-[#020344] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Save aria-hidden="true" className="h-[16px] w-[16px]" /> {editingId ? "Save changes" : "Create role"}</button>
             {editingId && <button onClick={resetForm} className="rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] px-4 py-2.5 text-sm font-bold text-[#6B7280] dark:text-[#9A9FA5]">Cancel</button>}
           </div>
         </section>
 
         <div className="space-y-6">
           <section className="space-y-4 rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] p-5">
-            <h2 className="flex items-center gap-2 text-lg font-black text-[#171717] dark:text-white"><Users className="h-5 w-5 text-[#03045E]" /> Assign System Staff</h2>
+            <h2 className="flex items-center gap-2 text-lg font-black text-[#171717] dark:text-white"><Users aria-hidden="true" className="h-[20px] w-[20px] text-[var(--icon-primary)]" /> Assign System Staff</h2>
             <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">The account must already exist, be active, and not be a Shop Owner, Shop Staff, Courier, or System Admin.</p>
             <label className="block text-sm font-bold text-[#171717] dark:text-white">Account email
               <input type="email" value={staffEmail} onChange={(event) => setStaffEmail(event.target.value)} className="mt-1 w-full rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2.5 outline-none focus:border-[#03045E]" placeholder="staff@anzaloti.com" />
@@ -168,7 +168,7 @@ export default function PlatformRolesPage() {
                 {roles.map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}
               </select>
             </label>
-            <button onClick={() => void assignRole()} disabled={busy || !staffEmail.includes("@") || Boolean(staffRoleId && !roles.some((role) => role.id === staffRoleId))} className="inline-flex items-center gap-2 rounded-xl bg-[#03045E] hover:bg-[#020344] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Plus className="h-4 w-4" /> Update assignment</button>
+            <button onClick={() => void assignRole()} disabled={busy || !staffEmail.includes("@") || Boolean(staffRoleId && !roles.some((role) => role.id === staffRoleId))} className="inline-flex items-center gap-2 rounded-xl bg-[#03045E] hover:bg-[#020344] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Plus aria-hidden="true" className="h-[16px] w-[16px]" /> Update assignment</button>
             <div className="divide-y divide-[#CCCBD0] dark:divide-[#3D3D3D]">
               {staff.map((member) => (
                 <div key={member.id} className="flex items-center justify-between gap-3 py-3 text-sm">
@@ -186,7 +186,7 @@ export default function PlatformRolesPage() {
                 <div><h3 className="font-bold text-[#171717] dark:text-white">{role.name}</h3><p className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">{role.permissions.length} permission(s) · {staff.filter((member) => member.platformStaffRoleId === role.id).length} assigned</p></div>
                 <div className="flex gap-2">
                   <button onClick={() => startEdit(role)} className="rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] text-[#171717] dark:text-white px-3 py-1.5 text-xs font-bold">Edit</button>
-                  <button onClick={() => void deleteRole(role.id)} disabled={busy || staff.some((member) => member.platformStaffRoleId === role.id)} aria-label={`Delete ${role.name}`} className="rounded-lg border border-red-200 dark:border-red-800 bg-white dark:bg-[#242424] p-2 text-red-700 dark:text-red-400 disabled:opacity-40"><Trash2 className="h-4 w-4" /></button>
+                  <button onClick={() => void deleteRole(role.id)} disabled={busy || staff.some((member) => member.platformStaffRoleId === role.id)} aria-label={`Delete ${role.name}`} className="rounded-lg border border-red-200 dark:border-red-800 bg-white dark:bg-[#242424] p-2 text-red-700 dark:text-red-400 disabled:opacity-40"><Trash2 aria-hidden="true" className="h-[16px] w-[16px]" /></button>
                 </div>
               </article>
             ))}
