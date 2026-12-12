@@ -174,7 +174,7 @@ export default function AdminShopsPage() {
           onClick={fetchShops}
           className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#CCCBD0] text-xs font-bold text-[#171717] hover:bg-gray-50 transition shadow-sm self-start"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
+          <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           <span>Refresh Queue</span>
         </button>
       </div>
@@ -218,7 +218,7 @@ export default function AdminShopsPage() {
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
@@ -311,7 +311,7 @@ export default function AdminShopsPage() {
                         </span>
                         {shop.rejectedAt && (
                           <div className="text-[10px] text-[#FF4747] mt-1 flex items-center gap-1">
-                            <Clock className="w-3 h-3" /> 7-Day Cooldown
+                            <Clock aria-hidden="true" className="w-[16px] h-[16px]" /> 7-Day Cooldown
                           </div>
                         )}
                       </td>
@@ -331,7 +331,7 @@ export default function AdminShopsPage() {
                             }}
                             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#EFF4FF] text-[#03045E] font-bold hover:bg-blue-100 transition"
                           >
-                            <FileText className="w-3.5 h-3.5" />
+                            <FileText aria-hidden="true" className="w-[16px] h-[16px]" />
                             <span>{docsCount} Files</span>
                           </button>
                         ) : (
@@ -426,7 +426,7 @@ export default function AdminShopsPage() {
                       className="p-3 rounded-xl border border-[#CCCBD0] flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
-                        <FileText className="w-5 h-5 text-[#03045E]" />
+                        <FileText aria-hidden="true" className="w-[20px] h-[20px] text-[var(--icon-primary)]" />
                         <div>
                           <strong className="text-xs text-[#171717] block">{doc.documentType}</strong>
                           <span className="text-[10px] text-[#6B7280]">{doc.fileName}</span>
@@ -539,7 +539,7 @@ export default function AdminShopsPage() {
                   >
                     Cancel
                   </button>
-                  <button
+                  <button aria-label="Confirm"
                     disabled={actionLoading || ((actionType === "reject" || actionType === "request-docs" || actionType === "close") && actionReason.trim().length < 5)}
                     onClick={handleExecuteAction}
                     className={`px-6 py-2.5 rounded-xl text-xs font-bold text-white shadow-sm flex items-center gap-2 ${
@@ -550,7 +550,7 @@ export default function AdminShopsPage() {
                         : "bg-[#03045E] hover:bg-[#020344]"
                     }`}
                   >
-                    {actionLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>Confirm</span>}
+                    {actionLoading ? <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] animate-spin motion-reduce:animate-none" /> : <span>Confirm</span>}
                   </button>
                 </div>
               </div>
