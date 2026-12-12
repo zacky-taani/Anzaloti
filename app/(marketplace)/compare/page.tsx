@@ -10,8 +10,8 @@ import {
   ArrowRight,
   CheckCircle2,
   MapPin,
-  Repeat,
-  ShoppingBag,
+  Scale,
+  ShoppingCart,
   Store,
   Trash2,
   Truck,
@@ -150,7 +150,7 @@ export default function ComparePage() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
         <div>
           <h1 className="text-3xl font-black text-[#171717] tracking-tight flex items-center gap-3">
-            <Repeat className="w-8 h-8 text-[#03045E]" />
+            <Scale aria-hidden="true" className="w-[32px] h-[32px] text-[var(--icon-primary)]" />
             <span>{lang === "en" ? "Compare Products" : "Barbardhig Badeecadaha"}</span>
           </h1>
           <p className="text-sm text-[#6B7280] mt-1">
@@ -170,7 +170,7 @@ export default function ComparePage() {
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#03045E] text-white font-bold rounded-xl text-sm"
             >
               <span>{lang === "en" ? "Browse Marketplace" : "Sahmi Dukaanka"}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
             </Link>
           </div>
         ) : (
@@ -186,11 +186,11 @@ export default function ComparePage() {
                     {products.map((p) => (
                       <td key={p.id} className="p-5 min-w-[240px] align-top">
                         <div className="relative">
-                          <button
+                          <button aria-label="Remove from comparison"
                             onClick={() => removeProduct(p.id)}
                             className="absolute top-0 right-0 p-1 text-[#6B7280] hover:text-rose-600 rounded-full"
                           >
-                            <Trash2 className="w-4 h-4" />
+                            <Trash2 aria-hidden="true" className="w-[16px] h-[16px]" />
                           </button>
                           <div className="h-32 bg-[#F9FAF8] rounded-xl p-3 flex items-center justify-center mb-3">
                             <Image src={p.image} alt={p.nameEn} width={240} height={128} className="max-h-full w-auto object-contain" />
@@ -226,7 +226,7 @@ export default function ComparePage() {
                     {products.map((p) => (
                       <td key={p.id} className="p-5 font-semibold text-xs text-[#171717]">
                         <div className="flex items-center gap-1.5">
-                          <Store className="w-4 h-4 text-[#03045E]" />
+                          <Store aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                           <span>{p.shopName}</span>
                         </div>
                       </td>
@@ -253,7 +253,7 @@ export default function ComparePage() {
                     {products.map((p) => (
                       <td key={p.id} className="p-5 text-xs text-[#171717] font-medium">
                         <div className="flex items-center gap-1.5">
-                          <Truck className="w-4 h-4 text-[#34BF87]" />
+                          <Truck aria-hidden="true" className="w-[16px] h-[16px] text-[#34BF87]" />
                           <span>{p.deliveryMethod}</span>
                         </div>
                       </td>
@@ -283,7 +283,7 @@ export default function ComparePage() {
                           onClick={() => addToCart(p)}
                           className="w-full py-2.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition shadow-xs"
                         >
-                          <ShoppingBag className="w-3.5 h-3.5" />
+                          <ShoppingCart aria-hidden="true" className="w-[16px] h-[16px]" />
                           <span>{lang === "en" ? "Add to Cart" : "Ku dar Gaadhiga"}</span>
                         </button>
                       </td>
