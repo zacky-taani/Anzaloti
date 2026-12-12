@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { Phone, Mail, ExternalLink, Globe, Plus, Minus } from "lucide-react";
+import { ArrowRight, Globe, MapPin, Plus, Minus } from "lucide-react";
 import { CONTACT_LOCATIONS, ContactLocation } from "@/lib/contact-locations";
+import { setLeafletPopupCloseIcon } from "@/components/ui/leaflet-icons";
 
 export { CONTACT_LOCATIONS, type ContactLocation };
 
@@ -41,6 +43,7 @@ export default function ContactInteractiveMap({
       attributionControl: false,
     });
     mapInstanceRef.current = map;
+    map.on("popupopen", setLeafletPopupCloseIcon);
 
     // Add Tile Layer
     const tileLayer = L.tileLayer(tileUrl, {
@@ -56,10 +59,7 @@ export default function ContactInteractiveMap({
         <div style="position: relative; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
           <span style="position: absolute; inset: -4px; border-radius: 9999px; background: rgba(3, 4, 94, 0.3); animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;"></span>
           <div style="position: relative; width: 32px; height: 32px; border-radius: 9999px; background: #03045E; border: 2.5px solid #FFFFFF; box-shadow: 0 4px 14px rgba(3, 4, 94, 0.5); display: flex; align-items: center; justify-content: center; color: white;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
+            ${renderToStaticMarkup(<MapPin size={16} aria-hidden="true" />)}
           </div>
         </div>
       `,
@@ -94,13 +94,13 @@ export default function ContactInteractiveMap({
             <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
               loc.address
             )}" target="_blank" rel="noopener noreferrer" style="color: #03045E; font-weight: 700; font-size: 11px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
-              Open in Google Maps &rarr;
+              Open in Google Maps ${renderToStaticMarkup(<ArrowRight size={16} aria-hidden="true" />)}
             </a>
           </div>
         </div>
       `;
 
-      const marker = L.marker([loc.lat, loc.lng], { icon: brandIcon })
+      const marker = L.marker([loc.lat, loc.lng], { icon: brandIcon, title: loc.name, alt: loc.name })
         .addTo(map)
         .bindPopup(popupHtml, { maxWidth: 280, minWidth: 200, className: "anzaloti-map-popup" });
 
@@ -172,7 +172,7 @@ export default function ContactInteractiveMap({
           aria-label="Zoom in"
           className="w-8 h-8 flex items-center justify-center hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] border-b border-[#CCCBD0] dark:border-[#2C2C2E] text-[#171717] dark:text-white transition"
         >
-          <Plus className="w-4 h-4" />
+          <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
         </button>
         <button
           type="button"
@@ -180,7 +180,7 @@ export default function ContactInteractiveMap({
           aria-label="Zoom out"
           className="w-8 h-8 flex items-center justify-center hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] text-[#171717] dark:text-white transition"
         >
-          <Minus className="w-4 h-4" />
+          <Minus aria-hidden="true" className="w-[16px] h-[16px]" />
         </button>
       </div>
 
@@ -191,7 +191,7 @@ export default function ContactInteractiveMap({
           onClick={handleReset}
           className="px-3.5 py-2 bg-white/95 dark:bg-[#1A1A1A]/95 text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#2C2C2E] rounded-xl text-xs font-bold shadow-md hover:bg-white dark:hover:bg-[#252525] transition flex items-center gap-1.5 backdrop-blur-xs active:scale-95"
         >
-          <Globe className="w-3.5 h-3.5 text-[#03045E] dark:text-[#7090FF]" />
+          <Globe aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
           <span>Regional Overview</span>
         </button>
       </div>
