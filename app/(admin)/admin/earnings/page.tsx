@@ -144,14 +144,14 @@ export default function AdminEarningsPage() {
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-black text-[#171717]">
-            <DollarSign className="h-6 w-6 text-[#34BF87]" />
+            <DollarSign aria-hidden="true" className="h-[24px] w-[24px] text-[#34BF87]" />
             Finance & Payouts
           </h1>
           <p className="mt-1 text-sm text-[#6B7280]">Review recorded payments, commissions, refunds, and payout activity.</p>
         </div>
         <div className="flex gap-2">
           <button onClick={loadFinance} className="inline-flex items-center gap-2 rounded-xl border border-[#CCCBD0] bg-white px-4 py-2 text-sm font-bold">
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} /> Refresh
+            <RefreshCw aria-hidden="true" className={`h-[16px] w-[16px] ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /> Refresh
           </button>
           <button onClick={createBatch} disabled={acting} className="rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
             Prepare payout batch
@@ -186,10 +186,10 @@ export default function AdminEarningsPage() {
               {batch.status === "PendingApproval" && (
                 <div className="flex gap-2">
                   <button onClick={() => reviewBatch(batch.id, "approve")} disabled={acting} className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
-                    <CheckCircle2 className="h-4 w-4" /> Approve
+                    <CheckCircle2 aria-hidden="true" className="h-[16px] w-[16px]" /> Approve
                   </button>
                   <button onClick={() => reviewBatch(batch.id, "reject")} disabled={acting} className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
-                    <XCircle className="h-4 w-4" /> Reject
+                    <XCircle aria-hidden="true" className="h-[16px] w-[16px]" /> Reject
                   </button>
                 </div>
               )}
