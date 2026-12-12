@@ -66,8 +66,8 @@ async function main() {
 
     const emailFilled = await send('Runtime.evaluate', {
       expression: `(() => {
-        const input = document.querySelector('input[type="email"]');
-        const submit = document.querySelector('button[type="submit"]');
+        const input = document.querySelector('main form input[type="text"]');
+        const submit = document.querySelector('main form button[type="submit"]');
         const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
         if (!input || !submit || !setter) return false;
         setter.call(input, ${JSON.stringify(email)});
@@ -86,28 +86,14 @@ async function main() {
     fs.writeFileSync(path.join(os.tmpdir(), 'step1_otp_screen.png'), Buffer.from(otpScreen.data, 'base64'));
 
     const otpPopulated = await send('Runtime.evaluate', {
-      expression: `Boolean(document.querySelector('input[inputmode="numeric"], input[name="otp"], input[placeholder*="OTP"], input[maxlength="6"]')?.value)`,
-      returnByValue: true,
-    });
-    console.log('OTP field populated:', otpPopulated.result?.value === true);
-
-    const verified = await send('Runtime.evaluate', {
       expression: `(() => {
-        const submit = document.querySelector('button[type="submit"]');
-        if (!submit) return false;
-        submit.click();
-        return true;
+        const controls = [...document.querySelectorAll('input[id^="otp-"]')];
+        return controls.length === 6 ? controls.some(control => !!control.value) : null;
       })()`,
       returnByValue: true,
     });
-    if (verified.result?.value !== true) throw new Error('Could not submit the OTP form.');
-
-    await new Promise(resolve => setTimeout(resolve, 3000));
-    const finalScreenshot = await send('Page.captureScreenshot', { format: 'png' });
-    if (!finalScreenshot.data) throw new Error('Chrome did not return the post-login screenshot.');
-    const screenshotPath = path.join(os.tmpdir(), 'login_successful_verified.png');
-    fs.writeFileSync(screenshotPath, Buffer.from(finalScreenshot.data, 'base64'));
-    console.log(`Saved screenshot: ${screenshotPath}`);
+    if (otpPopulated.result?.value !== false) throw new Error("OTP input was populated before user entry.");
+    console.log("Verified that the OTP input stays blank until user entry.");
   } finally {
     ws?.close();
     chrome.kill();
