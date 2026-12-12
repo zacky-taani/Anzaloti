@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { hasPermission, hasBranchAccess, requireRole, getRoleRedirectUrl, Permissions } from "../lib/rbac";
+import { hasPermission, hasBranchAccess, requireRole, getRoleRedirectUrl, getRoleDashboardUrl, Permissions } from "../lib/rbac";
 import { UserRole, UserSession } from "../types";
 
 describe("RBAC Permission Engine", () => {
@@ -65,5 +65,11 @@ describe("RBAC Permission Engine", () => {
     expect(getRoleRedirectUrl(UserRole.ShopOwner)).toBe("/vendor");
     expect(getRoleRedirectUrl(UserRole.Courier)).toBe("/delivery");
     expect(getRoleRedirectUrl(UserRole.Customer)).toBe("/");
+    expect(getRoleDashboardUrl(UserRole.Customer)).toBe("/dashboard");
+    expect(getRoleDashboardUrl(UserRole.SystemAdmin)).toBe("/admin");
+    expect(getRoleDashboardUrl(UserRole.SystemStaff)).toBe("/admin");
+    expect(getRoleDashboardUrl(UserRole.ShopOwner)).toBe("/vendor");
+    expect(getRoleDashboardUrl(UserRole.ShopStaff)).toBe("/vendor");
+    expect(getRoleDashboardUrl(UserRole.Courier)).toBe("/delivery");
   });
 });
