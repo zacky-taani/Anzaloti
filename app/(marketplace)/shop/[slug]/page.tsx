@@ -12,14 +12,11 @@ import {
   MapPin,
   Phone,
   Mail,
-  ShieldCheck,
-  Award,
-  Zap,
-  Star,
-  CheckCircle2,
   ArrowRight,
   ShoppingBag,
+  LoaderCircle,
 } from "lucide-react";
+import { TrustBadgeIcon } from "@/components/ui/TrustBadgeIcon";
 
 export default function ShopStorefrontPage() {
   const params = useParams();
@@ -97,7 +94,7 @@ export default function ShopStorefrontPage() {
       <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
         <AuthHeader />
         <div className="flex-1 flex items-center justify-center p-12">
-          <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin" />
+          <LoaderCircle size={32} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
         </div>
         <AuthFooter />
       </div>
@@ -121,7 +118,7 @@ export default function ShopStorefrontPage() {
           <div className="relative pt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-end gap-5">
               <div className="w-24 h-24 rounded-2xl bg-white border-4 border-white shadow-md flex items-center justify-center text-[#03045E] font-black text-2xl shrink-0">
-                <Store className="w-12 h-12" />
+                <Store aria-hidden="true" className="w-[32px] h-[32px]" />
               </div>
 
               <div>
@@ -164,25 +161,25 @@ export default function ShopStorefrontPage() {
           <div className="flex flex-wrap gap-2 mt-6 pt-6 border-t border-[#CCCBD0]/40 text-xs font-bold">
             {badges?.isVerifiedMerchant && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF4FF] text-[#03045E] border border-[#03045E]/20">
-                <CheckCircle2 className="w-4 h-4" />
+                <TrustBadgeIcon badge="Verified Merchant" />
                 {lang === "en" ? "Verified Merchant (KYC Approved)" : "Ganacsade La Xaqiijiyay (KYC)"}
               </span>
             )}
             {badges?.isOfficialStore && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF8EB] text-[#FE974A] border border-[#FE974A]/20">
-                <Award className="w-4 h-4" />
+                <TrustBadgeIcon badge="Official Store" />
                 {lang === "en" ? "Official Store Flagship" : "Dukaan Rasmi ah oo Weyn"}
               </span>
             )}
             {badges?.isAnzalotiExpress && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF3EB] text-[#FE974A] border border-[#FE974A]/20">
-                <Zap className="w-4 h-4" />
+                <TrustBadgeIcon badge="Anzaloti Express" />
                 {lang === "en" ? "Anzaloti Express (Same-Day)" : "Anzaloti Degdeg ah (Maalinta Gudaheeda)"}
               </span>
             )}
             {badges?.isTopRatedSeller && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECFFEC] text-[#34BF87] border border-[#34BF87]/20">
-                <Star className="w-4 h-4" />
+                <TrustBadgeIcon badge="Top Rated Seller" />
                 {lang === "en" ? "Top Rated Seller (99% Positive)" : "Ganacsadaha Loogu Jecelyahay (99% Qiimayn)"}
               </span>
             )}
@@ -200,7 +197,7 @@ export default function ShopStorefrontPage() {
                     key={b.id}
                     className="p-3 bg-[#F4F5F7] rounded-xl border border-[#CCCBD0]/50 text-xs flex items-start gap-2.5"
                   >
-                    <MapPin className="w-4 h-4 text-[#03045E] shrink-0 mt-0.5" />
+                    <MapPin aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)] shrink-0 mt-0.5" />
                     <div>
                       <span className="font-bold text-[#171717] block">{b.name}</span>
                       <span className="text-[#6B7280] block text-[11px]">{b.address}</span>
