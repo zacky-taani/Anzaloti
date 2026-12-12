@@ -12,8 +12,8 @@ export default function DeliveryLayout({
   const lang = useLanguageStore((state) => state.lang);
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white transition-colors duration-150 font-sans">
-      <header className="h-16 border-b border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] px-4 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30 transition-colors duration-150">
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#000000] text-[#171717] dark:text-white transition-colors duration-150 font-sans">
+      <header className="h-16 border-b border-[#CCCBD0] dark:border-[#222226] bg-white dark:bg-[#000000] px-4 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30 transition-colors duration-150">
         <div className="flex items-center gap-2.5 min-w-0">
           <AnzalotiLogo href="/delivery" size="sm" />
           <span className="hidden sm:inline-block text-[11px] font-medium text-[#6B7280] dark:text-[#9A9FA5] border-l border-[#CCCBD0] dark:border-[#3D3D3D] pl-2.5 truncate">
