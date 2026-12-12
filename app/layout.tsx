@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans, Sometype_Mono } from "next/font/google";
 import "./globals.css";
+import AuthSessionProvider from "@/components/auth/AuthSessionProvider";
 import "leaflet/dist/leaflet.css";
 
 const inter = Inter({
@@ -56,7 +57,7 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning className="antialiased min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-150">
-        {children}
+        <AuthSessionProvider>{children}</AuthSessionProvider>
       </body>
     </html>
   );
