@@ -34,7 +34,7 @@ export default function NotFound() {
           </div>
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="w-16 h-16 rounded-3xl bg-[#EFF4FF] dark:bg-[#03045E]/20 border border-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] flex items-center justify-center shadow-lg">
-              <HelpCircle className="w-8 h-8" />
+              <HelpCircle aria-hidden="true" className="w-[32px] h-[32px]" />
             </div>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function NotFound() {
             aria-label="Search"
             className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#03045E] transition"
           >
-            <Search className="w-5 h-5" />
+            <Search aria-hidden="true" className="w-[20px] h-[20px]" />
           </button>
         </form>
 
@@ -73,14 +73,14 @@ export default function NotFound() {
             href="/"
             className="bg-[#03045E] hover:bg-[#020344] transition text-white px-6 py-3 rounded-xl font-bold text-xs sm:text-sm shadow-md shadow-[#03045E]/20 inline-flex items-center gap-2"
           >
-            <Home className="w-4 h-4" />
+            <Home aria-hidden="true" className="w-[16px] h-[16px]" />
             <span>Return to Homepage</span>
           </Link>
           <Link
             href="/dashboard"
             className="bg-[#EFF4FF] dark:bg-[#03045E]/20 hover:bg-[#E1EAFF] dark:hover:bg-[#03045E]/30 transition text-[#03045E] dark:text-[#7B96FF] px-6 py-3 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center gap-2"
           >
-            <Package className="w-4 h-4" />
+            <Package aria-hidden="true" className="w-[16px] h-[16px]" />
             <span>Go to Dashboard</span>
           </Link>
           <Link
