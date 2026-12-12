@@ -60,6 +60,9 @@ model User {
   phone               String?  @unique
   role                String   @default("Customer")
   isActive            Boolean  @default(true)
+  registrationPending Boolean?
+  registrationProof   String?
+  passwordChangedAt   DateTime?
   failedLoginAttempts Int      @default(0)
   lockedUntil         DateTime?
   twoFactorSecret     String?
@@ -91,6 +94,8 @@ model OtpToken {
   userId    String   @db.ObjectId
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   tokenHash String
+  purpose   String?
+  deliveredAt DateTime?
   expiresAt DateTime
   used      Boolean  @default(false)
   createdAt DateTime @default(now())
