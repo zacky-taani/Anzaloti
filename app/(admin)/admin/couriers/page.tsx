@@ -107,11 +107,11 @@ export default function AdminCouriersPage() {
     <main className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-black text-[#171717]"><Truck className="h-6 w-6 text-[#03045E]" /> Courier Fleet</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-black text-[#171717]"><Truck aria-hidden="true" className="h-[24px] w-[24px] text-[var(--icon-primary)]" /> Courier Fleet</h1>
           <p className="mt-1 text-sm text-[#6B7280]">Review courier KYC and safety checks, then reassign unaccepted dispatch routes.</p>
         </div>
         <button onClick={() => void loadFleet()} disabled={loading} className="inline-flex items-center gap-2 rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm font-bold">
-          <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} /> Refresh
+          <RefreshCw aria-hidden="true" className={`h-[16px] w-[16px] ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /> Refresh
         </button>
       </header>
       {notice && <div role="status" className={`rounded-xl border p-3 text-sm ${notice.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-800"}`}>{notice.text}</div>}
@@ -151,7 +151,7 @@ export default function AdminCouriersPage() {
                         <input value={checks.rejectionReason} onChange={(event) => setReviewChecks((current) => ({ ...current, [courier.id]: { ...checks, rejectionReason: event.target.value } }))} className="mt-1 block w-full rounded-lg border border-[#CCCBD0] px-3 py-2" maxLength={1000} />
                       </label>
                       <div className="flex gap-2 sm:col-span-2">
-                        <button disabled={submitting === courier.id} onClick={() => void submitAction(courier.id, { action: "review", courierId: courier.id, decision: "Approved", mobileMoneyVerified: checks.mobileMoneyVerified, backgroundCheckStatus: checks.backgroundCheckStatus })} className="inline-flex items-center gap-2 rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white disabled:opacity-50"><ShieldCheck className="h-4 w-4" /> Approve & activate</button>
+                        <button disabled={submitting === courier.id} onClick={() => void submitAction(courier.id, { action: "review", courierId: courier.id, decision: "Approved", mobileMoneyVerified: checks.mobileMoneyVerified, backgroundCheckStatus: checks.backgroundCheckStatus })} className="inline-flex items-center gap-2 rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white disabled:opacity-50"><ShieldCheck aria-hidden="true" className="h-[16px] w-[16px]" /> Approve & activate</button>
                         <button disabled={submitting === courier.id} onClick={() => void submitAction(courier.id, { action: "review", courierId: courier.id, decision: "Rejected", mobileMoneyVerified: checks.mobileMoneyVerified, backgroundCheckStatus: checks.backgroundCheckStatus, rejectionReason: checks.rejectionReason })} className="rounded-xl border border-red-200 px-4 py-2 text-sm font-bold text-red-700 disabled:opacity-50">Reject</button>
                       </div>
                     </div>
