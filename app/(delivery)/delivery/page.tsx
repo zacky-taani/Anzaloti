@@ -182,7 +182,7 @@ export default function CourierDashboardPage() {
       <div className="bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-2xl bg-[#03045E] text-white flex items-center justify-center font-black shadow-md shadow-[#03045E]/20">
-            <Truck className="w-8 h-8" />
+            <Truck aria-hidden="true" className="w-[32px] h-[32px]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -234,7 +234,7 @@ export default function CourierDashboardPage() {
                 : "bg-gray-200 dark:bg-[#3D3D3D] text-[#171717] dark:text-white hover:bg-gray-300 dark:hover:bg-[#4D4D4D]"
             }`}
           >
-            <Power className="w-4 h-4" />
+            <Power aria-hidden="true" className="w-[16px] h-[16px]" />
             <span>{loading ? "Updating..." : isOnline ? "Go Offline" : "Go Online"}</span>
           </button>
         </div>
@@ -255,7 +255,7 @@ export default function CourierDashboardPage() {
               {lang === "en" ? "Wallet Balance" : "Haraaga Jeebka"}
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#EFF4FF] dark:bg-[#03045E]/15 text-[#03045E] flex items-center justify-center">
-              <DollarSign className="w-4 h-4" />
+              <DollarSign aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
           <div className="text-2xl font-black text-[#03045E] mb-2">${walletBalance.toFixed(2)}</div>
@@ -274,7 +274,7 @@ export default function CourierDashboardPage() {
               {lang === "en" ? "Courier Tier" : "Heerka Darawalka"}
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#FFF8EB] dark:bg-[#FE974A]/15 text-[#FE974A] flex items-center justify-center">
-              <Award className="w-4 h-4" />
+              <Award aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
           <div className="text-xl font-black text-[#171717] dark:text-white">{tier}</div>
@@ -290,10 +290,10 @@ export default function CourierDashboardPage() {
               {lang === "en" ? "Customer Rating" : "Qiimaynta Macaamiisha"}
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#34BF87]/15 text-[#34BF87] flex items-center justify-center">
-              <Star className="w-4 h-4" />
+              <Star aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
-          <div className="text-2xl font-black text-[#171717] dark:text-white">★ {rating}</div>
+          <div className="text-2xl font-black text-[#171717] dark:text-white"><Star size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {rating}</div>
           <span className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] font-medium mt-2">
             {lang === "en" ? `Based on ${totalDeliveries} ratings` : `Laga keenay ${totalDeliveries} qiimayn`}
           </span>
@@ -306,7 +306,7 @@ export default function CourierDashboardPage() {
               {lang === "en" ? "Completed Trips" : "Dalabaadka La Geeyay"}
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#EFF4FF] dark:bg-[#03045E]/15 text-[#03045E] flex items-center justify-center">
-              <CheckCircle2 className="w-4 h-4" />
+              <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
           <div className="text-2xl font-black text-[#171717]">{totalDeliveries}</div>
@@ -321,7 +321,7 @@ export default function CourierDashboardPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#CCCBD0]/40 gap-3">
           <div>
             <h2 className="text-xl font-black text-[#171717] flex items-center gap-2">
-              <Navigation className="w-5 h-5 text-[#03045E]" />
+              <Navigation aria-hidden="true" className="w-[20px] h-[20px] text-[var(--icon-primary)]" />
               {activeRoute ? (
                 <span>
                   {lang === "en" ? "Active Dispatch Route" : "Wadada Dalabka ee Hadda"}:{" "}
@@ -362,7 +362,7 @@ export default function CourierDashboardPage() {
                     href={`tel:${activeRoute.pickupPhone}`}
                     className="flex items-center gap-1 text-[#03045E] hover:underline"
                   >
-                    <Phone className="w-3.5 h-3.5" />
+                    <Phone aria-hidden="true" className="w-[16px] h-[16px]" />
                     Call Hub
                   </a>
                 </div>
@@ -387,7 +387,7 @@ export default function CourierDashboardPage() {
                     href={`tel:${activeRoute.customerPhone}`}
                     className="flex items-center gap-1 text-[#03045E] hover:underline"
                   >
-                    <Phone className="w-3.5 h-3.5" />
+                    <Phone aria-hidden="true" className="w-[16px] h-[16px]" />
                     Call Customer
                   </a>
                 </div>
@@ -395,7 +395,7 @@ export default function CourierDashboardPage() {
                   {activeRoute.deliveryAddress}
                 </p>
                 <div className="pl-6 text-[11px] text-[#03045E] font-bold flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <ShieldCheck aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>Mandatory 4-digit Customer Handover OTP Required</span>
                 </div>
               </div>
@@ -405,7 +405,7 @@ export default function CourierDashboardPage() {
             <div className="lg:col-span-5 flex flex-col justify-center">
               <div className="bg-[#FFF8F2] rounded-2xl border border-[#FE974A]/40 p-6 text-center space-y-4">
                 <div className="w-12 h-12 bg-white rounded-full mx-auto flex items-center justify-center text-[#FE974A] shadow-xs">
-                  <KeyRound className="w-6 h-6" />
+                  <KeyRound aria-hidden="true" className="w-[24px] h-[24px]" />
                 </div>
                 <div>
                   <h3 className="font-black text-sm text-[#171717]">
@@ -422,7 +422,7 @@ export default function CourierDashboardPage() {
                   onClick={() => setShowOtpModal(true)}
                   className="w-full py-3.5 bg-[#03045E] hover:bg-[#020344] text-white font-black rounded-xl text-xs transition shadow-md shadow-[#03045E]/20 flex items-center justify-center gap-2"
                 >
-                  <KeyRound className="w-4 h-4" />
+                  <KeyRound aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>{lang === "en" ? "Enter Customer OTP & Handover" : "Geli OTP-ga & Wareeji"}</span>
                 </button>
               </div>
@@ -430,7 +430,7 @@ export default function CourierDashboardPage() {
           </div>
         ) : (
           <div className="text-center py-12 text-[#6B7280]">
-            <Truck className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#03045E]" />
+            <Truck aria-hidden="true" className="w-[32px] h-[32px] mx-auto mb-3 opacity-30 text-[var(--icon-primary)]" />
             <h3 className="font-bold text-sm text-[#171717] mb-1">
               {lang === "en" ? "Ready for new dispatch routes" : "Diyaar u ah dalabyo cusub"}
             </h3>
@@ -450,7 +450,7 @@ export default function CourierDashboardPage() {
             {handoverSuccess ? (
               <div className="text-center py-6 space-y-3">
                 <div className="w-16 h-16 bg-[#ECFFEC] text-[#34BF87] rounded-full mx-auto flex items-center justify-center">
-                  <CheckCircle2 className="w-10 h-10" />
+                  <CheckCircle2 aria-hidden="true" className="w-[32px] h-[32px]" />
                 </div>
                 <h3 className="text-xl font-black text-[#171717]">
                   {lang === "en" ? "Handover Verified!" : "Wareejintii Waa Guulaysatay!"}
@@ -462,7 +462,7 @@ export default function CourierDashboardPage() {
             ) : (
               <div>
                 <div className="flex items-center gap-2 text-[#03045E] text-xs font-black uppercase tracking-wider mb-2">
-                  <KeyRound className="w-4 h-4" />
+                  <KeyRound aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>Doorstep Handover Verification</span>
                 </div>
                 <h3 className="text-lg font-black text-[#171717] mb-1">
@@ -474,7 +474,7 @@ export default function CourierDashboardPage() {
 
                 {errorMsg && (
                   <div className="p-3 bg-red-50 border border-red-200 text-[#FF4747] text-xs font-bold rounded-xl flex items-center gap-2 mb-4">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
                 )}
