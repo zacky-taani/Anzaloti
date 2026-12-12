@@ -179,7 +179,7 @@ export default function NewProductPage() {
                 idx === step ? "border-[#03045E] text-[#03045E] bg-white" :
                 "border-[#CCCBD0] text-[#6B7280] bg-white"
               }`}>
-                {idx < step ? <Check className="w-3.5 h-3.5" /> : idx + 1}
+                {idx < step ? <Check aria-hidden="true" className="w-[16px] h-[16px]" /> : idx + 1}
               </div>
               <span className="text-xs font-bold hidden sm:block">{label}</span>
             </div>
@@ -195,7 +195,7 @@ export default function NewProductPage() {
         <div className="p-4 bg-red-50 border border-red-200 rounded-[16px]">
           {errors.map((e, i) => (
             <div key={i} className="flex items-center gap-2 text-xs text-[#FF4747]">
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0" /> {e}
+              <AlertTriangle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" /> {e}
             </div>
           ))}
         </div>
@@ -271,7 +271,7 @@ export default function NewProductPage() {
           <div className="flex items-center justify-between">
             <h2 className="font-black text-[#171717]">Variants & SKUs</h2>
             <button onClick={addVariant} className="flex items-center gap-1.5 text-xs font-bold text-[#03045E] hover:underline">
-              <Plus className="w-3.5 h-3.5" /> Add Variant
+              <Plus aria-hidden="true" className="w-[16px] h-[16px]" /> Add Variant
             </button>
           </div>
 
@@ -285,8 +285,8 @@ export default function NewProductPage() {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black text-[#171717]">Variant {idx + 1}</span>
                   {variants.length > 1 && (
-                    <button onClick={() => removeVariant(idx)} className="p-1 rounded hover:bg-red-100">
-                      <X className="w-3.5 h-3.5 text-[#FF4747]" />
+                    <button aria-label="Remove variant" onClick={() => removeVariant(idx)} className="p-1 rounded hover:bg-red-100">
+                      <X aria-hidden="true" className="w-[16px] h-[16px] text-[#FF4747]" />
                     </button>
                   )}
                 </div>
@@ -372,8 +372,8 @@ export default function NewProductPage() {
                   const next = [...imageUrls]; next[idx] = e.target.value; setImageUrls(next);
                 }} placeholder="https://..." className="flex-1 h-9 px-3 text-xs border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]" />
                 {imageUrls.length > 1 && (
-                  <button onClick={() => setImageUrls((urls) => urls.filter((_, i) => i !== idx))} className="p-1.5 rounded hover:bg-red-100">
-                    <X className="w-3.5 h-3.5 text-[#FF4747]" />
+                  <button aria-label="Remove image" onClick={() => setImageUrls((urls) => urls.filter((_, i) => i !== idx))} className="p-1.5 rounded hover:bg-red-100">
+                    <X aria-hidden="true" className="w-[16px] h-[16px] text-[#FF4747]" />
                   </button>
                 )}
                 {idx === 0 && <span className="text-[10px] font-bold text-[#03045E]">Primary</span>}
@@ -406,19 +406,19 @@ export default function NewProductPage() {
           onClick={() => step > 0 ? setStep((s) => s - 1) : router.push("/vendor/products")}
           className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#CCCBD0] text-xs font-bold text-[#6B7280] hover:text-[#171717] transition"
         >
-          <ChevronLeft className="w-4 h-4" />
+          <ChevronLeft aria-hidden="true" className="w-[16px] h-[16px]" />
           {step === 0 ? "Cancel" : "Back"}
         </button>
 
         {step < STEPS.length - 1 ? (
           <button onClick={handleNext}
             className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition shadow-sm">
-            Next Step <ChevronRight className="w-4 h-4" />
+            Next Step <ChevronRight aria-hidden="true" className="w-[16px] h-[16px]" />
           </button>
         ) : (
           <button onClick={handleSubmit} disabled={submitting}
             className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#34BF87] text-white text-xs font-bold hover:bg-[#2CA874] transition shadow-sm disabled:opacity-60">
-            {submitting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+            {submitting ? <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] animate-spin motion-reduce:animate-none" /> : <Check aria-hidden="true" className="w-[16px] h-[16px]" />}
             Submit for Approval
           </button>
         )}
