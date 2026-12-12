@@ -90,7 +90,7 @@ export default function AdminDisputesPage() {
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-black text-[#171717]">
-            <ShieldAlert className="h-6 w-6 text-[#FF4747]" />
+            <ShieldAlert aria-hidden="true" className="h-[24px] w-[24px] text-[#FF4747]" />
             Dispute Resolution
           </h1>
           <p className="mt-1 text-sm text-[#6B7280]">Review customer and shop evidence and record a reasoned ruling.</p>
@@ -109,7 +109,7 @@ export default function AdminDisputesPage() {
             <option value="Closed">Closed</option>
           </select>
           <button onClick={loadDisputes} className="inline-flex items-center gap-2 rounded-xl border border-[#CCCBD0] bg-white px-3 py-2 text-sm font-bold">
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} /> Refresh
+            <RefreshCw aria-hidden="true" className={`h-[16px] w-[16px] ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /> Refresh
           </button>
         </div>
       </header>
@@ -176,7 +176,7 @@ export default function AdminDisputesPage() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg border border-[#CCCBD0] px-3 py-2 text-xs font-bold text-[#03045E]"
                   >
-                    <FileText className="h-4 w-4" /> {evidence.fileType || "Evidence file"}
+                    <FileText aria-hidden="true" className="h-[16px] w-[16px]" /> {evidence.fileType || "Evidence file"}
                   </a>
                 ))}
                 {selected.evidence.length === 0 && <span className="text-xs text-[#6B7280]">No evidence attached.</span>}
@@ -191,7 +191,7 @@ export default function AdminDisputesPage() {
             )}
             {selected.ruling ? (
               <div className="mt-5 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800">
-                <CheckCircle2 className="mr-2 inline h-4 w-4" />{selected.ruling.outcome}: {selected.ruling.notes}
+                <CheckCircle2 aria-hidden="true" className="mr-2 inline h-[16px] w-[16px]" />{selected.ruling.outcome}: {selected.ruling.notes}
               </div>
             ) : (
               <div className="mt-5 space-y-3">
