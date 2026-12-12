@@ -67,15 +67,15 @@ export default function PlatformSecurityPage() {
   return (
     <section className="mx-auto max-w-2xl rounded-2xl bg-white p-6 shadow-sm sm:p-8">
       <div className="mb-6 flex items-center gap-3">
-        <ShieldCheck className="h-8 w-8 text-[#3BB77E]" />
+        <ShieldCheck aria-hidden="true" className="h-[32px] w-[32px] text-[#3BB77E]" />
         <div>
           <h1 className="text-2xl font-bold text-[#253D4E]">Secure your platform account</h1>
           <p className="text-sm text-gray-600">System Admin and System Staff accounts require an authenticator app.</p>
         </div>
       </div>
 
-      {error && <div role="alert" className="mb-5 flex gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-700"><AlertCircle className="h-5 w-5 shrink-0" />{error}</div>}
-      {message && <div role="status" className="mb-5 flex gap-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700"><CheckCircle2 className="h-5 w-5 shrink-0" />{message}</div>}
+      {error && <div role="alert" className="mb-5 flex gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-700"><AlertCircle aria-hidden="true" className="h-[20px] w-[20px] shrink-0" />{error}</div>}
+      {message && <div role="status" className="mb-5 flex gap-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700"><CheckCircle2 aria-hidden="true" className="h-[20px] w-[20px] shrink-0" />{message}</div>}
 
       {recoveryCodes.length > 0 ? (
         <div className="space-y-4">
@@ -86,7 +86,7 @@ export default function PlatformSecurityPage() {
           <button onClick={finishSetup} className="rounded-lg bg-[#253D4E] px-5 py-3 font-bold text-white">I saved these codes — sign in</button>
         </div>
       ) : loading ? (
-        <RefreshCw className="h-5 w-5 animate-spin text-[#3BB77E]" aria-label="Loading setup" />
+        <RefreshCw className="h-[20px] w-[20px] animate-spin motion-reduce:animate-none text-[#3BB77E]" aria-label="Loading setup" />
       ) : setup ? (
         <>
           <ol className="mb-6 list-decimal space-y-2 pl-5 text-sm text-gray-700">
