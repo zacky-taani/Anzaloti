@@ -135,7 +135,7 @@ export default function EditProductPage() {
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
-      <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
+      <RefreshCw aria-hidden="true" className="w-[24px] h-[24px] animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
     </div>
   );
 
@@ -148,8 +148,8 @@ export default function EditProductPage() {
   return (
     <div className="space-y-8 font-sans max-w-2xl mx-auto">
       <div className="flex items-center gap-4">
-        <button onClick={() => router.back()} className="p-2 rounded-xl border border-[#CCCBD0] text-[#6B7280] hover:text-[#171717] transition">
-          <ChevronLeft className="w-4 h-4" />
+        <button aria-label="Back" onClick={() => router.back()} className="p-2 rounded-xl border border-[#CCCBD0] text-[#6B7280] hover:text-[#171717] transition">
+          <ChevronLeft aria-hidden="true" className="w-[16px] h-[16px]" />
         </button>
         <div>
           <h1 className="text-2xl font-black text-[#171717]">Edit Product</h1>
@@ -159,7 +159,7 @@ export default function EditProductPage() {
 
       {/* Approval Flow Notice */}
       <div className="p-4 bg-[#EFF4FF] border border-[#E1EAFF] rounded-[16px] flex items-start gap-3">
-        <Info className="w-5 h-5 text-[#03045E] mt-0.5 shrink-0" />
+        <Info aria-hidden="true" className="w-[20px] h-[20px] text-[var(--icon-primary)] mt-0.5 shrink-0" />
         <div className="text-xs text-[#03045E]">
           <strong>Important edits</strong> (name, description, condition, category, variants, prices, and images) will trigger admin re-approval. Your currently approved version stays live during review. Stock quantity updates bypass approval.
         </div>
@@ -167,7 +167,7 @@ export default function EditProductPage() {
 
       {product.status === "Rejected" && product.rejectionReason && (
         <div className="p-4 bg-red-50 border border-red-200 rounded-[16px] flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-[#FF4747] mt-0.5 shrink-0" />
+          <AlertTriangle aria-hidden="true" className="w-[20px] h-[20px] text-[#FF4747] mt-0.5 shrink-0" />
           <div className="text-xs text-[#FF4747]">
             <strong>Rejected:</strong> {product.rejectionReason}
           </div>
@@ -295,7 +295,7 @@ export default function EditProductPage() {
           </button>
           <button onClick={handleSave} disabled={saving}
             className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition disabled:opacity-60">
-            {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+            {saving ? <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] animate-spin motion-reduce:animate-none" /> : <Check aria-hidden="true" className="w-[16px] h-[16px]" />}
             Save Changes
           </button>
         </div>
