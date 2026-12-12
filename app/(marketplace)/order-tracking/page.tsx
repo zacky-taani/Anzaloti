@@ -17,6 +17,7 @@ import {
   KeyRound,
   HelpCircle,
   AlertCircle,
+  LoaderCircle,
 } from "lucide-react";
 
 export default function OrderTrackingLookupPage() {
@@ -81,7 +82,7 @@ export default function OrderTrackingLookupPage() {
         {/* Hero Section */}
         <div className="text-center space-y-4 max-w-2xl mx-auto">
           <div className="w-16 h-16 rounded-2xl bg-[#EFF4FF] text-[#03045E] flex items-center justify-center mx-auto shadow-xs">
-            <Package className="w-8 h-8" />
+            <Package aria-hidden="true" className="w-[32px] h-[32px]" />
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-[#171717] tracking-tight">
             {lang === "en" ? "Track Your Order" : "Raacitaanka Dalabkaaga"}
@@ -101,7 +102,7 @@ export default function OrderTrackingLookupPage() {
                 {lang === "en" ? "Order Reference Code / Order ID" : "Lambarka Dalabka / Aqoonsiga"}
               </label>
               <div className="flex items-center gap-3 bg-[#F4F5F7] px-4 py-3.5 rounded-2xl border border-[#CCCBD0] focus-within:border-[#03045E] transition">
-                <Search className="w-5 h-5 text-[#6B7280] shrink-0" />
+                <Search aria-hidden="true" className="w-[20px] h-[20px] text-[var(--text-muted)] shrink-0" />
                 <input
                   type="text"
                   value={orderQuery}
@@ -117,22 +118,22 @@ export default function OrderTrackingLookupPage() {
 
             {errorMessage && (
               <div className="p-3.5 bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold rounded-xl flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
+                <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
-            <button
+            <button aria-label={lang === "en" ? "Track Shipment Now" : "Raadi Hadda"}
               type="submit"
               disabled={searching}
               className="w-full py-4 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-2xl transition flex items-center justify-center gap-2 text-sm shadow-md shadow-[#03045E]/20"
             >
               {searching ? (
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <LoaderCircle size={20} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-white" />
               ) : (
                 <>
                   <span>{lang === "en" ? "Track Shipment Now" : "Raadi Hadda"}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                 </>
               )}
             </button>
