@@ -11,7 +11,7 @@ import {
   XCircle,
   AlertCircle,
   RefreshCw,
-  Edit2,
+  Pencil,
   Power,
   ShieldCheck,
   Star,
@@ -228,7 +228,7 @@ export default function VendorBranchesPage() {
             className="p-2.5 rounded-xl bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white transition shadow-xs"
             title={lang === "so" ? "Cusbooneysii" : "Refresh"}
           >
-            <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
+            <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           </button>
           <button
             onClick={handleOpenAddModal}
@@ -239,7 +239,7 @@ export default function VendorBranchesPage() {
                 : "bg-gray-200 dark:bg-gray-800 text-gray-500 dark:text-gray-400 cursor-not-allowed"
             }`}
           >
-            <Plus className="w-4 h-4" />
+            <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
             <span>{lang === "so" ? "Ku Dar Laan Cusub" : "Add New Branch"}</span>
           </button>
         </div>
@@ -249,7 +249,7 @@ export default function VendorBranchesPage() {
       <div className="p-5 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-2xl shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/20 flex items-center justify-center text-[#03045E] dark:text-[#7B96FF]">
-            <Building2 className="w-6 h-6" />
+            <Building2 aria-hidden="true" className="w-[24px] h-[24px]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -289,7 +289,7 @@ export default function VendorBranchesPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {branches.length === 0 ? (
           <div className="col-span-full py-16 text-center bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-2xl">
-            <Building2 className="w-12 h-12 text-[#6B7280] dark:text-[#9A9FA5] mx-auto mb-3 opacity-40" />
+            <Building2 aria-hidden="true" className="w-[32px] h-[32px] text-[var(--text-muted)] mx-auto mb-3 opacity-40" />
             <h3 className="text-base font-bold text-[#171717] dark:text-white">
               {lang === "so" ? "Weli Ma Jirto Laan La Sameeyey" : "No Branches Configured Yet"}
             </h3>
@@ -321,7 +321,7 @@ export default function VendorBranchesPage() {
                       <h3 className="font-extrabold text-base text-[#171717] dark:text-white">{b.name}</h3>
                       {b.isMain && (
                         <span className="px-2 py-0.5 rounded-md bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] text-[10px] font-extrabold border border-[#E1EAFF] dark:border-[#03045E]/30 flex items-center gap-1">
-                          <Star className="w-2.5 h-2.5 fill-[#03045E]" />
+                          <Star aria-hidden="true" className="w-[16px] h-[16px] fill-[#03045E]" />
                           {lang === "so" ? "Ugu Weyn" : "Main"}
                         </span>
                       )}
@@ -347,16 +347,16 @@ export default function VendorBranchesPage() {
                 {/* Details */}
                 <div className="space-y-2 text-xs text-[#6B7280] dark:text-[#9A9FA5] my-3">
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#03045E] shrink-0" />
+                    <MapPin aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)] shrink-0" />
                     <span className="truncate">{b.address}, {b.city || "Mogadishu"}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-[#6B7280] dark:text-[#9A9FA5] shrink-0" />
+                    <Phone aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)] shrink-0" />
                     <span>{b.phone}</span>
                   </div>
                   {b.openingHours && (
                     <div className="flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-[#6B7280] dark:text-[#9A9FA5] shrink-0" />
+                      <Clock aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)] shrink-0" />
                       <span>{b.openingHours}</span>
                     </div>
                   )}
@@ -368,7 +368,7 @@ export default function VendorBranchesPage() {
                       rel="noreferrer"
                       className="text-[#03045E] font-bold flex items-center gap-0.5 hover:underline"
                     >
-                      {lang === "so" ? "Khariidada" : "Map"} <ExternalLink className="w-2.5 h-2.5" />
+                      {lang === "so" ? "Khariidada" : "Map"} <ExternalLink aria-hidden="true" className="w-[16px] h-[16px]" />
                     </a>
                   </div>
                 </div>
@@ -380,7 +380,7 @@ export default function VendorBranchesPage() {
                   onClick={() => handleOpenEditModal(b)}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition"
                 >
-                  <Edit2 className="w-3.5 h-3.5" />
+                  <Pencil aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>{lang === "so" ? "Wax Ka Beddel" : "Edit"}</span>
                 </button>
 
@@ -393,7 +393,7 @@ export default function VendorBranchesPage() {
                   }`}
                   title={b.isActive ? (lang === "so" ? "Xir laantan" : "Deactivate branch checkouts") : (lang === "so" ? "Fur laantan" : "Reactivate branch")}
                 >
-                  <Power className="w-3.5 h-3.5" />
+                  <Power aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>
                     {b.isActive
                       ? (lang === "so" ? "Xir Laanta" : "Deactivate")
@@ -423,14 +423,14 @@ export default function VendorBranchesPage() {
 
             {formError && (
               <div className="p-3 my-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
+                <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{formError}</span>
               </div>
             )}
 
             {formSuccess && (
               <div className="p-3 my-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-xs flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{formSuccess}</span>
               </div>
             )}
@@ -524,7 +524,7 @@ export default function VendorBranchesPage() {
               <div className="p-4 bg-[#F4F5F7] dark:bg-[#1E1E1E] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-[#171717] dark:text-white uppercase flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#03045E]" />
+                    <MapPin aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                     {lang === "so" ? "Barta GPS-ka (Qasab ah)" : "Mandatory GPS Coordinates"}
                   </span>
                   <span className="text-[10px] font-bold text-[#03045E]">
@@ -611,13 +611,13 @@ export default function VendorBranchesPage() {
                 >
                   {lang === "so" ? "Jooji" : "Cancel"}
                 </button>
-                <button
+                <button aria-label={editingBranch ? (lang === "so" ? "Keydi Isbeddelka" : "Save Changes") : (lang === "so" ? "Samee Laanta" : "Create Branch")}
                   type="submit"
                   disabled={isSubmitting}
                   className="px-6 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold shadow-sm hover:bg-[#020344] transition flex items-center gap-2"
                 >
                   {isSubmitting ? (
-                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] animate-spin motion-reduce:animate-none" />
                   ) : (
                     <span>
                       {editingBranch
