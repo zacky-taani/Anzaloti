@@ -1,5 +1,4 @@
 // In-memory store for local development fallback if MongoDB Atlas is not reachable
-export const devOtpStore = new Map<string, { code: string; hash: string; expiresAt: Date }>();
 
 export interface DevDoc {
   id: string;
