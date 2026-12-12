@@ -8,11 +8,12 @@ import AuthFooter from "@/components/auth/AuthFooter";
 import { useLanguageStore } from "@/lib/i18n";
 import {
   Heart,
-  ShoppingBag,
+  ShoppingCart,
   Trash2,
   ArrowRight,
   Store,
   CheckCircle2,
+  LoaderCircle,
 } from "lucide-react";
 
 interface WishlistItem {
@@ -111,7 +112,7 @@ export default function WishlistPage() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-black text-[#171717] tracking-tight flex items-center gap-3">
-              <Heart className="w-8 h-8 text-rose-500 fill-rose-500" />
+              <Heart aria-hidden="true" className="w-[32px] h-[32px] text-rose-500 fill-rose-500" />
               <span>{lang === "en" ? "My Wishlist" : "Waxyaabaha aan Doortay"}</span>
             </h1>
             <p className="text-sm text-[#6B7280] mt-1">
@@ -143,7 +144,7 @@ export default function WishlistPage() {
         {/* Toast Alert */}
         {toastMessage && (
           <div className="p-4 bg-emerald-50 border border-emerald-200 text-[#34BF87] text-sm font-bold rounded-2xl flex items-center gap-3 shadow-xs">
-            <CheckCircle2 className="w-5 h-5 shrink-0" />
+            <CheckCircle2 aria-hidden="true" className="w-[20px] h-[20px] shrink-0" />
             <span>{toastMessage}</span>
             <Link href="/cart" className="ml-auto underline text-[#03045E]">
               {lang === "en" ? "View Cart" : "Eeg Gaadhiga"}
@@ -154,12 +155,12 @@ export default function WishlistPage() {
         {/* Wishlist Items Grid */}
         {loading ? (
           <div className="flex justify-center py-20">
-            <div className="w-10 h-10 border-4 border-[#03045E] border-t-transparent rounded-full animate-spin" />
+            <LoaderCircle size={32} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
           </div>
         ) : items.length === 0 ? (
           <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-12 text-center max-w-md mx-auto space-y-4 shadow-sm">
             <div className="w-16 h-16 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 mx-auto">
-              <Heart className="w-8 h-8" />
+              <Heart aria-hidden="true" className="w-[32px] h-[32px]" />
             </div>
             <h2 className="text-xl font-bold text-[#171717]">
               {lang === "en" ? "Your wishlist is empty" : "Liiskaagu waa faaruq"}
@@ -174,7 +175,7 @@ export default function WishlistPage() {
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#03045E] text-white font-bold rounded-xl text-sm shadow-md shadow-[#03045E]/20 hover:bg-[#020344] transition"
             >
               <span>{lang === "en" ? "Browse Marketplace" : "Sahmi Dukaanka"}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
             </Link>
           </div>
         ) : (
@@ -199,14 +200,14 @@ export default function WishlistPage() {
                     aria-label="Remove item"
                     className="absolute top-3 right-3 p-2 bg-white/90 hover:bg-white text-[#6B7280] hover:text-rose-500 rounded-full shadow-sm transition"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 aria-hidden="true" className="w-[16px] h-[16px]" />
                   </button>
                 </div>
 
                 <div className="p-5 flex flex-col flex-1 justify-between space-y-4">
                   <div>
                     <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#6B7280] mb-1">
-                      <Store className="w-3.5 h-3.5 text-[#03045E]" />
+                      <Store aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                       <span className="truncate">{item.shopName}</span>
                     </div>
 
@@ -227,14 +228,14 @@ export default function WishlistPage() {
                       onClick={() => moveToCart(item)}
                       className="flex-1 py-2.5 bg-[#03045E] hover:bg-[#020344] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition shadow-xs"
                     >
-                      <ShoppingBag className="w-3.5 h-3.5" />
+                      <ShoppingCart aria-hidden="true" className="w-[16px] h-[16px]" />
                       <span>{lang === "en" ? "Move to Cart" : "U wareeji Gaadhiga"}</span>
                     </button>
-                    <Link
+                    <Link aria-label="View product"
                       href={`/product/${item.slug}`}
                       className="p-2.5 border border-[#CCCBD0] hover:border-[#03045E] text-[#03045E] rounded-xl transition"
                     >
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                     </Link>
                   </div>
                 </div>
