@@ -6,7 +6,8 @@ import Image from "next/image";
 import CategorySelect from "@/components/ui/CategorySelect";
 import {
   Package, Plus, RefreshCw, Search, CheckCircle2, Clock, XCircle,
-  Tag, DollarSign, Edit2, Eye
+  Tag, DollarSign, Pencil, Eye,
+  ArrowRight,
 } from "lucide-react";
 
 interface ProductVariant {
@@ -86,14 +87,14 @@ export default function VendorProductsPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button onClick={fetchProducts} className="p-2.5 rounded-xl border border-[#CCCBD0] hover:bg-gray-50 text-[#6B7280] transition">
-            <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
+          <button aria-label="Refresh products" onClick={fetchProducts} className="p-2.5 rounded-xl border border-[#CCCBD0] hover:bg-gray-50 text-[#6B7280] transition">
+            <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           </button>
           <Link
             href="/vendor/products/new"
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold hover:bg-[#020344] transition shadow-sm"
           >
-            <Plus className="w-4 h-4" />
+            <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
             Add Product
           </Link>
         </div>
@@ -116,7 +117,7 @@ export default function VendorProductsPage() {
 
       {/* Info Banner for approval flow */}
       <div className="p-4 bg-[#EFF4FF] border border-[#E1EAFF] rounded-[16px] flex items-start gap-3">
-        <Clock className="w-5 h-5 text-[#03045E] mt-0.5 shrink-0" />
+        <Clock aria-hidden="true" className="w-[20px] h-[20px] text-[var(--icon-primary)] mt-0.5 shrink-0" />
         <div className="text-xs text-[#03045E]">
           <strong>Approval Flow:</strong> All new products and important edits (name, price, description, images, category, condition) require admin approval. Approved products stay live during re-review. Stock quantity updates bypass approval.
         </div>
@@ -125,7 +126,7 @@ export default function VendorProductsPage() {
       {/* Filters */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
@@ -161,15 +162,15 @@ export default function VendorProductsPage() {
       {/* Products List */}
       {isLoading ? (
         <div className="flex items-center justify-center h-48">
-          <RefreshCw className="w-6 h-6 animate-spin text-[#03045E]" />
+          <RefreshCw aria-hidden="true" className="w-[24px] h-[24px] animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
         </div>
       ) : filtered.length === 0 ? (
         <div className="bg-white border border-[#CCCBD0] rounded-[18px] p-16 text-center">
-          <Package className="w-12 h-12 text-[#CCCBD0] mx-auto mb-4" />
+          <Package aria-hidden="true" className="w-[32px] h-[32px] text-[#CCCBD0] mx-auto mb-4" />
           <h3 className="font-bold text-[#171717] mb-1">No products yet</h3>
           <p className="text-sm text-[#6B7280] mb-5">Add your first product to start selling on Anzaloti</p>
           <Link href="/vendor/products/new" className="px-5 py-2.5 rounded-xl bg-[#03045E] text-white text-xs font-bold inline-flex items-center gap-2">
-            <Plus className="w-4 h-4" /> Add First Product
+            <Plus aria-hidden="true" className="w-[16px] h-[16px]" /> Add First Product
           </Link>
         </div>
       ) : (
@@ -189,7 +190,7 @@ export default function VendorProductsPage() {
                       <Image src={primaryImage.fileUrl} alt={product.nameEn} fill className="object-cover"
                         onError={(e) => { e.currentTarget.style.display = "none"; }} />
                     ) : (
-                      <Package className="w-6 h-6 text-[#03045E]" />
+                      <Package aria-hidden="true" className="w-[24px] h-[24px] text-[var(--icon-primary)]" />
                     )}
                   </div>
 
@@ -199,10 +200,10 @@ export default function VendorProductsPage() {
                     <div className="text-xs text-[#6B7280] truncate">{product.nameSo}</div>
                     <div className="flex flex-wrap items-center gap-2 mt-1">
                       <span className="text-xs text-[#6B7280] flex items-center gap-1">
-                        <Tag className="w-3 h-3" /> {product.category.nameEn}
+                        <Tag aria-hidden="true" className="w-[16px] h-[16px]" /> {product.category.nameEn}
                       </span>
                       <span className="text-xs text-[#6B7280] flex items-center gap-1">
-                        <DollarSign className="w-3 h-3" /> ${minPrice.toFixed(2)}
+                        <DollarSign aria-hidden="true" className="w-[16px] h-[16px]" /> ${minPrice.toFixed(2)}
                         {product.variants.length > 1 ? "+" : ""}
                       </span>
                       <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#F4F5F7] text-[#6B7280] font-medium">
@@ -234,7 +235,7 @@ export default function VendorProductsPage() {
                     href={`/vendor/products/${product.id}/edit`}
                     className="p-2 rounded-lg border border-[#CCCBD0] text-[#6B7280] hover:text-[#03045E] hover:border-[#03045E] transition shrink-0"
                   >
-                    <Edit2 className="w-3.5 h-3.5" />
+                    <Pencil aria-hidden="true" className="w-[16px] h-[16px]" />
                   </Link>
                 </div>
               );
@@ -256,7 +257,7 @@ export default function VendorProductsPage() {
                   <strong>Reason:</strong> {p.rejectionReason}
                 </div>
                 <Link href={`/vendor/products/${p.id}/edit`} className="text-xs text-[#03045E] font-bold mt-2 inline-block hover:underline">
-                  Edit and resubmit →
+                  Edit and resubmit <ArrowRight size={16} aria-hidden="true" className="inline-block align-text-bottom" />
                 </Link>
               </div>
             ))}
