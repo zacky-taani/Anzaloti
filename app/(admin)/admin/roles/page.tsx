@@ -126,7 +126,7 @@ export default function PlatformRolesPage() {
         </div>
         <button onClick={() => void load()} disabled={loading} className="inline-flex items-center gap-2 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-white px-3 py-2 text-sm font-bold"><RefreshCw aria-hidden="true" className={`h-[16px] w-[16px] ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /> Refresh</button>
       </header>
-      {message && <div role="status" className={`rounded-xl border p-3 text-sm ${message.type === "success" ? "border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-400" : "border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 text-red-800 dark:text-red-400"}`}>{message.text}</div>}
+      {message && <div role="status" className={`rounded-xl border p-3 text-sm ${message.type === "success" ? "border-[#34BF87]/30 dark:border-[#34BF87]/40 bg-[rgba(52,191,135,0.12)] dark:bg-[#152A20] text-[#34BF87] dark:text-[#34BF87]" : "border-[#FF4747]/30 dark:border-[#FF4747]/40 bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] text-[#FF4747] dark:text-[#FF4747]"}`}>{message.text}</div>}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_1fr]">
         <section className="space-y-4 rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] p-5">
@@ -186,7 +186,7 @@ export default function PlatformRolesPage() {
                 <div><h3 className="font-bold text-[#171717] dark:text-white">{role.name}</h3><p className="text-xs text-[#6B7280] dark:text-[#9A9FA5]">{role.permissions.length} permission(s) · {staff.filter((member) => member.platformStaffRoleId === role.id).length} assigned</p></div>
                 <div className="flex gap-2">
                   <button onClick={() => startEdit(role)} className="rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#242424] text-[#171717] dark:text-white px-3 py-1.5 text-xs font-bold">Edit</button>
-                  <button onClick={() => void deleteRole(role.id)} disabled={busy || staff.some((member) => member.platformStaffRoleId === role.id)} aria-label={`Delete ${role.name}`} className="rounded-lg border border-red-200 dark:border-red-800 bg-white dark:bg-[#242424] p-2 text-red-700 dark:text-red-400 disabled:opacity-40"><Trash2 aria-hidden="true" className="h-[16px] w-[16px]" /></button>
+                  <button onClick={() => void deleteRole(role.id)} disabled={busy || staff.some((member) => member.platformStaffRoleId === role.id)} aria-label={`Delete ${role.name}`} className="rounded-lg border border-[#FF4747]/30 dark:border-[#FF4747]/40 bg-white dark:bg-[#242424] p-2 text-[#FF4747] dark:text-[#FF4747] disabled:opacity-40"><Trash2 aria-hidden="true" className="h-[16px] w-[16px]" /></button>
                 </div>
               </article>
             ))}
