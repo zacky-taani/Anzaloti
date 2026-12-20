@@ -115,7 +115,7 @@ export default function AdminDisputesPage() {
       </header>
 
       {message && (
-        <div role="status" className={`rounded-xl border p-3 text-sm ${message.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-800"}`}>
+        <div role="status" className={`rounded-xl border p-3 text-sm ${message.type === "success" ? "border-[#34BF87]/30 bg-[rgba(52,191,135,0.12)] text-[#34BF87]" : "border-[#FF4747]/30 bg-[rgba(255,71,71,0.12)] text-[#FF4747]"}`}>
           {message.text}
         </div>
       )}
@@ -133,7 +133,7 @@ export default function AdminDisputesPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-bold text-[#171717]">{dispute.order?.orderNumber || dispute.orderId}</span>
                     <span className="rounded-full bg-[#EFF4FF] px-2 py-1 text-[11px] font-bold text-[#03045E]">{dispute.status}</span>
-                    <span className="rounded-full bg-amber-50 px-2 py-1 text-[11px] font-bold text-amber-800">{dispute.reason}</span>
+                    <span className="rounded-full bg-[rgba(254,151,74,0.12)] px-2 py-1 text-[11px] font-bold text-[#FE974A]">{dispute.reason}</span>
                   </div>
                   <p className="mt-2 text-sm text-[#171717]">{dispute.description}</p>
                   <p className="mt-2 text-xs text-[#6B7280]">
@@ -160,11 +160,11 @@ export default function AdminDisputesPage() {
       </section>
 
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#171717]/50 p-4">
           <section role="dialog" aria-modal="true" aria-labelledby="dispute-title" className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
             <h2 id="dispute-title" className="text-xl font-black text-[#171717]">Review dispute: {selected.order?.orderNumber}</h2>
             <p className="mt-3 rounded-xl bg-[#F4F5F7] p-4 text-sm text-[#171717]">{selected.description}</p>
-            {selected.shopResponse && <p className="mt-3 rounded-xl bg-blue-50 p-4 text-sm text-[#171717]"><strong>Shop response:</strong> {selected.shopResponse}</p>}
+            {selected.shopResponse && <p className="mt-3 rounded-xl bg-[#EFF4FF] p-4 text-sm text-[#171717]"><strong>Shop response:</strong> {selected.shopResponse}</p>}
             <div className="mt-4">
               <h3 className="text-sm font-bold text-[#171717]">Evidence ({selected.evidence.length})</h3>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -190,7 +190,7 @@ export default function AdminDisputesPage() {
               </ul>
             )}
             {selected.ruling ? (
-              <div className="mt-5 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800">
+              <div className="mt-5 rounded-xl bg-[rgba(52,191,135,0.12)] p-4 text-sm text-[#34BF87]">
                 <CheckCircle2 aria-hidden="true" className="mr-2 inline h-[16px] w-[16px]" />{selected.ruling.outcome}: {selected.ruling.notes}
               </div>
             ) : (
