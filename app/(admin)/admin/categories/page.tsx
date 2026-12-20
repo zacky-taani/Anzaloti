@@ -43,7 +43,7 @@ function AttributeRow({
     <div className="p-3 bg-[#F4F5F7] rounded-xl space-y-2 border border-[#CCCBD0]">
       <div className="flex items-center justify-between">
         <span className="text-xs font-bold text-[#171717]">Attribute</span>
-        <button aria-label="Remove attribute" onClick={onRemove} className="p-1 rounded hover:bg-red-100">
+        <button aria-label="Remove attribute" onClick={onRemove} className="p-1 rounded hover:bg-[rgba(255,71,71,0.12)]">
           <X aria-hidden="true" className="w-[16px] h-[16px] text-[#FF4747]" />
         </button>
       </div>
@@ -239,7 +239,7 @@ export default function AdminCategoriesPage() {
         <div className="flex items-center gap-3">
           <button aria-label="Refresh categories"
             onClick={fetchCategories}
-            className="p-2.5 rounded-xl border border-[#CCCBD0] hover:bg-gray-50 text-[#6B7280] transition"
+            className="p-2.5 rounded-xl border border-[#CCCBD0] hover:bg-[#F4F5F7] text-[#6B7280] transition"
           >
             <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           </button>
@@ -292,7 +292,7 @@ export default function AdminCategoriesPage() {
           <div className="divide-y divide-[#CCCBD0]">
             {topLevel.map((cat) => (
               <div key={cat.id}>
-                <div className="p-4 flex items-center gap-4 hover:bg-[#F9FAFB] transition">
+                <div className="p-4 flex items-center gap-4 hover:bg-[#F4F5F7] transition">
                   <div className="w-9 h-9 rounded-xl bg-[#EFF4FF] flex items-center justify-center shrink-0">
                     <Tag aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
                   </div>
@@ -306,12 +306,12 @@ export default function AdminCategoriesPage() {
                         </span>
                       )}
                       {cat.requiresBatchExpiry && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-50 text-[#FE974A] font-bold">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[rgba(254,151,74,0.12)] text-[#FE974A] font-bold">
                           Batch/Expiry
                         </span>
                       )}
                       {cat.subcategories.length > 0 && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-gray-100 text-[#6B7280] font-bold">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#F4F5F7] text-[#6B7280] font-bold">
                           {cat.subcategories.length} sub
                         </span>
                       )}
@@ -343,7 +343,7 @@ export default function AdminCategoriesPage() {
 
                 {/* Subcategories */}
                 {expandedId === cat.id && cat.subcategories.map((sub) => (
-                  <div key={sub.id} className="pl-10 pr-4 py-3 flex items-center gap-3 bg-[#F9FAFB] border-t border-[#CCCBD0]">
+                  <div key={sub.id} className="pl-10 pr-4 py-3 flex items-center gap-3 bg-[#F4F5F7] border-t border-[#CCCBD0]">
                     <ChevronRight aria-hidden="true" className="w-[16px] h-[16px] text-[#CCCBD0] shrink-0" />
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold text-[#171717]">{sub.nameEn}</div>
@@ -367,14 +367,14 @@ export default function AdminCategoriesPage() {
 
       {/* Create/Edit Form Drawer/Modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#171717]/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-[24px] w-full max-w-lg my-4 shadow-xl border border-[#CCCBD0]">
             <div className="p-6 sm:p-8">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-black text-[#171717]">
                   {editingId ? "Edit Category" : "New Category"}
                 </h3>
-                <button aria-label="Close category form" onClick={() => setShowForm(false)} className="p-1.5 rounded-lg hover:bg-gray-100">
+                <button aria-label="Close category form" onClick={() => setShowForm(false)} className="p-1.5 rounded-lg hover:bg-[#F4F5F7]">
                   <X aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)]" />
                 </button>
               </div>
@@ -466,7 +466,7 @@ export default function AdminCategoriesPage() {
                 </div>
 
                 {msg && (
-                  <div className={`p-3 rounded-xl text-xs ${msg.type === "success" ? "bg-emerald-50 text-[#34BF87]" : "bg-red-50 text-[#FF4747]"}`}>
+                  <div className={`p-3 rounded-xl text-xs ${msg.type === "success" ? "bg-[rgba(52,191,135,0.12)] text-[#34BF87]" : "bg-[rgba(255,71,71,0.12)] text-[#FF4747]"}`}>
                     {msg.text}
                   </div>
                 )}
@@ -495,7 +495,7 @@ export default function AdminCategoriesPage() {
 
       {/* Delete Confirm */}
       {deleteId && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#171717]/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-[24px] max-w-sm w-full p-6 shadow-xl border border-[#CCCBD0]">
             <AlertTriangle aria-hidden="true" className="w-[32px] h-[32px] text-[#FF4747] mx-auto mb-3" />
             <h3 className="text-base font-black text-[#171717] text-center mb-2">Delete Category?</h3>
