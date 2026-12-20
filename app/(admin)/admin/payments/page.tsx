@@ -144,7 +144,7 @@ export default function AdminPaymentsPage() {
 
         <button
           onClick={fetchPayments}
-          className="p-2.5 bg-white border border-[#CCCBD0] rounded-xl hover:bg-gray-50 text-[#171717] transition flex items-center gap-2 text-xs font-bold shadow-xs self-start sm:self-auto"
+          className="p-2.5 bg-white border border-[#CCCBD0] rounded-xl hover:bg-[#F4F5F7] text-[#171717] transition flex items-center gap-2 text-xs font-bold shadow-xs self-start sm:self-auto"
         >
           <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
           <span>Refresh Queue</span>
@@ -155,8 +155,8 @@ export default function AdminPaymentsPage() {
         <div
           className={`p-4 rounded-2xl text-xs font-bold flex items-center gap-2 border ${
             feedback.type === "success"
-              ? "bg-[#ECFFEC] border-[#34BF87]/40 text-[#34BF87]"
-              : "bg-red-50 border-red-200 text-[#FF4747]"
+              ? "bg-[#EFF4FF] border-[#34BF87]/40 text-[#34BF87]"
+              : "bg-[rgba(255,71,71,0.12)] border-[#FF4747]/30 text-[#FF4747]"
           }`}
         >
           {feedback.type === "success" ? (
@@ -191,7 +191,7 @@ export default function AdminPaymentsPage() {
               className={`px-3 py-1.5 rounded-xl transition ${
                 filter === st
                   ? "bg-[#03045E] text-white font-bold"
-                  : "bg-[#F4F5F7] text-[#171717] hover:bg-gray-200"
+                  : "bg-[#F4F5F7] text-[#171717] hover:bg-[#CCCBD0]"
               }`}
             >
               {st}
@@ -226,9 +226,9 @@ export default function AdminPaymentsPage() {
                   <th className="p-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 font-medium">
+              <tbody className="divide-y divide-[#CCCBD0] font-medium">
                 {filteredPayments.map((p) => (
-                  <tr key={p.id} className="hover:bg-gray-50/70 transition">
+                  <tr key={p.id} className="hover:bg-[#F4F5F7] transition">
                     <td className="p-4 font-mono font-bold text-[#171717]">{p.orderNumber}</td>
                     <td className="p-4">
                       <span className="font-bold text-[#171717] block">{p.method}</span>
@@ -245,10 +245,10 @@ export default function AdminPaymentsPage() {
                       <span
                         className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
                           p.status === "Confirmed"
-                            ? "bg-[#ECFFEC] text-[#34BF87]"
+                            ? "bg-[#EFF4FF] text-[#34BF87]"
                             : p.status === "Rejected"
-                            ? "bg-red-50 text-[#FF4747]"
-                            : "bg-[#FFF8EB] text-[#FE974A]"
+                            ? "bg-[rgba(255,71,71,0.12)] text-[#FF4747]"
+                            : "bg-[#EFF4FF] text-[#FE974A]"
                         }`}
                       >
                         {p.status}
@@ -266,7 +266,7 @@ export default function AdminPaymentsPage() {
                               setModalMode("confirm");
                               setReceiptId(p.referenceCode);
                             }}
-                            className="px-3 py-1.5 bg-[#34BF87] hover:bg-[#2fa373] text-white font-bold rounded-lg text-xs transition shadow-xs"
+                            className="px-3 py-1.5 bg-[#34BF87] hover:bg-[#34BF87] text-white font-bold rounded-lg text-xs transition shadow-xs"
                           >
                             Verify
                           </button>
@@ -275,7 +275,7 @@ export default function AdminPaymentsPage() {
                               setSelectedReq(p);
                               setModalMode("reject");
                             }}
-                            className="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-[#FF4747] font-bold rounded-lg text-xs transition"
+                            className="px-3 py-1.5 bg-[rgba(255,71,71,0.12)] hover:bg-[rgba(255,71,71,0.12)] text-[#FF4747] font-bold rounded-lg text-xs transition"
                           >
                             Reject
                           </button>
@@ -294,7 +294,7 @@ export default function AdminPaymentsPage() {
 
       {/* VERIFY / REJECT MODAL */}
       {modalMode && selectedReq && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#171717]/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-[#CCCBD0]">
             <h3 className="text-lg font-black text-[#171717] mb-1">
               {modalMode === "confirm" ? "Confirm Payment Receipt" : "Reject Payment Request"}
@@ -348,7 +348,7 @@ export default function AdminPaymentsPage() {
                     setModalMode(null);
                     setSelectedReq(null);
                   }}
-                  className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 font-bold rounded-xl text-xs text-[#171717] transition"
+                  className="flex-1 py-2.5 bg-[#F4F5F7] hover:bg-[#CCCBD0] font-bold rounded-xl text-xs text-[#171717] transition"
                 >
                   Cancel
                 </button>
@@ -357,8 +357,8 @@ export default function AdminPaymentsPage() {
                   disabled={processing}
                   className={`flex-1 py-2.5 font-bold rounded-xl text-xs text-white transition ${
                     modalMode === "confirm"
-                      ? "bg-[#34BF87] hover:bg-[#2fa373]"
-                      : "bg-[#FF4747] hover:bg-red-600"
+                      ? "bg-[#34BF87] hover:bg-[#34BF87]"
+                      : "bg-[#FF4747] hover:bg-[#FF4747]"
                   }`}
                 >
                   {processing ? "Processing..." : modalMode === "confirm" ? "Confirm & Mark Paid" : "Reject & Release Stock"}
