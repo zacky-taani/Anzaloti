@@ -172,7 +172,7 @@ export default function AdminShopsPage() {
 
         <button
           onClick={fetchShops}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#CCCBD0] text-xs font-bold text-[#171717] hover:bg-gray-50 transition shadow-sm self-start"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#CCCBD0] text-xs font-bold text-[#171717] hover:bg-[#F4F5F7] transition shadow-sm self-start"
         >
           <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           <span>Refresh Queue</span>
@@ -192,7 +192,7 @@ export default function AdminShopsPage() {
         <div className="p-5 bg-white border border-[#CCCBD0] rounded-[18px] shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[#6B7280] uppercase">Pending KYC</span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-50 text-[#FE974A] text-[10px] font-bold">Action Needed</span>
+            <span className="px-2 py-0.5 rounded-full bg-[rgba(254,151,74,0.12)] text-[#FE974A] text-[10px] font-bold">Action Needed</span>
           </div>
           <div className="text-3xl font-black text-[#FE974A] mt-3">{pendingCount}</div>
         </div>
@@ -200,7 +200,7 @@ export default function AdminShopsPage() {
         <div className="p-5 bg-white border border-[#CCCBD0] rounded-[18px] shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[#6B7280] uppercase">Approved Active</span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#34BF87] text-[10px] font-bold">Verified</span>
+            <span className="px-2 py-0.5 rounded-full bg-[rgba(52,191,135,0.12)] text-[#34BF87] text-[10px] font-bold">Verified</span>
           </div>
           <div className="text-3xl font-black text-[#34BF87] mt-3">{approvedCount}</div>
         </div>
@@ -208,7 +208,7 @@ export default function AdminShopsPage() {
         <div className="p-5 bg-white border border-[#CCCBD0] rounded-[18px] shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[#6B7280] uppercase">Rejected / Cooldown</span>
-            <span className="px-2 py-0.5 rounded-full bg-red-50 text-[#FF4747] text-[10px] font-bold">7-Day</span>
+            <span className="px-2 py-0.5 rounded-full bg-[rgba(255,71,71,0.12)] text-[#FF4747] text-[10px] font-bold">7-Day</span>
           </div>
           <div className="text-3xl font-black text-[#FF4747] mt-3">{rejectedCount}</div>
         </div>
@@ -274,7 +274,7 @@ export default function AdminShopsPage() {
                   const docsCount = latestApp?.documents?.length || 0;
 
                   return (
-                    <tr key={shop.id} className="hover:bg-[#F9FAFB] transition">
+                    <tr key={shop.id} className="hover:bg-[#F4F5F7] transition">
                       {/* Shop Name */}
                       <td className="py-4 px-4">
                         <div className="font-bold text-sm text-[#171717]">{shop.name}</div>
@@ -299,12 +299,12 @@ export default function AdminShopsPage() {
                         <span
                           className={`inline-flex items-center px-2.5 py-1 rounded-full font-bold text-[11px] ${
                             shop.status === "Approved"
-                              ? "bg-emerald-50 text-[#34BF87]"
+                              ? "bg-[rgba(52,191,135,0.12)] text-[#34BF87]"
                               : shop.status === "Pending"
-                              ? "bg-amber-50 text-[#FE974A]"
+                              ? "bg-[rgba(254,151,74,0.12)] text-[#FE974A]"
                               : shop.status === "Rejected"
-                              ? "bg-red-50 text-[#FF4747]"
-                              : "bg-gray-100 text-gray-700"
+                              ? "bg-[rgba(255,71,71,0.12)] text-[#FF4747]"
+                              : "bg-[#F4F5F7] text-[#171717]"
                           }`}
                         >
                           {shop.status}
@@ -329,7 +329,7 @@ export default function AdminShopsPage() {
                               setSelectedShop(shop);
                               setActionType("view-docs");
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#EFF4FF] text-[#03045E] font-bold hover:bg-blue-100 transition"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#EFF4FF] text-[#03045E] font-bold hover:bg-[#EFF4FF] transition"
                           >
                             <FileText aria-hidden="true" className="w-[16px] h-[16px]" />
                             <span>{docsCount} Files</span>
@@ -349,7 +349,7 @@ export default function AdminShopsPage() {
                                   setSelectedShop(shop);
                                   setActionType("approve");
                                 }}
-                                className="px-3 py-1.5 rounded-lg bg-[#34BF87] text-white font-bold hover:bg-[#2CA874] transition"
+                                className="px-3 py-1.5 rounded-lg bg-[#34BF87] text-white font-bold hover:bg-[#34BF87] transition"
                               >
                                 Approve
                               </button>
@@ -358,7 +358,7 @@ export default function AdminShopsPage() {
                                   setSelectedShop(shop);
                                   setActionType("reject");
                                 }}
-                                className="px-3 py-1.5 rounded-lg bg-[#FF4747] text-white font-bold hover:bg-[#E03E3E] transition"
+                                className="px-3 py-1.5 rounded-lg bg-[#FF4747] text-white font-bold hover:bg-[#FF4747] transition"
                               >
                                 Reject
                               </button>
@@ -371,7 +371,7 @@ export default function AdminShopsPage() {
                                 setSelectedShop(shop);
                                 setActionType("suspend");
                               }}
-                              className="px-3 py-1.5 rounded-lg bg-gray-100 text-[#171717] font-bold hover:bg-gray-200 transition"
+                              className="px-3 py-1.5 rounded-lg bg-[#F4F5F7] text-[#171717] font-bold hover:bg-[#CCCBD0] transition"
                             >
                               Suspend
                             </button>
@@ -382,7 +382,7 @@ export default function AdminShopsPage() {
                                 setSelectedShop(shop);
                                 setActionType("close");
                               }}
-                              className="px-3 py-1.5 rounded-lg border border-red-200 text-red-700 font-bold hover:bg-red-50 transition"
+                              className="px-3 py-1.5 rounded-lg border border-[#FF4747]/30 text-[#FF4747] font-bold hover:bg-[rgba(255,71,71,0.12)] transition"
                             >
                               Close
                             </button>
@@ -411,7 +411,7 @@ export default function AdminShopsPage() {
 
       {/* Confirmation & Action Modal */}
       {actionType && selectedShop && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#171717]/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-[24px] max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0]">
             {/* View Docs Modal */}
             {actionType === "view-docs" ? (
@@ -518,8 +518,8 @@ export default function AdminShopsPage() {
                   <div
                     className={`p-3 rounded-xl text-xs mb-4 ${
                       actionMessage.type === "success"
-                        ? "bg-emerald-50 text-[#34BF87]"
-                        : "bg-red-50 text-[#FF4747]"
+                        ? "bg-[rgba(52,191,135,0.12)] text-[#34BF87]"
+                        : "bg-[rgba(255,71,71,0.12)] text-[#FF4747]"
                     }`}
                   >
                     {actionMessage.text}
@@ -544,9 +544,9 @@ export default function AdminShopsPage() {
                     onClick={handleExecuteAction}
                     className={`px-6 py-2.5 rounded-xl text-xs font-bold text-white shadow-sm flex items-center gap-2 ${
                       actionType === "approve"
-                        ? "bg-[#34BF87] hover:bg-[#2CA874]"
+                        ? "bg-[#34BF87] hover:bg-[#34BF87]"
                         : actionType === "reject"
-                        ? "bg-[#FF4747] hover:bg-[#E03E3E]"
+                        ? "bg-[#FF4747] hover:bg-[#FF4747]"
                         : "bg-[#03045E] hover:bg-[#020344]"
                     }`}
                   >
