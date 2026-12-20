@@ -159,8 +159,8 @@ export default function AdminEarningsPage() {
         </div>
       </header>
 
-      {message && <div role="status" className={`rounded-xl border p-3 text-sm ${message.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-800"}`}>{message.text}</div>}
-      <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+      {message && <div role="status" className={`rounded-xl border p-3 text-sm ${message.type === "success" ? "border-[#34BF87]/30 bg-[rgba(52,191,135,0.12)] text-[#34BF87]" : "border-[#FF4747]/30 bg-[rgba(255,71,71,0.12)] text-[#FF4747]"}`}>{message.text}</div>}
+      <p className="rounded-xl border border-[#FE974A]/30 bg-[rgba(254,151,74,0.12)] p-3 text-xs text-[#FE974A]">
         Batch approval authorizes external payment only. It does not mark funds as transferred; record actual disbursement through the approved payment operations process.
       </p>
 
@@ -185,17 +185,17 @@ export default function AdminEarningsPage() {
               </div>
               {batch.status === "PendingApproval" && (
                 <div className="flex gap-2">
-                  <button onClick={() => reviewBatch(batch.id, "approve")} disabled={acting} className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
+                  <button onClick={() => reviewBatch(batch.id, "approve")} disabled={acting} className="inline-flex items-center gap-1 rounded-lg bg-[#34BF87] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
                     <CheckCircle2 aria-hidden="true" className="h-[16px] w-[16px]" /> Approve
                   </button>
-                  <button onClick={() => reviewBatch(batch.id, "reject")} disabled={acting} className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
+                  <button onClick={() => reviewBatch(batch.id, "reject")} disabled={acting} className="inline-flex items-center gap-1 rounded-lg bg-[#FF4747] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
                     <XCircle aria-hidden="true" className="h-[16px] w-[16px]" /> Reject
                   </button>
                 </div>
               )}
             </div>
             {batch.totalAmount > 1000 && batch.status === "PendingApproval" && (
-              <p className="mt-3 text-xs font-semibold text-amber-800">This batch exceeds $1,000 and requires approval by a different System Admin.</p>
+              <p className="mt-3 text-xs font-semibold text-[#FE974A]">This batch exceeds $1,000 and requires approval by a different System Admin.</p>
             )}
             <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {batch.payouts.map((payout) => (
@@ -228,12 +228,12 @@ export default function AdminEarningsPage() {
             <div className="flex flex-wrap gap-2">
               {refund.status === "Pending" && (
                 <>
-                  <button onClick={() => reviewRefund(refund.id, "approve")} disabled={acting} className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Approve</button>
-                  <button onClick={() => reviewRefund(refund.id, "reject")} disabled={acting} className="rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Reject</button>
+                  <button onClick={() => reviewRefund(refund.id, "approve")} disabled={acting} className="rounded-lg bg-[#34BF87] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Approve</button>
+                  <button onClick={() => reviewRefund(refund.id, "reject")} disabled={acting} className="rounded-lg bg-[#FF4747] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Reject</button>
                 </>
               )}
               {refund.status === "Approved" && (
-                <button onClick={() => reviewRefund(refund.id, "complete")} disabled={acting} className="rounded-lg bg-[#253D4E] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Record external transfer</button>
+                <button onClick={() => reviewRefund(refund.id, "complete")} disabled={acting} className="rounded-lg bg-[#171717] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Record external transfer</button>
               )}
             </div>
           </article>
