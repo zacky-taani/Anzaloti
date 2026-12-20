@@ -45,9 +45,9 @@ interface ProductItem {
 }
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
-  PendingApproval: { label: "Pending Review", color: "text-[#FE974A]", bg: "bg-amber-50" },
-  Approved: { label: "Approved", color: "text-[#34BF87]", bg: "bg-emerald-50" },
-  Rejected: { label: "Rejected", color: "text-[#FF4747]", bg: "bg-red-50" },
+  PendingApproval: { label: "Pending Review", color: "text-[#FE974A]", bg: "bg-[rgba(254,151,74,0.12)]" },
+  Approved: { label: "Approved", color: "text-[#34BF87]", bg: "bg-[rgba(52,191,135,0.12)]" },
+  Rejected: { label: "Rejected", color: "text-[#FF4747]", bg: "bg-[rgba(255,71,71,0.12)]" },
 };
 
 function formatSnapshot(snapshot?: string): string {
@@ -169,7 +169,7 @@ export default function AdminProductsPage() {
         </div>
         <button
           onClick={fetchProducts}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#CCCBD0] text-xs font-bold text-[#171717] hover:bg-gray-50 transition shadow-sm self-start"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#CCCBD0] text-xs font-bold text-[#171717] hover:bg-[#F4F5F7] transition shadow-sm self-start"
         >
           <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           Refresh
@@ -178,15 +178,15 @@ export default function AdminProductsPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 bg-amber-50 border border-amber-200 rounded-[18px] shadow-sm">
+        <div className="p-5 bg-[rgba(254,151,74,0.12)] border border-[#FE974A]/30 rounded-[18px] shadow-sm">
           <div className="text-xs font-bold text-[#FE974A] uppercase mb-2">Pending Review</div>
           <div className="text-3xl font-black text-[#FE974A]">{counts.pending}</div>
         </div>
-        <div className="p-5 bg-emerald-50 border border-emerald-200 rounded-[18px] shadow-sm">
+        <div className="p-5 bg-[rgba(52,191,135,0.12)] border border-[#34BF87]/30 rounded-[18px] shadow-sm">
           <div className="text-xs font-bold text-[#34BF87] uppercase mb-2">Approved & Live</div>
           <div className="text-3xl font-black text-[#34BF87]">{counts.approved}</div>
         </div>
-        <div className="p-5 bg-red-50 border border-red-200 rounded-[18px] shadow-sm">
+        <div className="p-5 bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 rounded-[18px] shadow-sm">
           <div className="text-xs font-bold text-[#FF4747] uppercase mb-2">Rejected</div>
           <div className="text-3xl font-black text-[#FF4747]">{counts.rejected}</div>
         </div>
@@ -228,7 +228,7 @@ export default function AdminProductsPage() {
         </div>
       </div>
       {loadError && !isLoading && (
-        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{loadError}</div>
+        <div role="alert" className="rounded-xl border border-[#FF4747]/30 bg-[rgba(255,71,71,0.12)] p-3 text-sm text-[#FF4747]">{loadError}</div>
       )}
 
       {/* Products Table */}
@@ -248,10 +248,10 @@ export default function AdminProductsPage() {
               const hasPendingEdit = !!product.pendingEditVersion;
 
               return (
-                <div key={product.id} className="hover:bg-[#F9FAFB] transition">
+                <div key={product.id} className="hover:bg-[#F4F5F7] transition">
                   <div className="p-4 flex items-center gap-4 flex-wrap">
                     {/* Image */}
-                    <div className="w-14 h-14 rounded-xl bg-[#EFF4FF] flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="media-frame relative w-14 h-14 rounded-xl overflow-hidden shrink-0">
                       {primaryImage ? (
                         <Image
                           src={primaryImage.fileUrl}
@@ -283,7 +283,7 @@ export default function AdminProductsPage() {
                           {product.condition}
                         </span>
                         {hasPendingEdit && (
-                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-[#FE974A] font-bold">
+                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-[rgba(254,151,74,0.12)] text-[#FE974A] font-bold">
                             Edit Pending
                           </span>
                         )}
@@ -311,13 +311,13 @@ export default function AdminProductsPage() {
                         <>
                           <button
                             onClick={() => { setActionProduct(product); setActionType("approve"); setActionMsg(null); }}
-                            className="px-3 py-1.5 rounded-lg bg-[#34BF87] text-white text-xs font-bold hover:bg-[#2CA874] transition"
+                            className="px-3 py-1.5 rounded-lg bg-[#34BF87] text-white text-xs font-bold hover:bg-[#34BF87] transition"
                           >
                             Approve
                           </button>
                           <button
                             onClick={() => { setActionProduct(product); setActionType("reject"); setRejectReason(""); setActionMsg(null); }}
-                            className="px-3 py-1.5 rounded-lg bg-[#FF4747] text-white text-xs font-bold hover:bg-[#E03E3E] transition"
+                            className="px-3 py-1.5 rounded-lg bg-[#FF4747] text-white text-xs font-bold hover:bg-[#FF4747] transition"
                           >
                             Reject
                           </button>
@@ -326,7 +326,7 @@ export default function AdminProductsPage() {
                       {product.status === "Rejected" && (
                         <button
                           onClick={() => { setActionProduct(product); setActionType("approve"); setActionMsg(null); }}
-                          className="px-3 py-1.5 rounded-lg border border-[#34BF87] text-[#34BF87] text-xs font-bold hover:bg-emerald-50 transition"
+                          className="px-3 py-1.5 rounded-lg border border-[#34BF87] text-[#34BF87] text-xs font-bold hover:bg-[rgba(52,191,135,0.12)] transition"
                         >
                           Re-approve
                         </button>
@@ -342,7 +342,7 @@ export default function AdminProductsPage() {
 
                   {/* Expanded Detail */}
                   {isExpanded && (
-                    <div className="px-4 pb-4 bg-[#F9FAFB] border-t border-[#CCCBD0]">
+                    <div className="px-4 pb-4 bg-[#F4F5F7] border-t border-[#CCCBD0]">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
                         {/* Description */}
                         <div>
@@ -356,12 +356,12 @@ export default function AdminProductsPage() {
                             )}
                           </div>
                           {product.rejectionReason && (
-                            <div className="mt-3 p-3 bg-red-50 rounded-xl text-xs text-[#FF4747]">
+                            <div className="mt-3 p-3 bg-[rgba(255,71,71,0.12)] rounded-xl text-xs text-[#FF4747]">
                               <strong>Rejection Reason:</strong> {product.rejectionReason}
                             </div>
                           )}
                           {hasPendingEdit && (
-                            <div className="mt-3 p-3 bg-amber-50 rounded-xl text-xs text-[#FE974A]">
+                            <div className="mt-3 p-3 bg-[rgba(254,151,74,0.12)] rounded-xl text-xs text-[#FE974A]">
                               <strong>Pending Edit:</strong> Vendor submitted changes that require re-approval.
                               <pre className="mt-1 text-[10px] overflow-auto max-h-24">
                                 {formatSnapshot(product.pendingEditVersion)}
@@ -438,7 +438,7 @@ export default function AdminProductsPage() {
 
       {/* Action Modal */}
       {actionProduct && actionType && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#171717]/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-[24px] max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0]">
             <h3 className="text-lg font-black text-[#171717] mb-2">
               {actionType === "approve" ? <><CircleCheck size={16} aria-hidden="true" className="inline-block align-text-bottom" /> Approve Product</> : <><CircleX size={16} aria-hidden="true" className="inline-block align-text-bottom" /> Reject Product</>}
@@ -469,7 +469,7 @@ export default function AdminProductsPage() {
 
             {actionMsg && (
               <div className={`p-3 rounded-xl text-xs mb-4 ${
-                actionMsg.type === "success" ? "bg-emerald-50 text-[#34BF87]" : "bg-red-50 text-[#FF4747]"
+                actionMsg.type === "success" ? "bg-[rgba(52,191,135,0.12)] text-[#34BF87]" : "bg-[rgba(255,71,71,0.12)] text-[#FF4747]"
               }`}>
                 {actionMsg.text}
               </div>
@@ -487,8 +487,8 @@ export default function AdminProductsPage() {
                 disabled={actionLoading}
                 className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white transition ${
                   actionType === "approve"
-                    ? "bg-[#34BF87] hover:bg-[#2CA874]"
-                    : "bg-[#FF4747] hover:bg-[#E03E3E]"
+                    ? "bg-[#34BF87] hover:bg-[#34BF87]"
+                    : "bg-[#FF4747] hover:bg-[#FF4747]"
                 }`}
               >
                 {actionLoading ? <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] animate-spin motion-reduce:animate-none" /> : <span>Confirm</span>}
