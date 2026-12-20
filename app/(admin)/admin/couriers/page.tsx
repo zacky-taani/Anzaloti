@@ -114,7 +114,7 @@ export default function AdminCouriersPage() {
           <RefreshCw aria-hidden="true" className={`h-[16px] w-[16px] ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /> Refresh
         </button>
       </header>
-      {notice && <div role="status" className={`rounded-xl border p-3 text-sm ${notice.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-800"}`}>{notice.text}</div>}
+      {notice && <div role="status" className={`rounded-xl border p-3 text-sm ${notice.type === "success" ? "border-[#34BF87]/30 bg-[rgba(52,191,135,0.12)] text-[#34BF87]" : "border-[#FF4747]/30 bg-[rgba(255,71,71,0.12)] text-[#FF4747]"}`}>{notice.text}</div>}
       {loading ? <div className="rounded-2xl border bg-white p-12 text-center text-sm text-[#6B7280]">Loading fleet...</div> : (
         <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
           <section className="space-y-4">
@@ -129,7 +129,7 @@ export default function AdminCouriersPage() {
                       <p className="text-xs text-[#6B7280]">{courier.vehicleClass} · {courier.vehiclePlate} · {courier.status}</p>
                       <p className="mt-1 text-xs text-[#6B7280]">Mobile money: {courier.mobileMoneyProvider || "Not provided"} {courier.mobileMoneyPhone || ""}</p>
                     </div>
-                    <span className={`rounded-full px-3 py-1 text-xs font-bold ${courier.kycStatus === "Approved" ? "bg-emerald-50 text-emerald-800" : courier.kycStatus === "Rejected" ? "bg-red-50 text-red-800" : "bg-amber-50 text-amber-800"}`}>{courier.kycStatus}</span>
+                    <span className={`rounded-full px-3 py-1 text-xs font-bold ${courier.kycStatus === "Approved" ? "bg-[rgba(52,191,135,0.12)] text-[#34BF87]" : courier.kycStatus === "Rejected" ? "bg-[rgba(255,71,71,0.12)] text-[#FF4747]" : "bg-[rgba(254,151,74,0.12)] text-[#FE974A]"}`}>{courier.kycStatus}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {courier.documents.map((document) => (
@@ -152,7 +152,7 @@ export default function AdminCouriersPage() {
                       </label>
                       <div className="flex gap-2 sm:col-span-2">
                         <button disabled={submitting === courier.id} onClick={() => void submitAction(courier.id, { action: "review", courierId: courier.id, decision: "Approved", mobileMoneyVerified: checks.mobileMoneyVerified, backgroundCheckStatus: checks.backgroundCheckStatus })} className="inline-flex items-center gap-2 rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white disabled:opacity-50"><ShieldCheck aria-hidden="true" className="h-[16px] w-[16px]" /> Approve & activate</button>
-                        <button disabled={submitting === courier.id} onClick={() => void submitAction(courier.id, { action: "review", courierId: courier.id, decision: "Rejected", mobileMoneyVerified: checks.mobileMoneyVerified, backgroundCheckStatus: checks.backgroundCheckStatus, rejectionReason: checks.rejectionReason })} className="rounded-xl border border-red-200 px-4 py-2 text-sm font-bold text-red-700 disabled:opacity-50">Reject</button>
+                        <button disabled={submitting === courier.id} onClick={() => void submitAction(courier.id, { action: "review", courierId: courier.id, decision: "Rejected", mobileMoneyVerified: checks.mobileMoneyVerified, backgroundCheckStatus: checks.backgroundCheckStatus, rejectionReason: checks.rejectionReason })} className="rounded-xl border border-[#FF4747]/30 px-4 py-2 text-sm font-bold text-[#FF4747] disabled:opacity-50">Reject</button>
                       </div>
                     </div>
                   )}
