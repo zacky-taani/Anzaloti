@@ -354,20 +354,20 @@ export default function InventoryPage() {
 
   const statusColor = (status: string) => {
     const map: Record<string, string> = {
-      Requested: "bg-yellow-100 text-yellow-800",
-      Approved: "bg-blue-100 text-blue-800",
-      Dispatched: "bg-purple-100 text-purple-800",
-      Received: "bg-green-100 text-green-800",
-      Cancelled: "bg-red-100 text-red-800",
-      Draft: "bg-gray-100 text-gray-600",
-      PendingApproval: "bg-orange-100 text-orange-800",
-      Applied: "bg-emerald-100 text-emerald-800",
+      Requested: "bg-[rgba(254,151,74,0.12)] text-[#FE974A]",
+      Approved: "bg-[#EFF4FF] text-[#03045E]",
+      Dispatched: "bg-[#E1EAFF] text-[#03045E]",
+      Received: "bg-[rgba(52,191,135,0.12)] text-[#34BF87]",
+      Cancelled: "bg-[rgba(255,71,71,0.12)] text-[#FF4747]",
+      Draft: "bg-[#F4F5F7] text-[#6B7280]",
+      PendingApproval: "bg-[rgba(254,151,74,0.12)] text-[#FE974A]",
+      Applied: "bg-[rgba(52,191,135,0.12)] text-[#34BF87]",
     };
-    return map[status] || "bg-gray-100 text-gray-600";
+    return map[status] || "bg-[#F4F5F7] text-[#6B7280]";
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717]">
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
@@ -378,8 +378,8 @@ export default function InventoryPage() {
             Maaraynta alaabta / Manage stock levels, transfers, and counting
           </p>
           {lowStockCount > 0 && (
-            <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-              <span className="text-red-600 dark:text-red-400 font-semibold">
+            <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 dark:border-[#FF4747]/40 rounded-lg">
+              <span className="text-[#FF4747] dark:text-[#FF4747] font-semibold">
                 <TriangleAlert size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {lowStockCount} item{lowStockCount !== 1 ? "s" : ""} below low-stock threshold
               </span>
             </div>
@@ -388,22 +388,22 @@ export default function InventoryPage() {
 
         {/* Alerts */}
         {error && (
-          <div className="mb-4 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300">
+          <div className="mb-4 p-4 bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 dark:border-[#FF4747]/40 rounded-xl text-[#FF4747] dark:text-[#FF4747]">
             {error}
             <button aria-label="Dismiss message"
               onClick={() => setError("")}
-              className="ml-3 text-red-500 hover:text-red-700 font-bold"
+              className="ml-3 text-[#FF4747] hover:text-[#FF4747] font-bold"
             >
               <X size={16} aria-hidden="true" className="inline-block align-text-bottom" />
             </button>
           </div>
         )}
         {success && (
-          <div className="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl text-green-700 dark:text-green-300">
+          <div className="mb-4 p-4 bg-[rgba(52,191,135,0.12)] dark:bg-[#152A20] border border-[#34BF87]/30 dark:border-[#34BF87]/40 rounded-xl text-[#34BF87] dark:text-[#34BF87]">
             {success}
             <button aria-label="Dismiss message"
               onClick={() => setSuccess("")}
-              className="ml-3 text-green-500 hover:text-green-700 font-bold"
+              className="ml-3 text-[#34BF87] hover:text-[#34BF87] font-bold"
             >
               <X size={16} aria-hidden="true" className="inline-block align-text-bottom" />
             </button>
@@ -475,7 +475,7 @@ export default function InventoryPage() {
                   <select
                     value={selectedBranch}
                     onChange={(e) => setSelectedBranch(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:outline-none focus:border-[#03045E]"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-black text-[#171717] dark:text-white focus:outline-none focus:border-[#03045E]"
                   >
                     <option value="all">All Branches</option>
                     {branchesList.map((b) => (
@@ -501,7 +501,7 @@ export default function InventoryPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-[#EFF4FF] dark:bg-[#171717]">
+                  <thead className="bg-[#EFF4FF] dark:bg-black">
                     <tr>
                       <th
                         onClick={() => handleSort("productName")}
@@ -559,7 +559,7 @@ export default function InventoryPage() {
                         key={item.id}
                         className={`hover:bg-[#EFF4FF]/50 dark:hover:bg-[#3D3D3D]/30 ${
                           item.quantity <= item.lowStockThreshold
-                            ? "bg-red-50/50 dark:bg-red-900/10"
+                            ? "bg-[rgba(255,71,71,0.12)]/50 dark:bg-[rgba(255,71,71,0.12)]"
                             : ""
                         }`}
                       >
@@ -589,11 +589,11 @@ export default function InventoryPage() {
                         </td>
                         <td className="px-6 py-4 text-center">
                           {item.quantity <= item.lowStockThreshold ? (
-                            <span className="inline-flex px-2.5 py-1 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded-full text-xs font-semibold">
+                            <span className="inline-flex px-2.5 py-1 bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] text-[#FF4747] dark:text-[#FF4747] rounded-full text-xs font-semibold">
                               Low Stock
                             </span>
                           ) : (
-                            <span className="inline-flex px-2.5 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs font-semibold">
+                            <span className="inline-flex px-2.5 py-1 bg-[rgba(52,191,135,0.12)] dark:bg-[#152A20] text-[#34BF87] dark:text-[#34BF87] rounded-full text-xs font-semibold">
                               In Stock
                             </span>
                           )}
@@ -636,7 +636,7 @@ export default function InventoryPage() {
                         onChange={(e) =>
                           setTransferForm({ ...transferForm, sourceBranchId: e.target.value })
                         }
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-black text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                         required
                       />
                     </div>
@@ -650,14 +650,14 @@ export default function InventoryPage() {
                         onChange={(e) =>
                           setTransferForm({ ...transferForm, destBranchId: e.target.value })
                         }
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-black text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                         required
                       />
                     </div>
                   </div>
 
                   {transferForm.items.map((item, idx) => (
-                    <div key={idx} className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-[#EFF4FF] dark:bg-[#171717] rounded-xl">
+                    <div key={idx} className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-[#EFF4FF] dark:bg-black rounded-xl">
                       <div>
                         <label className="block text-xs font-medium text-[#6B7280] mb-1">
                           Variant ID
@@ -699,7 +699,7 @@ export default function InventoryPage() {
                               const items = transferForm.items.filter((_, i) => i !== idx);
                               setTransferForm({ ...transferForm, items });
                             }}
-                            className="px-3 py-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg text-sm"
+                            className="px-3 py-2 text-[#FF4747] hover:bg-[rgba(255,71,71,0.12)] dark:hover:bg-[rgba(255,71,71,0.12)] rounded-lg text-sm"
                           >
                             Remove
                           </button>
@@ -731,7 +731,7 @@ export default function InventoryPage() {
                         setTransferForm({ ...transferForm, notes: e.target.value })
                       }
                       rows={2}
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-black text-sm"
                     />
                   </div>
 
@@ -932,7 +932,7 @@ export default function InventoryPage() {
                   onChange={(e) =>
                     setRestockForm({ ...restockForm, branchId: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-black text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                   required
                 />
               </div>
@@ -950,7 +950,7 @@ export default function InventoryPage() {
                       productVariantId: e.target.value,
                     })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-black text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                   required
                 />
               </div>
@@ -969,7 +969,7 @@ export default function InventoryPage() {
                       quantity: parseInt(e.target.value) || 1,
                     })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-black text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                   required
                 />
               </div>
@@ -984,7 +984,7 @@ export default function InventoryPage() {
                   onChange={(e) =>
                     setRestockForm({ ...restockForm, supplier: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-black text-[#171717] dark:text-white focus:ring-2 focus:ring-[#03045E] focus:border-transparent"
                 />
               </div>
 
@@ -998,7 +998,7 @@ export default function InventoryPage() {
                     setRestockForm({ ...restockForm, notes: e.target.value })
                   }
                   rows={3}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#171717] text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-black text-sm"
                 />
               </div>
 
@@ -1031,7 +1031,7 @@ export default function InventoryPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-[#EFF4FF] dark:bg-[#171717]">
+                  <thead className="bg-[#EFF4FF] dark:bg-black">
                     <tr>
                       <th className="px-6 py-3 text-left font-medium text-[#6B7280]">Date</th>
                       <th className="px-6 py-3 text-left font-medium text-[#6B7280]">Type</th>
@@ -1051,16 +1051,16 @@ export default function InventoryPage() {
                           <span
                             className={`inline-flex px-2 py-0.5 rounded text-xs font-medium ${
                               m.movementType === "Sale"
-                                ? "bg-purple-100 text-purple-700"
+                                ? "bg-[#E1EAFF] text-[#03045E]"
                                 : m.movementType === "Restock"
-                                ? "bg-green-100 text-green-700"
+                                ? "bg-[rgba(52,191,135,0.12)] text-[#34BF87]"
                                 : m.movementType === "TransferOut"
-                                ? "bg-orange-100 text-orange-700"
+                                ? "bg-[rgba(254,151,74,0.12)] text-[#FE974A]"
                                 : m.movementType === "TransferIn"
-                                ? "bg-blue-100 text-blue-700"
+                                ? "bg-[#EFF4FF] text-[#03045E]"
                                 : m.movementType === "WriteOff"
-                                ? "bg-red-100 text-red-700"
-                                : "bg-gray-100 text-gray-700"
+                                ? "bg-[rgba(255,71,71,0.12)] text-[#FF4747]"
+                                : "bg-[#F4F5F7] text-[#171717]"
                             }`}
                           >
                             {m.movementType}
