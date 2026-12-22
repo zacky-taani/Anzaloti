@@ -151,7 +151,7 @@ export default function OrderTrackingPage() {
       <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
         <AuthHeader />
         <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
-          <p role="alert" className="text-sm text-red-700">{orderError || "Order data is unavailable."}</p>
+          <p role="alert" className="text-sm text-[#FF4747]">{orderError || "Order data is unavailable."}</p>
           <button onClick={() => void fetchOrder()} className="rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white">Retry</button>
         </main>
         <AuthFooter />
@@ -200,9 +200,9 @@ export default function OrderTrackingPage() {
               <span
                 className={`text-xs font-black px-3 py-1 rounded-full ${
                   order.status === "Paid" || order.status === "Delivered" || order.status === "Completed"
-                    ? "bg-[#ECFFEC] text-[#34BF87]"
+                    ? "bg-[#EFF4FF] text-[#34BF87]"
                     : order.status === "Cancelled" || order.status === "Expired"
-                    ? "bg-red-50 text-[#FF4747]"
+                    ? "bg-[rgba(255,71,71,0.12)] text-[#FF4747]"
                     : "bg-[#EFF4FF] text-[#03045E]"
                 }`}
               >
@@ -237,7 +237,7 @@ export default function OrderTrackingPage() {
         </div>
 
         {actionSuccess && (
-          <div className="p-4 bg-emerald-50 border border-emerald-200 text-[#34BF87] text-xs font-bold rounded-2xl flex items-center gap-2">
+          <div className="p-4 bg-[rgba(52,191,135,0.12)] border border-[#34BF87]/30 text-[#34BF87] text-xs font-bold rounded-2xl flex items-center gap-2">
             <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
             <span>{actionSuccess}</span>
           </div>
@@ -261,8 +261,8 @@ export default function OrderTrackingPage() {
                       isCurrent
                         ? "bg-[#EFF4FF] border-[#03045E] text-[#03045E] font-bold shadow-xs"
                         : isPastOrCurrent
-                        ? "bg-[#ECFFEC] border-[#34BF87]/50 text-[#34BF87]"
-                        : "bg-gray-50 border-gray-200 text-gray-400"
+                        ? "bg-[#EFF4FF] border-[#34BF87]/50 text-[#34BF87]"
+                        : "bg-[#F4F5F7] border-[#CCCBD0] text-[#6B7280]"
                     }`}
                   >
                     <div className="w-8 h-8 rounded-full mx-auto mb-2 flex items-center justify-center text-xs font-bold bg-white shadow-xs">
@@ -336,7 +336,7 @@ export default function OrderTrackingPage() {
                 <button
                   type="submit"
                   disabled={verifyingPhone}
-                  className="px-5 py-2.5 bg-[#34BF87] hover:bg-[#2eaa75] text-white font-bold rounded-xl text-xs transition shadow-sm"
+                  className="px-5 py-2.5 bg-[#34BF87] hover:bg-[#34BF87] text-white font-bold rounded-xl text-xs transition shadow-sm"
                 >
                   {verifyingPhone
                     ? (lang === "en" ? "Verifying..." : "Hubin...")
@@ -356,7 +356,7 @@ export default function OrderTrackingPage() {
                 {lang === "en" ? "Order Items" : "Alaabta Dalabka"}
               </h3>
 
-              <div className="divide-y divide-gray-100 py-3">
+              <div className="divide-y divide-[#CCCBD0] py-3">
                 {order.items?.map((item: any) => (
                   <div key={item.id} className="py-4 flex justify-between items-center text-sm">
                     <div>
@@ -465,7 +465,7 @@ export default function OrderTrackingPage() {
                 <button
                   type="button"
                   onClick={() => setShowCancelModal(true)}
-                  className="w-full py-3 border border-red-200 text-[#FF4747] hover:bg-red-50 font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition"
+                  className="w-full py-3 border border-[#FF4747]/30 text-[#FF4747] hover:bg-[rgba(255,71,71,0.12)] font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition"
                 >
                   <XCircle aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>{["PendingPayment", "Paid"].includes(order.status)
@@ -474,7 +474,7 @@ export default function OrderTrackingPage() {
                 </button>
               )}
               {order.cancellationRequestedAt && (
-                <p className="rounded-xl bg-amber-50 p-3 text-xs font-semibold text-amber-800">
+                <p className="rounded-xl bg-[rgba(254,151,74,0.12)] p-3 text-xs font-semibold text-[#FE974A]">
                   Cancellation request sent to the shop for review.
                 </p>
               )}
@@ -483,7 +483,7 @@ export default function OrderTrackingPage() {
                 <button
                   type="button"
                   onClick={() => setShowDisputeModal(true)}
-                  className="w-full py-3 bg-[#FFF3EB] border border-[#FE974A] text-[#FE974A] hover:bg-[#ffe7d6] font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition"
+                  className="w-full py-3 bg-[#EFF4FF] border border-[#FE974A] text-[#FE974A] hover:bg-[#EFF4FF] font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition"
                 >
                   <ShieldAlert aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>
@@ -497,7 +497,7 @@ export default function OrderTrackingPage() {
 
         {/* MODAL 1: CANCEL ORDER */}
         {showCancelModal && (
-          <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-[#171717]/50 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-[#CCCBD0]">
               <h3 className="text-lg font-black text-[#171717] mb-2">
                 {lang === "en" ? "Cancel Order?" : "Ma Hubtaa Inaad Joojiso Dalabka?"}
@@ -531,14 +531,14 @@ export default function OrderTrackingPage() {
                   <button
                     type="button"
                     onClick={() => setShowCancelModal(false)}
-                    className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 font-bold rounded-xl text-xs text-[#171717] transition"
+                    className="flex-1 py-2.5 bg-[#F4F5F7] hover:bg-[#CCCBD0] font-bold rounded-xl text-xs text-[#171717] transition"
                   >
                     {lang === "en" ? "Keep Order" : "Ha Joojin"}
                   </button>
                   <button
                     type="submit"
                     disabled={cancelling}
-                    className="flex-1 py-2.5 bg-[#FF4747] hover:bg-red-600 font-bold rounded-xl text-xs text-white transition"
+                    className="flex-1 py-2.5 bg-[#FF4747] hover:bg-[#FF4747] font-bold rounded-xl text-xs text-white transition"
                   >
                     {cancelling ? "Submitting..." : ["PendingPayment", "Paid"].includes(order.status)
                       ? (lang === "en" ? "Confirm Cancel" : "Xaqiiji Joojinta")
@@ -552,7 +552,7 @@ export default function OrderTrackingPage() {
 
         {/* MODAL 2: RAISE DISPUTE */}
         {showDisputeModal && (
-          <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-[#171717]/50 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-[#CCCBD0]">
               <div className="flex items-center gap-2 text-[#FE974A] mb-2 font-black text-xs uppercase tracking-wider">
                 <ShieldAlert aria-hidden="true" className="w-[20px] h-[20px]" />
@@ -603,14 +603,14 @@ export default function OrderTrackingPage() {
                   <button
                     type="button"
                     onClick={() => setShowDisputeModal(false)}
-                    className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 font-bold rounded-xl text-xs text-[#171717] transition"
+                    className="flex-1 py-2.5 bg-[#F4F5F7] hover:bg-[#CCCBD0] font-bold rounded-xl text-xs text-[#171717] transition"
                   >
                     {lang === "en" ? "Close" : "Xidh"}
                   </button>
                   <button
                     type="submit"
                     disabled={submittingDispute}
-                    className="flex-1 py-2.5 bg-[#FE974A] hover:bg-[#e07f35] font-bold rounded-xl text-xs text-white transition"
+                    className="flex-1 py-2.5 bg-[#FE974A] hover:bg-[#FE974A] font-bold rounded-xl text-xs text-white transition"
                   >
                     {submittingDispute ? "Submitting..." : lang === "en" ? "Submit Dispute" : "Gudbi Dacwada"}
                   </button>
