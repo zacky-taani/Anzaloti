@@ -71,7 +71,7 @@ export default function VendorDisputesPage() {
             : "Review customer evidence and submit one shop response for platform arbitration."}
         </p>
       </header>
-      {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="rounded-xl border border-[#FF4747]/30 bg-[rgba(255,71,71,0.12)] p-4 text-sm text-[#FF4747]">{error}</p>}
       {loading && <p className="text-sm text-[#6B7280] dark:text-[#9A9FA5]">{lang === "so" ? "Fadlan sug, waxaa la soo shubayaa codsiyada..." : "Loading requests..."}</p>}
       {!loading && !error && disputes.length === 0 && (
         <div className="rounded-2xl border border-[#CCCBD0] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] p-8 text-center text-sm text-[#6B7280] dark:text-[#9A9FA5]">
