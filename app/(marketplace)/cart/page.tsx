@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
@@ -174,7 +175,7 @@ export default function CartPage() {
             <button
               onClick={() => setLang("en")}
               className={`px-2.5 py-1 rounded-full transition ${
-                lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-gray-100"
+                lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-[#F4F5F7]"
               }`}
             >
               EN
@@ -182,7 +183,7 @@ export default function CartPage() {
             <button
               onClick={() => setLang("so")}
               className={`px-2.5 py-1 rounded-full transition ${
-                lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-gray-100"
+                lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-[#F4F5F7]"
               }`}
             >
               SO
@@ -191,7 +192,7 @@ export default function CartPage() {
         </div>
 
         {cartError && (
-          <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700" role="alert">
+          <div className="mt-6 rounded-xl border border-[#FF4747]/30 bg-[rgba(255,71,71,0.12)] p-4 text-sm text-[#FF4747]" role="alert">
             {cartError}
           </div>
         )}
@@ -210,8 +211,8 @@ export default function CartPage() {
             </h2>
             <p className="text-[#6B7280] text-sm mb-8">
               {lang === "en"
-                ? "Browse our multi-vendor catalogue and discover authentic fresh groceries, food, and essentials."
-                : "Dheeh suuqa Anzaloti oo ka hel badeecooyin cusub, raashin iyo waxyaabaha aad u baahan tahay."}
+                ? "Browse the multi-vendor catalogue for electronics, fashion, furniture, groceries, and daily essentials."
+                : "Dheeh suuqa Anzaloti oo ka hel elektaroonig, dhar, alaabta guriga, raashin, iyo waxyaabaha aad u baahan tahay."}
             </p>
             <Link
               href="/"
@@ -279,8 +280,14 @@ export default function CartPage() {
                         className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                       >
                         <div className="flex items-center gap-4">
-                          <div className="w-16 h-16 rounded-xl bg-[#EFF4FF] border border-[#CCCBD0]/40 flex items-center justify-center text-xs font-bold text-[#6B7280] shrink-0">
-                            {item.productName.substring(0, 2).toUpperCase()}
+                          <div className="media-frame relative w-16 h-16 rounded-xl border border-[#CCCBD0]/40 overflow-hidden shrink-0">
+                            <Image
+                              src={item.productImage || "/products/trending/camel-milk.jpg"}
+                              alt={item.productName}
+                              fill
+                              sizes="64px"
+                              className="object-cover object-center"
+                            />
                           </div>
                           <div>
                             <h4 className="font-bold text-sm text-[#171717] leading-snug">
@@ -297,7 +304,7 @@ export default function CartPage() {
                           <div className="flex items-center border border-[#CCCBD0] rounded-xl overflow-hidden bg-white">
                             <button
                               onClick={() => updateQuantity(item.productVariantId, -1)}
-                              className="px-2.5 py-1 hover:bg-gray-100 text-[#171717] transition"
+                              className="px-2.5 py-1 hover:bg-[#F4F5F7] text-[#171717] transition"
                               aria-label="Decrease quantity"
                             >
                               <Minus aria-hidden="true" className="w-[16px] h-[16px]" />
@@ -307,7 +314,7 @@ export default function CartPage() {
                             </span>
                             <button
                               onClick={() => updateQuantity(item.productVariantId, 1)}
-                              className="px-2.5 py-1 hover:bg-gray-100 text-[#171717] transition"
+                              className="px-2.5 py-1 hover:bg-[#F4F5F7] text-[#171717] transition"
                               aria-label="Increase quantity"
                             >
                               <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
@@ -320,7 +327,7 @@ export default function CartPage() {
 
                           <button
                             onClick={() => removeItem(item.productVariantId)}
-                            className="p-1.5 text-gray-400 hover:text-[#FF4747] transition rounded-lg hover:bg-red-50"
+                            className="p-1.5 text-[#6B7280] hover:text-[#FF4747] transition rounded-lg hover:bg-[rgba(255,71,71,0.12)]"
                             aria-label="Remove item"
                           >
                             <Trash2 aria-hidden="true" className="w-[16px] h-[16px]" />
@@ -353,7 +360,7 @@ export default function CartPage() {
                   {lang === "en" ? "Order Summary" : "Faahfaahinta Kharashka"}
                 </h3>
 
-                <div className="space-y-3 py-4 text-sm divide-y divide-gray-100">
+                <div className="space-y-3 py-4 text-sm divide-y divide-[#CCCBD0]">
                   <div className="flex justify-between text-[#6B7280]">
                     <span>{lang === "en" ? "Items Subtotal" : "Isugeynta Alaabta"}</span>
                     <span className="font-bold text-[#171717]">
