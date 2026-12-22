@@ -112,7 +112,7 @@ export default function WishlistPage() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-black text-[#171717] tracking-tight flex items-center gap-3">
-              <Heart aria-hidden="true" className="w-[32px] h-[32px] text-rose-500 fill-rose-500" />
+              <Heart aria-hidden="true" className="w-[32px] h-[32px] text-[#FF4747] fill-[#FF4747]" />
               <span>{lang === "en" ? "My Wishlist" : "Waxyaabaha aan Doortay"}</span>
             </h1>
             <p className="text-sm text-[#6B7280] mt-1">
@@ -133,7 +133,7 @@ export default function WishlistPage() {
                   localStorage.removeItem("anzaloti_wishlist");
                   window.dispatchEvent(new Event("anzaloti-wishlist-updated"));
                 }}
-                className="text-xs text-rose-600 hover:underline font-bold"
+                className="text-xs text-[#FF4747] hover:underline font-bold"
               >
                 {lang === "en" ? "Clear Wishlist" : "Nadiifi"}
               </button>
@@ -143,7 +143,7 @@ export default function WishlistPage() {
 
         {/* Toast Alert */}
         {toastMessage && (
-          <div className="p-4 bg-emerald-50 border border-emerald-200 text-[#34BF87] text-sm font-bold rounded-2xl flex items-center gap-3 shadow-xs">
+          <div className="p-4 bg-[rgba(52,191,135,0.12)] border border-[#34BF87]/30 text-[#34BF87] text-sm font-bold rounded-2xl flex items-center gap-3 shadow-xs">
             <CheckCircle2 aria-hidden="true" className="w-[20px] h-[20px] shrink-0" />
             <span>{toastMessage}</span>
             <Link href="/cart" className="ml-auto underline text-[#03045E]">
@@ -159,7 +159,7 @@ export default function WishlistPage() {
           </div>
         ) : items.length === 0 ? (
           <div className="bg-white rounded-3xl border border-[#CCCBD0]/60 p-12 text-center max-w-md mx-auto space-y-4 shadow-sm">
-            <div className="w-16 h-16 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 mx-auto">
+            <div className="w-16 h-16 rounded-full bg-[rgba(255,71,71,0.12)] flex items-center justify-center text-[#FF4747] mx-auto">
               <Heart aria-hidden="true" className="w-[32px] h-[32px]" />
             </div>
             <h2 className="text-xl font-bold text-[#171717]">
@@ -167,8 +167,8 @@ export default function WishlistPage() {
             </h2>
             <p className="text-xs text-[#6B7280] leading-relaxed">
               {lang === "en"
-                ? "Explore our authentic fresh fruits, vegetables, camel milk, and daily essentials to add them to your wishlist."
-                : "Sahmi khudaarta, caanaha geela, iyo waxyaabaha kale ee dukaanka yaalla si aad u darsato."}
+                ? "Explore electronics, fashion, furniture, groceries, and daily essentials to add them to your wishlist."
+                : "Sahmi elektaroonig, dhar, alaabta guriga, raashin, iyo waxyaabaha kale si aad u darsato."}
             </p>
             <Link
               href="/search"
@@ -186,19 +186,19 @@ export default function WishlistPage() {
                 className="bg-white rounded-2xl border border-[#CCCBD0]/60 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between group"
               >
                 <div className="relative">
-                  <div className="h-48 bg-[#F9FAF8] p-4 flex items-center justify-center overflow-hidden">
+                  <div className="media-frame relative h-48 overflow-hidden">
                     <Image
                       src={item.image}
                       alt={item.nameEn}
-                      width={320}
-                      height={192}
-                      className="max-h-full object-contain group-hover:scale-105 transition duration-300"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover object-center group-hover:scale-105 transition duration-300"
                     />
                   </div>
                   <button
                     onClick={() => removeFromWishlist(item.id)}
                     aria-label="Remove item"
-                    className="absolute top-3 right-3 p-2 bg-white/90 hover:bg-white text-[#6B7280] hover:text-rose-500 rounded-full shadow-sm transition"
+                    className="absolute top-3 right-3 p-2 bg-white/90 hover:bg-white text-[#6B7280] hover:text-[#FF4747] rounded-full shadow-sm transition"
                   >
                     <Trash2 aria-hidden="true" className="w-[16px] h-[16px]" />
                   </button>
