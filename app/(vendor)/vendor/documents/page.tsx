@@ -182,7 +182,7 @@ export default function VendorDocumentsPage() {
         </div>
         <button
           onClick={fetchRequests}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#171717] dark:text-white hover:bg-gray-50 dark:hover:bg-[#2C2C2E] transition shadow-sm self-start"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#171717] dark:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#242424] transition shadow-sm self-start"
         >
           <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           {lang === "so" ? "Cusbooneysii" : "Refresh"}
@@ -197,13 +197,13 @@ export default function VendorDocumentsPage() {
           </div>
           <div className="text-3xl font-black text-[#171717] dark:text-white">{requests.length}</div>
         </div>
-        <div className="p-5 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-[18px] shadow-sm">
+        <div className="p-5 bg-[rgba(254,151,74,0.12)] dark:bg-[#2A2219] border border-[#FE974A]/30 dark:border-[#FE974A]/40 rounded-[18px] shadow-sm">
           <div className="text-xs font-bold text-[#FE974A] uppercase mb-2">
             {lang === "so" ? "Sugaya Ficil" : "Pending Action"}
           </div>
           <div className="text-3xl font-black text-[#FE974A]">{pendingCount}</div>
         </div>
-        <div className="p-5 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 rounded-[18px] shadow-sm">
+        <div className="p-5 bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 dark:border-[#FF4747]/40 rounded-[18px] shadow-sm">
           <div className="text-xs font-bold text-[#FF4747] uppercase mb-2">
             {lang === "so" ? "Waqtigu Dhaafay" : "Overdue"}
           </div>
@@ -256,10 +256,10 @@ export default function VendorDocumentsPage() {
                       <span
                         className={`text-xs font-black uppercase px-2 py-0.5 rounded-full ${
                           req.status === "Fulfilled"
-                            ? "bg-emerald-50 text-[#34BF87]"
+                            ? "bg-[rgba(52,191,135,0.12)] text-[#34BF87]"
                             : isOverdue
-                            ? "bg-red-50 text-[#FF4747]"
-                            : "bg-amber-50 text-[#FE974A]"
+                            ? "bg-[rgba(255,71,71,0.12)] text-[#FF4747]"
+                            : "bg-[rgba(254,151,74,0.12)] text-[#FE974A]"
                         }`}
                       >
                         {req.status === "Overdue" || isOverdue
@@ -318,7 +318,7 @@ export default function VendorDocumentsPage() {
 
       {/* Upload Modal */}
       {selectedRequest && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#171717]/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#1E1E1E] rounded-[24px] max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0] dark:border-[#3D3D3D]">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-black text-[#171717] dark:text-white">
@@ -326,13 +326,13 @@ export default function VendorDocumentsPage() {
               </h3>
               <button aria-label="Close upload dialog"
                 onClick={() => { setSelectedRequest(null); setUploadFiles([]); }}
-                className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+                className="p-1.5 rounded-lg hover:bg-[#F4F5F7] dark:hover:bg-[#3D3D3D]"
               >
                 <X aria-hidden="true" className="w-[16px] h-[16px] text-[var(--text-muted)]" />
               </button>
             </div>
 
-            <div className="p-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-xl mb-5 text-xs text-[#FE974A] font-semibold">
+            <div className="p-3 bg-[rgba(254,151,74,0.12)] dark:bg-[#2A2219] border border-[#FE974A]/30 dark:border-[#FE974A]/40 rounded-xl mb-5 text-xs text-[#FE974A] font-semibold">
               <ClipboardList size={16} aria-hidden="true" className="inline-block align-text-bottom" /> {selectedRequest.reason}
             </div>
 
@@ -346,7 +346,7 @@ export default function VendorDocumentsPage() {
                     {uploadFiles.length > 1 && (
                       <button aria-label="Remove file"
                         onClick={() => removeFileEntry(idx)}
-                        className="p-1 rounded hover:bg-red-100 dark:hover:bg-red-950/40"
+                        className="p-1 rounded hover:bg-[rgba(255,71,71,0.12)] dark:hover:bg-[rgba(255,71,71,0.12)]"
                       >
                         <X aria-hidden="true" className="w-[16px] h-[16px] text-[#FF4747]" />
                       </button>
@@ -384,7 +384,7 @@ export default function VendorDocumentsPage() {
 
             {submitMsg && (
               <div className={`p-3 rounded-xl text-xs mb-4 ${
-                submitMsg.type === "success" ? "bg-emerald-50 text-[#34BF87]" : "bg-red-50 text-[#FF4747]"
+                submitMsg.type === "success" ? "bg-[rgba(52,191,135,0.12)] text-[#34BF87]" : "bg-[rgba(255,71,71,0.12)] text-[#FF4747]"
               }`}>
                 {submitMsg.text}
               </div>
