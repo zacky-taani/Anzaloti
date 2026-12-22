@@ -236,7 +236,7 @@ export default function VendorBranchesPage() {
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs shadow-sm transition ${
               canAddMore
                 ? "bg-[#03045E] text-white hover:bg-[#020344]"
-                : "bg-gray-200 dark:bg-gray-800 text-gray-500 dark:text-gray-400 cursor-not-allowed"
+                : "bg-[#CCCBD0] dark:bg-[#242424] text-[#6B7280] dark:text-[#6B7280] cursor-not-allowed"
             }`}
           >
             <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
@@ -248,7 +248,7 @@ export default function VendorBranchesPage() {
       {/* Plan Usage Metric Banner */}
       <div className="p-5 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-2xl shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/20 flex items-center justify-center text-[#03045E] dark:text-[#7B96FF]">
+          <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] dark:bg-[#03045E]/20 flex items-center justify-center text-[#03045E] dark:text-[#E1EAFF]">
             <Building2 aria-hidden="true" className="w-[24px] h-[24px]" />
           </div>
           <div>
@@ -256,7 +256,7 @@ export default function VendorBranchesPage() {
               <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] uppercase tracking-wider">
                 {lang === "so" ? "Qorshaha Dukaanka:" : "Store Subscription Tier:"}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#E1EAFF] dark:bg-[#03045E]/30 text-[#03045E] dark:text-[#7B96FF] text-xs font-extrabold uppercase">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E1EAFF] dark:bg-[#03045E]/30 text-[#03045E] dark:text-[#E1EAFF] text-xs font-extrabold uppercase">
                 {plan} {lang === "so" ? "Qorshaha" : "Plan"}
               </span>
             </div>
@@ -310,7 +310,7 @@ export default function VendorBranchesPage() {
             <div
               key={b.id}
               className={`p-5 bg-white dark:bg-[#242424] border rounded-2xl shadow-xs transition flex flex-col justify-between ${
-                b.isActive ? "border-[#CCCBD0] dark:border-[#3D3D3D]" : "border-gray-200 dark:border-gray-800 opacity-75 bg-gray-50/50 dark:bg-gray-900/50"
+                b.isActive ? "border-[#CCCBD0] dark:border-[#3D3D3D]" : "border-[#CCCBD0] dark:border-[#3D3D3D] opacity-75 bg-[#F4F5F7] dark:bg-[#242424]"
               }`}
             >
               <div>
@@ -320,7 +320,7 @@ export default function VendorBranchesPage() {
                     <div className="flex items-center gap-2">
                       <h3 className="font-extrabold text-base text-[#171717] dark:text-white">{b.name}</h3>
                       {b.isMain && (
-                        <span className="px-2 py-0.5 rounded-md bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] text-[10px] font-extrabold border border-[#E1EAFF] dark:border-[#03045E]/30 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-md bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF] text-[10px] font-extrabold border border-[#E1EAFF] dark:border-[#03045E]/30 flex items-center gap-1">
                           <Star aria-hidden="true" className="w-[16px] h-[16px] fill-[#03045E]" />
                           {lang === "so" ? "Ugu Weyn" : "Main"}
                         </span>
@@ -334,8 +334,8 @@ export default function VendorBranchesPage() {
                   <span
                     className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
                       b.isActive
-                        ? "bg-emerald-50 dark:bg-emerald-950/40 text-[#34BF87]"
-                        : "bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400"
+                        ? "bg-[rgba(52,191,135,0.12)] dark:bg-[#152A20] text-[#34BF87]"
+                        : "bg-[#F4F5F7] dark:bg-[#242424] text-[#6B7280] dark:text-[#6B7280]"
                     }`}
                   >
                     {b.isActive
@@ -378,7 +378,7 @@ export default function VendorBranchesPage() {
               <div className="pt-3 border-t border-[#CCCBD0] dark:border-[#3D3D3D] flex items-center justify-between mt-2">
                 <button
                   onClick={() => handleOpenEditModal(b)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#171717] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#3D3D3D] transition"
                 >
                   <Pencil aria-hidden="true" className="w-[16px] h-[16px]" />
                   <span>{lang === "so" ? "Wax Ka Beddel" : "Edit"}</span>
@@ -388,8 +388,8 @@ export default function VendorBranchesPage() {
                   onClick={() => handleToggleActive(b)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                     b.isActive
-                      ? "text-[#FF4747] hover:bg-red-50 dark:hover:bg-red-950/40 border border-red-200 dark:border-red-900"
-                      : "text-[#34BF87] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900"
+                      ? "text-[#FF4747] hover:bg-[rgba(255,71,71,0.12)] dark:hover:bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 dark:border-[#FF4747]/40"
+                      : "text-[#34BF87] hover:bg-[rgba(52,191,135,0.12)] dark:hover:bg-[#152A20] border border-[#34BF87]/30 dark:border-[#34BF87]/40"
                   }`}
                   title={b.isActive ? (lang === "so" ? "Xir laantan" : "Deactivate branch checkouts") : (lang === "so" ? "Fur laantan" : "Reactivate branch")}
                 >
@@ -408,7 +408,7 @@ export default function VendorBranchesPage() {
 
       {/* Add / Edit Branch Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#171717]/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#242424] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0] dark:border-[#3D3D3D] max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-black text-[#171717] dark:text-white">
               {editingBranch
@@ -422,14 +422,14 @@ export default function VendorBranchesPage() {
             </p>
 
             {formError && (
-              <div className="p-3 my-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 dark:border-[#FF4747]/40 text-[#FF4747] text-xs flex items-center gap-2">
                 <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{formError}</span>
               </div>
             )}
 
             {formSuccess && (
-              <div className="p-3 my-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-[rgba(52,191,135,0.12)] dark:bg-[#152A20] border border-[#34BF87]/30 dark:border-[#34BF87]/40 text-[#34BF87] text-xs flex items-center gap-2">
                 <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{formSuccess}</span>
               </div>
