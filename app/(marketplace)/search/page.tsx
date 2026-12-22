@@ -27,7 +27,7 @@ function SearchContent() {
   const setLang = useLanguageStore((state) => state.setLang);
   const [query, setQuery] = useState(queryParam);
   const [selectedCategory, setSelectedCategory] = useState(categoryParam);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [products, setProducts] = useState<any[]>([]);
   const [maxPrice, setMaxPrice] = useState<number>(1000);
 
@@ -79,7 +79,7 @@ function SearchContent() {
   const filtered = products.filter((p) => (p.minPrice || 0) <= maxPrice);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white font-sans transition-colors duration-150">
+    <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-black text-[#171717] dark:text-white font-sans transition-colors duration-150">
       <AuthHeader />
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
@@ -94,8 +94,8 @@ function SearchContent() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={
                   lang === "en"
-                    ? "Search products, groceries, electronics, fashion..."
-                    : "Raadi badeecooyinka, raashinka, elektaroonigga..."
+                    ? "Search electronics, fashion, furniture, groceries..."
+                    : "Raadi elektaroonig, dhar, alaabta guriga, raashin..."
                 }
                 className="w-full bg-transparent text-sm text-[#171717] dark:text-white outline-none placeholder:text-[#6B7280] dark:placeholder:text-[#9A9FA5]"
               />
@@ -120,7 +120,7 @@ function SearchContent() {
         </div>
 
         {/* Results Overview */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#CCCBD0]/60 dark:border-[#3D3D3D]">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-[#CCCBD0]/60 dark:border-[#3D3D3D]">
           <div>
             <h2 className="text-xl font-black text-[#171717] dark:text-white">
               {query ? (
@@ -188,13 +188,13 @@ function SearchContent() {
                 href={`/product/${p.slug || p.id}`}
                 className="group bg-white dark:bg-[#242424] rounded-2xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-4 hover:shadow-lg hover:border-[#03045E]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
               >
-                <div className="w-full aspect-square bg-[#EFF4FF] dark:bg-[#1E1E1E] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
+                <div className="media-frame relative w-full aspect-square rounded-xl mb-3 overflow-hidden">
                   <Image
                     src={p.primaryImage || "/placeholder-product.png"}
                     alt={p.nameEn}
-                    width={400}
-                    height={400}
-                    className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    className="object-cover object-center group-hover:scale-105 transition duration-300"
                   />
                 </div>
                 <div>
@@ -227,7 +227,7 @@ export default function SearchResultsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-[#171717]">
+        <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-black">
           <AuthHeader />
           <div className="flex-1 flex items-center justify-center p-12">
             <LoaderCircle size={32} aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--icon-primary)]" />
