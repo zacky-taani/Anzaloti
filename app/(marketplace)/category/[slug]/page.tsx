@@ -27,7 +27,7 @@ export default function CategoryProductsPage() {
   const [products, setProducts] = useState<any[]>([]);
   const [categoryName, setCategoryName] = useState({ en: "Category", so: "Qaybta" });
   const [sort, setSort] = useState("latest");
-  const [maxPrice, setMaxPrice] = useState<number>(100);
+  const [maxPrice, setMaxPrice] = useState<number>(10000);
 
   const formatSlugName = useCallback(() => {
     const names: Record<string, { en: string; so: string }> = {
@@ -54,42 +54,12 @@ export default function CategoryProductsPage() {
     }
   }, [slug]);
 
-  const setupDemoCategory = useCallback(() => {
-    formatSlugName();
-    const productsByCategory: Record<string, any[]> = {
-      "electronics-mobile": [
-        { id: "demo-headphones", nameEn: "Wireless Headphones", nameSo: "Sameecado Wireless ah", minPrice: 29.99, primaryImage: "/categories/electronics.png", slug: "wireless-headphones", shop: { name: "Anzaloti Electronics" } },
-        { id: "demo-camera", nameEn: "Digital Camera", nameSo: "Kaamiro Dijitaal ah", minPrice: 149.99, primaryImage: "/categories/electronics.png", slug: "digital-camera", shop: { name: "Anzaloti Electronics" } },
-        { id: "demo-charger", nameEn: "USB-C Fast Charger", nameSo: "Charger USB-C Degdeg ah", minPrice: 14.99, primaryImage: "/categories/electronics.png", slug: "usb-c-fast-charger", shop: { name: "Anzaloti Electronics" } },
-      ],
-      "home-living": [
-        { id: "demo-cookware", nameEn: "Stainless Steel Cookware Set", nameSo: "Qalabka Karinta Birta Ah", minPrice: 59.99, primaryImage: "/categories/home-kitchen.png", slug: "stainless-steel-cookware", shop: { name: "Anzaloti Home Store" } },
-      ],
-      "fashion-clothing": [
-        { id: "demo-handbag", nameEn: "Classic Leather Handbag", nameSo: "Boorsada Maqaarka", minPrice: 39.99, primaryImage: "/categories/fashion.png", slug: "classic-leather-handbag", shop: { name: "Anzaloti Fashion" } },
-      ],
-      "beauty-fragrance": [
-        { id: "demo-skincare", nameEn: "Natural Skin Care Set", nameSo: "Xirmada Daryeelka Maqaarka", minPrice: 24.99, primaryImage: "/categories/skin-care.png", slug: "natural-skin-care-set", shop: { name: "Anzaloti Beauty" } },
-      ],
-      industrial: [
-        { id: "demo-drill", nameEn: "Cordless Power Drill", nameSo: "Mashiinka Daloolinta Korontada", minPrice: 89.99, primaryImage: "/categories/industrial.png", slug: "cordless-power-drill", shop: { name: "Anzaloti Industrial" } },
-      ],
-      "office-products": [
-        { id: "demo-desk", nameEn: "Ergonomic Office Desk Set", nameSo: "Qalabka Miiska Xafiiska", minPrice: 129.99, primaryImage: "/categories/office-products.png", slug: "ergonomic-office-desk-set", shop: { name: "Anzaloti Office" } },
-      ],
-    };
-    setProducts(productsByCategory[slug] || [
-      { id: "prod_demo_1", nameEn: "Fresh Somali Bananas (1kg)", nameSo: "Muus Cusub Oo Soomaali Ah (1kg)", minPrice: 2.5, primaryImage: "/products/trending/bananas.jpg", slug: "fresh-somali-bananas", shop: { name: "Bakaara Fresh Supermarket" } },
-      { id: "prod_demo_2", nameEn: "Somali Camel Milk (1L Pure)", nameSo: "Caano Geel Oo Saafi Ah (1L)", minPrice: 4.0, primaryImage: "/products/trending/camel-milk.jpg", slug: "somali-camel-milk", shop: { name: "Dalsan Organic Groceries" } },
-    ]);
-  }, [formatSlugName, slug]);
-
   const fetchCategoryProducts = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch(`/api/marketplace/products?category=${slug}&sort=${sort}`);
       const data = await res.json();
-      if (data.success && data.products) {
+      if (data.success && Array.isArray(data.products)) {
         setProducts(data.products);
         if (data.products[0]?.category) {
           setCategoryName({
@@ -100,14 +70,16 @@ export default function CategoryProductsPage() {
           formatSlugName();
         }
       } else {
-        setupDemoCategory();
+        formatSlugName();
+        setProducts([]);
       }
     } catch {
-      setupDemoCategory();
+      formatSlugName();
+      setProducts([]);
     } finally {
       setLoading(false);
     }
-  }, [slug, sort, formatSlugName, setupDemoCategory]);
+  }, [slug, sort, formatSlugName]);
 
   useEffect(() => {
     if (slug) fetchCategoryProducts();
@@ -177,7 +149,7 @@ export default function CategoryProductsPage() {
                 <input
                   type="range"
                   min="1"
-                  max="200"
+                  max="10000"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(Number(e.target.value))}
                   className="w-full accent-[#03045E] cursor-pointer"
@@ -228,13 +200,13 @@ export default function CategoryProductsPage() {
                     href={`/product/${p.slug || p.id}`}
                     className="group bg-white rounded-2xl border border-[#CCCBD0]/70 p-4 hover:shadow-lg hover:border-[#03045E]/50 transition-all transform hover:-translate-y-1 flex flex-col justify-between"
                   >
-                    <div className="w-full aspect-square bg-[#EFF4FF] rounded-xl mb-3 flex items-center justify-center overflow-hidden p-4">
+                    <div className="media-frame relative w-full aspect-square rounded-xl mb-3 overflow-hidden">
                       <Image
                         src={p.primaryImage || "/placeholder-product.png"}
                         alt={p.nameEn}
-                        width={400}
-                        height={400}
-                        className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                        fill
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        className="object-cover object-center group-hover:scale-105 transition duration-300"
                       />
                     </div>
                     <div>
