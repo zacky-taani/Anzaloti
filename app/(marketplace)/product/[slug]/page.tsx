@@ -38,41 +38,6 @@ export default function ProductDetailPage() {
   const [addedMessage, setAddedMessage] = useState("");
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  const setupDemoProduct = useCallback(() => {
-    const categoryProducts: Record<string, { nameEn: string; nameSo: string; image: string; price: number; shop: string }> = {
-      "wireless-headphones": { nameEn: "Wireless Headphones", nameSo: "Sameecado Wireless ah", image: "/categories/electronics.png", price: 29.99, shop: "Anzaloti Electronics" },
-      "digital-camera": { nameEn: "Digital Camera", nameSo: "Kaamiro Dijitaal ah", image: "/categories/electronics.png", price: 149.99, shop: "Anzaloti Electronics" },
-      "usb-c-fast-charger": { nameEn: "USB-C Fast Charger", nameSo: "Charger USB-C Degdeg ah", image: "/categories/electronics.png", price: 14.99, shop: "Anzaloti Electronics" },
-    };
-    const item = categoryProducts[slug];
-    const demo = {
-      id: `prod_demo_${slug}`,
-      nameEn: item?.nameEn || "Fresh Somali Bananas (Banaadir Region)",
-      nameSo: item?.nameSo || "Muus Cusub Oo Soomaali Ah (Gobolka Banaadir)",
-      descriptionEn: item ? `Quality ${item.nameEn.toLowerCase()} available from a verified Somali merchant.` : "Premium quality, naturally ripened sweet bananas sourced directly from the fertile riverbanks of the Shabelle valley.",
-      descriptionSo: item ? `${item.nameSo} tayo leh oo laga heli karo ganacsade Soomaali ah oo la xaqiijiyay.` : "Muus macaan oo heer sare ah oo laga keenay beeraha webiga Shabeelle.",
-      category: item ? { nameEn: "Electronics", nameSo: "Elektaroonig", slug: "electronics-mobile" } : { nameEn: "Fresh Fruits", nameSo: "Khudaar Cusub", slug: "fruits" },
-      variants: [
-        { id: "var_1", sku: item ? "ELEC-DEMO-0001" : "BAK-FRU-0001-01", price: item?.price || 2.5, compareAtPrice: item ? undefined : 3.0, attributes: { Weight: "1 unit" } },
-        { id: "var_2", sku: item ? "ELEC-DEMO-0002" : "BAK-FRU-0001-02", price: item ? item.price + 10 : 4.5, compareAtPrice: item ? undefined : 5.5, attributes: { Weight: item ? "2 units" : "2 kg Box" } },
-      ],
-      images: [{ fileUrl: item?.image || "/products/trending/bananas.jpg", isPrimary: true }],
-      shop: {
-        id: "shop_demo_1",
-        name: item?.shop || "Bakaara Fresh Supermarket",
-        slug: "bakaara-fresh",
-        badges: { isVerifiedMerchant: true, isOfficialStore: true, isAnzalotiExpress: true, isTopRatedSeller: true },
-        branches: [
-          { id: "br_1", name: "Bakaara Main Branch", address: "Bakaara Market Center, Mogadishu" },
-          { id: "br_2", name: "Hodan Taleex Branch", address: "Taleex Road, Hodan, Mogadishu" },
-        ],
-      },
-    };
-    setProduct(demo);
-    setSelectedVariant(demo.variants[0]);
-    setSelectedBranch(demo.shop.branches[0]);
-  }, [slug]);
-
   const fetchProduct = useCallback(async () => {
     setLoading(true);
     try {
@@ -87,15 +52,14 @@ export default function ProductDetailPage() {
           setSelectedBranch(data.product.shop.branches[0]);
         }
       } else {
-        // Fallback demo product
-        setupDemoProduct();
+        setProduct(null);
       }
     } catch {
-      setupDemoProduct();
-  } finally {
-    setLoading(false);
-  }
-  }, [slug, setupDemoProduct]);
+      setProduct(null);
+    } finally {
+      setLoading(false);
+    }
+  }, [slug]);
 
   useEffect(() => {
   if (slug) fetchProduct();
@@ -216,7 +180,19 @@ export default function ProductDetailPage() {
     );
   }
 
-  if (!product) return null;
+  if (!product) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
+        <AuthHeader />
+        <main className="flex-1 flex flex-col items-center justify-center gap-3 p-12 text-center">
+          <h1 className="text-2xl font-black text-[#171717]">Product not found</h1>
+          <p className="text-sm text-[#6B7280]">This product is not in the marketplace catalog.</p>
+          <Link href="/search" className="text-sm font-bold text-[#03045E] hover:underline">Browse products</Link>
+        </main>
+        <AuthFooter />
+      </div>
+    );
+  }
 
   const primaryImage =
     product.images?.find((img: any) => img.isPrimary)?.fileUrl ||
@@ -231,8 +207,8 @@ export default function ProductDetailPage() {
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         {/* Breadcrumb & Language Switch */}
-        <div className="flex items-center justify-between pb-6 text-xs text-[#6B7280]">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-6 text-xs text-[#6B7280]">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             <Link href="/" className="hover:text-[#03045E] transition">
               {lang === "en" ? "Marketplace" : "Suuqa"}
             </Link>
@@ -244,12 +220,12 @@ export default function ProductDetailPage() {
               {product.shop?.name}
             </Link>
             <span>/</span>
-            <span className="text-[#171717] font-medium truncate max-w-[200px]">
+            <span className="text-[#171717] font-medium">
               {lang === "en" ? product.nameEn : product.nameSo}
             </span>
           </div>
 
-          <div className="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-[#CCCBD0] font-semibold">
+          <div className="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-[#CCCBD0] font-semibold self-start sm:self-auto">
             <button
               onClick={() => setLang("en")}
               className={`px-2 py-0.5 rounded-full transition ${
@@ -273,12 +249,13 @@ export default function ProductDetailPage() {
         <div className="bg-white rounded-3xl border border-[#CCCBD0]/70 p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left: Product Images */}
           <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="w-full aspect-square bg-[#EFF4FF] rounded-2xl border border-[#CCCBD0]/40 flex items-center justify-center p-8 overflow-hidden relative">
+            <div className="media-frame w-full aspect-square rounded-2xl border border-[#CCCBD0]/40 overflow-hidden relative">
               <Image
                 src={primaryImage}
                 alt={product.nameEn}
                 fill
-                className="w-full h-full object-contain hover:scale-105 transition duration-300"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover object-center hover:scale-105 transition duration-300"
               />
               {selectedVariant?.compareAtPrice && (
                 <div className="absolute top-4 left-4 bg-[#FF4747] text-white text-xs font-black px-3 py-1 rounded-full shadow-sm">
@@ -342,7 +319,7 @@ export default function ProductDetailPage() {
                         className={`px-4 py-2 rounded-xl text-xs font-bold border transition ${
                           selectedVariant?.id === v.id
                             ? "bg-[#03045E] text-white border-[#03045E] shadow-sm"
-                            : "bg-white text-[#171717] border-[#CCCBD0] hover:border-gray-400"
+                            : "bg-white text-[#171717] border-[#CCCBD0] hover:border-[#6B7280]"
                         }`}
                       >
                         {v.attributes?.Weight || v.attributes?.Size || v.sku} — ${v.price.toFixed(2)}
@@ -368,7 +345,7 @@ export default function ProductDetailPage() {
                         className={`p-3 rounded-xl text-left border text-xs transition ${
                           selectedBranch?.id === b.id
                             ? "bg-[#EFF4FF] border-[#03045E] text-[#03045E] font-bold"
-                            : "bg-white border-[#CCCBD0]/60 text-[#171717] hover:border-gray-400"
+                            : "bg-white border-[#CCCBD0]/60 text-[#171717] hover:border-[#6B7280]"
                         }`}
                       >
                         <span className="block font-bold">{b.name}</span>
@@ -380,18 +357,18 @@ export default function ProductDetailPage() {
               )}
 
               {/* Quantity Selector & Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-[#CCCBD0]/40">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-4 border-t border-[#CCCBD0]/40">
                 <div className="flex items-center border border-[#CCCBD0] rounded-xl overflow-hidden bg-white shrink-0">
                   <button aria-label="Decrease quantity"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="p-3 hover:bg-gray-100 text-[#171717] transition"
+                    className="p-3 hover:bg-[#F4F5F7] text-[#171717] transition"
                   >
                     <Minus aria-hidden="true" className="w-[16px] h-[16px]" />
                   </button>
                   <span className="px-5 font-bold text-sm text-[#171717]">{quantity}</span>
                   <button aria-label="Increase quantity"
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="p-3 hover:bg-gray-100 text-[#171717] transition"
+                    className="p-3 hover:bg-[#F4F5F7] text-[#171717] transition"
                   >
                     <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
                   </button>
@@ -424,16 +401,16 @@ export default function ProductDetailPage() {
                   aria-label="Toggle Wishlist"
                   className={`p-3.5 rounded-xl border transition flex items-center justify-center ${
                     isWishlisted
-                      ? "bg-rose-50 border-rose-200 text-rose-500"
-                      : "bg-white border-[#CCCBD0] text-[#6B7280] hover:text-rose-500 hover:border-rose-200"
+                      ? "bg-[rgba(255,71,71,0.12)] border-[#FF4747]/30 text-[#FF4747]"
+                      : "bg-white border-[#CCCBD0] text-[#6B7280] hover:text-[#FF4747] hover:border-[#FF4747]/30"
                   }`}
                 >
-                  <Heart aria-hidden="true" className={`w-[20px] h-[20px] ${isWishlisted ? "fill-rose-500" : ""}`} />
+                  <Heart aria-hidden="true" className={`w-[20px] h-[20px] ${isWishlisted ? "fill-[#FF4747]" : ""}`} />
                 </button>
               </div>
 
               {addedMessage && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 text-[#34BF87] text-xs font-bold rounded-xl flex items-center gap-2">
+                <div className="p-3 bg-[rgba(52,191,135,0.12)] border border-[#34BF87]/30 text-[#34BF87] text-xs font-bold rounded-xl flex items-center gap-2">
                   <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                   <span>{addedMessage}</span>
                   <Link href="/cart" className="ml-auto underline text-[#03045E]">
@@ -477,24 +454,6 @@ export default function ProductDetailPage() {
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF4FF] text-[#03045E] border border-[#03045E]/20">
                     <TrustBadgeIcon badge="Verified Merchant" />
                     {lang === "en" ? "Verified Merchant" : "Ganacsade La Xaqiijiyay"}
-                  </span>
-                )}
-                {badges?.isOfficialStore && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EB] text-[#FE974A] border border-[#FE974A]/20">
-                    <TrustBadgeIcon badge="Official Store" />
-                    {lang === "en" ? "Official Store" : "Dukaan Rasmi ah"}
-                  </span>
-                )}
-                {badges?.isAnzalotiExpress && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF3EB] text-[#FE974A] border border-[#FE974A]/20">
-                    <TrustBadgeIcon badge="Anzaloti Express" />
-                    {lang === "en" ? "Anzaloti Express" : "Gaarsiin Degdeg ah"}
-                  </span>
-                )}
-                {badges?.isTopRatedSeller && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#ECFFEC] text-[#34BF87] border border-[#34BF87]/20">
-                    <TrustBadgeIcon badge="Top Rated Seller" />
-                    {lang === "en" ? "Top Rated Seller" : "Ganacsade Heersare ah"}
                   </span>
                 )}
               </div>
