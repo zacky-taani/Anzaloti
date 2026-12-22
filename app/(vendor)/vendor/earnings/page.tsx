@@ -62,7 +62,7 @@ export default function VendorEarningsPage() {
             : "Live wallet balance, payout request status, and per-order commission statements."}
         </p>
       </header>
-      {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{error}</div>}
+      {error && <div role="alert" className="rounded-xl border border-[#FF4747]/30 bg-[rgba(255,71,71,0.12)] p-4 text-sm text-[#FF4747]">{error}</div>}
       {loading && <p className="text-sm text-[#6B7280] dark:text-[#9A9FA5]">{lang === "so" ? "Fadlan sug, waxaa la soo shubayaa dakhliga..." : "Loading earnings..."}</p>}
       {!loading && !error && (
         <>
