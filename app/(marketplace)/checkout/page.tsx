@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useLanguageStore } from "@/lib/i18n";
 import AuthHeader from "@/components/auth/AuthHeader";
@@ -106,6 +107,11 @@ export default function CheckoutPage() {
 
     if (items.length === 0) {
       setOrderError("Your cart is empty. Add products before placing an order.");
+      return;
+    }
+    const objectId = /^[a-f\d]{24}$/i;
+    if (items.some((item) => !objectId.test(item.productVariantId) || !objectId.test(item.branchId))) {
+      setOrderError("A cart item is not linked to a live product. Remove it, then add the product again from the catalog.");
       return;
     }
     if (!name.trim()) {
@@ -233,7 +239,7 @@ export default function CheckoutPage() {
             <button
               onClick={() => setLang("en")}
               className={`px-2.5 py-1 rounded-full transition ${
-                lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-gray-100"
+                lang === "en" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-[#F4F5F7]"
               }`}
             >
               EN
@@ -241,7 +247,7 @@ export default function CheckoutPage() {
             <button
               onClick={() => setLang("so")}
               className={`px-2.5 py-1 rounded-full transition ${
-                lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-gray-100"
+                lang === "so" ? "bg-[#03045E] text-white" : "text-[#171717] hover:bg-[#F4F5F7]"
               }`}
             >
               SO
@@ -252,7 +258,7 @@ export default function CheckoutPage() {
         {/* VIEW 1: PAYMENT SUBMISSION COMPLETED */}
         {paymentSuccess ? (
           <div className="max-w-xl mx-auto bg-white rounded-3xl p-10 border border-[#34BF87]/40 text-center shadow-lg my-12">
-            <div className="w-20 h-20 bg-[#ECFFEC] text-[#34BF87] rounded-full flex items-center justify-center mx-auto mb-6">
+            <div className="w-20 h-20 bg-[#EFF4FF] text-[#34BF87] rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 aria-hidden="true" className="w-[32px] h-[32px]" />
             </div>
             <h2 className="text-2xl font-black text-[#171717] mb-2">
@@ -311,7 +317,7 @@ export default function CheckoutPage() {
                         className={`p-4 rounded-2xl border-2 text-left transition transform active:scale-95 ${
                           isSelected
                             ? "border-[#03045E] bg-[#EFF4FF] shadow-sm"
-                            : "border-[#CCCBD0]/60 bg-white hover:border-gray-400"
+                            : "border-[#CCCBD0]/60 bg-white hover:border-[#6B7280]"
                         }`}
                       >
                         <div
@@ -353,7 +359,7 @@ export default function CheckoutPage() {
                       <button
                         type="button"
                         onClick={() => copyToClipboard(activeProvider.merchantNumber, "merchant")}
-                        className="p-1.5 hover:bg-gray-100 rounded-lg text-gray-500 text-xs flex items-center gap-1 font-bold"
+                        className="p-1.5 hover:bg-[#F4F5F7] rounded-lg text-[#6B7280] text-xs flex items-center gap-1 font-bold"
                       >
                         <Copy aria-hidden="true" className="w-[16px] h-[16px]" />
                         {copiedKey === "merchant" ? "Copied!" : "Copy"}
@@ -370,7 +376,7 @@ export default function CheckoutPage() {
                       <button
                         type="button"
                         onClick={() => copyToClipboard(grandTotal.toFixed(2), "amount")}
-                        className="p-1.5 hover:bg-gray-100 rounded-lg text-gray-500 text-xs flex items-center gap-1 font-bold"
+                        className="p-1.5 hover:bg-[#F4F5F7] rounded-lg text-[#6B7280] text-xs flex items-center gap-1 font-bold"
                       >
                         <Copy aria-hidden="true" className="w-[16px] h-[16px]" />
                         {copiedKey === "amount" ? "Copied!" : "Copy"}
@@ -380,7 +386,7 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* 15-Minute Expiry Countdown Notice */}
-                <div className="mt-6 flex items-center gap-3 p-4 bg-[#FFF8F2] rounded-2xl border border-[#FE974A]/40 text-xs text-[#171717]">
+                <div className="mt-6 flex items-center gap-3 p-4 bg-[#EFF4FF] rounded-2xl border border-[#FE974A]/40 text-xs text-[#171717]">
                   <AlertCircle aria-hidden="true" className="w-[20px] h-[20px] text-[#FE974A] shrink-0" />
                   <span>
                     {lang === "en"
@@ -484,7 +490,7 @@ export default function CheckoutPage() {
                 </h3>
 
                 {orderError && (
-                  <div className="p-4 bg-red-50 border border-red-200 text-[#FF4747] rounded-xl text-xs font-bold flex items-center gap-2">
+                  <div className="p-4 bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 text-[#FF4747] rounded-xl text-xs font-bold flex items-center gap-2">
                     <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                     <span>{orderError}</span>
                   </div>
@@ -576,14 +582,25 @@ export default function CheckoutPage() {
                   {lang === "en" ? "Items in this Order" : "Alaabta Dalabkan Ku Jirta"}
                 </h3>
 
-                <div className="divide-y divide-gray-100 py-3 space-y-3">
+                <div className="divide-y divide-[#CCCBD0] py-3 space-y-3">
                   {items.map((item) => (
-                    <div key={item.productVariantId} className="flex justify-between items-center text-xs pt-3">
-                      <div>
-                        <span className="font-bold text-[#171717] block">{item.productName}</span>
-                        <span className="text-[#6B7280]">
-                          {item.quantity} x ${item.unitPrice.toFixed(2)} ({item.shopName})
-                        </span>
+                    <div key={item.productVariantId} className="flex justify-between items-center gap-3 text-xs pt-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="media-frame relative w-12 h-12 rounded-lg overflow-hidden shrink-0">
+                          <Image
+                            src={item.productImage || "/products/trending/camel-milk.jpg"}
+                            alt={item.productName}
+                            fill
+                            sizes="48px"
+                            className="object-cover object-center"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="font-bold text-[#171717] block truncate">{item.productName}</span>
+                          <span className="text-[#6B7280]">
+                            {item.quantity} x ${item.unitPrice.toFixed(2)} ({item.shopName})
+                          </span>
+                        </div>
                       </div>
                       <span className="font-black text-[#171717]">
                         ${(item.quantity * item.unitPrice).toFixed(2)}
@@ -603,7 +620,7 @@ export default function CheckoutPage() {
                     <span className="font-bold text-[#171717]">${calc?.totalDeliveryFee.toFixed(2)}</span>
                   </div>
 
-                  <div className="flex justify-between items-baseline pt-3 border-t border-gray-100 text-base">
+                  <div className="flex justify-between items-baseline pt-3 border-t border-[#CCCBD0] text-base">
                     <span className="font-black text-[#171717]">
                       {lang === "en" ? "Total Due" : "Wadarta Guud"}
                     </span>
