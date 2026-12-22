@@ -184,27 +184,29 @@ const ALL_16_CATEGORIES: CategoryItem[] = [
 
 export default function CategoriesPage() {
   const lang = useLanguageStore((state) => state.lang);
-  const [categories, setCategories] = useState<CategoryItem[]>(ALL_16_CATEGORIES);
+  const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     fetch("/api/categories")
       .then((res) => res.json())
       .then((data) => {
-        if (data.success && Array.isArray(data.categories) && data.categories.length >= ALL_16_CATEGORIES.length) {
-          const mapped = data.categories.map((c: any) => {
-            const fallback = ALL_16_CATEGORIES.find((item) => item.slug === c.slug);
-            return {
-              id: c.id,
-              name: c.nameEn || c.name || fallback?.name || "Category",
-              nameSo: c.nameSo || fallback?.nameSo,
-              slug: c.slug || fallback?.slug || "category",
-              description: c.description || fallback?.description || "Authentic Somali marketplace catalog with fast doorstep delivery.",
-              descriptionSo: fallback?.descriptionSo || "Adeeg hufan iyo badeecooyin tayo sare leh oo dalka oo dhan la gaarsiinayo.",
-              image: c.image || fallback?.image || "/categories/ref-cat-groceries.jpg",
-              productCount: c._count?.products || fallback?.productCount || 20,
-            };
-          });
+        if (data.success && Array.isArray(data.categories)) {
+          const mapped = data.categories
+            .filter((c: any) => !c.parentId)
+            .map((c: any) => {
+              const fallback = ALL_16_CATEGORIES.find((item) => item.slug === c.slug);
+              return {
+                id: c.id,
+                name: c.nameEn || c.name || fallback?.name || "Category",
+                nameSo: c.nameSo || fallback?.nameSo,
+                slug: c.slug || fallback?.slug || "category",
+                description: c.description || fallback?.description || "Products from verified Anzaloti merchants.",
+                descriptionSo: fallback?.descriptionSo || "Alaab ka timid ganacsatada Anzaloti ee la hubiyay.",
+                image: c.imageUrl || c.image || fallback?.image || "/categories/ref-cat-groceries.jpg",
+                productCount: typeof c._count?.products === "number" ? c._count.products : 0,
+              };
+            });
           setCategories(mapped);
         }
       })
@@ -223,7 +225,7 @@ export default function CategoriesPage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-[#0D0E11] text-[#171717] dark:text-[#EAEAEA] font-sans transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-black text-[#171717] dark:text-[#FFFFFF] font-sans transition-colors duration-200">
       <AuthHeader />
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-10">
@@ -232,7 +234,7 @@ export default function CategoriesPage() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#171717] dark:text-white tracking-tight">
             {lang === "en" ? "Explore Marketplace Categories" : "Sahmi Qaybaha Badeecadaha"}
           </h1>
-          <p className="text-sm sm:text-base text-[#6B7280] dark:text-[#9DA4B0] leading-relaxed max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed max-w-2xl mx-auto">
             {lang === "en"
               ? "Discover authentic studio-catalogued products from verified Somali merchants across Mogadishu, Hargeisa, Kismayo, and nationwide delivery."
               : "Ka hel badeecado tayo sare leh oo ay bixiyaan ganacsatada Soomaaliyeed ee Muqdisho, Hargeysa, Kismaayo iyo gobollada dalka oo dhan."}
@@ -240,13 +242,13 @@ export default function CategoriesPage() {
 
           {/* Search Bar */}
           <div className="relative max-w-lg mx-auto pt-2">
-            <Search aria-hidden="true" className="w-[20px] h-[20px] text-[#6B7280] dark:text-[#9DA4B0] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search aria-hidden="true" className="w-[20px] h-[20px] text-[#6B7280] dark:text-[#9A9FA5] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={lang === "en" ? "Search all 16 categories..." : "Raadi dhammaan 16-ka qaybood..."}
-              className="w-full pl-12 pr-4 py-3.5 bg-white dark:bg-[#16181D] border border-[#CCCBD0] dark:border-[#2B303B] rounded-2xl text-sm text-[#171717] dark:text-white placeholder-[#9DA4B0] outline-none focus:border-[#03045E] dark:focus:border-[#5B8DEF] shadow-xs transition"
+              className="w-full pl-12 pr-4 py-3.5 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-2xl text-sm text-[#171717] dark:text-white placeholder-[#9A9FA5] outline-none focus:border-[#03045E] dark:focus:border-[#E1EAFF] shadow-xs transition"
             />
           </div>
         </div>
@@ -257,11 +259,11 @@ export default function CategoriesPage() {
             <Link
               key={cat.id}
               href={`/category/${cat.slug}`}
-              className="bg-white dark:bg-[#16181D] rounded-3xl border border-[#CCCBD0]/60 dark:border-[#2B303B] overflow-hidden shadow-xs hover:shadow-xl hover:border-[#03045E] dark:hover:border-[#5B8DEF] transition duration-300 group flex flex-col justify-between"
+              className="bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/60 dark:border-[#3D3D3D] overflow-hidden shadow-xs hover:shadow-xl hover:border-[#03045E] dark:hover:border-[#E1EAFF] transition duration-300 group flex flex-col justify-between"
             >
               <div>
                 {/* Real Photo Thumbnail */}
-                <div className="relative w-full h-44 overflow-hidden bg-gray-100 dark:bg-[#20242C]">
+                <div className="media-frame relative w-full h-44 overflow-hidden">
                   <Image
                     src={cat.image}
                     alt={cat.name}
@@ -269,36 +271,36 @@ export default function CategoriesPage() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover group-hover:scale-108 transition duration-500 ease-out"
                   />
-                  <span className="absolute bottom-3 right-3 bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
-                    {cat.productCount} {lang === "en" ? "products" : "alaab"}
+                  <span className="absolute bottom-3 right-3 bg-[#171717]/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                    {cat.productCount} {lang === "en" ? (cat.productCount === 1 ? "product" : "products") : "alaab"}
                   </span>
                 </div>
 
                 <div className="p-5 space-y-1.5">
-                  <h3 className="text-base font-bold text-[#171717] dark:text-white group-hover:text-[#03045E] dark:group-hover:text-[#5B8DEF] transition">
+                  <h3 className="text-base font-bold text-[#171717] dark:text-white group-hover:text-[#03045E] dark:group-hover:text-[#E1EAFF] transition">
                     {lang === "so" && cat.nameSo ? cat.nameSo : cat.name}
                   </h3>
                   {cat.nameSo && lang === "en" && (
-                    <span className="text-xs text-[#6B7280] dark:text-[#9DA4B0] block font-medium">
+                    <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block font-medium">
                       {cat.nameSo}
                     </span>
                   )}
                   {cat.name && lang === "so" && (
-                    <span className="text-xs text-[#6B7280] dark:text-[#9DA4B0] block font-medium">
+                    <span className="text-xs text-[#6B7280] dark:text-[#9A9FA5] block font-medium">
                       {cat.name}
                     </span>
                   )}
-                  <p className="text-xs text-[#6B7280] dark:text-[#9DA4B0] line-clamp-2 leading-relaxed pt-1">
+                  <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] line-clamp-2 leading-relaxed pt-1">
                     {lang === "so" ? cat.descriptionSo : cat.description}
                   </p>
                 </div>
               </div>
 
-              <div className="px-5 pb-5 pt-3 border-t border-[#CCCBD0]/40 dark:border-[#2B303B]/60 flex items-center justify-between mt-auto">
-                <span className="text-xs font-semibold text-[#6B7280] dark:text-[#9DA4B0]">
+              <div className="px-5 pb-5 pt-3 border-t border-[#CCCBD0]/40 dark:border-[#3D3D3D]/60 flex items-center justify-between mt-auto">
+                <span className="text-xs font-semibold text-[#6B7280] dark:text-[#9A9FA5]">
                   {lang === "en" ? "In Stock" : "Waa Diyaar"}
                 </span>
-                <span className="text-xs font-bold text-[#03045E] dark:text-[#5B8DEF] flex items-center gap-1.5 group-hover:translate-x-1 transition">
+                <span className="text-xs font-bold text-[#03045E] dark:text-[#E1EAFF] flex items-center gap-1.5 group-hover:translate-x-1 transition">
                   <span>{lang === "en" ? "Browse Catalog" : "Sahmi Qaybta"}</span>
                   <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                 </span>
