@@ -117,7 +117,7 @@ export default function OrderTrackingLookupPage() {
             </div>
 
             {errorMessage && (
-              <div className="p-3.5 bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold rounded-xl flex items-center gap-2">
+              <div className="p-3.5 bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 text-[#FF4747] text-xs font-bold rounded-xl flex items-center gap-2">
                 <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -150,7 +150,7 @@ export default function OrderTrackingLookupPage() {
         {/* 3 Step Delivery Process Guide */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
           <div className="bg-white rounded-2xl border border-[#CCCBD0]/60 p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#03045E] flex items-center justify-center font-black">
+            <div className="w-10 h-10 rounded-xl bg-[#EFF4FF] text-[#03045E] flex items-center justify-center font-black">
               1
             </div>
             <h3 className="font-bold text-base text-[#171717]">
@@ -164,7 +164,7 @@ export default function OrderTrackingLookupPage() {
           </div>
 
           <div className="bg-white rounded-2xl border border-[#CCCBD0]/60 p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#34BF87] flex items-center justify-center font-black">
+            <div className="w-10 h-10 rounded-xl bg-[rgba(52,191,135,0.12)] text-[#34BF87] flex items-center justify-center font-black">
               2
             </div>
             <h3 className="font-bold text-base text-[#171717]">
@@ -172,13 +172,13 @@ export default function OrderTrackingLookupPage() {
             </h3>
             <p className="text-xs text-[#6B7280] leading-relaxed">
               {lang === "en"
-                ? "Shop staff packs fresh groceries and hands packages to the nearest assigned Anzaloti-Delivery courier."
-                : "Dukaanku wuxuu xirayaa alaabta isagoo u dhiibaya darawalka Anzaloti-Delivery."}
+                ? "Shop staff packs your order and hands the package to the nearest assigned Anzaloti-Delivery courier."
+                : "Dukaanku wuxuu xirayaa dalabkaaga isagoo u dhiibaya darawalka Anzaloti-Delivery."}
             </p>
           </div>
 
           <div className="bg-white rounded-2xl border border-[#CCCBD0]/60 p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#FE974A] flex items-center justify-center font-black">
+            <div className="w-10 h-10 rounded-xl bg-[rgba(254,151,74,0.12)] text-[#FE974A] flex items-center justify-center font-black">
               3
             </div>
             <h3 className="font-bold text-base text-[#171717]">
