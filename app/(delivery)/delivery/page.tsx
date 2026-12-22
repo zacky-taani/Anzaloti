@@ -177,7 +177,7 @@ export default function CourierDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white font-sans p-4 sm:p-8 space-y-8 transition-colors duration-150">
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-black text-[#171717] dark:text-white font-sans p-4 sm:p-8 space-y-8 transition-colors duration-150">
       {/* Top Banner & Online Toggle */}
       <div className="bg-white dark:bg-[#242424] rounded-3xl border border-[#CCCBD0]/70 dark:border-[#3D3D3D] p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
@@ -191,7 +191,7 @@ export default function CourierDashboardPage() {
               </h1>
               <span
                 className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                  isOnline ? "bg-[#34BF87]/15 text-[#34BF87]" : "bg-gray-100 dark:bg-[#3D3D3D] text-gray-500 dark:text-gray-400"
+                  isOnline ? "bg-[#34BF87]/15 text-[#34BF87]" : "bg-[#F4F5F7] dark:bg-[#3D3D3D] text-[#6B7280] dark:text-[#6B7280]"
                 }`}
               >
                 {!profileLoaded ? "Loading" : isApproved ? (isOnline ? "Online (Active)" : "Offline") : `KYC ${kycStatus}`}
@@ -230,8 +230,8 @@ export default function CourierDashboardPage() {
             disabled={loading || !isApproved || !profileLoaded}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition shadow-xs ${
               isOnline
-                ? "bg-[#34BF87] text-white hover:bg-[#2fa373]"
-                : "bg-gray-200 dark:bg-[#3D3D3D] text-[#171717] dark:text-white hover:bg-gray-300 dark:hover:bg-[#4D4D4D]"
+                ? "bg-[#34BF87] text-white hover:bg-[#34BF87]"
+                : "bg-[#CCCBD0] dark:bg-[#3D3D3D] text-[#171717] dark:text-white hover:bg-[#CCCBD0] dark:hover:bg-[#3D3D3D]"
             }`}
           >
             <Power aria-hidden="true" className="w-[16px] h-[16px]" />
@@ -239,9 +239,9 @@ export default function CourierDashboardPage() {
           </button>
         </div>
       </div>
-      {errorMsg && <div role="alert" className="rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 p-3 text-sm text-red-800 dark:text-red-400">{errorMsg}</div>}
+      {errorMsg && <div role="alert" className="rounded-xl border border-[#FF4747]/30 dark:border-[#FF4747]/40 bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] p-3 text-sm text-[#FF4747] dark:text-[#FF4747]">{errorMsg}</div>}
       {profileLoaded && !isApproved && (
-        <div role="status" className="rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-400">
+        <div role="status" className="rounded-2xl border border-[#FE974A]/30 dark:border-[#FE974A]/40 bg-[rgba(254,151,74,0.12)] dark:bg-[#2A2219] p-4 text-sm text-[#FE974A] dark:text-[#FE974A]">
           Your courier application is {kycStatus.toLowerCase()}. You cannot go online or receive dispatches until Platform Logistics completes your document, mobile-money, and safety review.
         </div>
       )}
@@ -273,7 +273,7 @@ export default function CourierDashboardPage() {
             <span className="text-xs font-bold text-[#6B7280] dark:text-[#9A9FA5]">
               {lang === "en" ? "Courier Tier" : "Heerka Darawalka"}
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#FFF8EB] dark:bg-[#FE974A]/15 text-[#FE974A] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#EFF4FF] dark:bg-[#FE974A]/15 text-[#FE974A] flex items-center justify-center">
               <Award aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
@@ -403,7 +403,7 @@ export default function CourierDashboardPage() {
 
             {/* Right: Handover Action Button */}
             <div className="lg:col-span-5 flex flex-col justify-center">
-              <div className="bg-[#FFF8F2] rounded-2xl border border-[#FE974A]/40 p-6 text-center space-y-4">
+              <div className="bg-[#EFF4FF] rounded-2xl border border-[#FE974A]/40 p-6 text-center space-y-4">
                 <div className="w-12 h-12 bg-white rounded-full mx-auto flex items-center justify-center text-[#FE974A] shadow-xs">
                   <KeyRound aria-hidden="true" className="w-[24px] h-[24px]" />
                 </div>
@@ -445,11 +445,11 @@ export default function CourierDashboardPage() {
 
       {/* OTP HANDOVER MODAL */}
       {showOtpModal && activeRoute && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#171717]/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-[#CCCBD0]">
             {handoverSuccess ? (
               <div className="text-center py-6 space-y-3">
-                <div className="w-16 h-16 bg-[#ECFFEC] text-[#34BF87] rounded-full mx-auto flex items-center justify-center">
+                <div className="w-16 h-16 bg-[#EFF4FF] text-[#34BF87] rounded-full mx-auto flex items-center justify-center">
                   <CheckCircle2 aria-hidden="true" className="w-[32px] h-[32px]" />
                 </div>
                 <h3 className="text-xl font-black text-[#171717]">
@@ -473,7 +473,7 @@ export default function CourierDashboardPage() {
                 </p>
 
                 {errorMsg && (
-                  <div className="p-3 bg-red-50 border border-red-200 text-[#FF4747] text-xs font-bold rounded-xl flex items-center gap-2 mb-4">
+                  <div className="p-3 bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 text-[#FF4747] text-xs font-bold rounded-xl flex items-center gap-2 mb-4">
                     <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
@@ -513,14 +513,14 @@ export default function CourierDashboardPage() {
                     <button
                       type="button"
                       onClick={() => setShowOtpModal(false)}
-                      className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 font-bold rounded-xl text-xs text-[#171717] transition"
+                      className="flex-1 py-3 bg-[#F4F5F7] hover:bg-[#CCCBD0] font-bold rounded-xl text-xs text-[#171717] transition"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={verifying}
-                      className="flex-1 py-3 bg-[#34BF87] hover:bg-[#2fa373] font-bold rounded-xl text-xs text-white transition shadow-sm"
+                      className="flex-1 py-3 bg-[#34BF87] hover:bg-[#34BF87] font-bold rounded-xl text-xs text-white transition shadow-sm"
                     >
                       {verifying ? "Verifying..." : "Verify & Complete"}
                     </button>
@@ -534,7 +534,7 @@ export default function CourierDashboardPage() {
 
       {/* CASHOUT MODAL */}
       {showCashoutModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#171717]/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-[#CCCBD0]">
             <h3 className="text-lg font-black text-[#171717] mb-1">
               {lang === "en" ? "Courier Wallet Cashout" : "La Bax Lacagtaada"}
@@ -544,7 +544,7 @@ export default function CourierDashboardPage() {
             </p>
 
             {cashoutSuccess ? (
-              <div role="status" className="p-4 bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold rounded-xl text-center">
+              <div role="status" className="p-4 bg-[rgba(254,151,74,0.12)] border border-[#FE974A]/30 text-[#FE974A] text-xs font-bold rounded-xl text-center">
                 {cashoutSuccess}
               </div>
             ) : (
@@ -557,7 +557,7 @@ export default function CourierDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setShowCashoutModal(false)}
-                    className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 font-bold rounded-xl text-xs text-[#171717] transition"
+                    className="flex-1 py-2.5 bg-[#F4F5F7] hover:bg-[#CCCBD0] font-bold rounded-xl text-xs text-[#171717] transition"
                   >
                     Cancel
                   </button>
