@@ -71,7 +71,7 @@ const DEMO_COMPARE: CompareProduct[] = [
 
 export default function ComparePage() {
   const lang = useLanguageStore((state) => state.lang);
-  const [products, setProducts] = useState<CompareProduct[]>(DEMO_COMPARE);
+  const [products, setProducts] = useState<CompareProduct[]>([]);
 
   useEffect(() => {
     try {
@@ -94,11 +94,11 @@ export default function ComparePage() {
             id: p.id,
             nameEn: p.nameEn,
             nameSo: p.nameSo || p.nameEn,
-            slug: p.slug,
+            slug: p.slug || p.id,
             price: p.minPrice || p.variants?.[0]?.price || 2.5,
-            image: p.primaryImage || p.images?.[0]?.fileUrl || "/products/trending/camel-milk.jpg",
-            shopName: p.shop?.name || "Bakaara Fresh Supermarket",
-            category: p.category?.nameEn || "Fresh Produce",
+            image: p.primaryImage || p.images?.[0]?.fileUrl || "/products/smartphone.jpg",
+            shopName: p.shop?.name || "Verified Merchant",
+            category: p.category?.nameEn || "Marketplace",
             deliveryMethod: "Anzaloti-Delivery ($1.50) & Pickup",
             stockStatus: "In Stock",
           }));
@@ -180,7 +180,7 @@ export default function ComparePage() {
                 <tbody>
                   {/* Image & Title Row */}
                   <tr className="border-b border-[#CCCBD0]/40">
-                    <th className="p-5 bg-[#F9FAF8] font-bold text-[#6B7280] w-48 text-xs uppercase tracking-wider">
+                    <th className="p-5 bg-[#F4F5F7] font-bold text-[#6B7280] w-48 text-xs uppercase tracking-wider">
                       {lang === "en" ? "Product" : "Badeecada"}
                     </th>
                     {products.map((p) => (
@@ -188,15 +188,15 @@ export default function ComparePage() {
                         <div className="relative">
                           <button aria-label="Remove from comparison"
                             onClick={() => removeProduct(p.id)}
-                            className="absolute top-0 right-0 p-1 text-[#6B7280] hover:text-rose-600 rounded-full"
+                            className="absolute top-0 right-0 p-1 text-[#6B7280] hover:text-[#FF4747] rounded-full"
                           >
                             <Trash2 aria-hidden="true" className="w-[16px] h-[16px]" />
                           </button>
-                          <div className="h-32 bg-[#F9FAF8] rounded-xl p-3 flex items-center justify-center mb-3">
-                            <Image src={p.image} alt={p.nameEn} width={240} height={128} className="max-h-full w-auto object-contain" />
+                          <div className="media-frame relative h-32 rounded-xl mb-3 overflow-hidden">
+                            <Image src={p.image} alt={p.nameEn} fill sizes="240px" className="object-cover object-center" />
                           </div>
                           <Link
-                            href={`/product/${p.slug}`}
+                            href={`/product/${p.slug || p.id}`}
                             className="font-bold text-sm text-[#171717] hover:text-[#03045E] block"
                           >
                             {lang === "en" ? p.nameEn : p.nameSo}
@@ -208,7 +208,7 @@ export default function ComparePage() {
 
                   {/* Price Row */}
                   <tr className="border-b border-[#CCCBD0]/40">
-                    <th className="p-5 bg-[#F9FAF8] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
+                    <th className="p-5 bg-[#F4F5F7] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
                       {lang === "en" ? "Price" : "Qiimaha"}
                     </th>
                     {products.map((p) => (
@@ -220,7 +220,7 @@ export default function ComparePage() {
 
                   {/* Vendor Shop Row */}
                   <tr className="border-b border-[#CCCBD0]/40">
-                    <th className="p-5 bg-[#F9FAF8] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
+                    <th className="p-5 bg-[#F4F5F7] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
                       {lang === "en" ? "Vendor Shop" : "Dukaanka"}
                     </th>
                     {products.map((p) => (
@@ -235,7 +235,7 @@ export default function ComparePage() {
 
                   {/* Category Row */}
                   <tr className="border-b border-[#CCCBD0]/40">
-                    <th className="p-5 bg-[#F9FAF8] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
+                    <th className="p-5 bg-[#F4F5F7] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
                       {lang === "en" ? "Category" : "Qaybta"}
                     </th>
                     {products.map((p) => (
@@ -247,7 +247,7 @@ export default function ComparePage() {
 
                   {/* Delivery Method Row */}
                   <tr className="border-b border-[#CCCBD0]/40">
-                    <th className="p-5 bg-[#F9FAF8] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
+                    <th className="p-5 bg-[#F4F5F7] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
                       {lang === "en" ? "Logistics" : "Gaarsiinta"}
                     </th>
                     {products.map((p) => (
@@ -262,11 +262,11 @@ export default function ComparePage() {
 
                   {/* Stock Status Row */}
                   <tr className="border-b border-[#CCCBD0]/40">
-                    <th className="p-5 bg-[#F9FAF8] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
+                    <th className="p-5 bg-[#F4F5F7] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
                       {lang === "en" ? "Availability" : "Helitaanka"}
                     </th>
                     {products.map((p) => (
-                      <td key={p.id} className="p-5 text-xs font-bold text-emerald-600">
+                      <td key={p.id} className="p-5 text-xs font-bold text-[#34BF87]">
                         {p.stockStatus}
                       </td>
                     ))}
@@ -274,7 +274,7 @@ export default function ComparePage() {
 
                   {/* Action Row */}
                   <tr>
-                    <th className="p-5 bg-[#F9FAF8] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
+                    <th className="p-5 bg-[#F4F5F7] font-bold text-[#6B7280] text-xs uppercase tracking-wider">
                       {lang === "en" ? "Action" : "Tallaabo"}
                     </th>
                     {products.map((p) => (
