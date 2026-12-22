@@ -296,6 +296,7 @@ model Category {
   nameEn              String
   nameSo              String
   slug                String              @unique
+  imageUrl            String?
   parentId            String?             @db.ObjectId
   parent              Category?           @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   subcategories       Category[]          @relation("CategoryHierarchy")
@@ -328,6 +329,7 @@ model Product {
   category           Category         @relation(fields: [categoryId], references: [id])
   nameEn             String
   nameSo             String
+  slug               String?             @unique
   descriptionEn      String?
   descriptionSo      String?
   condition          String           @default("New") // "New" | "Refurbished" | "Used"
