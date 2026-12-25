@@ -36,13 +36,13 @@
 
 html.dark {
   --bg-page: #000000;
-  --bg-surface: #0D0D0F;
+  --bg-surface: #000000;
   --bg-header: #000000;
-  --border-subtle: #222226;
+  --border-subtle: #3D3D3D;
   --text-primary: #FFFFFF;
-  --text-muted: #A1A1AA;
+  --text-muted: #9A9FA5;
   --icon-primary: var(--color-pale-blue);
-  --nav-active-bg: #18181B;
+  --nav-active-bg: #000000;
   --nav-active-text: #FFFFFF;
   --status-pending-bg: #2A2219;
   --status-success-bg: #152A20;
@@ -141,15 +141,17 @@ svg.lucide {
   }
 
   html.dark header:not([data-theme-ignore]),
+  html.dark footer:not([data-theme-ignore]),
   html.dark aside:not([data-theme-ignore]):not(.admin-sidebar),
-  html.dark nav:not([data-theme-ignore]) {
+  html.dark nav:not([data-theme-ignore]),
+  html.dark .dark\:bg-black {
     background-color: #000000 !important;
-    border-color: #222226 !important;
+    border-color: #3D3D3D !important;
   }
 
   html.dark aside.admin-sidebar {
     background-color: #000000 !important;
-    border-color: #222226 !important;
+    border-color: #3D3D3D !important;
     color: #FFFFFF !important;
   }
 
@@ -166,83 +168,71 @@ svg.lucide {
 
   html.dark .bg-white,
   html.dark .bg-\[\#FFFFFF\],
-  html.dark .bg-\[\#FAFAFA\],
-  html.dark .bg-\[\#F9FAF8\],
   html.dark .bg-\[\#F4F5F7\],
-  html.dark .bg-\[\#F4F6FA\],
+  html.dark .bg-\[\#242424\],
+  html.dark .bg-\[\#1E1E1E\],
+  html.dark .dark\:bg-\[\#242424\],
+  html.dark .dark\:bg-\[\#1E1E1E\],
   html.dark .anzaloti-card,
   html.dark [role="dialog"],
   html.dark [role="menu"],
   html.dark .shadow-xl,
   html.dark .shadow-2xl {
-    background-color: #0D0D0F !important;
+    background-color: #000000 !important;
   }
 
   html.dark .anzaloti-card {
-    border-color: #222226 !important;
+    border-color: #3D3D3D !important;
   }
 
   html.dark .border-\[\#CCCBD0\],
   html.dark .border-\[\#CCCBD0\]\/40,
   html.dark .border-\[\#CCCBD0\]\/60,
   html.dark .border-\[\#CCCBD0\]\/70,
-  html.dark .border-\[\#ECECEC\],
   html.dark .border-\[\#E1EAFF\],
-  html.dark .border-gray-100,
-  html.dark .border-gray-200,
-  html.dark .border-gray-300,
   html.dark .divide-\[\#CCCBD0\],
   html.dark .divide-\[\#CCCBD0\]\/40,
   html.dark .divide-\[\#CCCBD0\]\/50,
-  html.dark .divide-\[\#ECECEC\],
-  html.dark .divide-gray-100,
-  html.dark .divide-gray-200,
   html.dark table td,
   html.dark table tbody tr {
-    border-color: #222226 !important;
+    border-color: #3D3D3D !important;
   }
 
   html.dark .text-\[\#171717\],
-  html.dark .text-\[\#253D4E\],
-  html.dark .text-gray-900,
-  html.dark .text-gray-800,
   html.dark .text-black {
     color: #FFFFFF !important;
   }
 
-  html.dark .text-\[\#6B7280\],
-  html.dark .text-\[\#7E7E7E\],
-  html.dark .text-gray-600,
-  html.dark .text-gray-500 {
-    color: #A1A1AA !important;
+  html.dark .text-\[\#6B7280\] {
+    color: #9A9FA5 !important;
   }
 
   html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
   html.dark select,
   html.dark textarea {
-    background-color: #0D0D0F !important;
-    border-color: #27272A !important;
+    background-color: #000000 !important;
+    border-color: #3D3D3D !important;
     color: #FFFFFF !important;
   }
 
   html.dark input::placeholder,
   html.dark textarea::placeholder {
-    color: #71717A !important;
+    color: #9A9FA5 !important;
   }
 
   html.dark table {
-    color: #E0E0E0 !important;
+    color: #CCCBD0 !important;
   }
 
   html.dark table thead tr,
   html.dark table th {
-    background-color: #1A1A1A !important;
+    background-color: #000000 !important;
     border-color: #3D3D3D !important;
     color: #9A9FA5 !important;
   }
 
   html.dark table tbody tr:hover {
-    background-color: #2D2D2D !important;
+    background-color: #000000 !important;
   }
 
   html.dark .bg-\[\#03045E\] {
@@ -251,13 +241,17 @@ svg.lucide {
   }
 
   html.dark .text-\[\#03045E\] {
-    color: #7B96FF !important;
+    color: #E1EAFF !important;
   }
 
   html.dark .bg-\[\#EFF4FF\]:not([class*="dark:bg-"]),
-  html.dark .bg-\[\#E1EAFF\]:not([class*="dark:bg-"]),
-  html.dark .bg-blue-50:not([class*="dark:bg-"]) {
-    background-color: rgb(47 78 255 / 16%) !important;
+  html.dark .bg-\[\#E1EAFF\]:not([class*="dark:bg-"]) {
+    background-color: #000000 !important;
+  }
+
+  /* Keep product and category photos filling their frames in dark mode */
+  html.dark .media-frame {
+    background-color: #ffffff !important;
   }
 
   /* Leaflet Map Dark Mode & Styling */
@@ -273,5 +267,16 @@ svg.lucide {
 
   .leaflet-popup-tip {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .media-frame {
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff;
+  }
+
+  .media-frame img {
+    object-fit: cover;
+    object-position: center;
   }
 }
