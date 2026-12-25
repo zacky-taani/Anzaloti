@@ -53,7 +53,18 @@ export async function GET(request: Request) {
   try {
     const session = await getServerSession(authOptions);
     if (session?.user && session.user.role !== UserRole.Customer) {
-      return NextResponse.json({ success: false, error: "Only customers can access a shopping cart." }, { status: 403 });
+      return jsonResponse({
+        success: true,
+        cart: null,
+        items: [],
+        calculation: {
+          shopGroups: [],
+          totalItemCount: 0,
+          totalSubtotal: 0,
+          totalDeliveryFee: 0,
+          grandTotal: 0,
+        },
+      }, 200);
     }
     const userId = session?.user?.id;
     const sessionId = userId ? null : getSessionId(request) || crypto.randomUUID();
