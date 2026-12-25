@@ -22,6 +22,16 @@ export type CategoryItem = {
   tagsSo: string[];
 };
 
+const CATEGORY_IMAGES: Record<string, string> = {
+  "electronics-mobile": "/categories/cat-electronics.jpg",
+  "home-living": "/categories/cat-home-kitchen.jpg",
+  "fashion-clothing": "/categories/cat-fashion.jpg",
+  "beauty-fragrance": "/categories/cat-skincare.jpg",
+  industrial: "/categories/cat-industrial.jpg",
+  "office-products": "/categories/cat-office.jpg",
+  "groceries-produce": "/categories/ref-cat-groceries.jpg",
+};
+
 const EIGHT_CATEGORIES: CategoryItem[] = [
   {
     id: "cat-electronics",
@@ -31,10 +41,10 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     image: "/categories/ref-cat-1.jpg",
     description: "Smartphones, mirrorless cameras, studio headphones & tech gear.",
     descriptionSo: "Telefoonno casri ah, kaamirooyin, sameecado & qalab tiknoolaji.",
-    itemCountLabel: "140+ Products",
-    itemCountLabelSo: "140+ Alaab",
-    highlight: "Verified Tech • Warranty",
-    highlightSo: "Tiknoolaji La Hubiyay • Damaanad",
+    itemCountLabel: "Browse products",
+    itemCountLabelSo: "Eeg alaabta",
+    highlight: "Verified merchants",
+    highlightSo: "Ganacsato la hubiyay",
     tags: ["Phones", "Cameras", "Audio"],
     tagsSo: ["Telefoonno", "Kaamiro", "Maqal"],
   },
@@ -46,10 +56,10 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     image: "/categories/ref-cat-2.jpg",
     description: "Stainless cookware, thermoses, dining sets & kitchen essentials.",
     descriptionSo: "Dheri bir ah, falaasado, maacuunta cuntada & agabka jikada.",
-    itemCountLabel: "210+ Products",
-    itemCountLabelSo: "210+ Alaab",
-    highlight: "Top Quality • Fast Delivery",
-    highlightSo: "Tayo Sare • Gaarsiin Degdeg",
+    itemCountLabel: "Browse products",
+    itemCountLabelSo: "Eeg alaabta",
+    highlight: "Verified merchants",
+    highlightSo: "Ganacsato la hubiyay",
     tags: ["Cookware", "Dining", "Storage"],
     tagsSo: ["Dheri", "Maacuun", "Kaydin"],
   },
@@ -61,10 +71,10 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     image: "/categories/ref-cat-3.jpg",
     description: "Tailored knitwear, leather bags, boots & everyday essentials.",
     descriptionSo: "Dhar casri ah, boorsooyin maqaar ah, kabo & labis tayo leh.",
-    itemCountLabel: "320+ Products",
-    itemCountLabelSo: "320+ Alaab",
-    highlight: "New Arrivals • Authentic",
-    highlightSo: "Cusub • Asli La Hubiyay",
+    itemCountLabel: "Browse products",
+    itemCountLabelSo: "Eeg alaabta",
+    highlight: "Verified merchants",
+    highlightSo: "Ganacsato la hubiyay",
     tags: ["Apparel", "Footwear", "Bags"],
     tagsSo: ["Dhar", "Kabo", "Boorso"],
   },
@@ -76,10 +86,10 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     image: "/categories/ref-cat-4.jpg",
     description: "Botanical serums, daily cleansers, moisturizers & natural oils.",
     descriptionSo: "Kareemka maqaarka, nadiifiye, saliid dabiici ah & barafuun.",
-    itemCountLabel: "185+ Products",
-    itemCountLabelSo: "185+ Alaab",
-    highlight: "100% Original • Sealed",
-    highlightSo: "100% Asli • Xiran",
+    itemCountLabel: "Browse products",
+    itemCountLabelSo: "Eeg alaabta",
+    highlight: "Verified merchants",
+    highlightSo: "Ganacsato la hubiyay",
     tags: ["Serums", "Cleansers", "Oils"],
     tagsSo: ["Kareem", "Nadiifiye", "Saliid"],
   },
@@ -91,10 +101,10 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     image: "/categories/ref-cat-5.jpg",
     description: "Cordless power drills, workshop hardware & safety equipment.",
     descriptionSo: "Qalabka korontada, furayaal, qalabka dhismaha & badbaadada.",
-    itemCountLabel: "95+ Products",
-    itemCountLabelSo: "95+ Alaab",
-    highlight: "Heavy Duty • Pro Grade",
-    highlightSo: "Awood Badan • Tayo Xirfadeed",
+    itemCountLabel: "Browse products",
+    itemCountLabelSo: "Eeg alaabta",
+    highlight: "Verified merchants",
+    highlightSo: "Ganacsato la hubiyay",
     tags: ["Power Tools", "Hardware", "Safety"],
     tagsSo: ["Qalab Koronto", "Biraha", "Badbaado"],
   },
@@ -106,10 +116,10 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     image: "/categories/ref-cat-6.jpg",
     description: "Ergonomic mesh chairs, modern desks, task lamps & organizers.",
     descriptionSo: "Kuraas raaxo leh, miisas xafiis, nalal & qalabka maamulka.",
-    itemCountLabel: "120+ Products",
-    itemCountLabelSo: "120+ Alaab",
-    highlight: "B2B Ready • Bulk Orders",
-    highlightSo: "Xafiisyo • Dalab Jumlo",
+    itemCountLabel: "Browse products",
+    itemCountLabelSo: "Eeg alaabta",
+    highlight: "Verified merchants",
+    highlightSo: "Ganacsato la hubiyay",
     tags: ["Chairs", "Desks", "Lighting"],
     tagsSo: ["Kuraas", "Miisas", "Nalal"],
   },
@@ -121,10 +131,10 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     image: "/categories/ref-cat-7.jpg",
     description: "Free weights, training mats, hydration gear & athletic wear.",
     descriptionSo: "Biraha jimicsiga, gogosha yoga, dhalooyin & dharka ciyaaraha.",
-    itemCountLabel: "110+ Products",
-    itemCountLabelSo: "110+ Alaab",
-    highlight: "In Stock • Same-Day Dispatch",
-    highlightSo: "Diyaar • Diris Maanta",
+    itemCountLabel: "Browse products",
+    itemCountLabelSo: "Eeg alaabta",
+    highlight: "Verified merchants",
+    highlightSo: "Ganacsato la hubiyay",
     tags: ["Weights", "Yoga", "Training"],
     tagsSo: ["Biraha", "Yoga", "Tababar"],
   },
@@ -136,10 +146,10 @@ const EIGHT_CATEGORIES: CategoryItem[] = [
     image: "/categories/ref-cat-groceries.jpg",
     description: "Fresh Somali bananas, sweet papaya, apples, camel milk & organic produce.",
     descriptionSo: "Muus cusub, babaay macaan, tufaax, caano geel & khudaar dabiici ah.",
-    itemCountLabel: "240+ Products",
-    itemCountLabelSo: "240+ Alaab",
-    highlight: "Farm Fresh • Same-Day",
-    highlightSo: "Beerta Kasoo Go'ay • Maanta",
+    itemCountLabel: "Browse products",
+    itemCountLabelSo: "Eeg alaabta",
+    highlight: "Verified merchants",
+    highlightSo: "Ganacsato la hubiyay",
     tags: ["Fruits", "Dairy", "Organic"],
     tagsSo: ["Miro", "Caano", "Dabiici"],
   },
@@ -158,38 +168,29 @@ export function ShopByCategory() {
         const res = await fetch("/api/categories");
         if (!res.ok) return;
         const data = await res.json();
-        if (!cancelled && Array.isArray(data) && data.length > 0) {
-          const topLevel = data.filter((c: any) => !c.parentId);
-          if (topLevel.length > 0) {
-            const merged: CategoryItem[] = EIGHT_CATEGORIES.map((fallback, index) => {
-              const matched =
-                topLevel.find(
-                  (c: any) =>
-                    c.slug === fallback.slug ||
-                    c.name?.toLowerCase() === fallback.name.toLowerCase()
-                ) || topLevel[index];
-
-              if (!matched) return fallback;
-
-              const productCount = matched._count?.products;
-              return {
-                ...fallback,
-                id: matched.id || fallback.id,
-                name: matched.name || fallback.name,
-                nameSo: matched.nameSo || fallback.nameSo,
-                slug: matched.slug || fallback.slug,
-                itemCountLabel:
-                  typeof productCount === "number" && productCount > 0
-                    ? `${productCount} ${productCount === 1 ? "Product" : "Products"}`
-                    : fallback.itemCountLabel,
-                itemCountLabelSo:
-                  typeof productCount === "number" && productCount > 0
-                    ? `${productCount} Alaab`
-                    : fallback.itemCountLabelSo,
-              };
-            });
-            setCategories(merged);
-          }
+        const records = Array.isArray(data?.categories) ? data.categories : [];
+        if (!cancelled && records.length > 0) {
+          const topLevel = records.filter((category: any) => !category.parentId && (category._count?.products || 0) > 0);
+          const live: CategoryItem[] = topLevel.map((category: any) => {
+            const fallback = EIGHT_CATEGORIES.find((item) => item.slug === category.slug);
+            const productCount = typeof category._count?.products === "number" ? category._count.products : 0;
+            return {
+              id: category.id,
+              name: category.nameEn || fallback?.name || category.slug,
+              nameSo: category.nameSo || fallback?.nameSo || category.nameEn,
+              slug: category.slug,
+              image: category.imageUrl || CATEGORY_IMAGES[category.slug] || fallback?.image || "",
+              description: fallback?.description || "Products from verified Anzaloti merchants.",
+              descriptionSo: fallback?.descriptionSo || "Alaab ka timid ganacsatada Anzaloti ee la hubiyay.",
+              itemCountLabel: `${productCount} ${productCount === 1 ? "Product" : "Products"}`,
+              itemCountLabelSo: `${productCount} Alaab`,
+              highlight: fallback?.highlight || "Verified merchants",
+              highlightSo: fallback?.highlightSo || "Ganacsato la hubiyay",
+              tags: fallback?.tags || [],
+              tagsSo: fallback?.tagsSo || [],
+            };
+          });
+          if (live.length > 0) setCategories(live);
         }
       } catch {
         // Keep clean fallback categories
@@ -204,7 +205,7 @@ export function ShopByCategory() {
   return (
     <section
       id="categories"
-      className="py-12 md:py-16 bg-white dark:bg-[#0D0D0F] border-b border-[#E5E7EB] dark:border-[#222226]"
+      className="py-12 md:py-16 bg-white dark:bg-[#242424] border-b border-[#CCCBD0] dark:border-[#3D3D3D]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Row */}
@@ -213,15 +214,15 @@ export function ShopByCategory() {
             <h2 className="text-[24px] sm:text-[28px] font-bold text-[#171717] dark:text-[#F4F5F7] tracking-tight leading-tight">
               {isSo ? "Ku Dukaameyso Qeybaha" : "Shop By Category"}
             </h2>
-            <p className="mt-1.5 text-[14px] sm:text-[15px] text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed max-w-2xl">
+            <p className="mt-1.5 text-[14px] sm:text-[15px] text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed max-w-2xl">
               {isSo
-                ? "Sahmi 8 qeybood oo waaweyn oo leh alaabooyin la hubiyay, damaanad cad, iyo gaarsiin degdeg ah."
-                : "Explore 8 curated departments stocked by verified Anzaloti merchants with clear warranties and fast local delivery."}
+                ? "Sahmi qaybaha suuqa ee ganacsatada Anzaloti ee la hubiyay."
+                : "Browse every shop category stocked by verified Anzaloti merchants."}
             </p>
           </div>
           <Link
             href="/categories"
-            className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#03045E] dark:text-[#7B83EB] hover:underline shrink-0"
+            className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#03045E] dark:text-[#E1EAFF] hover:underline shrink-0"
           >
             <span>{isSo ? "Eeg Dhammaan Qeybaha" : "View All Categories"}</span>
             <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
@@ -242,32 +243,38 @@ export function ShopByCategory() {
             return (
               <Link
                 key={cat.id}
-                href={`/products?category=${encodeURIComponent(cat.slug)}`}
+                href={`/category/${cat.slug}`}
                 onMouseEnter={() => setActiveIdx(idx)}
-                className={`group flex flex-col rounded-xl bg-white dark:bg-[#111113] border transition-all duration-200 overflow-hidden ${
+                className={`group flex flex-col rounded-xl bg-white dark:bg-[#242424] border transition-all duration-200 overflow-hidden ${
                   isActive
-                    ? "border-[#03045E] dark:border-[#7B83EB] shadow-[0_10px_28px_rgba(3,4,94,0.08)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
-                    : "border-[#E5E7EB] dark:border-[#222226] hover:border-[#03045E]/70 dark:hover:border-[#7B83EB]/70"
+                    ? "border-[#03045E] dark:border-[#E1EAFF] shadow-[0_10px_28px_rgba(3,4,94,0.08)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+                    : "border-[#CCCBD0] dark:border-[#3D3D3D] hover:border-[#03045E]/70 dark:hover:border-[#E1EAFF]/70"
                 }`}
               >
                 {/* Studio Photo Area */}
-                <div className="relative h-48 sm:h-52 w-full bg-white flex items-center justify-center p-4 overflow-hidden border-b border-[#E5E7EB] dark:border-[#222226]">
-                  <img
-                    src={cat.image}
-                    alt={title}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
+                <div className="media-frame relative h-48 sm:h-52 w-full overflow-hidden border-b border-[#CCCBD0] dark:border-[#3D3D3D]">
+                  {cat.image ? (
+                    <img
+                      src={cat.image}
+                      alt={title}
+                      className="absolute inset-0 h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-[#F4F5F7] text-sm font-bold text-[#03045E]">
+                      {title}
+                    </div>
+                  )}
                   {/* Product Count Pill */}
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white/95 dark:bg-[#0D0D0F]/90 text-[#171717] dark:text-[#F4F5F7] border border-[#E5E7EB] dark:border-[#2A2A32]">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white/95 dark:bg-[#242424]/90 text-[#171717] dark:text-[#F4F5F7] border border-[#CCCBD0] dark:border-[#3D3D3D]">
                     {countLabel}
                   </span>
                   {/* Icon Badge */}
                   <span
                     className={`absolute top-3 right-3 w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
                       isActive
-                        ? "bg-[#03045E] text-white dark:bg-[#7B83EB] dark:text-[#0D0D0F]"
-                        : "bg-white/95 dark:bg-[#0D0D0F]/90 text-[#03045E] dark:text-[#7B83EB] border border-[#E5E7EB] dark:border-[#2A2A32]"
+                        ? "bg-[#03045E] text-white dark:bg-[#E1EAFF] dark:text-[#242424]"
+                        : "bg-white/95 dark:bg-[#242424]/90 text-[#03045E] dark:text-[#E1EAFF] border border-[#CCCBD0] dark:border-[#3D3D3D]"
                     }`}
                   >
                     <IconComponent aria-hidden="true" className="w-[16px] h-[16px]" />
@@ -280,15 +287,15 @@ export function ShopByCategory() {
                     <h3
                       className={`text-[16px] sm:text-[17px] font-bold leading-snug transition-colors ${
                         isActive
-                          ? "text-[#03045E] dark:text-[#7B83EB]"
-                          : "text-[#171717] dark:text-[#F4F5F7] group-hover:text-[#03045E] dark:group-hover:text-[#7B83EB]"
+                          ? "text-[#03045E] dark:text-[#E1EAFF]"
+                          : "text-[#171717] dark:text-[#F4F5F7] group-hover:text-[#03045E] dark:group-hover:text-[#E1EAFF]"
                       }`}
                     >
                       {title}
                     </h3>
                   </div>
 
-                  <p className="mt-1.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed line-clamp-2">
+                  <p className="mt-1.5 text-[13px] text-[#6B7280] dark:text-[#9A9FA5] leading-relaxed line-clamp-2">
                     {desc}
                   </p>
 
@@ -297,7 +304,7 @@ export function ShopByCategory() {
                     {tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 rounded bg-[#F4F5F7] dark:bg-[#1C1C21] text-[11px] font-medium text-[#4B5563] dark:text-[#D1D5DB]"
+                        className="px-2 py-0.5 rounded bg-[#F4F5F7] dark:bg-[#242424] text-[11px] font-medium text-[#6B7280] dark:text-[#CCCBD0]"
                       >
                         {tag}
                       </span>
@@ -305,12 +312,12 @@ export function ShopByCategory() {
                   </div>
 
                   {/* Footer Meta + Browse CTA */}
-                  <div className="mt-auto pt-4 border-t border-[#F0F1F4] dark:border-[#222226] flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 min-w-0 text-[11px] font-medium text-[#6B7280] dark:text-[#9CA3AF]">
-                      <ShieldCheck aria-hidden="true" className="w-[16px] h-[16px] text-[#03045E] dark:text-[#7B83EB] shrink-0" />
+                  <div className="mt-auto pt-4 border-t border-[#F4F5F7] dark:border-[#3D3D3D] flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 min-w-0 text-[11px] font-medium text-[#6B7280] dark:text-[#9A9FA5]">
+                      <ShieldCheck aria-hidden="true" className="w-[16px] h-[16px] text-[#03045E] dark:text-[#E1EAFF] shrink-0" />
                       <span className="truncate">{highlight}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#03045E] dark:text-[#7B83EB] shrink-0 group-hover:translate-x-0.5 transition-transform">
+                    <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#03045E] dark:text-[#E1EAFF] shrink-0 group-hover:translate-x-0.5 transition-transform">
                       <span>{isSo ? "Sahmi" : "Browse"}</span>
                       <ArrowRight aria-hidden="true" className="w-[16px] h-[16px]" />
                     </span>
