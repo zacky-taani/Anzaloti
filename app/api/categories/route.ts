@@ -46,7 +46,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { nameEn, nameSo, parentId, requiresBatchExpiry, attributeSchema, attributes } = validation.data;
+    const { nameEn, nameSo, parentId, requiresBatchExpiry, attributeSchema, attributes, imageUrl } = validation.data;
     if (parentId && !await prisma.category.findUnique({ where: { id: parentId }, select: { id: true } })) {
       return NextResponse.json({ success: false, error: "Parent category not found." }, { status: 404 });
     }
@@ -69,6 +69,7 @@ export async function POST(request: Request) {
         nameEn,
         nameSo,
         slug,
+        imageUrl: imageUrl || null,
         parentId: parentId || null,
         requiresBatchExpiry: requiresBatchExpiry || false,
         attributeSchema: attributeSchema || null,
