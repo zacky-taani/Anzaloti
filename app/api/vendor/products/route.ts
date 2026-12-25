@@ -160,6 +160,7 @@ export async function POST(request: Request) {
         categoryId: data.categoryId,
         nameEn: data.nameEn,
         nameSo: data.nameSo,
+        slug: `${data.nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${Date.now().toString(36)}`,
         descriptionEn: data.descriptionEn || null,
         descriptionSo: data.descriptionSo || null,
         condition: data.condition || "New",
