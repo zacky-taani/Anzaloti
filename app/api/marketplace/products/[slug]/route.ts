@@ -20,7 +20,7 @@ export async function GET(
     };
     let product = null;
 
-    if (slug.length === 24) {
+    if (/^[a-fA-F0-9]{24}$/.test(slug)) {
       product = await prisma.product.findFirst({
         where: { id: slug, ...publicProductFilter },
         include: {
@@ -32,14 +32,10 @@ export async function GET(
     }
 
     if (!product) {
-      const searchName = slug.replace(/-/g, " ");
       product = await prisma.product.findFirst({
         where: {
           ...publicProductFilter,
-          OR: [
-            { nameEn: { contains: searchName, mode: "insensitive" } },
-            { nameSo: { contains: searchName, mode: "insensitive" } },
-          ],
+          slug,
         },
         include: {
           category: true,
@@ -68,10 +64,6 @@ export async function GET(
     const badges = shop
       ? evaluateTrustBadges({
           status: shop.status,
-          isOfficial: shop.plan === "Premium",
-          hasExpressDelivery: true,
-          rating: 4.9,
-          totalOrders: 120,
         })
       : null;
 
