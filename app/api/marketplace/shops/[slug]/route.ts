@@ -18,7 +18,7 @@ export async function GET(
       },
     });
 
-    if (!shop && slug.length === 24) {
+    if (!shop && /^[a-fA-F0-9]{24}$/.test(slug)) {
       shop = await prisma.shop.findUnique({
         where: { id: slug },
         include: {
@@ -36,10 +36,6 @@ export async function GET(
 
     const badges = evaluateTrustBadges({
       status: shop.status,
-      isOfficial: shop.plan === "Premium",
-      hasExpressDelivery: shop.branches.some((b) => b.isActive),
-      rating: 4.9,
-      totalOrders: 145,
     });
 
     const products = await prisma.product.findMany({
@@ -52,12 +48,38 @@ export async function GET(
       orderBy: { createdAt: "desc" },
     });
 
+    const mainBranch = shop.branches.find((branch) => branch.isMain) || shop.branches[0] || null;
     const enrichedProducts = products.map((p) => ({
       ...p,
-      primaryImage: p.images.find((img) => img.isPrimary)?.fileUrl || p.images[0]?.fileUrl || "/placeholder-product.png",
+      primaryImage: p.images.find((img) => img.isPrimary)?.fileUrl || p.images[0]?.fileUrl || "/products/digital-camera.jpg",
       minPrice: p.variants.length > 0 ? Math.min(...p.variants.map((v) => v.price)) : 0,
       maxPrice: p.variants.length > 0 ? Math.max(...p.variants.map((v) => v.price)) : 0,
+      defaultVariantId: p.variants[0]?.id || null,
+      defaultBranchId: mainBranch?.id || null,
+      defaultBranchName: mainBranch?.name || null,
     }));
+
+    const shopCovers: Record<string, string> = {
+      "bakaara-fresh": "/shops/shop-bakaara.jpg",
+      "bakaara-fresh-supermarket": "/shops/shop-bakaara.jpg",
+      "dalsan-organic": "/shops/shop-dalsan.jpg",
+      "hodan-wholesale": "/shops/shop-hodan.jpg",
+      "wadajir-fruits": "/shops/shop-wadajir.jpg",
+      "liido-marine-market": "/shops/shop-liido.jpg",
+      "hargeisa-central-plaza": "/shops/shop-hargeisa.jpg",
+      "km4-artisan-bakery": "/shops/shop-vienna.jpg",
+      "hodan-electronics-hub": "/shops/shop-electronics.jpg",
+      "bakaara-fashion-house": "/shops/shop-fashion.jpg",
+      "hodan-home-furniture": "/shops/shop-furniture.jpg",
+      "liido-beauty-studio": "/shops/shop-beauty.jpg",
+      "wadajir-sports-house": "/shops/shop-sports.jpg",
+      "hodan-baby-kids": "/shops/shop-baby.jpg",
+    };
+    const coverImage =
+      shop.logoUrl ||
+      shopCovers[shop.slug] ||
+      enrichedProducts[0]?.primaryImage ||
+      "/shops/shop-bakaara.jpg";
 
     return NextResponse.json({
       success: true,
@@ -68,6 +90,14 @@ export async function GET(
         description: shop.description,
         plan: shop.plan,
         status: shop.status,
+        logoUrl: shop.logoUrl,
+        imageUrl: coverImage,
+        location: mainBranch
+          ? mainBranch.city && !mainBranch.address.includes(mainBranch.city)
+            ? `${mainBranch.address}, ${mainBranch.city}`
+            : mainBranch.address
+          : "Mogadishu",
+        city: mainBranch?.city || "Mogadishu",
         badges,
         branches: shop.branches,
       },
