@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 import { UserRole, ShopStatus, ShopPlan } from "../types";
 
 const prisma = new PrismaClient();
@@ -7,7 +8,9 @@ async function main() {
   console.log("Seeding Admin & Phase 2 Sample Shops...");
 
   // 1. Seed System Admin
-  const adminEmail = "admin@anzaloti.com";
+  const adminEmail = process.env.ADMIN_SEED_EMAIL || "admin@anzaloti.com";
+  const adminPassword = process.env.ADMIN_SEED_PASSWORD;
+  const adminPasswordHash = adminPassword ? await bcrypt.hash(adminPassword, 12) : undefined;
   let admin = await prisma.user.findUnique({ where: { email: adminEmail } });
   if (!admin) {
     admin = await prisma.user.create({
@@ -17,13 +20,18 @@ async function main() {
         phone: "+252610000001",
         role: UserRole.SystemAdmin,
         isActive: true,
+        ...(adminPasswordHash ? { passwordHash: adminPasswordHash } : {}),
       },
     });
     console.log("Created System Admin:", admin.email);
   } else {
     await prisma.user.update({
       where: { id: admin.id },
-      data: { role: UserRole.SystemAdmin, isActive: true },
+      data: {
+        role: UserRole.SystemAdmin,
+        isActive: true,
+        ...(adminPasswordHash && !admin.passwordHash ? { passwordHash: adminPasswordHash } : {}),
+      },
     });
     console.log("Updated System Admin role:", admin.email);
   }
