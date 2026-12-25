@@ -192,7 +192,7 @@ export default function NewProductPage() {
 
       {/* Error Banner */}
       {errors.length > 0 && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-[16px]">
+        <div className="p-4 bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 rounded-[16px]">
           {errors.map((e, i) => (
             <div key={i} className="flex items-center gap-2 text-xs text-[#FF4747]">
               <AlertTriangle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" /> {e}
@@ -203,7 +203,7 @@ export default function NewProductPage() {
 
       {/* Success */}
       {success && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-[16px] text-xs text-[#34BF87] font-semibold">
+        <div className="p-4 bg-[rgba(52,191,135,0.12)] border border-[#34BF87]/30 rounded-[16px] text-xs text-[#34BF87] font-semibold">
           {success}
         </div>
       )}
@@ -285,7 +285,7 @@ export default function NewProductPage() {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black text-[#171717]">Variant {idx + 1}</span>
                   {variants.length > 1 && (
-                    <button aria-label="Remove variant" onClick={() => removeVariant(idx)} className="p-1 rounded hover:bg-red-100">
+                    <button aria-label="Remove variant" onClick={() => removeVariant(idx)} className="p-1 rounded hover:bg-[rgba(255,71,71,0.12)]">
                       <X aria-hidden="true" className="w-[16px] h-[16px] text-[#FF4747]" />
                     </button>
                   )}
@@ -360,7 +360,7 @@ export default function NewProductPage() {
         <div className="bg-white border border-[#CCCBD0] rounded-[18px] p-6 space-y-5 shadow-sm">
           <h2 className="font-black text-[#171717]">Images & Review</h2>
 
-          <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-[#FE974A]">
+          <div className="p-3 bg-[rgba(254,151,74,0.12)] border border-[#FE974A]/30 rounded-xl text-xs text-[#FE974A]">
             Images are stored on Hostinger VPS. Upload via /api/uploads/products and paste the returned URL below. The first image becomes the primary display image.
           </div>
 
@@ -372,7 +372,7 @@ export default function NewProductPage() {
                   const next = [...imageUrls]; next[idx] = e.target.value; setImageUrls(next);
                 }} placeholder="https://..." className="flex-1 h-9 px-3 text-xs border border-[#CCCBD0] rounded-lg outline-none focus:border-[#03045E]" />
                 {imageUrls.length > 1 && (
-                  <button aria-label="Remove image" onClick={() => setImageUrls((urls) => urls.filter((_, i) => i !== idx))} className="p-1.5 rounded hover:bg-red-100">
+                  <button aria-label="Remove image" onClick={() => setImageUrls((urls) => urls.filter((_, i) => i !== idx))} className="p-1.5 rounded hover:bg-[rgba(255,71,71,0.12)]">
                     <X aria-hidden="true" className="w-[16px] h-[16px] text-[#FF4747]" />
                   </button>
                 )}
@@ -417,7 +417,7 @@ export default function NewProductPage() {
           </button>
         ) : (
           <button onClick={handleSubmit} disabled={submitting}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#34BF87] text-white text-xs font-bold hover:bg-[#2CA874] transition shadow-sm disabled:opacity-60">
+            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#34BF87] text-white text-xs font-bold hover:bg-[#34BF87] transition shadow-sm disabled:opacity-60">
             {submitting ? <RefreshCw aria-hidden="true" className="w-[16px] h-[16px] animate-spin motion-reduce:animate-none" /> : <Check aria-hidden="true" className="w-[16px] h-[16px]" />}
             Submit for Approval
           </button>
