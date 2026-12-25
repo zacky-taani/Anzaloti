@@ -174,6 +174,7 @@ export const CategoryCreateSchema = z.object({
   nameEn: z.string().min(2, "English category name required"),
   nameSo: z.string().min(2, "Somali category name required"),
   slug: z.string().min(2).optional(),
+  imageUrl: z.string().trim().max(2048).optional().nullable(),
   parentId: z.string().regex(/^[a-f\d]{24}$/i).optional().nullable(),
   requiresBatchExpiry: z.boolean().default(false),
   attributeSchema: z.string().max(10000).optional(),
