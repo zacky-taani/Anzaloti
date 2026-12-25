@@ -86,11 +86,11 @@ export default function ContactInteractiveMap({
           <p style="font-size: 11px; color: #6B7280; line-height: 1.4; margin: 0 0 8px 0;">
             ${loc.address}
           </p>
-          <div style="font-size: 11px; color: #171717; border-top: 1px solid #E5E7EB; padding-top: 6px; margin-bottom: 6px;">
+          <div style="font-size: 11px; color: #171717; border-top: 1px solid #CCCBD0; padding-top: 6px; margin-bottom: 6px;">
             <div style="margin-bottom: 3px;"><strong>Phone:</strong> ${loc.phone}</div>
             <div><strong>Email:</strong> ${loc.email}</div>
           </div>
-          <div style="border-top: 1px solid #E5E7EB; padding-top: 6px;">
+          <div style="border-top: 1px solid #CCCBD0; padding-top: 6px;">
             <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
               loc.address
             )}" target="_blank" rel="noopener noreferrer" style="color: #03045E; font-weight: 700; font-size: 11px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
@@ -161,16 +161,16 @@ export default function ContactInteractiveMap({
   };
 
   return (
-    <div className="relative w-full h-80 sm:h-96 md:h-[440px] rounded-3xl overflow-hidden border border-[#ECECEC] dark:border-[#2C2C2E] shadow-sm z-0">
+    <div className="relative w-full h-80 sm:h-96 md:h-[440px] rounded-3xl overflow-hidden border border-[#CCCBD0] dark:border-[#242424] shadow-sm z-0">
       <div ref={mapContainerRef} className="w-full h-full z-0 font-sans" />
 
       {/* Custom Clean Zoom Controls (Top Left) */}
-      <div className="absolute top-4 left-4 flex flex-col bg-white dark:bg-[#1A1A1A] border border-[#CCCBD0] dark:border-[#2C2C2E] rounded-xl shadow-md overflow-hidden z-[400]">
+      <div className="absolute top-4 left-4 flex flex-col bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#242424] rounded-xl shadow-md overflow-hidden z-[400]">
         <button
           type="button"
           onClick={handleZoomIn}
           aria-label="Zoom in"
-          className="w-8 h-8 flex items-center justify-center hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] border-b border-[#CCCBD0] dark:border-[#2C2C2E] text-[#171717] dark:text-white transition"
+          className="w-8 h-8 flex items-center justify-center hover:bg-[#F4F5F7] dark:hover:bg-[#242424] border-b border-[#CCCBD0] dark:border-[#242424] text-[#171717] dark:text-white transition"
         >
           <Plus aria-hidden="true" className="w-[16px] h-[16px]" />
         </button>
@@ -178,7 +178,7 @@ export default function ContactInteractiveMap({
           type="button"
           onClick={handleZoomOut}
           aria-label="Zoom out"
-          className="w-8 h-8 flex items-center justify-center hover:bg-[#F4F5F7] dark:hover:bg-[#2C2C2E] text-[#171717] dark:text-white transition"
+          className="w-8 h-8 flex items-center justify-center hover:bg-[#F4F5F7] dark:hover:bg-[#242424] text-[#171717] dark:text-white transition"
         >
           <Minus aria-hidden="true" className="w-[16px] h-[16px]" />
         </button>
@@ -189,7 +189,7 @@ export default function ContactInteractiveMap({
         <button
           type="button"
           onClick={handleReset}
-          className="px-3.5 py-2 bg-white/95 dark:bg-[#1A1A1A]/95 text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#2C2C2E] rounded-xl text-xs font-bold shadow-md hover:bg-white dark:hover:bg-[#252525] transition flex items-center gap-1.5 backdrop-blur-xs active:scale-95"
+          className="px-3.5 py-2 bg-white/95 dark:bg-[#242424]/95 text-[#171717] dark:text-white border border-[#CCCBD0] dark:border-[#242424] rounded-xl text-xs font-bold shadow-md hover:bg-white dark:hover:bg-[#242424] transition flex items-center gap-1.5 backdrop-blur-xs active:scale-95"
         >
           <Globe aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
           <span>Regional Overview</span>
@@ -197,7 +197,7 @@ export default function ContactInteractiveMap({
       </div>
 
       {/* Map Attribution (Bottom Right) */}
-      <div className="absolute bottom-2.5 right-3 bg-white/90 dark:bg-[#1A1A1A]/90 backdrop-blur-xs px-2.5 py-1 rounded text-[10px] text-[#6B7280] dark:text-[#A0A0A0] border border-[#CCCBD0]/40 z-[400] pointer-events-none">
+      <div className="absolute bottom-2.5 right-3 bg-white/90 dark:bg-[#242424]/90 backdrop-blur-xs px-2.5 py-1 rounded text-[10px] text-[#6B7280] dark:text-[#6B7280] border border-[#CCCBD0]/40 z-[400] pointer-events-none">
         <span>© OpenStreetMap contributors, © CARTO</span>
       </div>
     </div>
