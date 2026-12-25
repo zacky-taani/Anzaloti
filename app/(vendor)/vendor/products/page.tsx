@@ -32,9 +32,9 @@ interface ProductItem {
 }
 
 const STATUS = {
-  PendingApproval: { label: "Pending Review", color: "text-[#FE974A]", bg: "bg-amber-50", icon: Clock },
-  Approved: { label: "Approved & Live", color: "text-[#34BF87]", bg: "bg-emerald-50", icon: CheckCircle2 },
-  Rejected: { label: "Rejected", color: "text-[#FF4747]", bg: "bg-red-50", icon: XCircle },
+  PendingApproval: { label: "Pending Review", color: "text-[#FE974A]", bg: "bg-[rgba(254,151,74,0.12)]", icon: Clock },
+  Approved: { label: "Approved & Live", color: "text-[#34BF87]", bg: "bg-[rgba(52,191,135,0.12)]", icon: CheckCircle2 },
+  Rejected: { label: "Rejected", color: "text-[#FF4747]", bg: "bg-[rgba(255,71,71,0.12)]", icon: XCircle },
 };
 
 export default function VendorProductsPage() {
@@ -87,7 +87,7 @@ export default function VendorProductsPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button aria-label="Refresh products" onClick={fetchProducts} className="p-2.5 rounded-xl border border-[#CCCBD0] hover:bg-gray-50 text-[#6B7280] transition">
+          <button aria-label="Refresh products" onClick={fetchProducts} className="p-2.5 rounded-xl border border-[#CCCBD0] hover:bg-[#F4F5F7] text-[#6B7280] transition">
             <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
           </button>
           <Link
@@ -104,9 +104,9 @@ export default function VendorProductsPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
           { label: "Total", value: counts.total, color: "text-[#171717]", bg: "bg-white" },
-          { label: "Pending Review", value: counts.pending, color: "text-[#FE974A]", bg: "bg-amber-50" },
-          { label: "Approved & Live", value: counts.approved, color: "text-[#34BF87]", bg: "bg-emerald-50" },
-          { label: "Rejected", value: counts.rejected, color: "text-[#FF4747]", bg: "bg-red-50" },
+          { label: "Pending Review", value: counts.pending, color: "text-[#FE974A]", bg: "bg-[rgba(254,151,74,0.12)]" },
+          { label: "Approved & Live", value: counts.approved, color: "text-[#34BF87]", bg: "bg-[rgba(52,191,135,0.12)]" },
+          { label: "Rejected", value: counts.rejected, color: "text-[#FF4747]", bg: "bg-[rgba(255,71,71,0.12)]" },
         ].map((s) => (
           <div key={s.label} className={`p-4 ${s.bg} border border-[#CCCBD0] rounded-[18px] shadow-sm`}>
             <div className="text-xs font-bold text-[#6B7280] uppercase mb-1">{s.label}</div>
@@ -183,9 +183,9 @@ export default function VendorProductsPage() {
               const minPrice = product.variants.length > 0 ? Math.min(...product.variants.map((v) => v.price)) : 0;
 
               return (
-                <div key={product.id} className="p-4 flex items-center gap-4 hover:bg-[#F9FAFB] transition flex-wrap">
+                <div key={product.id} className="p-4 flex items-center gap-4 hover:bg-[#F4F5F7] transition flex-wrap">
                   {/* Image */}
-                  <div className="w-14 h-14 rounded-xl bg-[#EFF4FF] flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="media-frame relative w-14 h-14 rounded-xl overflow-hidden shrink-0">
                     {primaryImage ? (
                       <Image src={primaryImage.fileUrl} alt={product.nameEn} fill className="object-cover"
                         onError={(e) => { e.currentTarget.style.display = "none"; }} />
@@ -210,7 +210,7 @@ export default function VendorProductsPage() {
                         {product.condition}
                       </span>
                       {product.pendingEditVersion && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-50 text-[#FE974A] font-bold">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[rgba(254,151,74,0.12)] text-[#FE974A] font-bold">
                           Edit Under Review
                         </span>
                       )}
@@ -246,12 +246,12 @@ export default function VendorProductsPage() {
 
       {/* Rejection reasons panel */}
       {products.some((p) => p.status === "Rejected" && p.rejectionReason) && (
-        <div className="bg-red-50 border border-red-200 rounded-[18px] p-5 space-y-3">
+        <div className="bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 rounded-[18px] p-5 space-y-3">
           <h3 className="text-sm font-bold text-[#FF4747]">Products Requiring Attention</h3>
           {products
             .filter((p) => p.status === "Rejected" && p.rejectionReason)
             .map((p) => (
-              <div key={p.id} className="p-3 bg-white rounded-xl border border-red-200">
+              <div key={p.id} className="p-3 bg-white rounded-xl border border-[#FF4747]/30">
                 <div className="font-bold text-sm text-[#171717]">{p.nameEn}</div>
                 <div className="text-xs text-[#FF4747] mt-1">
                   <strong>Reason:</strong> {p.rejectionReason}
