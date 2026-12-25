@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { useLanguageStore } from "@/lib/i18n";
 import { getRoleDashboardUrl } from "@/lib/rbac";
+import { UserRole } from "@/types";
 import AnzalotiLogo from "@/components/brand/AnzalotiLogo";
 import { getCategoryIcon } from "@/components/ui/category-icons";
 import ThemeToggle from "@/components/theme/ThemeToggle";
@@ -68,7 +69,7 @@ export default function AuthHeader() {
   const [wishlistCount, setWishlistCount] = useState(0);
   const { data: session, status: sessionStatus } = useSession();
   const sessionUser = session?.user?.id ? session.user : null;
-  const dashboardHref = sessionUser?.twoFactorSetupRequired ? "/admin/security" : sessionUser ? getRoleDashboardUrl(sessionUser.role) : undefined;
+  const dashboardHref = sessionUser ? getRoleDashboardUrl(sessionUser.role) : undefined;
 
   // References for outside click dismissal
   const categoryRef = useRef<HTMLDivElement>(null);
@@ -79,25 +80,37 @@ export default function AuthHeader() {
   // Load language, currency, cart, and wishlist counts
   useEffect(() => {
     function syncBadges() {
-      // 1. Cart Count from localStorage
+      // 1. Cart Count from the server cart, then local checkout items
       try {
-        const storedCart = localStorage.getItem("anzaloti_checkout_items");
-        if (storedCart) {
-          const parsed = JSON.parse(storedCart);
-          if (Array.isArray(parsed)) {
-            const total = parsed.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
-            setCartCount(total);
+        if (sessionStatus !== "loading") {
+          const role = session?.user?.role;
+          if (!role || role === UserRole.Customer) {
+            fetch("/api/cart")
+              .then((res) => (res.ok ? res.json() : null))
+              .then((data) => {
+                const serverCount = data?.calculation?.totalItemCount;
+                if (typeof serverCount === "number") {
+                  setCartCount(serverCount);
+                  if (serverCount === 0) {
+                    localStorage.removeItem("anzaloti_checkout_items");
+                  }
+                  return;
+                }
+                const storedCart = localStorage.getItem("anzaloti_checkout_items");
+                if (!storedCart) {
+                  setCartCount(0);
+                  return;
+                }
+                const parsed = JSON.parse(storedCart);
+                if (Array.isArray(parsed)) {
+                  setCartCount(parsed.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0));
+                }
+              })
+              .catch(() => {});
+          } else {
+            setCartCount(0);
+            localStorage.removeItem("anzaloti_checkout_items");
           }
-        } else {
-          // Fallback to fetch from server
-          fetch("/api/cart")
-            .then((res) => res.json())
-            .then((data) => {
-              if (data?.calculation?.totalItemCount !== undefined) {
-                setCartCount(data.calculation.totalItemCount);
-              }
-            })
-            .catch(() => {});
         }
       } catch {}
 
@@ -168,7 +181,7 @@ export default function AuthHeader() {
       window.removeEventListener("storage", syncBadges);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [session?.user?.role, sessionStatus]);
 
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -205,33 +218,30 @@ export default function AuthHeader() {
   }
 
   return (
-    <header className="w-full bg-white dark:bg-[#171717] font-sans border-b border-[#ECECEC] dark:border-[#3D3D3D] text-[#171717] dark:text-white relative z-40 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors">
+    <header className="w-full bg-white dark:bg-black font-sans border-b border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white relative z-40 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors">
       {/* 1. TOP MICRO-BAR */}
-      <div className="border-b border-[#ECECEC] dark:border-[#3D3D3D] text-[12px] text-[#6B7280] dark:text-[#9A9FA5] py-1.5 px-4 sm:px-6 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between">
+      <div className="border-b border-[#CCCBD0] dark:border-[#3D3D3D] text-[12px] text-[#6B7280] dark:text-[#9A9FA5] py-1.5 px-4 sm:px-6 bg-[#FFFFFF] dark:bg-[#1E1E1E]">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
           {/* Top Left Links */}
-          <div className="hidden lg:flex items-center gap-4 divide-x divide-[#ECECEC] dark:divide-[#3D3D3D]">
-            <Link href="/about" className="hover:text-[#03045E] transition">
+          <div className="hidden lg:flex items-center gap-4 divide-x divide-[#CCCBD0] dark:divide-[#3D3D3D] shrink-0">
+            <Link href="/about" className="hover:text-[#03045E] transition whitespace-nowrap">
               {currentLang === "en" ? "About Us" : "Nagu Saabsan"}
             </Link>
-            <Link href={dashboardHref || "/login"} className="pl-4 hover:text-[#03045E] transition">
-              {sessionUser ? (currentLang === "en" ? "Dashboard" : "Dashboard") : (currentLang === "en" ? "My Account" : "Koontadayda")}
-            </Link>
-            <Link href="/wishlist" className="pl-4 hover:text-[#03045E] transition">
+            {!sessionUser && (
+              <Link href="/login" className="pl-4 hover:text-[#03045E] transition whitespace-nowrap">
+                {currentLang === "en" ? "My Account" : "Koontadayda"}
+              </Link>
+            )}
+            <Link href="/wishlist" className="pl-4 hover:text-[#03045E] transition whitespace-nowrap">
               {currentLang === "en" ? "Wishlist" : "Waxyaabaha La Doortay"}
             </Link>
-            <Link href="/order-tracking" className="pl-4 hover:text-[#03045E] transition">
+            <Link href="/order-tracking" className="pl-4 hover:text-[#03045E] transition whitespace-nowrap">
               {currentLang === "en" ? "Order Tracking" : "Raadinta Dalabka"}
             </Link>
-            {sessionUser && (
-              <button type="button" className="pl-4 whitespace-nowrap hover:text-[#03045E] transition" onClick={() => void signOut({ callbackUrl: "/" })}>
-                {currentLang === "en" ? "Sign Out" : "Ka bax"}
-              </button>
-            )}
           </div>
 
           {/* Top Center Announcement */}
-          <div className="text-center flex-1 lg:flex-initial text-xs sm:text-[13px] text-[#6B7280] dark:text-[#9A9FA5]">
+          <div className="text-center flex-1 lg:flex-initial text-xs sm:text-[13px] text-[#6B7280] dark:text-[#9A9FA5] min-w-0 sm:max-lg:hidden">
             <span>
               {currentLang === "en"
                 ? "100% Secure delivery with 4-digit doorstep handover OTP"
@@ -240,9 +250,9 @@ export default function AuthHeader() {
           </div>
 
           {/* Top Right Help & Localization */}
-          <div className="hidden sm:flex items-center gap-4 divide-x divide-[#ECECEC] dark:divide-[#3D3D3D] text-xs sm:text-[13px]">
-            <div className="flex items-center gap-1">
-              <span>{currentLang === "en" ? "Need help? Call Us:" : "Caawinaad ma u baahan tahay?:"}</span>
+          <div className="hidden sm:flex items-center gap-4 divide-x divide-[#CCCBD0] dark:divide-[#3D3D3D] text-xs sm:text-[13px] shrink-0">
+            <div className="flex items-center gap-1 whitespace-nowrap">
+              <span className="hidden xl:inline">{currentLang === "en" ? "Need help? Call Us:" : "Caawinaad ma u baahan tahay?:"}</span>
               <span className="text-[#03045E] font-semibold">+ 1800 900</span>
             </div>
 
@@ -259,7 +269,7 @@ export default function AuthHeader() {
               </button>
 
               {langDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-[#242424] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-xl shadow-xl py-1 z-50 animate-in fade-in slide-in-from-top-1">
+                <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl shadow-xl py-1 z-50 animate-in fade-in slide-in-from-top-1">
                   <button
                     onClick={() => handleLanguageChange("en")}
                     className="w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-[#EFF4FF] dark:hover:bg-[#3D3D3D] text-[#171717] dark:text-white transition"
@@ -290,7 +300,7 @@ export default function AuthHeader() {
               </button>
 
               {currencyDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-[#242424] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-xl shadow-xl py-1 z-50 animate-in fade-in slide-in-from-top-1">
+                <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl shadow-xl py-1 z-50 animate-in fade-in slide-in-from-top-1">
                   <button
                     onClick={() => {
                       setCurrentCurrency("USD");
@@ -335,11 +345,11 @@ export default function AuthHeader() {
             className="w-full flex items-center border-2 border-[#E1EAFF] dark:border-[#3D3D3D] rounded-lg h-[50px] bg-white dark:bg-[#1E1E1E] px-2 focus-within:border-[#03045E] transition shadow-xs"
           >
             {/* Category Dropdown Toggle */}
-            <div className="relative shrink-0" ref={categoryRef}>
+            <div className="relative hidden lg:block shrink-0" ref={categoryRef}>
               <button
                 type="button"
                 onClick={() => setCategoryDropdownOpen(!categoryDropdownOpen)}
-                className="flex items-center gap-2 px-3 text-[14px] font-bold text-[#171717] dark:text-white cursor-pointer border-r border-[#ECECEC] dark:border-[#3D3D3D] hover:text-[#03045E] transition"
+                className="flex items-center gap-2 px-3 text-[14px] font-bold text-[#171717] dark:text-white cursor-pointer border-r border-[#CCCBD0] dark:border-[#3D3D3D] hover:text-[#03045E] transition"
               >
                 <span className="max-w-[120px] truncate">
                   {selectedCategory === "All Categories" ? (currentLang === "so" ? "Dhammaan Qaybaha" : "All Categories") : selectedCategory}
@@ -349,7 +359,7 @@ export default function AuthHeader() {
 
               {/* Category Dropdown Menu */}
               {categoryDropdownOpen && (
-                <div className="absolute left-0 mt-3 w-56 bg-white dark:bg-[#242424] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 max-h-72 overflow-y-auto">
+                <div className="absolute left-0 mt-3 w-56 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 max-h-72 overflow-y-auto">
                   {categoryList.map((cat) => (
                     <button
                       key={cat.id}
@@ -378,8 +388,8 @@ export default function AuthHeader() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={currentLang === "en" ? "I'm looking for fresh groceries, camel milk..." : "Raadi khudaarta, caanaha geela..."}
-              className="min-w-0 flex-1 px-4 text-[14px] text-[#171717] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-transparent outline-none"
+              placeholder={currentLang === "en" ? "Search electronics, fashion, furniture, groceries..." : "Raadi elektaroonig, dhar, alaabta guriga, raashin..."}
+              className="min-w-0 flex-1 px-4 text-[14px] text-[#171717] dark:text-white placeholder-[#6B7280] dark:placeholder-[#6B7280] bg-transparent outline-none"
             />
 
             {/* Search Icon / Button */}
@@ -421,7 +431,7 @@ export default function AuthHeader() {
                 </span>
               )}
             </div>
-            <span className="text-[14px] text-[#6B7280] dark:text-[#9A9FA5] group-hover:text-[#03045E] transition">
+            <span className="hidden lg:inline text-[14px] text-[#6B7280] dark:text-[#9A9FA5] group-hover:text-[#03045E] transition">
               {currentLang === "en" ? "Wishlist" : "La Doortay"}
             </span>
           </Link>
@@ -440,23 +450,32 @@ export default function AuthHeader() {
                 </span>
               )}
             </div>
-            <span className="hidden sm:inline text-[14px] text-[#6B7280] dark:text-[#9A9FA5] group-hover:text-[#03045E] transition">
+            <span className="hidden lg:inline text-[14px] text-[#6B7280] dark:text-[#9A9FA5] group-hover:text-[#03045E] transition">
               {currentLang === "en" ? "Cart" : "Gaadhiga"}
             </span>
           </Link>
 
-          {/* Dashboard (when signed in) or Sign In (when logged out) */}
+          {/* One account action: Dashboard and Sign Out when signed in */}
           {sessionUser ? (
-            <Link
-              href={dashboardHref || "/dashboard"}
-              aria-label="Dashboard"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EFF4FF] dark:bg-[#0D0D0F] border border-[#03045E]/20 dark:border-[#222226] text-xs font-bold text-[#03045E] dark:text-[#7090FF] hover:bg-[#03045E] hover:text-white dark:hover:bg-[#03045E] dark:hover:text-white transition"
-            >
-              <LayoutDashboard aria-hidden="true" className="w-[16px] h-[16px]" />
-              <span className="hidden sm:inline">
-                {currentLang === "en" ? "Dashboard" : "Dashboard"}
-              </span>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href={dashboardHref || "/dashboard"}
+                aria-label="Dashboard"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#03045E] text-xs font-bold text-white hover:bg-[#03045E] transition"
+              >
+                <LayoutDashboard aria-hidden="true" className="w-[16px] h-[16px]" />
+                <span className="hidden sm:inline">
+                  {currentLang === "en" ? "Dashboard" : "Dashboard"}
+                </span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => void signOut({ callbackUrl: "/" })}
+                className="hidden sm:inline-flex items-center px-3 py-2 rounded-xl border border-[#CCCBD0] dark:border-[#3D3D3D] text-xs font-bold text-[#171717] dark:text-white hover:border-[#03045E] hover:text-[#03045E] transition"
+              >
+                {currentLang === "en" ? "Sign Out" : "Ka bax"}
+              </button>
+            </div>
           ) : (
             <Link
               href="/login"
@@ -483,8 +502,24 @@ export default function AuthHeader() {
         </div>
       </div>
 
+      <form onSubmit={handleSearchSubmit} className="md:hidden px-4 pb-3">
+        <div className="flex items-center h-11 rounded-lg border-2 border-[#E1EAFF] dark:border-[#3D3D3D] bg-white dark:bg-[#1E1E1E] px-3">
+          <Search aria-hidden="true" className="w-[18px] h-[18px] text-[var(--text-muted)] shrink-0" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={currentLang === "en" ? "Search products..." : "Raadi badeecooyinka..."}
+            className="min-w-0 flex-1 px-3 text-sm text-[#171717] dark:text-white placeholder-[#6B7280] dark:placeholder-[#6B7280] bg-transparent outline-none"
+          />
+          <button type="submit" aria-label="Search" className="text-xs font-bold text-[#03045E] dark:text-[#E1EAFF]">
+            {currentLang === "en" ? "Search" : "Raadi"}
+          </button>
+        </div>
+      </form>
+
       {/* 3. NAVIGATION BAR (Desktop) */}
-      <div className="border-t border-[#ECECEC] dark:border-[#3D3D3D] hidden lg:block">
+      <div className="border-t border-[#CCCBD0] dark:border-[#3D3D3D] hidden lg:block">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-center justify-between">
           <div className="flex items-center gap-6">
             {/* Browse All Categories Button */}
@@ -501,7 +536,7 @@ export default function AuthHeader() {
 
               {/* Browse Categories Dropdown Mega-Menu */}
               {browseCategoriesOpen && (
-                <div className="absolute left-0 mt-2 w-72 bg-white dark:bg-[#242424] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-2xl shadow-2xl py-3 z-50 animate-in fade-in slide-in-from-top-2 divide-y divide-[#F4F5F7] dark:divide-[#3D3D3D]">
+                <div className="absolute left-0 mt-2 w-72 bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-2xl shadow-2xl py-3 z-50 animate-in fade-in slide-in-from-top-2 divide-y divide-[#F4F5F7] dark:divide-[#3D3D3D]">
                   <div className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#9A9FA5]">
                     {currentLang === "en" ? "Top Categories" : "Qaybaha Ugu Caansan"}
                   </div>
@@ -523,7 +558,7 @@ export default function AuthHeader() {
                       </Link>
                     ))}
                   </div>
-                  <div className="p-3 bg-[#F9FAF8] dark:bg-[#1E1E1E] rounded-b-2xl">
+                  <div className="p-3 bg-[#F4F5F7] dark:bg-[#1E1E1E] rounded-b-2xl">
                     <Link
                       href="/search"
                       onClick={() => setBrowseCategoriesOpen(false)}
@@ -538,29 +573,26 @@ export default function AuthHeader() {
 
             {/* Nav Links */}
             <nav className="flex items-center gap-5 text-[13px] font-bold text-[#171717] dark:text-white">
-              <Link href="/" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF]" : "hover:text-[#03045E]"}`}>
+              <Link href="/" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF]" : "hover:text-[#03045E]"}`}>
                 <span>{currentLang === "en" ? "Home" : "Hoyga"}</span>
               </Link>
-              <Link href="/categories" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/categories") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF]" : "hover:text-[#03045E]"}`}>
+              <Link href="/categories" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/categories") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF]" : "hover:text-[#03045E]"}`}>
                 <span>{currentLang === "en" ? "Categories" : "Qaybaha"}</span>
               </Link>
-              <Link href="/shops" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/shops") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF]" : "hover:text-[#03045E]"}`}>
+              <Link href="/shops" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/shops") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF]" : "hover:text-[#03045E]"}`}>
                 <span>{currentLang === "en" ? "Shops" : "Dukaamada"}</span>
               </Link>
-              <Link href="/vendors" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/vendors") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF]" : "hover:text-[#03045E]"}`}>
+              <Link href="/vendors" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/vendors") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF]" : "hover:text-[#03045E]"}`}>
                 <span>{currentLang === "en" ? "Vendors" : "Ganacsatada"}</span>
               </Link>
-              <Link href="/deals" className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition ${isActiveRoute("/deals") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF]" : "hover:text-[#03045E]"}`}>
+              <Link href="/deals" className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition ${isActiveRoute("/deals") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF]" : "hover:text-[#03045E]"}`}>
                 <Tag aria-hidden="true" className="w-[16px] h-[16px] text-[#FE974A]" />
                 <span>{currentLang === "en" ? "Deals" : "Qiimo Dhimis"}</span>
               </Link>
-              <Link href="/order-tracking" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/order-tracking") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF]" : "hover:text-[#03045E]"}`}>
+              <Link href="/order-tracking" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/order-tracking") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF]" : "hover:text-[#03045E]"}`}>
                 {currentLang === "en" ? "Tracking" : "Raadinta"}
               </Link>
-              <Link href="/dashboard" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/dashboard") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] font-black" : "hover:text-[#03045E]"}`}>
-                {currentLang === "en" ? "Dashboard" : "Warbixin"}
-              </Link>
-              <Link href="/contact" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/contact") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF]" : "hover:text-[#03045E]"}`}>
+              <Link href="/contact" className={`px-3 py-1 rounded-lg transition ${isActiveRoute("/contact") ? "bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF]" : "hover:text-[#03045E]"}`}>
                 {currentLang === "en" ? "Contact" : "Xiriir"}
               </Link>
             </nav>
@@ -584,19 +616,16 @@ export default function AuthHeader() {
         <div className="lg:hidden fixed inset-0 z-50 flex">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#171717]/50 backdrop-blur-xs transition-opacity"
             onClick={() => setMobileMenuOpen(false)}
           />
 
           {/* Drawer Content */}
-          <div className="relative w-full max-w-xs bg-white dark:bg-[#171717] h-full shadow-2xl flex flex-col z-50 p-6 overflow-y-auto animate-in slide-in-from-left duration-200 text-[#171717] dark:text-white">
+          <div className="relative w-full max-w-xs bg-white dark:bg-black h-full shadow-2xl flex flex-col z-50 p-6 overflow-y-auto animate-in slide-in-from-left duration-200 text-[#171717] dark:text-white">
             {/* Top header with close button */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#ECECEC] dark:border-[#3D3D3D]">
-              <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-lg bg-[#03045E] flex items-center justify-center text-white font-black text-lg">
-                  A
-                </div>
-                <span className="font-extrabold text-xl text-[#171717] dark:text-white">Anzaloti</span>
+            <div className="flex items-center justify-between pb-4 border-b border-[#CCCBD0] dark:border-[#3D3D3D]">
+              <div onClick={() => setMobileMenuOpen(false)}>
+                <AnzalotiLogo href="/" size="sm" />
               </div>
               <button aria-label="Close menu"
                 onClick={() => setMobileMenuOpen(false)}
@@ -613,13 +642,13 @@ export default function AuthHeader() {
             )}
 
             {/* Mobile Search */}
-            <form onSubmit={handleSearchSubmit} className="mt-4 flex items-center border border-[#E1EAFF] dark:border-[#3D3D3D] rounded-lg p-2 bg-[#F9FAF8] dark:bg-[#1E1E1E]">
+            <form onSubmit={handleSearchSubmit} className="mt-4 flex items-center border border-[#E1EAFF] dark:border-[#3D3D3D] rounded-lg p-2 bg-[#F4F5F7] dark:bg-[#1E1E1E]">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={currentLang === "en" ? "Search products..." : "Raadi..."}
-                className="flex-1 bg-transparent text-sm text-[#171717] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] outline-none px-2"
+                className="flex-1 bg-transparent text-sm text-[#171717] dark:text-white placeholder-[#6B7280] dark:placeholder-[#6B7280] outline-none px-2"
               />
               <button aria-label="Search" type="submit" className="p-1.5 text-[#03045E]">
                 <Search aria-hidden="true" className="w-[16px] h-[16px]" />
@@ -712,7 +741,7 @@ export default function AuthHeader() {
             </div>
 
             {/* Mobile Category List */}
-            <div className="mt-6 pt-4 border-t border-[#ECECEC] dark:border-[#3D3D3D]">
+            <div className="mt-6 pt-4 border-t border-[#CCCBD0] dark:border-[#3D3D3D]">
               <span className="text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#9A9FA5] block mb-2">
                 {currentLang === "en" ? "Categories" : "Qaybaha"}
               </span>
@@ -732,7 +761,7 @@ export default function AuthHeader() {
             </div>
 
             {/* Language & Account Footer */}
-            <div className="mt-auto pt-6 border-t border-[#ECECEC] dark:border-[#3D3D3D] space-y-4">
+            <div className="mt-auto pt-6 border-t border-[#CCCBD0] dark:border-[#3D3D3D] space-y-4">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-[#6B7280] dark:text-[#9A9FA5]">{currentLang === "en" ? "Theme" : "Muuqaalka"}:</span>
                 <ThemeToggle showLabel />
