@@ -109,7 +109,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-[#171717] font-sans text-[#253D4E] dark:text-white transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-black font-sans text-[#171717] dark:text-white transition-colors duration-200">
       <AuthHeader />
 
       {/* MAIN REGISTER BODY (Exact Replica of register.jpg) */}
@@ -117,12 +117,12 @@ export default function RegisterPage() {
         <div className="w-full max-w-[500px]">
           {/* Header titles matching register.jpg */}
           <div className="text-center mb-8">
-            <h1 className="text-4xl sm:text-[42px] font-black text-[#253D4E] dark:text-white tracking-tight leading-tight mb-2">
+            <h1 className="text-4xl sm:text-[42px] font-black text-[#171717] dark:text-white tracking-tight leading-tight mb-2">
               {lang === "en" ? "Create an Account" : "Sameyso Koonto"}
             </h1>
-            <p className="text-[14px] text-[#7E7E7E] dark:text-[#9A9FA5] font-medium">
+            <p className="text-[14px] text-[#6B7280] dark:text-[#9A9FA5] font-medium">
               {lang === "en" ? "Already have an account?" : "Horay ma u lahayd koonto?"}{" "}
-              <Link href="/login" className="text-[#03045E] dark:text-[#7090FF] font-semibold hover:underline">
+              <Link href="/login" className="text-[#03045E] dark:text-[#E1EAFF] font-semibold hover:underline">
                 {lang === "en" ? "Log in" : "Gal halkan"}
               </Link>
             </p>
@@ -130,14 +130,14 @@ export default function RegisterPage() {
 
           {/* Error & Success Messages */}
           {error && (
-            <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-sm flex items-start gap-3">
+            <div className="mb-6 p-4 rounded-xl bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 dark:border-[#FF4747]/40 text-[#FF4747] text-sm flex items-start gap-3">
               <AlertCircle aria-hidden="true" className="w-[20px] h-[20px] shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-sm flex items-start gap-3">
+            <div className="mb-6 p-4 rounded-xl bg-[rgba(52,191,135,0.12)] dark:bg-[#152A20] border border-[#34BF87]/30 dark:border-[#34BF87]/40 text-[#34BF87] text-sm flex items-start gap-3">
               <CheckCircle2 aria-hidden="true" className="w-[20px] h-[20px] shrink-0 mt-0.5" />
               <span>
                 {lang === "en"
@@ -150,14 +150,14 @@ export default function RegisterPage() {
           {/* Form container */}
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Account Type Selector (Customer vs Vendor) */}
-            <div className="grid grid-cols-2 p-1 bg-[#F4F6FA] dark:bg-[#1E1E1E] rounded-[12px] border border-[#ECECEC] dark:border-[#3D3D3D] mb-5">
+            <div className="grid grid-cols-2 p-1 bg-[#F4F5F7] dark:bg-[#1E1E1E] rounded-[12px] border border-[#CCCBD0] dark:border-[#3D3D3D] mb-5">
               <button
                 type="button"
                 onClick={() => setRole(UserRole.Customer)}
                 className={`py-2.5 px-4 rounded-[10px] text-xs font-bold transition flex items-center justify-center gap-2 ${
                   role === UserRole.Customer
-                    ? "bg-white dark:bg-[#242424] text-[#03045E] dark:text-[#7090FF] shadow-sm"
-                    : "text-[#7E7E7E] dark:text-[#9A9FA5] hover:text-[#03045E] dark:hover:text-white"
+                    ? "bg-white dark:bg-[#242424] text-[#03045E] dark:text-[#E1EAFF] shadow-sm"
+                    : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#03045E] dark:hover:text-white"
                 }`}
               >
                 <UserRound aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
@@ -168,8 +168,8 @@ export default function RegisterPage() {
                 onClick={() => router.push("/register/vendor")}
                 className={`py-2.5 px-4 rounded-[10px] text-xs font-bold transition flex items-center justify-center gap-2 ${
                   role === UserRole.ShopOwner
-                    ? "bg-white dark:bg-[#242424] text-[#03045E] dark:text-[#7090FF] shadow-sm"
-                    : "text-[#7E7E7E] dark:text-[#9A9FA5] hover:text-[#03045E] dark:hover:text-white"
+                    ? "bg-white dark:bg-[#242424] text-[#03045E] dark:text-[#E1EAFF] shadow-sm"
+                    : "text-[#6B7280] dark:text-[#9A9FA5] hover:text-[#03045E] dark:hover:text-white"
                 }`}
               >
                 <Store aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
@@ -185,7 +185,7 @@ export default function RegisterPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder={lang === "en" ? "Username" : "Magaca isticmaalaha"}
-                className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
+                className="w-full h-[58px] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#171717] dark:text-white placeholder-[#6B7280] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
               />
             </div>
 
@@ -197,7 +197,7 @@ export default function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={lang === "en" ? "Email" : "Iimaylkaaga"}
-                className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
+                className="w-full h-[58px] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#171717] dark:text-white placeholder-[#6B7280] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
               />
             </div>
 
@@ -211,7 +211,7 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={lang === "en" ? "Password" : "Furaha sirta ah"}
-                className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
+                className="w-full h-[58px] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#171717] dark:text-white placeholder-[#6B7280] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
               />
             </div>
 
@@ -224,7 +224,7 @@ export default function RegisterPage() {
                   onChange={(e) => setPhone(e.target.value)}
                   aria-label={lang === "en" ? "Phone (optional)" : "Telefoon (ikhtiyaar)"}
                   placeholder={lang === "en" ? "Phone (optional)" : "Telefoon (ikhtiyaar)"}
-                  className="w-full h-[58px] border border-[#ECECEC] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#253D4E] dark:text-white placeholder-[#838383] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
+                  className="w-full h-[58px] border border-[#CCCBD0] dark:border-[#3D3D3D] rounded-[10px] px-5 text-[15px] text-[#171717] dark:text-white placeholder-[#6B7280] dark:placeholder-[#6B7280] bg-white dark:bg-[#1E1E1E] outline-none focus:border-[#03045E] focus:ring-1 focus:ring-[#03045E] transition shadow-sm"
                 />
             </div>
 
@@ -235,16 +235,16 @@ export default function RegisterPage() {
                 type="checkbox"
                 checked={agreeTerms}
                 onChange={(e) => setAgreeTerms(e.target.checked)}
-                className="w-4 h-4 rounded text-[#03045E] accent-[#03045E] border-gray-300 dark:border-gray-600"
+                className="w-4 h-4 rounded text-[#03045E] accent-[#03045E] border-[#CCCBD0] dark:border-[#3D3D3D]"
               />
-              <label htmlFor="terms-checkbox" className="text-[13px] text-[#7E7E7E] dark:text-[#9A9FA5] cursor-pointer select-none">
+              <label htmlFor="terms-checkbox" className="text-[13px] text-[#6B7280] dark:text-[#9A9FA5] cursor-pointer select-none">
                 {lang === "en" ? (
                   <>
-                    I agree to <Link href="/terms" className="text-[#03045E] dark:text-[#7090FF] hover:underline">terms & Policy</Link>.
+                    I agree to <Link href="/terms" className="text-[#03045E] dark:text-[#E1EAFF] hover:underline">terms & Policy</Link>.
                   </>
                 ) : (
                   <>
-                    Waan aqbalay <Link href="/terms" className="text-[#03045E] dark:text-[#7090FF] hover:underline">shuruudaha & shuruucda</Link>.
+                    Waan aqbalay <Link href="/terms" className="text-[#03045E] dark:text-[#E1EAFF] hover:underline">shuruudaha & shuruucda</Link>.
                   </>
                 )}
               </label>
