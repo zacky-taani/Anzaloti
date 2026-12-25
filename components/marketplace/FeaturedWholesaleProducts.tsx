@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, Check } from "lucide-react";
@@ -153,6 +153,31 @@ const WHOLESALE_PRODUCTS: WholesaleProduct[] = [
 export default function FeaturedWholesaleProducts() {
   const lang = useLanguageStore((state) => state.lang);
   const [addedItems, setAddedItems] = useState<Record<string, boolean>>({});
+  const [products, setProducts] = useState<WholesaleProduct[]>([]);
+
+  useEffect(() => {
+    fetch("/api/marketplace/products?limit=12")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!data.success || !Array.isArray(data.products)) return;
+        const mapped = data.products
+          .filter((product: any) => product.defaultVariantId && product.defaultBranchId && product.shopId)
+          .map((product: any) => ({
+            id: product.id,
+            variantId: product.defaultVariantId,
+            shopId: product.shopId,
+            branchId: product.defaultBranchId,
+            name: product.nameEn,
+            nameSo: product.nameSo,
+            slug: product.slug,
+            price: product.minPrice || product.variants?.[0]?.price || 0,
+            oldPrice: product.variants?.[0]?.compareAtPrice || null,
+            image: product.primaryImage || product.images?.[0]?.fileUrl || "/placeholder-product.png",
+          }));
+        setProducts(mapped);
+      })
+      .catch(() => {});
+  }, []);
 
   const handleAddToCart = (e: React.MouseEvent, productId: string) => {
     e.preventDefault();
@@ -165,7 +190,7 @@ export default function FeaturedWholesaleProducts() {
     try {
       const stored = localStorage.getItem("anzaloti_checkout_items");
       let list = stored ? JSON.parse(stored) : [];
-      const prod = WHOLESALE_PRODUCTS.find((p) => p.id === productId);
+      const prod = products.find((p) => p.id === productId);
       if (!prod) return;
 
       const existing = list.find((i: any) => i.productVariantId === prod.variantId);
@@ -176,7 +201,7 @@ export default function FeaturedWholesaleProducts() {
         list.push({
           productVariantId: prod.variantId,
           shopId: prod.shopId,
-          shopName: "Bakaara Fresh Supermarket",
+          shopName: "Verified Merchant",
           branchId: prod.branchId,
           branchName: "Main Branch",
           productName: prod.name,
@@ -200,7 +225,7 @@ export default function FeaturedWholesaleProducts() {
   return (
     <section className="w-full space-y-4" aria-labelledby="featured-wholesale-heading">
       {/* Section Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <h2
           id="featured-wholesale-heading"
           className="text-xl sm:text-2xl font-black text-[#171717] dark:text-white tracking-tight"
@@ -217,7 +242,7 @@ export default function FeaturedWholesaleProducts() {
 
       {/* 6-Column Grid matching brand.md approved colors: No blur overlays */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-3.5">
-        {WHOLESALE_PRODUCTS.map((product) => {
+        {products.map((product) => {
           const isAdded = addedItems[product.id];
 
           return (
@@ -241,16 +266,16 @@ export default function FeaturedWholesaleProducts() {
 
               {/* Real Product Image: Zoomed Out, Object-Contain, Pure Studio Look */}
               <Link
-                href={`/product/${product.slug}`}
+                href={`/product/${product.slug || product.id}`}
                 className="w-full flex flex-col items-center flex-1"
               >
-                <div className="relative w-full h-32 sm:h-36 flex items-center justify-center mb-2 overflow-hidden bg-white dark:bg-[#1E1E1E] rounded-lg">
+                <div className="media-frame relative w-full aspect-square mb-2 overflow-hidden rounded-lg">
                   <Image
                     src={product.image}
                     alt={product.name}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
-                    className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
 
