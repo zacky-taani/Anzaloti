@@ -1,5 +1,6 @@
 // Production seed script for Anzaloti Platform (Phase 15.6)
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
@@ -8,6 +9,8 @@ async function seed() {
 
   // 1. Seed Platform System Admin
   const adminEmail = process.env.ADMIN_SEED_EMAIL || "admin@anzaloti.com";
+  const adminPassword = process.env.ADMIN_SEED_PASSWORD;
+  const adminPasswordHash = adminPassword ? await bcrypt.hash(adminPassword, 12) : undefined;
   let admin = await prisma.user.findUnique({ where: { email: adminEmail } });
   if (!admin) {
     admin = await prisma.user.create({
@@ -17,13 +20,18 @@ async function seed() {
         phone: "+252610000001",
         role: "SystemAdmin",
         isActive: true,
+        ...(adminPasswordHash ? { passwordHash: adminPasswordHash } : {}),
       },
     });
     console.log("✓ Created System Admin:", admin.email);
   } else {
     await prisma.user.update({
       where: { id: admin.id },
-      data: { role: "SystemAdmin", isActive: true },
+      data: {
+        role: "SystemAdmin",
+        isActive: true,
+        ...(adminPasswordHash && !admin.passwordHash ? { passwordHash: adminPasswordHash } : {}),
+      },
     });
     console.log("✓ Verified System Admin:", admin.email);
   }
@@ -185,7 +193,7 @@ async function seed() {
       descriptionEn: "Noise-isolating wireless headphones with long battery life.",
       descriptionSo: "Sameecado wireless ah oo leh batari waqti dheer shaqeeya.",
       price: 29.99,
-      image: "/categories/electronics.png",
+      image: "/categories/cat-electronics.jpg",
       sku: "ELEC-HEADPHONES-001",
     },
     {
@@ -195,7 +203,7 @@ async function seed() {
       descriptionEn: "Compact digital camera for clear photos and video.",
       descriptionSo: "Kaamiro yar oo sawirro iyo muuqaal tayo leh qaadda.",
       price: 149.99,
-      image: "/categories/electronics.png",
+      image: "/categories/cat-electronics.jpg",
       sku: "ELEC-CAMERA-001",
     },
     {
@@ -205,7 +213,7 @@ async function seed() {
       descriptionEn: "Fast USB-C charger for phones, tablets, and accessories.",
       descriptionSo: "Charger USB-C degdeg ah oo ku habboon taleefanno iyo tablets.",
       price: 14.99,
-      image: "/categories/electronics.png",
+      image: "/categories/cat-electronics.jpg",
       sku: "ELEC-CHARGER-001",
     },
     {
@@ -215,7 +223,7 @@ async function seed() {
       descriptionEn: "Durable stainless steel cookware for everyday kitchens.",
       descriptionSo: "Qalab karis bir ah oo adkeysi leh.",
       price: 59.99,
-      image: "/categories/home-kitchen.png",
+      image: "/categories/cat-home-kitchen.jpg",
       sku: "HOME-COOKWARE-001",
     },
     {
@@ -225,7 +233,7 @@ async function seed() {
       descriptionEn: "Elegant everyday handbag with a spacious interior.",
       descriptionSo: "Boorso qurux badan oo maalin kasta la isticmaali karo.",
       price: 39.99,
-      image: "/categories/fashion.png",
+      image: "/categories/cat-fashion.jpg",
       sku: "FASH-HANDBAG-001",
     },
     {
@@ -235,7 +243,7 @@ async function seed() {
       descriptionEn: "A gentle skin care set made with natural ingredients.",
       descriptionSo: "Xirmo daryeel maqaarka ah oo ka samaysan waxyaabo dabiici ah.",
       price: 24.99,
-      image: "/categories/skin-care.png",
+      image: "/categories/cat-skincare.jpg",
       sku: "BEAUTY-SKINCARE-001",
     },
     {
@@ -245,7 +253,7 @@ async function seed() {
       descriptionEn: "Reliable cordless drill for workshop and construction work.",
       descriptionSo: "Mashiin daloolin wireless ah oo ku habboon shaqada farsamada.",
       price: 89.99,
-      image: "/categories/industrial.png",
+      image: "/categories/cat-industrial.jpg",
       sku: "IND-DRILL-001",
     },
     {
@@ -255,7 +263,7 @@ async function seed() {
       descriptionEn: "Comfortable office desk set for productive workspaces.",
       descriptionSo: "Qalab miis xafiis oo raaxo leh.",
       price: 129.99,
-      image: "/categories/office-products.png",
+      image: "/categories/cat-office.jpg",
       sku: "OFF-DESK-001",
     },
   ];
@@ -275,6 +283,7 @@ async function seed() {
         categoryId: category.id,
         nameEn: item.nameEn,
         nameSo: item.nameSo,
+        slug: item.nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
         descriptionEn: item.descriptionEn,
         descriptionSo: item.descriptionSo,
         status: "Approved",
