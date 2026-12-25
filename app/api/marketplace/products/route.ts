@@ -86,14 +86,31 @@ export async function GET(request: Request) {
       select: { id: true, name: true, slug: true, status: true, plan: true },
     });
     const shopMap = new Map(shops.map((s) => [s.id, s]));
+    const branches = await prisma.branch.findMany({
+      where: { shopId: { in: shopIds }, isActive: true },
+      select: { id: true, shopId: true, name: true, isMain: true },
+      orderBy: { isMain: "desc" },
+    });
+    const branchByShop = new Map<string, { id: string; name: string }>();
+    for (const branch of branches) {
+      if (!branchByShop.has(branch.shopId)) {
+        branchByShop.set(branch.shopId, { id: branch.id, name: branch.name });
+      }
+    }
 
-    const enriched = products.map((p) => ({
-      ...p,
-      shop: shopMap.get(p.shopId) || null,
-      primaryImage: p.images.find((img) => img.isPrimary)?.fileUrl || p.images[0]?.fileUrl || "/placeholder-product.png",
-      minPrice: p.variants.length > 0 ? Math.min(...p.variants.map((v) => v.price)) : 0,
-      maxPrice: p.variants.length > 0 ? Math.max(...p.variants.map((v) => v.price)) : 0,
-    }));
+    const enriched = products.map((p) => {
+      const branch = branchByShop.get(p.shopId) || null;
+      return {
+        ...p,
+        shop: shopMap.get(p.shopId) || null,
+        primaryImage: p.images.find((img) => img.isPrimary)?.fileUrl || p.images[0]?.fileUrl || "/placeholder-product.png",
+        minPrice: p.variants.length > 0 ? Math.min(...p.variants.map((v) => v.price)) : 0,
+        maxPrice: p.variants.length > 0 ? Math.max(...p.variants.map((v) => v.price)) : 0,
+        defaultVariantId: p.variants[0]?.id || null,
+        defaultBranchId: branch?.id || null,
+        defaultBranchName: branch?.name || null,
+      };
+    });
 
     return NextResponse.json({
       success: true,
