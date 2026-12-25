@@ -33,9 +33,9 @@ export default function WholesaleBanner() {
     },
     {
       icon: Truck,
-      iconColor: "text-[#03045E] dark:text-[#7090FF]",
+      iconColor: "text-[#03045E] dark:text-[#E1EAFF]",
       bgColor: "bg-[#03045E]/15 dark:bg-[#03045E]/25",
-      borderColor: "border-[#03045E]/30 dark:border-[#7090FF]/30",
+      borderColor: "border-[#03045E]/30 dark:border-[#E1EAFF]/30",
       title: lang === "en" ? "Fleet Fulfillment" : "Gaarsiinta Gaarka Ah",
       description:
         lang === "en"
@@ -46,7 +46,7 @@ export default function WholesaleBanner() {
 
   return (
     <section
-      className="rounded-[24px] bg-white dark:bg-[#0D0D0F] border border-[#CCCBD0] dark:border-[#222226] shadow-sm min-h-[380px] p-8 sm:p-12 lg:p-16 flex items-center transition-colors duration-200"
+      className="rounded-[24px] bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] shadow-sm min-h-[380px] p-8 sm:p-12 lg:p-16 flex items-center transition-colors duration-200"
       aria-labelledby="wholesale-pricing-heading"
     >
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -59,12 +59,12 @@ export default function WholesaleBanner() {
             <span className="block">
               {lang === "en" ? "Wholesale Pricing" : "Qiimaha Jumladaha"}
             </span>
-            <span className="block text-[#03045E] dark:text-[#7090FF]">
+            <span className="block text-[#03045E] dark:text-[#E1EAFF]">
               {lang === "en" ? "Made Simple" : "oo Fudud"}
             </span>
           </h2>
 
-          <p className="text-base sm:text-[17px] text-[#374151] dark:text-[#D4D4D8] leading-[1.8] tracking-[0.015em] max-w-md">
+          <p className="text-base sm:text-[17px] text-[#6B7280] dark:text-[#9A9FA5] leading-[1.8] tracking-[0.015em] max-w-md">
             {lang === "en"
               ? "Unlock better volume pricing, simplified sourcing, and freight solutions for retail shops and commercial buyers."
               : "Ka hel qiimo dhimis weyn, soo iibsi fudud iyo adeeg gaadiid oo loogu talagalay dukaamada tafaariiqda iyo shirkadaha."}
@@ -72,7 +72,7 @@ export default function WholesaleBanner() {
         </div>
 
         {/* Middle Column: 3 Benefit Items with Vertical Divider */}
-        <div className="lg:col-span-4 lg:border-l lg:border-[#CCCBD0] dark:lg:border-[#222226] lg:pl-8 space-y-6">
+        <div className="lg:col-span-4 lg:border-l lg:border-[#CCCBD0] dark:lg:border-[#3D3D3D] lg:pl-8 space-y-6">
           {benefits.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -87,7 +87,7 @@ export default function WholesaleBanner() {
                   <h3 className="font-bold text-lg text-[#171717] dark:text-white leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-sm sm:text-[15px] text-[#4B5563] dark:text-[#A1A1AA] leading-[1.6]">
+                  <p className="text-sm sm:text-[15px] text-[#6B7280] dark:text-[#9A9FA5] leading-[1.6]">
                     {item.description}
                   </p>
                 </div>
