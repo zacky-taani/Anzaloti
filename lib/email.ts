@@ -366,7 +366,7 @@ export async function sendDispatchHandoverOtpEmail(
       <p style="color: #6B7280; font-size: 14px;">
         Dirawalka gaadiidka Anzaloti ayaa kuugu soo wada xirmadaada. Marka uu gurigaaga yimaado, fadlan u sheeg koodhkan 4-ta god ah:
       </p>
-      <div style="background: #FFF8EB; border: 2px dashed #FE974A; padding: 18px; text-align: center; border-radius: 8px; margin: 20px 0;">
+      <div style="background: #EFF4FF; border: 2px dashed #FE974A; padding: 18px; text-align: center; border-radius: 8px; margin: 20px 0;">
         <span style="font-size: 12px; color: #FE974A; font-weight: bold; display: block;">DOORSTEP HANDOVER OTP</span>
         <span style="font-size: 32px; font-weight: 800; font-family: monospace; letter-spacing: 6px; color: #171717;">${deliveryOtp}</span>
       </div>
@@ -412,7 +412,7 @@ export async function sendVendorPayoutNotificationEmail(
       <p style="color: #6B7280; font-size: 14px;">
         Waxaa si guul leh lagugu soo shubay lacagtaada dhan <strong>$${netAmount.toFixed(2)}</strong> (Xirmo: ${batchNumber}).
       </p>
-      <div style="background: #ECFFEC; border: 1px solid #34BF87; padding: 16px; border-radius: 8px; margin: 20px 0;">
+      <div style="background: #EFF4FF; border: 1px solid #34BF87; padding: 16px; border-radius: 8px; margin: 20px 0;">
         <span style="font-size: 12px; color: #34BF87; font-weight: bold; display: block;">AMOUNT SETTLED</span>
         <span style="font-size: 26px; font-weight: 800; color: #171717;">$${netAmount.toFixed(2)}</span>
       </div>
@@ -483,7 +483,7 @@ export async function sendLowStockAlertEmail(
           ${itemsHtml}
         </tbody>
       </table>
-      <div style="background: #FFF8EB; border: 1px solid #FE974A; padding: 12px; border-radius: 8px; font-size: 12px; color: #171717;">
+      <div style="background: #EFF4FF; border: 1px solid #FE974A; padding: 12px; border-radius: 8px; font-size: 12px; color: #171717;">
         Fadlan gal Vendor Hub si aad u diiwaangeliso alaab cusub (Restock) ama uga wareejiso laan kale.
       </div>
     </div>
