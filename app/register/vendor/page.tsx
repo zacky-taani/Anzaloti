@@ -196,7 +196,7 @@ export default function VendorRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-[#171717] text-[#171717] dark:text-white font-sans transition-colors duration-150">
+    <div className="min-h-screen flex flex-col bg-[#F4F5F7] dark:bg-black text-[#171717] dark:text-white font-sans transition-colors duration-150">
       <AuthHeader />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 py-12 w-full">
@@ -244,7 +244,7 @@ export default function VendorRegisterPage() {
               { num: 3, title: lang === "en" ? "KYC Docs" : "Dukumentiyada" },
               { num: 4, title: lang === "en" ? "Review" : "Dib U Eegis" },
             ].map((s) => (
-              <div key={s.num} className="flex flex-col items-center relative z-10 bg-[#F4F5F7] dark:bg-[#171717] px-2">
+              <div key={s.num} className="flex flex-col items-center relative z-10 bg-[#F4F5F7] dark:bg-black px-2">
                 <div
                   className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all ${
                     step === s.num
@@ -295,7 +295,7 @@ export default function VendorRegisterPage() {
                 </Link>
                 <Link
                   href="/"
-                  className="bg-[#F4F5F7] dark:bg-[#1E1E1E] hover:bg-gray-100 dark:hover:bg-[#2D2D2D] transition text-[#171717] dark:text-white px-8 py-3.5 rounded-xl font-bold text-sm border border-[#CCCBD0] dark:border-[#3D3D3D]"
+                  className="bg-[#F4F5F7] dark:bg-[#1E1E1E] hover:bg-[#F4F5F7] dark:hover:bg-[#3D3D3D] transition text-[#171717] dark:text-white px-8 py-3.5 rounded-xl font-bold text-sm border border-[#CCCBD0] dark:border-[#3D3D3D]"
                 >
                   {lang === "en" ? "Home" : "Bogga Hore"}
                 </Link>
@@ -510,7 +510,7 @@ export default function VendorRegisterPage() {
                   </div>
 
                   {uploadError && (
-                    <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
+                    <div className="p-4 rounded-xl bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 dark:border-[#FF4747]/40 text-[#FF4747] text-xs flex items-center gap-2">
                       <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                       <span>{uploadError}</span>
                     </div>
@@ -526,7 +526,7 @@ export default function VendorRegisterPage() {
                       <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] mt-1">
                         {lang === "en" ? "Government business permit" : "Oggolaanshaha ganacsiga dawladda"}
                       </p>
-                      <label className="mt-4 inline-block bg-white dark:bg-[#242424] hover:bg-gray-50 dark:hover:bg-[#2D2D2D] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition shadow-sm">
+                      <label className="mt-4 inline-block bg-white dark:bg-[#242424] hover:bg-[#F4F5F7] dark:hover:bg-[#3D3D3D] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition shadow-sm">
                         {isUploading ? (lang === "en" ? "Uploading..." : "Waa la soo gelinayaa...") : (lang === "en" ? "Upload File" : "Soo Geli Faylka")}
                         <input
                           type="file"
@@ -551,7 +551,7 @@ export default function VendorRegisterPage() {
                       <p className="text-[11px] text-[#6B7280] dark:text-[#9A9FA5] mt-1">
                         {lang === "en" ? "Owner identity verification" : "Xaqiijinta aqoonsiga mulkiilaha"}
                       </p>
-                      <label className="mt-4 inline-block bg-white dark:bg-[#242424] hover:bg-gray-50 dark:hover:bg-[#2D2D2D] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition shadow-sm">
+                      <label className="mt-4 inline-block bg-white dark:bg-[#242424] hover:bg-[#F4F5F7] dark:hover:bg-[#3D3D3D] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition shadow-sm">
                         {isUploading ? (lang === "en" ? "Uploading..." : "Waa la soo gelinayaa...") : (lang === "en" ? "Upload File" : "Soo Geli Faylka")}
                         <input
                           type="file"
@@ -599,7 +599,7 @@ export default function VendorRegisterPage() {
                   </h3>
 
                   {submitError && (
-                    <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-[#FF4747] text-sm flex items-start gap-2">
+                    <div className="p-4 rounded-xl bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 dark:border-[#FF4747]/40 text-[#FF4747] text-sm flex items-start gap-2">
                       <AlertCircle aria-hidden="true" className="w-[20px] h-[20px] shrink-0 mt-0.5" />
                       <span>{submitError}</span>
                     </div>
