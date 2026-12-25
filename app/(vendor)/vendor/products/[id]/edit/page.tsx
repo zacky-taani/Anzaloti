@@ -140,7 +140,7 @@ export default function EditProductPage() {
   );
 
   if (!product) return (
-    <div role={msg?.type === "error" ? "alert" : undefined} className={`text-center py-16 ${msg?.type === "error" ? "text-red-600" : "text-[#6B7280]"}`}>
+    <div role={msg?.type === "error" ? "alert" : undefined} className={`text-center py-16 ${msg?.type === "error" ? "text-[#FF4747]" : "text-[#6B7280]"}`}>
       {msg?.text || "Product not found."}
     </div>
   );
@@ -166,7 +166,7 @@ export default function EditProductPage() {
       </div>
 
       {product.status === "Rejected" && product.rejectionReason && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-[16px] flex items-start gap-3">
+        <div className="p-4 bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 rounded-[16px] flex items-start gap-3">
           <AlertTriangle aria-hidden="true" className="w-[20px] h-[20px] text-[#FF4747] mt-0.5 shrink-0" />
           <div className="text-xs text-[#FF4747]">
             <strong>Rejected:</strong> {product.rejectionReason}
@@ -225,7 +225,7 @@ export default function EditProductPage() {
             className="w-full p-3 text-xs border border-[#CCCBD0] rounded-xl outline-none focus:border-[#03045E]" />
         </div>
 
-        <section className="space-y-3 border-t border-[#E5E7EB] pt-5">
+        <section className="space-y-3 border-t border-[#CCCBD0] pt-5">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-[#171717]">Variants and pricing</h2>
             <button type="button" onClick={() => setVariants((current) => [...current, {
@@ -262,13 +262,13 @@ export default function EditProductPage() {
               </label>
               {!variant.id && (
                 <button type="button" onClick={() => setVariants((current) => current.filter((_, itemIndex) => itemIndex !== index))}
-                  className="text-xs text-red-600">Remove unsaved variant</button>
+                  className="text-xs text-[#FF4747]">Remove unsaved variant</button>
               )}
             </div>
           ))}
         </section>
 
-        <section className="space-y-3 border-t border-[#E5E7EB] pt-5">
+        <section className="space-y-3 border-t border-[#CCCBD0] pt-5">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-[#171717]">Product images</h2>
             <button type="button" onClick={() => setImages((current) => [...current, ""])} className="text-xs font-bold text-[#03045E]">Add image</button>
@@ -278,13 +278,13 @@ export default function EditProductPage() {
               <input value={image} onChange={(event) => setImages((current) => current.map((url, imageIndex) => imageIndex === index ? event.target.value : url))}
                 placeholder="https://... or /uploads/..." className="h-10 flex-1 px-3 text-xs border border-[#CCCBD0] rounded-xl" />
               <button type="button" onClick={() => setImages((current) => current.filter((_, imageIndex) => imageIndex !== index))}
-                className="px-3 text-xs text-red-600">Remove</button>
+                className="px-3 text-xs text-[#FF4747]">Remove</button>
             </div>
           ))}
         </section>
 
         {msg && (
-          <div className={`p-3 rounded-xl text-xs ${msg.type === "success" ? "bg-emerald-50 text-[#34BF87]" : "bg-red-50 text-[#FF4747]"}`}>
+          <div className={`p-3 rounded-xl text-xs ${msg.type === "success" ? "bg-[rgba(52,191,135,0.12)] text-[#34BF87]" : "bg-[rgba(255,71,71,0.12)] text-[#FF4747]"}`}>
             {msg.text}
           </div>
         )}
