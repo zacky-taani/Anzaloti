@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { UserRole } from "./types";
 import { canAccessWithTwoFactor } from "./lib/auth-security";
+import { getRoleRedirectUrl } from "./lib/rbac";
 
 function authorizationFailure(request: NextRequest, status: 401 | 403, message: string) {
   if (request.nextUrl.pathname.startsWith("/api/")) {
@@ -70,9 +71,11 @@ export async function middleware(request: NextRequest) {
     if (role !== UserRole.SystemAdmin && role !== UserRole.SystemStaff) {
       return authorizationFailure(request, 403, "Admin access required");
     }
-    const isTwoFactorSetup = pathname === "/admin/security" || pathname.startsWith("/admin/security/");
-    if (!canAccessWithTwoFactor(role, token.twoFactorVerified, isTwoFactorSetup)) {
-      return authorizationFailure(request, 403, "Complete two-factor authentication before accessing platform operations.");
+    if (!canAccessWithTwoFactor(role, token.twoFactorVerified)) {
+      if (pathname.startsWith("/api/")) {
+        return authorizationFailure(request, 403, "Complete two-factor authentication before accessing platform operations.");
+      }
+      return NextResponse.redirect(new URL("/admin", request.url));
     }
   }
 
@@ -111,6 +114,15 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
+    if (!token) {
+      return authorizationFailure(request, 401, "Authentication required");
+    }
+    if (role !== UserRole.Customer) {
+      return NextResponse.redirect(new URL(getRoleRedirectUrl(role || UserRole.Customer), request.url));
+    }
+  }
+
   // Protect Delivery Courier Portal
   if (pathname.startsWith("/delivery") || pathname.startsWith("/api/delivery")) {
     if (!token) {
@@ -139,6 +151,8 @@ export const config = {
     "/branches/:path*",
     "/inventory/:path*",
     "/staff/:path*",
+    "/dashboard",
+    "/dashboard/:path*",
     "/delivery/:path*",
     "/courier-application/:path*",
     "/api/delivery/:path*",
