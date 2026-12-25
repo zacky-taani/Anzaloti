@@ -183,6 +183,7 @@ async function main() {
         categoryId: item.category,
         nameEn: item.nameEn,
         nameSo: item.nameSo,
+        slug: item.slug,
         descriptionEn: item.descEn,
         descriptionSo: item.descSo,
         status: "Approved",
