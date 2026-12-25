@@ -122,7 +122,7 @@ export default function VendorOrdersPage() {
           <button
             onClick={() => void loadOrders()}
             disabled={loading}
-            className="flex items-center gap-2 px-4 py-2 bg-white border border-[#CCCBD0] text-xs font-bold text-[#171717] rounded-xl hover:bg-gray-50 transition"
+            className="flex items-center gap-2 px-4 py-2 bg-white border border-[#CCCBD0] text-xs font-bold text-[#171717] rounded-xl hover:bg-[#F4F5F7] transition"
           >
             <RefreshCw aria-hidden="true" className={`w-[16px] h-[16px] ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} />
             <span>{lang === "so" ? "Cusbooneysii" : "Refresh"}</span>
@@ -137,7 +137,7 @@ export default function VendorOrdersPage() {
       </div>
 
       {errorMessage && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-xs font-bold text-[#FF4747]">
+        <div className="p-4 bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 rounded-xl text-xs font-bold text-[#FF4747]">
           {errorMessage}
         </div>
       )}
@@ -223,7 +223,7 @@ export default function VendorOrdersPage() {
                 <th className="p-3.5 text-right">{lang === "so" ? "Ficilka Fulinta" : "Fulfillment Action"}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 font-medium">
+            <tbody className="divide-y divide-[#CCCBD0] font-medium">
               {canViewOrders && orders.length === 0 && (
                 <tr>
                   <td colSpan={7} className="p-8 text-center text-sm text-[#6B7280]">
@@ -233,7 +233,7 @@ export default function VendorOrdersPage() {
               )}
               {orders.map((ord) => (
                 <Fragment key={ord.id}>
-                  <tr className="hover:bg-gray-50/70 transition">
+                  <tr className="hover:bg-[#F4F5F7] transition">
                     <td className="p-3.5 font-mono font-bold text-[#171717]">{ord.orderNumber}</td>
                     <td className="p-3.5">
                       <span className="font-bold text-[#171717] block">{ord.customerName || (lang === "so" ? "Macaamiil" : "Customer")}</span>
@@ -248,16 +248,16 @@ export default function VendorOrdersPage() {
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                           ord.status === "Paid"
-                            ? "bg-[#ECFFEC] text-[#34BF87]"
+                            ? "bg-[#EFF4FF] text-[#34BF87]"
                             : ord.status === "ReadyForDelivery"
                             ? "bg-[#EFF4FF] text-[#03045E]"
-                            : "bg-[#FFF8EB] text-[#FE974A]"
+                            : "bg-[#EFF4FF] text-[#FE974A]"
                         }`}
                       >
                         {ord.status}
                       </span>
                       {ord.cancellationRequestedAt && (
-                        <span className="mt-1 block text-[10px] font-bold text-amber-700">
+                        <span className="mt-1 block text-[10px] font-bold text-[#FE974A]">
                           {lang === "so" ? "Baaqasho la codsaday" : "Cancellation requested"}
                         </span>
                       )}
@@ -268,13 +268,13 @@ export default function VendorOrdersPage() {
                         <>
                           <button
                             onClick={() => void handleCancellationReview(ord.id, "approve")}
-                            className="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition"
+                            className="rounded-lg bg-[#34BF87] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#34BF87] transition"
                           >
                             {lang === "so" ? "Oggolow" : "Approve cancel"}
                           </button>
                           <button
                             onClick={() => void handleCancellationReview(ord.id, "reject")}
-                            className="rounded-lg border border-[#CCCBD0] px-2.5 py-1.5 text-xs font-bold hover:bg-gray-50 transition"
+                            className="rounded-lg border border-[#CCCBD0] px-2.5 py-1.5 text-xs font-bold hover:bg-[#F4F5F7] transition"
                           >
                             {lang === "so" ? "Diid" : "Reject"}
                           </button>
@@ -286,14 +286,14 @@ export default function VendorOrdersPage() {
                         onClick={() =>
                           setExpandedOrderId((current) => (current === ord.id ? null : ord.id))
                         }
-                        className="rounded-lg border border-[#CCCBD0] px-3 py-1.5 text-xs font-bold text-[#03045E] hover:bg-blue-50 transition"
+                        className="rounded-lg border border-[#CCCBD0] px-3 py-1.5 text-xs font-bold text-[#03045E] hover:bg-[#EFF4FF] transition"
                       >
                         {lang === "so" ? "Diiwaanka" : "Timeline"}
                       </button>
                       {canProcessOrders && ord.status === "Paid" ? (
                         <button
                           onClick={() => handleAdvanceOrderStatus(ord.id, "Processing")}
-                          className="px-3 py-1.5 bg-[#FE974A] hover:bg-[#e07f35] text-white font-bold rounded-lg text-xs transition"
+                          className="px-3 py-1.5 bg-[#FE974A] hover:bg-[#FE974A] text-white font-bold rounded-lg text-xs transition"
                         >
                           {lang === "so" ? "Bilow Xiridda" : "Start Packing"}
                         </button>
@@ -305,7 +305,7 @@ export default function VendorOrdersPage() {
                               ord.deliveryMethod === "Pickup" ? "ReadyForPickup" : "ReadyForDelivery"
                             )
                           }
-                          className="px-3 py-1.5 bg-[#34BF87] hover:bg-[#2fa373] text-white font-bold rounded-lg text-xs transition"
+                          className="px-3 py-1.5 bg-[#34BF87] hover:bg-[#34BF87] text-white font-bold rounded-lg text-xs transition"
                         >
                           {lang === "so" ? "Diyaar u ah Gaarsiiyaha" : "Mark Ready for Courier"}
                         </button>
@@ -318,7 +318,7 @@ export default function VendorOrdersPage() {
                   </tr>
                   {expandedOrderId === ord.id && (
                     <tr>
-                      <td colSpan={7} className="bg-[#F9FAFB] p-4">
+                      <td colSpan={7} className="bg-[#F4F5F7] p-4">
                         <p className="mb-2 text-xs font-bold text-[#171717]">
                           {lang === "so" ? "Diiwaanka socodka dalabka" : "Order timeline"}
                         </p>
