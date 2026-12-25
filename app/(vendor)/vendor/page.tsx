@@ -149,7 +149,7 @@ export default function VendorHubDashboardPage() {
   if (!shop) {
     return (
       <main className="space-y-4 p-8">
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{errorMessage || "Vendor dashboard data is unavailable."}</p>
+        <p role="alert" className="rounded-xl border border-[#FF4747]/30 bg-[rgba(255,71,71,0.12)] p-4 text-sm text-[#FF4747]">{errorMessage || "Vendor dashboard data is unavailable."}</p>
         <button onClick={() => void loadDashboard()} className="rounded-xl bg-[#03045E] px-4 py-2 text-sm font-bold text-white">Retry</button>
       </main>
     );
@@ -197,13 +197,13 @@ export default function VendorHubDashboardPage() {
       </div>
 
       {withdrawSuccess && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 text-[#34BF87] text-xs font-bold rounded-2xl flex items-center gap-2">
+        <div className="p-4 bg-[rgba(52,191,135,0.12)] border border-[#34BF87]/30 text-[#34BF87] text-xs font-bold rounded-2xl flex items-center gap-2">
           <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
           <span>{withdrawSuccess}</span>
         </div>
       )}
       {errorMessage && (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{errorMessage}</p>
+        <p role="alert" className="rounded-xl border border-[#FF4747]/30 bg-[rgba(255,71,71,0.12)] p-4 text-sm text-[#FF4747]">{errorMessage}</p>
       )}
       {loading && <p className="text-xs text-[#6B7280]">Refreshing dashboard...</p>}
 
@@ -215,7 +215,7 @@ export default function VendorHubDashboardPage() {
             <span className="text-xs font-bold text-[#6B7280]">
               {lang === "en" ? "Available Payout" : "Haraaga La Bixi Karo"}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-[#ECFFEC] text-[#34BF87] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#EFF4FF] text-[#34BF87] flex items-center justify-center">
               <DollarSign aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
@@ -278,7 +278,7 @@ export default function VendorHubDashboardPage() {
             <span className="text-xs font-bold text-[#6B7280]">
               {lang === "en" ? "Fulfillment Branches" : "Laamaha Shaqeynaya"}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-[#FFF8EB] text-[#FE974A] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#EFF4FF] text-[#FE974A] flex items-center justify-center">
               <Store aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
@@ -315,11 +315,11 @@ export default function VendorHubDashboardPage() {
             <span className="text-xs font-bold text-[#6B7280]">
               {lang === "en" ? "Low Stock Alerts" : "Digniinta Alaabta"}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[rgba(254,151,74,0.12)] text-[#FE974A] flex items-center justify-center">
               <AlertTriangle aria-hidden="true" className="w-[16px] h-[16px]" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-amber-500">{shop.lowStockCount}</div>
+          <div className="text-2xl sm:text-3xl font-black text-[#FE974A]">{shop.lowStockCount}</div>
           <Link href="/vendor/inventory" className="text-[11px] font-bold text-[#03045E] hover:underline mt-3 block">
             Restock Inventory <ArrowRight size={16} aria-hidden="true" className="inline-block align-text-bottom" />
           </Link>
@@ -349,7 +349,7 @@ export default function VendorHubDashboardPage() {
           href="/vendor/branches"
           className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#03045E]/50 transition flex items-center gap-4"
         >
-          <div className="w-12 h-12 rounded-xl bg-[#ECFFEC] text-[#34BF87] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] text-[#34BF87] flex items-center justify-center shrink-0">
             <Store aria-hidden="true" className="w-[24px] h-[24px]" />
           </div>
           <div>
@@ -366,7 +366,7 @@ export default function VendorHubDashboardPage() {
           href="/vendor/staff"
           className="p-5 bg-white rounded-2xl border border-[#CCCBD0]/70 hover:shadow-md hover:border-[#03045E]/50 transition flex items-center gap-4"
         >
-          <div className="w-12 h-12 rounded-xl bg-[#FFF8EB] text-[#FE974A] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#EFF4FF] text-[#FE974A] flex items-center justify-center shrink-0">
             <Users aria-hidden="true" className="w-[24px] h-[24px]" />
           </div>
           <div>
@@ -434,13 +434,13 @@ export default function VendorHubDashboardPage() {
                 <th className="p-3.5 text-right">Fulfillment Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 font-medium">
+            <tbody className="divide-y divide-[#CCCBD0] font-medium">
               {canViewOrders && orders.length === 0 && (
                 <tr><td colSpan={7} className="p-8 text-center text-sm text-[#6B7280]">No orders match these filters.</td></tr>
               )}
               {orders.map((ord) => (
                 <Fragment key={ord.id}>
-                <tr className="hover:bg-gray-50/70 transition">
+                <tr className="hover:bg-[#F4F5F7] transition">
                   <td className="p-3.5 font-mono font-bold text-[#171717]">{ord.orderNumber}</td>
                   <td className="p-3.5">
                     <span className="font-bold text-[#171717] block">{ord.customerName || "Customer"}</span>
@@ -455,16 +455,16 @@ export default function VendorHubDashboardPage() {
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         ord.status === "Paid"
-                          ? "bg-[#ECFFEC] text-[#34BF87]"
+                          ? "bg-[#EFF4FF] text-[#34BF87]"
                           : ord.status === "ReadyForDelivery"
                           ? "bg-[#EFF4FF] text-[#03045E]"
-                          : "bg-[#FFF8EB] text-[#FE974A]"
+                          : "bg-[#EFF4FF] text-[#FE974A]"
                       }`}
                     >
                       {ord.status}
                     </span>
                     {ord.cancellationRequestedAt && (
-                      <span className="mt-1 block text-[10px] font-bold text-amber-700">Cancellation requested</span>
+                      <span className="mt-1 block text-[10px] font-bold text-[#FE974A]">Cancellation requested</span>
                     )}
                   </td>
                   <td className="p-3.5 text-[#6B7280]">{ord.deliveryMethod}</td>
@@ -472,7 +472,7 @@ export default function VendorHubDashboardPage() {
                     {canReviewCancellations && ord.cancellationRequestedAt && (
                       <>
                         <button onClick={() => void handleCancellationReview(ord.id, "approve")}
-                          className="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-bold text-white">Approve cancel</button>
+                          className="rounded-lg bg-[#34BF87] px-2.5 py-1.5 text-xs font-bold text-white">Approve cancel</button>
                         <button onClick={() => void handleCancellationReview(ord.id, "reject")}
                           className="rounded-lg border border-[#CCCBD0] px-2.5 py-1.5 text-xs font-bold">Reject</button>
                       </>
@@ -488,7 +488,7 @@ export default function VendorHubDashboardPage() {
                     {canProcessOrders && ord.status === "Paid" ? (
                       <button
                         onClick={() => handleAdvanceOrderStatus(ord.id, "Processing")}
-                        className="px-3 py-1.5 bg-[#FE974A] hover:bg-[#e07f35] text-white font-bold rounded-lg text-xs transition"
+                        className="px-3 py-1.5 bg-[#FE974A] hover:bg-[#FE974A] text-white font-bold rounded-lg text-xs transition"
                       >
                         Start Packing
                       </button>
@@ -500,7 +500,7 @@ export default function VendorHubDashboardPage() {
                             ord.deliveryMethod === "Pickup" ? "ReadyForPickup" : "ReadyForDelivery"
                           )
                         }
-                        className="px-3 py-1.5 bg-[#34BF87] hover:bg-[#2fa373] text-white font-bold rounded-lg text-xs transition"
+                        className="px-3 py-1.5 bg-[#34BF87] hover:bg-[#34BF87] text-white font-bold rounded-lg text-xs transition"
                       >
                         Mark Ready for Courier
                       </button>
@@ -511,7 +511,7 @@ export default function VendorHubDashboardPage() {
                 </tr>
                 {expandedOrderId === ord.id && (
                   <tr>
-                    <td colSpan={7} className="bg-[#F9FAFB] p-4">
+                    <td colSpan={7} className="bg-[#F4F5F7] p-4">
                       <p className="mb-2 text-xs font-bold text-[#171717]">Order timeline</p>
                       <ol className="space-y-2">
                         {ord.statusHistory.map((entry, index) => (
