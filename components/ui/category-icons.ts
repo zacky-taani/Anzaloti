@@ -47,6 +47,13 @@ const categoryIcons = new Map<string, LucideIcon>([
   ["books-stationery", BookOpen],
   ["auto-parts", CarFront],
   ["health-wellness", Pill],
+  ["health-pharmacy", Pill],
+  ["baby-kids", Baby],
+  ["bakery", CakeSlice],
+  ["fresh-fruits", Apple],
+  ["meat-poultry", Beef],
+  ["coffee-tea-spices", Coffee],
+  ["automotive", CarFront],
 ]);
 
 export function getCategoryIcon(slug: string): LucideIcon {
