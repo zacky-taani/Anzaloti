@@ -293,7 +293,7 @@ export default function VendorStaffPage() {
           </button>
           <button
             onClick={handleOpenRoleModal}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition shadow-xs"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-white dark:bg-[#242424] border border-[#CCCBD0] dark:border-[#3D3D3D] text-[#171717] dark:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#3D3D3D] transition shadow-xs"
           >
             <Shield aria-hidden="true" className="w-[16px] h-[16px] text-[var(--icon-primary)]" />
             <span>Create Role</span>
@@ -317,8 +317,8 @@ export default function VendorStaffPage() {
                 <p className="mt-1 text-xs text-[#6B7280] dark:text-[#9A9FA5]">{role.permissions.length} permissions</p>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => handleEditRole(role)} className="rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] px-3 py-1.5 text-xs font-bold text-[#171717] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800">Edit</button>
-                <button onClick={() => void handleDeleteRole(role)} className="rounded-lg border border-red-200 dark:border-red-900 px-3 py-1.5 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">Delete</button>
+                <button onClick={() => handleEditRole(role)} className="rounded-lg border border-[#CCCBD0] dark:border-[#3D3D3D] px-3 py-1.5 text-xs font-bold text-[#171717] dark:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#3D3D3D]">Edit</button>
+                <button onClick={() => void handleDeleteRole(role)} className="rounded-lg border border-[#FF4747]/30 dark:border-[#FF4747]/40 px-3 py-1.5 text-xs font-bold text-[#FF4747] dark:text-[#FF4747] hover:bg-[rgba(255,71,71,0.12)] dark:hover:bg-[rgba(255,71,71,0.12)]">Delete</button>
               </div>
             </div>
           </article>
@@ -331,7 +331,7 @@ export default function VendorStaffPage() {
           <div className="flex items-center gap-2">
             <Users aria-hidden="true" className="w-[20px] h-[20px] text-[var(--icon-primary)]" />
             <h3 className="font-extrabold text-sm text-[#171717] dark:text-white">Assigned Store Staff</h3>
-            <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] text-[11px] font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF] text-[11px] font-bold">
               {staffList.length}
             </span>
           </div>
@@ -360,7 +360,7 @@ export default function VendorStaffPage() {
                 </tr>
               ) : (
                 staffList.map((member) => (
-                  <tr key={member.id} className="hover:bg-[#F9FAFB] dark:hover:bg-[#1E1E1E]/50 transition">
+                  <tr key={member.id} className="hover:bg-[#F4F5F7] dark:hover:bg-[#1E1E1E]/50 transition">
                     <td className="py-4 px-4">
                       <div className="font-bold text-sm text-[#171717] dark:text-white">
                         {member.user.name || "Unnamed Staff"}
@@ -379,7 +379,7 @@ export default function VendorStaffPage() {
                     </td>
 
                     <td className="py-4 px-4">
-                      <span className="px-2.5 py-1 rounded-md bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] font-bold border border-[#E1EAFF] dark:border-[#03045E]/30">
+                      <span className="px-2.5 py-1 rounded-md bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF] font-bold border border-[#E1EAFF] dark:border-[#03045E]/30">
                         {member.customRole?.name || "Standard Staff"}
                       </span>
                       {member.customRole && (
@@ -395,13 +395,13 @@ export default function VendorStaffPage() {
                           member.assignedBranches.map((br) => (
                             <span
                               key={br.id}
-                              className="px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-[#171717] dark:text-white font-semibold text-[10px] border border-[#CCCBD0] dark:border-[#3D3D3D]"
+                              className="px-2 py-0.5 rounded bg-[#F4F5F7] dark:bg-[#242424] text-[#171717] dark:text-white font-semibold text-[10px] border border-[#CCCBD0] dark:border-[#3D3D3D]"
                             >
                               {br.name} ({br.branchCode})
                             </span>
                           ))
                         ) : (
-                          <span className="text-gray-400 italic">No branches scoped</span>
+                          <span className="text-[#6B7280] italic">No branches scoped</span>
                         )}
                       </div>
                     </td>
@@ -410,8 +410,8 @@ export default function VendorStaffPage() {
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
                           member.isActive
-                            ? "bg-emerald-50 dark:bg-emerald-950/40 text-[#34BF87]"
-                            : "bg-red-50 dark:bg-red-950/40 text-[#FF4747]"
+                            ? "bg-[rgba(52,191,135,0.12)] dark:bg-[#152A20] text-[#34BF87]"
+                            : "bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] text-[#FF4747]"
                         }`}
                       >
                         {member.isActive ? "Active" : "Revoked"}
@@ -422,7 +422,7 @@ export default function VendorStaffPage() {
                       {member.isActive && (
                         <button
                           onClick={() => handleRevoke(member.id)}
-                          className="px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900 text-[#FF4747] font-bold hover:bg-red-50 dark:hover:bg-red-950/40 transition"
+                          className="px-2.5 py-1.5 rounded-lg border border-[#FF4747]/30 dark:border-[#FF4747]/40 text-[#FF4747] font-bold hover:bg-[rgba(255,71,71,0.12)] dark:hover:bg-[rgba(255,71,71,0.12)] transition"
                           title="Revoke staff access"
                         >
                           Revoke Access
@@ -439,7 +439,7 @@ export default function VendorStaffPage() {
 
       {/* Assign Staff Modal */}
       {isAssignModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#171717]/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#242424] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0] dark:border-[#3D3D3D]">
             <h3 className="text-xl font-black text-[#171717] dark:text-white">Assign Staff Member</h3>
             <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-1">
@@ -447,14 +447,14 @@ export default function VendorStaffPage() {
             </p>
 
             {assignError && (
-              <div className="p-3 my-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 dark:border-[#FF4747]/40 text-[#FF4747] text-xs flex items-center gap-2">
                 <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{assignError}</span>
               </div>
             )}
 
             {assignSuccess && (
-              <div className="p-3 my-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-[rgba(52,191,135,0.12)] dark:bg-[#152A20] border border-[#34BF87]/30 dark:border-[#34BF87]/40 text-[#34BF87] text-xs flex items-center gap-2">
                 <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{assignSuccess}</span>
               </div>
@@ -571,7 +571,7 @@ export default function VendorStaffPage() {
 
       {/* Create Custom Role Modal */}
       {isRoleModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#171717]/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#242424] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-[#CCCBD0] dark:border-[#3D3D3D] max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-black text-[#171717] dark:text-white">{editingRoleId ? "Edit Custom Shop Role" : "Create Custom Shop Role"}</h3>
             <p className="text-xs text-[#6B7280] dark:text-[#9A9FA5] mt-1">
@@ -579,14 +579,14 @@ export default function VendorStaffPage() {
             </p>
 
             {roleError && (
-              <div className="p-3 my-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[#FF4747] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-[rgba(255,71,71,0.12)] dark:bg-[rgba(255,71,71,0.12)] border border-[#FF4747]/30 dark:border-[#FF4747]/40 text-[#FF4747] text-xs flex items-center gap-2">
                 <AlertCircle aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{roleError}</span>
               </div>
             )}
 
             {roleSuccess && (
-              <div className="p-3 my-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#34BF87] text-xs flex items-center gap-2">
+              <div className="p-3 my-3 rounded-xl bg-[rgba(52,191,135,0.12)] dark:bg-[#152A20] border border-[#34BF87]/30 dark:border-[#34BF87]/40 text-[#34BF87] text-xs flex items-center gap-2">
                 <CheckCircle2 aria-hidden="true" className="w-[16px] h-[16px] shrink-0" />
                 <span>{roleSuccess}</span>
               </div>
@@ -603,7 +603,7 @@ export default function VendorStaffPage() {
                     key={idx}
                     type="button"
                     onClick={() => applyTemplate(tpl)}
-                    className="text-xs px-3 py-1.5 rounded-lg bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#7B96FF] font-bold border border-[#E1EAFF] dark:border-[#03045E]/30 hover:bg-[#E1EAFF] dark:hover:bg-[#03045E]/30 transition"
+                    className="text-xs px-3 py-1.5 rounded-lg bg-[#EFF4FF] dark:bg-[#03045E]/20 text-[#03045E] dark:text-[#E1EAFF] font-bold border border-[#E1EAFF] dark:border-[#03045E]/30 hover:bg-[#E1EAFF] dark:hover:bg-[#03045E]/30 transition"
                   >
                     + {tpl.name}
                   </button>
