@@ -127,7 +127,7 @@ export default function CourierApplicationPage() {
             : "Adeegga gaadiidlenimada waxaa la howlgeliyaa kaliya ka dib marka la xaqiijiyo aqoonsigaaga, gaadiidkaaga, xisaabta teleefanka, iyo badqabka."}
         </p>
         {submitted && applicationStatus ? (
-          <div className="mt-6 space-y-3 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <div className="mt-6 space-y-3 rounded-2xl border border-[#FE974A]/30 bg-[rgba(254,151,74,0.12)] p-5">
             <h2 className="font-black">
               {lang === "en"
                 ? `Application ${applicationStatus.kycStatus.toLowerCase()}`
@@ -145,12 +145,12 @@ export default function CourierApplicationPage() {
                 : "Dukumentiyadaadu waa kuwo qarsoodi ah. Kooxda Saadka ee Anzaloti waa inay hubiyaan aqoonsigaaga, xisaabta lacagta teleefanka, iyo badqabka ka hor inta aan la oggolaan."}
             </p>
             {applicationStatus.rejectionReason && (
-              <p className="text-sm font-semibold text-red-800">
+              <p className="text-sm font-semibold text-[#FF4747]">
                 {lang === "en" ? "Review note: " : "Sababta diidmada: "}
                 {applicationStatus.rejectionReason}
               </p>
             )}
-            {error && <p role="alert" className="text-sm text-red-800">{error}</p>}
+            {error && <p role="alert" className="text-sm text-[#FF4747]">{error}</p>}
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-5">
@@ -218,7 +218,7 @@ export default function CourierApplicationPage() {
             <div className="space-y-4">
               {requiredDocuments.map((document) => (
                 <label key={document.key} className="block text-sm font-bold">
-                  {document.label} <span className="text-red-600">*</span>
+                  {document.label} <span className="text-[#FF4747]">*</span>
                   {document.key === "identity" && (
                     <select
                       value={identityType}
@@ -244,7 +244,7 @@ export default function CourierApplicationPage() {
                 </label>
               ))}
             </div>
-            {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+            {error && <p role="alert" className="rounded-xl border border-[#FF4747]/30 bg-[rgba(255,71,71,0.12)] p-3 text-sm text-[#FF4747]">{error}</p>}
             <button
               disabled={busy}
               className="w-full rounded-xl bg-[#03045E] px-5 py-3 font-bold text-white disabled:opacity-50"
